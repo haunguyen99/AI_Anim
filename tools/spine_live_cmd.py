@@ -4,6 +4,7 @@
   python tools/spine_live_cmd.py say "Đang bẻ thử cổ tay ±25° để kiểm mesh"
   python tools/spine_live_cmd.py status          # trang Spine Live nào đang mở, có đang Theo Claude không
   python tools/spine_live_cmd.py clear           # xoá nhật ký bước
+  python tools/spine_live_cmd.py theme dark|light   # đổi giao diện trang đang mở (ban đêm / sáng), nhớ theo trình duyệt
   python tools/spine_live_cmd.py notes [--all] [--json <rel>] [--bones]   # ghi chú + pose người dùng gửi từ chế độ Sửa;
         góp ý vẽ (nút ✎ Vẽ góp ý trên khung xem): in từng nét (toạ độ skeleton, xương gần nhất, layer) + đường dẫn ảnh khung xem kèm nét
   python tools/spine_live_cmd.py note-done <id>... | --all                 # đánh dấu đã xử lý
@@ -331,6 +332,9 @@ def main(argv):
         f["log"] = []
     elif cmd == "say":
         f["say"] = " ".join(args)
+    elif cmd == "theme":   # đổi giao diện trang đang mở: dark (ban đêm) | light
+        f["theme"] = args[0] if args and args[0] in ("dark", "light") else "dark"
+        f["say"] = "Giao diện: " + ("ban đêm" if f["theme"] == "dark" else "sáng")
     elif cmd == "history":   # lịch sử Hoàn tác / Làm lại của file trên Spine Live
         sys.path.insert(0, os.path.join(ROOT, "tools", "home"))
         import spine_live as SL
