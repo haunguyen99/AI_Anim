@@ -1,1 +1,97 @@
-{}
+{
+ "work/battle_pass/spine/RuongBattlePass/ruong.json": {
+  "active": [
+   {
+    "frame": 15,
+    "bones": [
+     "dial_c"
+    ],
+    "bk": [
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024235923961634.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024248508901205.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024252885518336.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024254166289718.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024262909564755.json"
+    ],
+    "t": "2026-11-30 14:37:42"
+   },
+   {
+    "frame": 16,
+    "bones": [
+     "knob_h"
+    ],
+    "bk": [
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024189691521474.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024192084049666.json"
+    ],
+    "t": "2026-11-30 14:36:32"
+   },
+   {
+    "frame": 17,
+    "bones": [
+     "coin_col3",
+     "dial_c",
+     "door_c"
+    ],
+    "bk": [
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022013361642063.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022028496602194.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022071185335408.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022078473707507.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022240512429597.json"
+    ],
+    "t": "2026-11-30 14:04:00"
+   },
+   {
+    "frame": 18,
+    "bones": [
+     "door_c",
+     "door_h",
+     "knob_h"
+    ],
+    "bk": [
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021170144377298.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021985273501564.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022044489851080.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022048408831169.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022050816942066.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022111105709577.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022115010111508.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022229779169335.json"
+    ],
+    "t": "2026-11-30 14:03:49"
+   },
+   {
+    "frame": 19,
+    "bones": [
+     "door_c",
+     "door_h",
+     "knob_h"
+    ],
+    "bk": [
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021155384883170.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021989585268117.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022057641146057.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022140210968713.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022158875614935.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022161836307025.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022172826509682.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022177090715968.json"
+    ],
+    "t": "2026-11-30 14:02:57"
+   },
+   {
+    "frame": 22,
+    "bones": [
+     "door_o"
+    ],
+    "bk": [
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021083352373351.json",
+     "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021095623577817.json"
+    ],
+    "t": "2026-11-30 13:44:55"
+   }
+  ],
+  "rig_demo": []
+ }
+}

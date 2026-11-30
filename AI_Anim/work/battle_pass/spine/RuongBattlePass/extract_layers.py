@@ -1,89 +1,94 @@
-"""Tách PSD Ruong_battle_pass_anim.psd -> images/*.png (mỗi layer một PNG đúng tên attachment) + layers.json (bbox PSD).
+"""Tách PSD Ruong_battle_pass_anim_new2.psd (gửi lại 2026-11-30, canvas 1092x1024) -> images/*.png (mỗi layer một PNG đúng tên attachment) + layers.json (bbox PSD).
 Chạy: .venv/Scripts/python.exe -I work/battle_pass/spine/RuongBattlePass/extract_layers.py
-PSD là bảng THAM CHIẾU 5 trạng thái xếp chồng (không cửa / cửa đóng / đóng + vòng / mở vừa / mở hẳn), thứ tự psd-tools = DƯỚI -> TRÊN.
-Layer clip + multiply (bóng cam / tím) KHÔNG dùng blend multiply của runtime (PNG không PMA làm sáng vùng bóng, bài MeoWinstreak): nướng
-multiply vào ảnh gốc (chỉ trong alpha của ảnh) = đúng công thức PSD  Cb*(1-a) + Cb*Cs*a.
-  chest_body = Layer 6 + Layer 21 (clip)
-  cavity     = Layer 9 + Layer 21 copy (clip) + bóng 17 / 16 (clip vào cavity) + bóng trong Layer 15 (multiply, không clip)
-  in_*       = xu trong rương: ảnh gốc + bóng 17/16 (nếu có) + Layer 15
-  fg_*       = xu ngoài rương: ảnh gốc + bóng clip riêng (18 / 19 / 20)
+PSD là bảng THAM CHIẾU xếp chồng 3 trạng thái cửa (đóng `cuadong`, mở vừa `cuamo` + núm `chotcuamo` + 3 chốt `xoay`, mở hẳn `cửa mở hẳn` + 3 chốt);
+thứ tự psd-tools = DƯỚI -> TRÊN (= thứ tự vẽ). Bản v1 (PSD cũ 1198x1024, có layer clip + multiply) nằm ở `_v1/`.
+  - Mỗi đồng xu / chồng xu một layer riêng sẵn trong PSD (16 xương xu theo hình minh hoạ của người dùng): chỉ cắt viền trong suốt (alpha >= 4).
+  - chest_front = `Layer 9 copy` (có mask): viền trước thân rương, nằm TRÊN xu trong rương để xu "ở trong" (thay cho clipping attachment của bản v1) -> nướng mask.
+  - `cuadong` có núm nhồi sẵn: TÁCH núm thành `dial_c` (thành phần xanh nhạt / xanh liền nhau ở giữa cửa, viền mềm), chỗ núm trên cửa vá bằng cv2.inpaint
+    -> `door_c` không còn núm, núm có xương riêng không scale theo cửa (inherit noScale).
+  - `xoay` = 3 chốt trong 1 layer -> tách theo thành phần liền nhau thành bolt_h1..3 (từ trên xuống).
 Toạ độ trong layers.json = canvas PSD (y xuống).
 """
 import warnings, json, os, sys
 warnings.filterwarnings("ignore")
-import numpy as np
+import numpy as np, cv2
 from psd_tools import PSDImage
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMG = os.path.join(HERE, "images"); os.makedirs(IMG, exist_ok=True)
-p = PSDImage.open(os.path.join(HERE, "src", "Ruong_battle_pass_anim.psd"))
-W, H = p.size
-RAW = {}
-def walk(g, path=""):
-    for l in g:
-        n = path + l.name.strip()
-        if l.is_group(): walk(l, n + "/"); continue
-        RAW[n] = l
-walk(p)
+IMG = os.path.join(HERE, "images")
+PSD = os.path.join(HERE, "src", "Ruong_battle_pass_anim_new2.psd")
+os.makedirs(IMG, exist_ok=True)
+for f in os.listdir(IMG):                       # asset cũ đã nằm ở _v1/images: dọn để không sót ảnh của rig cũ
+    if f.endswith(".png"): os.remove(os.path.join(IMG, f))
+p = PSDImage.open(PSD); W, H = p.size
+L = list(p)
+assert L[12].name.strip() == "Layer 9 copy" and L[13].name.strip() == "cuadong", "thứ tự layer PSD đã đổi: soát lại bảng NAMES"
 
-def canvas(l):
-    """ảnh layer đặt vào canvas PSD đầy đủ, float 0..1 RGBA (straight alpha)"""
-    im = l.topil().convert("RGBA"); c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c.paste(im, (l.bbox[0], l.bbox[1]))
-    return np.asarray(c, np.float32) / 255.0
+INFO = {}
 
-def mult(base, shade, op):
-    """multiply `shade` (canvas RGBA float, opacity op) lên base (canvas RGBA float), chỉ trong alpha của base"""
-    a = shade[..., 3:4] * op
-    out = base.copy()
-    out[..., :3] = base[..., :3] * (1 - a) + base[..., :3] * shade[..., :3] * a
-    return out
 
-R = lambda n: RAW["rương/" + n]
-def L(n): l = R(n); return canvas(l), l.opacity / 255.0
+def canvas(l, composite=False):
+    """layer đặt vào canvas PSD đầy đủ (uint8 RGBA). composite=True: nướng mask / hiệu ứng"""
+    im = (l.composite(viewport=l.bbox, force=True) if composite else l.topil()).convert("RGBA")
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 0)); c.paste(im, (l.bbox[0], l.bbox[1]))
+    return np.asarray(c).copy()
 
-S21, o21 = L("Layer 21"); S21c, o21c = L("Layer 21 copy")
-S17, o17 = L("Layer 17"); S16, o16 = L("Layer 16"); S15, o15 = L("Layer 15")
-S18, o18 = L("Layer 18"); S19, o19 = L("Layer 19"); S20, o20 = L("Layer 20")
 
-OUT = {}   # tên -> (canvas float RGBA, layer gốc)
-def put(name, arr, l): OUT[name] = (arr, l)
+def save(name, arr, psd_name, thr=4):
+    """cắt theo alpha >= thr, ghi PNG, nhớ bbox canvas"""
+    ys, xs = np.nonzero(arr[..., 3] >= thr)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    crop = arr[y0:y1, x0:x1].copy(); crop[crop[..., 3] < thr, 3] = 0
+    Image.fromarray(crop, "RGBA").save(os.path.join(IMG, name + ".png"))
+    INFO[name] = {"psd": psd_name, "bbox": [int(x0), int(y0), int(x1), int(y1)], "size": [int(x1 - x0), int(y1 - y0)]}
+    print(f"{name:12s} {str(INFO[name]['bbox']):26s} <- {psd_name}")
 
-body = canvas(R("Layer 6")); body = mult(body, S21, o21); put("chest_body", body, R("Layer 6"))
-cav = canvas(R("Layer 9")); cav = mult(cav, S21c, o21c); cav = mult(cav, S17, o17); cav = mult(cav, S16, o16); cav = mult(cav, S15, o15)
-put("cavity", cav, R("Layer 9"))
-def interior(name, lname, *shades):
-    a = canvas(R(lname))
-    for s, o in shades: a = mult(a, s, o)
-    put(name, a, R(lname))
-interior("in_stack5", "Layer 13 copy 5", (S17, o17), (S15, o15))
-interior("in_stack4", "Layer 13 copy 9", (S16, o16), (S15, o15))
-for nm, ln in [("in_c1", "Layer 13"), ("in_c2", "Layer 13 copy"), ("in_c3", "Layer 13 copy 2"), ("in_c4", "Layer 13 copy 3"),
-               ("in_tilt", "Layer 14"), ("in_stack3", "Layer 13 copy 8")]:
-    interior(nm, ln, (S15, o15))
-interior("fg_stack3", "Layer 13 copy 10", (S18, o18))
-interior("fg_tilt1", "Layer 14 copy")
-interior("fg_c1", "Layer 13 copy 4", (S19, o19))
-interior("fg_c2", "Layer 13 copy 6")
-interior("fg_c3", "Layer 13 copy 7", (S20, o20))
-interior("fg_tilt2", "Layer 14 copy 3")
-interior("fg_tilt3", "Layer 14 copy 2")
-G = lambda g, n: RAW[g + "/" + n]
-for nm, l in [("door_o", RAW["cửa mở hẳn/cửa mở hẳn"]), ("bolt_o1", RAW["cửa mở hẳn/Layer 22 copy 5"]), ("bolt_o2", RAW["cửa mở hẳn/Layer 22 copy 4"]),
-              ("bolt_o3", RAW["cửa mở hẳn/Layer 22 copy 3"]), ("door_c", RAW["cửa đóng"]), ("dial", RAW["Layer 24"]),
-              ("door_h", RAW["cửa mở vừa/Layer 23"]), ("bolt_h1", RAW["cửa mở vừa/Layer 22"]), ("bolt_h2", RAW["cửa mở vừa/Layer 22 copy"]),
-              ("bolt_h3", RAW["cửa mở vừa/Layer 22 copy 2"]), ("ring", RAW["vong tron"])]:
-    put(nm, canvas(l), l)
 
-info = {}
-for nm, (arr, l) in OUT.items():
-    x0, y0, x1, y1 = l.bbox
-    crop = arr[y0:y1, x0:x1]
-    Image.fromarray(np.clip(crop * 255 + 0.5, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(IMG, nm + ".png"))
-    info[nm] = {"psd": l.name.strip(), "bbox": [x0, y0, x1, y1], "size": [x1 - x0, y1 - y0]}
-    print(f"{nm:10s} {str([x0, y0, x1, y1]):22s} <- {l.name.strip()}")
-json.dump({"canvas": [W, H], "layers": info}, open(os.path.join(HERE, "layers.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
-# kiểm: L15 có tràn ra ngoài alpha cavity không (phần đó bị mất khi nướng)
-cav_a = canvas(R("Layer 9"))[..., 3] > 0.05
-a15 = S15[..., 3] > 0.05
-print("Layer 15 ngoài alpha cavity (px):", int((a15 & ~cav_a).sum()), "/", int(a15.sum()))
+NAMES = {0: "chest_body", 1: "coin_stack5", 2: "coin_stack4", 3: "coin_col1", 4: "coin_col2", 5: "coin_col3", 6: "coin_col4", 7: "coin_tilt",
+         8: "coin_mid1", 9: "coin_mid2", 10: "coin_mid3", 11: "coin_bl1", 14: "door_o", 15: "bolt_o1", 16: "bolt_o2", 17: "bolt_o3",
+         18: "door_h", 19: "knob_h", 21: "coin_bl2", 22: "coin_fr3", 23: "coin_fr2", 24: "coin_fr1", 25: "coin_ftilt"}
+for i, nm in NAMES.items():   # coin_ftilt (xungoai1): layer rộng có bóng alpha 4-16 trải tới x 915 và nội dung ngoài canvas: cắt ở alpha >= 16 (chỉ bỏ bóng < 6%)
+    save(nm, canvas(L[i]), L[i].name.strip(), thr=16 if nm == "coin_ftilt" else 4)
+save("chest_front", canvas(L[12], composite=True), "Layer 9 copy (mask nướng)")
+
+# --- cửa đóng: tách núm
+door = canvas(L[13]); bb = L[13].bbox
+rgb = door[..., :3].astype(int); r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+cand = ((door[..., 3] > 128) & (b >= r - 5)).astype(np.uint8)                 # xanh / trắng xanh (cửa hồng có r > b ~ 70)
+cand = cv2.morphologyEx(cand, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+n, lab, st, cen = cv2.connectedComponentsWithStats(cand, 8)
+inner = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 500 and bb[0] + 60 < cen[i][0] < bb[2] - 10 and bb[1] + 60 < cen[i][1] < bb[3] - 60]
+k = max(inner, key=lambda i: st[i, cv2.CC_STAT_AREA]); knob = (lab == k).astype(np.uint8)
+knob = cv2.morphologyEx(knob, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+cs, _ = cv2.findContours(knob, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); filled = np.zeros_like(knob); cv2.drawContours(filled, cs, -1, 1, -1); knob = filled   # lấp lỗ
+soft = cv2.GaussianBlur(cv2.dilate(knob, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.2)    # viền mềm 1-2 px
+hole = cv2.dilate(knob, np.ones((41, 41), np.uint8))                           # rộng hơn núm nhiều: gồm cả bóng đổ của núm lên cửa (bóng nhỏ hơn 17 px còn sót vệt tối trên cửa)
+base = cv2.inpaint(np.ascontiguousarray(door[..., :3]), hole * 255, 8, cv2.INPAINT_TELEA)
+base = np.where(hole[..., None] > 0, cv2.GaussianBlur(base, (0, 0), 3), door[..., :3])      # vùng vá làm mượt, phần ngoài giữ nguyên
+door_c = door.copy(); door_c[..., :3] = base
+# BÓNG của núm: phần cửa gốc tối hơn cửa đã vá = bóng; đưa vào dial_c (đen-hồng, alpha theo độ tối) để bóng đi theo núm, không dính lại trên cửa
+lum = lambda a: a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
+Lb, Lo, Lc = lum(base.astype(np.float32)), lum(door[..., :3].astype(np.float32)), 25.0
+sh_a = np.clip((Lb - Lo) / np.maximum(Lb - Lc, 1.0), 0, 0.75) * (hole > 0) * (1 - soft)
+sh_a = cv2.GaussianBlur(sh_a.astype(np.float32), (0, 0), 1.5) * (hole > 0)
+sh_col = np.array([70, 10, 50], np.float32)                                    # tối, ngả hồng đậm (bóng trên cửa hồng)
+al = soft + sh_a * (1 - soft)                                                  # alpha tổng của dial_c
+col = (door[..., :3].astype(np.float32) * soft[..., None] + sh_col * (sh_a * (1 - soft))[..., None]) / np.maximum(al, 1e-4)[..., None]
+dial = np.zeros_like(door); dial[..., :3] = np.clip(col, 0, 255).astype(np.uint8)
+dial[..., 3] = np.clip(al * door[..., 3].astype(np.float32).clip(0, 255) * 0 + al * 255, 0, 255).astype(np.uint8)
+save("door_c", door_c, "cuadong (đã bỏ núm)"); save("dial_c", dial, "cuadong (núm tách)")
+ys, xs = np.nonzero(knob); print("   núm cửa đóng: tâm canvas (%.1f, %.1f), %d px" % (xs.mean(), ys.mean(), len(xs)))
+INFO["dial_c"]["center"] = [round(float(xs.mean()), 1), round(float(ys.mean()), 1)]
+
+# --- 3 chốt cửa mở vừa trong 1 layer
+bolts = canvas(L[20]); m = (bolts[..., 3] > 8).astype(np.uint8)
+n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
+comps = sorted([i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > 300], key=lambda i: cen[i][1])
+assert len(comps) == 3, f"layer 'xoay' tách được {len(comps)} chốt, cần 3"
+for j, i in enumerate(comps, 1):
+    part = bolts.copy(); grow = cv2.dilate((lab == i).astype(np.uint8), np.ones((7, 7), np.uint8))   # giữ viền mờ quanh chốt
+    part[..., 3] = np.where(grow > 0, bolts[..., 3], 0); save(f"bolt_h{j}", part, "xoay (chốt %d)" % j)
+
+json.dump({"canvas": [W, H], "layers": INFO}, open(os.path.join(HERE, "layers.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+print("xong:", len(INFO), "ảnh")

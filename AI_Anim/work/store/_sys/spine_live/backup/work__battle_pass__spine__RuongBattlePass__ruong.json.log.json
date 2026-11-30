@@ -1,34 +1,471 @@
 [
  {
-  "who": "claude",
-  "what": "Claude gen rig_demo (RuongBattlePass)",
+  "who": "user",
+  "what": "Về bản #5",
   "keyed": null,
-  "group": "1795765258276265484",
-  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1795767103396386545.json",
-  "t": "2026-11-27 15:11:43"
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796012492306983020.json",
+  "t": "2026-11-30 11:21:32"
  },
  {
   "who": "claude",
-  "what": "Claude dựng rig RuongBattlePass",
-  "keyed": null,
-  "group": "1795765258276265484",
-  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1795842096271146538.json",
-  "t": "2026-11-28 12:01:36"
- },
- {
-  "who": "claude",
-  "what": "Claude dựng rig RuongBattlePass",
+  "what": "Claude gen active (RuongBattlePass)",
   "keyed": null,
   "group": null,
-  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1795848991133536583.json",
-  "t": "2026-11-28 13:56:31"
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796012589596985343.json",
+  "t": "2026-11-30 11:23:09"
  },
  {
   "who": "claude",
-  "what": "Claude gen rig_demo (RuongBattlePass)",
+  "what": "Claude gen active (RuongBattlePass)",
   "keyed": null,
   "group": null,
-  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1795848991781550746.json",
-  "t": "2026-11-28 13:56:31"
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796012916828722951.json",
+  "t": "2026-11-30 11:28:36"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796013071982190184.json",
+  "t": "2026-11-30 11:31:11"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F22",
+  "keyed": {
+   "anim": "active",
+   "frame": 22,
+   "bones": [
+    "door_o"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021083352373351.json",
+  "t": "2026-11-30 13:44:43"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F22",
+  "keyed": {
+   "anim": "active",
+   "frame": 22,
+   "bones": [
+    "door_o"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021095623577817.json",
+  "t": "2026-11-30 13:44:55"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "door_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021155384883170.json",
+  "t": "2026-11-30 13:45:55"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "door_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021170144377298.json",
+  "t": "2026-11-30 13:46:10"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021790326746189.json",
+  "t": "2026-11-30 13:56:30"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021985273501564.json",
+  "t": "2026-11-30 13:59:45"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796021989585268117.json",
+  "t": "2026-11-30 13:59:49"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F17",
+  "keyed": {
+   "anim": "active",
+   "frame": 17,
+   "bones": [
+    "coin_col3"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022013361642063.json",
+  "t": "2026-11-30 14:00:13"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F17",
+  "keyed": {
+   "anim": "active",
+   "frame": 17,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022028496602194.json",
+  "t": "2026-11-30 14:00:28"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022044489851080.json",
+  "t": "2026-11-30 14:00:44"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022048408831169.json",
+  "t": "2026-11-30 14:00:48"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022050816942066.json",
+  "t": "2026-11-30 14:00:50"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022057641146057.json",
+  "t": "2026-11-30 14:00:57"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F17",
+  "keyed": {
+   "anim": "active",
+   "frame": 17,
+   "bones": [
+    "coin_col3"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022071185335408.json",
+  "t": "2026-11-30 14:01:11"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F17",
+  "keyed": {
+   "anim": "active",
+   "frame": 17,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022078473707507.json",
+  "t": "2026-11-30 14:01:18"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022111105709577.json",
+  "t": "2026-11-30 14:01:51"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022115010111508.json",
+  "t": "2026-11-30 14:01:55"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "door_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022140210968713.json",
+  "t": "2026-11-30 14:02:20"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022158875614935.json",
+  "t": "2026-11-30 14:02:38"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022161836307025.json",
+  "t": "2026-11-30 14:02:41"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022172826509682.json",
+  "t": "2026-11-30 14:02:52"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F19",
+  "keyed": {
+   "anim": "active",
+   "frame": 19,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022177090715968.json",
+  "t": "2026-11-30 14:02:57"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F18",
+  "keyed": {
+   "anim": "active",
+   "frame": 18,
+   "bones": [
+    "door_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022229779169335.json",
+  "t": "2026-11-30 14:03:49"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F17",
+  "keyed": {
+   "anim": "active",
+   "frame": 17,
+   "bones": [
+    "door_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022240512429597.json",
+  "t": "2026-11-30 14:04:00"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796022876010747983.json",
+  "t": "2026-11-30 14:14:36"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796023117594759450.json",
+  "t": "2026-11-30 14:18:37"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796023301151973417.json",
+  "t": "2026-11-30 14:21:41"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796023483138805543.json",
+  "t": "2026-11-30 14:24:43"
+ },
+ {
+  "who": "claude",
+  "what": "Claude gen active (RuongBattlePass)",
+  "keyed": null,
+  "group": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796023781122592724.json",
+  "t": "2026-11-30 14:29:41"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F16",
+  "keyed": {
+   "anim": "active",
+   "frame": 16,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024189691521474.json",
+  "t": "2026-11-30 14:36:29"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F16",
+  "keyed": {
+   "anim": "active",
+   "frame": 16,
+   "bones": [
+    "knob_h"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024192084049666.json",
+  "t": "2026-11-30 14:36:32"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F15",
+  "keyed": {
+   "anim": "active",
+   "frame": 15,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024235923961634.json",
+  "t": "2026-11-30 14:37:15"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F15",
+  "keyed": {
+   "anim": "active",
+   "frame": 15,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024248508901205.json",
+  "t": "2026-11-30 14:37:28"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F15",
+  "keyed": {
+   "anim": "active",
+   "frame": 15,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024252885518336.json",
+  "t": "2026-11-30 14:37:32"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F15",
+  "keyed": {
+   "anim": "active",
+   "frame": 15,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024254166289718.json",
+  "t": "2026-11-30 14:37:34"
+ },
+ {
+  "who": "user",
+  "what": "Key pose active F15",
+  "keyed": {
+   "anim": "active",
+   "frame": 15,
+   "bones": [
+    "dial_c"
+   ]
+  },
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024262909564755.json",
+  "t": "2026-11-30 14:37:42"
  }
 ]

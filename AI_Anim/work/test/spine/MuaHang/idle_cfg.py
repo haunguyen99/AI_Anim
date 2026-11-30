@@ -92,7 +92,7 @@ SCALE = {
 }
 for _i, _s in enumerate((0.0, 1.3, 2.1, 3.0, 4.2), 1):
     SCALE[f"star_{_i}"] = (lambda ph: (lambda t: (lambda v: (v, v))(1 + 0.2 * sn(2, ph)(t))))(_s)
-for _i, _b in enumerate(("wheel_1", "wheel_2", "wheel_3", "wheel_4", "ghost_wheel_1", "ghost_wheel_2")):
+for _i, _b in enumerate(("wheel_1", "wheel_2", "wheel_3", "wheel_4")):
     # xe xuống -> bánh bẹt (dọc co, ngang giãn), xe lên -> bánh dài ra; lệch pha nhẹ giữa các bánh
     SCALE[_b] = (lambda ph: (lambda t: (1 - 0.5 * A_WHEEL * sn(1, ph)(t), 1 + A_WHEEL * sn(1, ph)(t))))(-0.15 * _i)
 N_KEYS = 20

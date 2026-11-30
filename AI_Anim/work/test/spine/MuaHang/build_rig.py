@@ -1,6 +1,6 @@
 """Rig Spine cho mascot mua hàng (muahang.json do build_muahang.py xuất): mỗi layer = region gắn một xương (chưa dùng mesh / weight).
 Chạy: .venv/Scripts/python.exe -I work/test/spine/MuaHang/build_rig.py [out.json]   (dựng lại sẽ đè sửa tay trên Spine Live)
-Cây xương: root > fx_shadow / streak_1-4 / ghost_wheel_1-2 / star_1-5 / ctrl_cart
+Cây xương: root > fx_shadow / streak_1-4 / star_1-5 / ctrl_cart   (2026-11-30: PSD mới bỏ 2 bánh mờ banhxe1/2 -> bỏ ghost_wheel_1-2)
   ctrl_cart (ctrl xe: thân xe + lưới trước + tay đẩy nằm trên chính nó) > wheel_1-4, coins_L / coins_R, item_bst2 / 3 / 4,
   mascot (thân mèo) > glow, face > eye_L / eye_R / mouth / nose / whisker_L / whisker_R, ear_L / ear_R, paw_L / paw_R, foot_L / foot_R.
 Toạ độ ảnh (px, py; y xuống) -> Spine (px - W/2, H - py)."""
@@ -41,8 +41,6 @@ def build():
     bone("fx_shadow", "root", 650, 620, 0)                        # bóng multiply của mascot (đứng yên theo root)
     for i, n in enumerate(["bong", "bong_2", "bong_3", "bong_4"], 1):
         bone(f"streak_{i}", "root", *center(n), 60)                # vệt tốc độ
-    for i, n in enumerate(["banhxe1", "banhxe2"], 1):
-        bone(f"ghost_wheel_{i}", "root", *center(n), 40)           # bánh mờ bay phía sau
     for i, n in enumerate(["star", "star_2", "star_3", "star_4", "star_5"], 1):
         bone(f"star_{i}", "root", *center(n), 25)
     bone("ctrl_cart", "root", 640, 1000, 0)                       # ctrl xe: dời + phồng (nảy cả xe + mèo + hàng)
@@ -75,7 +73,6 @@ SLOT_BONE = {"bong": "streak_1", "bong_2": "streak_2", "bong_3": "streak_3", "bo
              "xeday_bong2": "ctrl_cart", "xe_day1": "ctrl_cart", "xeday_bong1": "ctrl_cart", "xeday2": "ctrl_cart",
              "gold": "coins_R", "gold_2": "coins_R", "gold_3": "coins_R", "gold_4": "coins_R", "gold2": "coins_L", "gold1": "coins_L",
              "bst3": "item_bst3", "bst4": "item_bst4", "bst2": "item_bst2", "shadow_mascot": "fx_shadow", "glow_mascot": "glow",
-             "banhxe1": "ghost_wheel_1", "banhxe2": "ghost_wheel_2",
              "star": "star_1", "star_2": "star_2", "star_3": "star_3", "star_4": "star_4", "star_5": "star_5",
              "tay2": "paw_L", "tay1": "paw_R", "chan1": "foot_R", "chan2": "foot_L", "tai1": "ear_L", "tai2": "ear_R",
              "body": "mascot", "mui": "nose", "mieng": "mouth", "mat1": "eye_L", "mat2": "eye_R", "rau2": "whisker_L", "rau1": "whisker_R"}

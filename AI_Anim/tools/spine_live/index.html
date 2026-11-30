@@ -584,7 +584,7 @@ async function build(keep) {
     showControls: true, showLoading: false, preserveDrawingBuffer: false,
     debug: { regions: $("dRegions").checked },
     draw: p => overlay(p),
-    frame: (p, dt) => { try { onceGuard(p, dt) } catch {} },
+    frame: (p, dt) => { try { onceGuard(p, dt) } catch {} try { if (mode === "setup") showAllLayers(p) } catch {} },
     viewport: keep?.viewport ? { transitionTime: 0 } : {},
     ...uiConfig(s, base),
     success: p => {
@@ -1164,7 +1164,25 @@ let mode = store.get("mode", "anim");
 let animTime = 0;
 function showSetup(p = player) {
   if (!p?.skeleton) return;
-  p.pause(); p.skeleton.setToSetupPose(); p.skeleton.updateWorldTransform(2);
+  p.pause(); p.skeleton.setToSetupPose(); showAllLayers(p); p.skeleton.updateWorldTransform(2);
+}
+// 2026-11-30 (người dùng: "giao diện setup cần hiển thị toàn bộ layer ở preview, mặc dù trong animatic layer đấy bị ẩn sẵn; trong layer của cây chỉ ẩn đi
+// khi người dùng ẩn"): rig có slot KHÔNG gắn ảnh lúc setup (anim bật ảnh bằng timeline attachment, vd các trạng thái cửa của rương) thì tab Setup
+// vẫn hiện ảnh của slot đó (ảnh trùng tên slot, không có thì ảnh hiển thị được đầu tiên trong skin) để thấy, chọn và sửa lưới / weight như layer thường.
+// Chỉ làm ở tab Setup và chỉ ở trạng thái đang hiện (không ghi file): sang Animate thì trả slot về setup (setMode), file JSON không đổi.
+// Ẩn chỉ do người dùng bấm con mắt ở cây Layer (outliner.js: S.hidden -> color.a = 0); con mắt không phản ánh attachment trống.
+function showAllLayers(p = player) {
+  const sk = p?.skeleton; if (!sk) return;
+  const skins = [sk.skin, sk.data.defaultSkin].filter((k, i, a) => k && a.indexOf(k) === i);
+  for (const slot of sk.slots) {
+    if (slot.getAttachment()) continue;
+    for (const skin of skins) {
+      const list = []; skin.getAttachmentsForSlot(slot.data.index, list);
+      const vis = list.filter(e => e.attachment instanceof spine.RegionAttachment || e.attachment instanceof spine.MeshAttachment);
+      const pick = vis.find(e => e.name === slot.data.name) || vis[0];
+      if (pick) { slot.setAttachment(pick.attachment); break }
+    }
+  }
 }
 function setMode(m) {
   if (m === mode && document.body.classList.contains("mode-ready")) return;
@@ -1182,7 +1200,7 @@ function setMode(m) {
   if (window.spineMesh?.open) window.spineMesh.close?.();
   const prev = mode; mode = m; store.set("mode", m); document.body.classList.add("mode-ready");
   if (m === "setup") { if (player && prev !== "setup") animTime = player.playTime || 0; showSetup() }
-  else if (player && prev === "setup") seekTime(animTime);
+  else if (player && prev === "setup") { player.skeleton.setSlotsToSetupPose(); seekTime(animTime) }   // trả ảnh slot về setup (tab Setup đã hiện cả slot trống)
   syncTabs(); edRefresh?.();
   setStatus(m === "setup" ? "tab Setup: chỉnh xương / lưới trên tư thế gốc, bấm Lưu setup để ghi" : "tab Animate: key chuyển động", "ok");
 }

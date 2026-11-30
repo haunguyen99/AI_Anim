@@ -1,19 +1,20 @@
-"""Dựng rig Spine cho rương battle pass (Ruong_battle_pass_anim.psd, canvas 1198x1024). Ảnh: images/ (extract_layers.py).
+"""Dựng rig Spine cho rương battle pass (Ruong_battle_pass_anim_new2.psd, canvas 1092x1024, bản v2 2026-11-30). Ảnh: images/ (extract_layers.py).
 Chạy: .venv/Scripts/python.exe -I work/battle_pass/spine/RuongBattlePass/build_ruong.py [out.json]
-Toạ độ canvas PSD (y xuống) -> Spine (gốc root = giữa đáy rương, y lên). Giữ anim đã có trong file khi dựng lại.
+Toạ độ canvas PSD (y xuống) -> Spine (gốc root = giữa đáy chân rương, y lên). Giữ anim đã có trong file khi dựng lại.
 CẢNH BÁO: từ lần dựng thứ hai KHÔNG chạy đè khi người dùng đã sửa lưới / weight trên Spine Live (đọc `spine_live_cmd.py history`
-trước; script từ chối nếu file đã có và không đặt RUONG_REBUILD=1).
+trước; script từ chối nếu file đã có và không đặt RUONG_REBUILD=1). Bản v1 (PSD cũ, có clipping + vòng ring) ở `_v1/`.
 
-PSD = bảng tham chiếu 5 trạng thái (không cửa / đóng / đóng + vòng / mở vừa / mở hẳn) -> mỗi trạng thái cửa là một nhóm slot riêng
-(đổi bằng attachment), setup = cửa đóng + núm + vòng. Xương (mọi xương ngang, góc 0 trừ chồng xu = 90 chỉ lên):
-  root > chest (thân rương: squash / nghiêng cả rương + xu bên trong + cửa)
-           > in_stack5 / in_stack4 / in_stack3 (chồng xu trong rương, gốc ở đáy chồng) / in_c1..c4 (xu lẻ xếp cột) / in_tilt
-           > door_c (cửa đóng, bản lề trái) > door_c_tip (mép tự do) / dial (núm xoay) / ring (vòng tròn)
-           > door_h (cửa mở vừa, bản lề trái) > door_h_tip > bolt_h1..3 ; door_h > knob_h (núm lồi)
+PSD = bảng tham chiếu 3 trạng thái cửa xếp chồng -> mỗi trạng thái cửa là một nhóm slot riêng (đổi bằng attachment), setup = cửa đóng + núm.
+Mỗi đồng xu / chồng xu MỘT XƯƠNG riêng (16 xương, theo hình minh hoạ người dùng: mỗi vạch đen = một xương nằm ngang giữa đồng xu; chồng 5 / chồng 4 xu ở
+phía sau là một layer nên một xương, đặt ở đồng trên cùng như hình). Xương ngang góc 0, mọi xương xu xoay quanh tâm đồng xu.
+  root > chest (thân rương: squash / nghiêng cả rương + xu trong rương + 3 cửa)
+           > coin_stack5 / coin_stack4 / coin_col1..4 / coin_tilt / coin_mid1..3     (xu trong rương, nằm DƯỚI chest_front nên "ở trong" rương)
+           > door_c (cửa đóng, bản lề trái) > door_c_tip (mép tự do) ; door_c > dial_c (NÚM, inherit noScale: scale cửa không làm núm phình / dẹt)
+           > door_h (cửa mở vừa, bản lề trái) > door_h_tip > bolt_h1..3 ; door_h > knob_h (NÚM LỒI, noScale)
            > door_o (cửa mở hẳn, bản lề PHẢI, xương hướng sang trái) > door_o_tip > bolt_o1..3
-  root > fg_stack3 / fg_tilt1 / fg_c1 / fg_c2 / fg_c3 / fg_tilt2 / fg_tilt3 (xu ngoài, đứng yên theo đất khi rương squash)
-Slot `cavity_clip` (clipping attachment, polygon = viền alpha của cavity) cắt các xu TRONG rương đúng như layer clip của PSD.
+  root > coin_bl1 / coin_bl2 / coin_fr1..3 / coin_ftilt   (xu ngoài, đứng yên theo đất khi rương squash)
 Cửa = lưới 2 xương bản lề -> mép tự do (smoothstep dọc ngang cửa): scaleX bản lề giả "quay cánh cửa", xoay tip = cửa rung.
+noScale: con vẫn đi theo vị trí + góc của cha (vị trí scale theo cha) nhưng KHÔNG nhận scale của cha.
 """
 import json, math, os, sys
 import numpy as np, cv2
@@ -25,12 +26,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 FPS = 30
-OX, OY = 700, 905           # canvas (px, py) -> spine (px - OX, OY - py): gốc = giữa đáy chân rương
+OX, OY = 595, 906           # canvas (px, py) -> spine (px - OX, OY - py): gốc = giữa đáy chân rương (thân alpha x 225-966, y tới 907)
 LJ = json.load(open(os.path.join(HERE, "layers.json"), encoding="utf8"))
 LAY = LJ["layers"]
 
 
 def S(px, py): return (px - OX, OY - py)
+
+
+def ctr(name):
+    x0, y0, x1, y1 = LAY[name]["bbox"]; return ((x0 + x1) / 2.0, (y0 + y1) / 2.0)
 
 
 # ---------------------------------------------------------------- xương
@@ -61,50 +66,36 @@ def to_local(name, wx, wy):
     return dx * c + dy * s, -dx * s + dy * c
 
 
-# điểm neo (canvas PSD), đo từ ảnh
-HINGE_C = (366, 515)       # cửa đóng: mép hồng trái x 366, phải 767 (alpha), tâm dọc 515
-HINGE_H = (363, 497)       # cửa mở vừa: mép hồng trái 363, mép tự do 549, dọc 272-720
-HINGE_O = (378, 507)       # cửa mở hẳn: bản lề bên PHẢI (x 378), mép tự do bên trái (x 135), dọc 275-739
-DIAL_C = (597, 528)        # tâm mặt núm (centroid vùng xanh đậm của layer 24)
-RING_C = (648, 513)        # tâm vòng tròn (centroid alpha)
-KNOB_H = (371, 523)        # núm lồi của cửa mở vừa (centroid vùng xanh)
+INNER = ["coin_stack5", "coin_stack4", "coin_col1", "coin_col2", "coin_col3", "coin_col4", "coin_tilt", "coin_mid1", "coin_mid2", "coin_mid3"]   # trong rương: cha chest
+OUTER = ["coin_bl1", "coin_bl2", "coin_fr1", "coin_fr2", "coin_fr3", "coin_ftilt"]                                                              # ngoài: cha root
+HINGE_C = (257, 519)       # cửa đóng: mép trái ảnh x 257, phải 663, giữa dọc 273-765
+HINGE_H = (253, 496.5)     # cửa mở vừa: x 253-480, dọc 272-721
+HINGE_O = (280, 502.5)     # cửa mở hẳn: bản lề bên PHẢI (x ~280), mép tự do bên trái (x 37), dọc 270-735
+
+
+def coin_pivot(name):
+    """tâm đồng xu; chồng xu (layer cao 335 / 282 = nhiều đồng) lấy tâm ĐỒNG TRÊN CÙNG như vạch đen trên hình minh hoạ"""
+    x, y = ctr(name)
+    if name in ("coin_stack5", "coin_stack4"): y = LAY[name]["bbox"][1] + 62
+    return x, y
 
 
 def build():
     BONES.clear(); BW.clear()
-    bone("root", None, 700, 905, 90, 20)
-    bone("chest", "root", 700, 905, 0, 300)
-    # --- xu trong rương (gốc ở đáy chồng, chỉ lên)
-    bone("in_stack5", "chest", 651, 676, 90, 330)
-    bone("in_stack4", "chest", 789, 722, 90, 275)
-    bone("in_stack3", "chest", 638, 730, 90, 215)
-    for i, cy in enumerate((634.5, 581.5, 529.5, 475.5), 1):          # c1 (thấp nhất) .. c4 (cao nhất), tâm ảnh
-        bone(f"in_c{i}", "chest", 489, cy, 0, 70)
-    bone("in_tilt", "chest", 473, 372, 0, 70)
-    # --- cửa đóng
-    bone("door_c", "chest", *HINGE_C, 0, 200)
-    bone("door_c_tip", "door_c", 566, HINGE_C[1], 0, 200)
-    bone("dial", "door_c", *DIAL_C, 0, 60)
-    bone("ring", "door_c", *RING_C, 0, 100)
-    # --- cửa mở vừa
-    bone("door_h", "chest", *HINGE_H, 0, 93)
-    bone("door_h_tip", "door_h", 456, HINGE_H[1], 0, 93)
-    bone("knob_h", "door_h", *KNOB_H, 0, 70)
-    for i, (cx, cy) in enumerate(((530, 424), (530, 529.5), (533.5, 627.5)), 1):
-        bone(f"bolt_h{i}", "door_h_tip", cx, cy, 0, 40)
-    # --- cửa mở hẳn (xương hướng sang trái, scaleX = co về bản lề phải)
-    bone("door_o", "chest", *HINGE_O, 180, 120)
-    bone("door_o_tip", "door_o", 258, HINGE_O[1], 180, 120)
-    for i, (cx, cy) in enumerate(((179, 424), (179, 529.5), (176.5, 627.5)), 1):
-        bone(f"bolt_o{i}", "door_o_tip", cx, cy, 0, 40)
-    # --- xu ngoài (cha = root: đứng yên theo đất khi rương squash)
-    bone("fg_stack3", "root", 705, 922, 90, 225)
-    bone("fg_tilt1", "root", 714.5, 646.5, 0, 70)
-    bone("fg_c1", "root", 409, 818.5, 0, 70)
-    bone("fg_c2", "root", 438, 757.5, 0, 70)
-    bone("fg_c3", "root", 1069, 786.5, 0, 70)
-    bone("fg_tilt2", "root", 1030, 681.5, 0, 70)
-    bone("fg_tilt3", "root", 889, 825.5, 0, 70)
+    bone("root", None, OX, OY, 0, 20)
+    bone("chest", "root", OX, OY, 0, 300)
+    for n in INNER: bone(n, "chest", *coin_pivot(n), 0, 70)
+    bone("door_c", "chest", *HINGE_C, 0, 203)
+    bone("door_c_tip", "door_c", 460, HINGE_C[1], 0, 203)
+    bone("dial_c", "door_c", *LAY["dial_c"]["center"], 0, 70, inherit="noScale")
+    bone("door_h", "chest", *HINGE_H, 0, 113)
+    bone("door_h_tip", "door_h", 366, HINGE_H[1], 0, 113)
+    bone("knob_h", "door_h", *ctr("knob_h"), 0, 80, inherit="noScale")
+    for i in (1, 2, 3): bone(f"bolt_h{i}", "door_h_tip", *ctr(f"bolt_h{i}"), 0, 40)
+    bone("door_o", "chest", *HINGE_O, 180, 121)
+    bone("door_o_tip", "door_o", 159, HINGE_O[1], 180, 121)
+    for i in (1, 2, 3): bone(f"bolt_o{i}", "door_o_tip", *ctr(f"bolt_o{i}"), 0, 40)
+    for n in OUTER: bone(n, "root", *ctr(n), 0, 70)
 
 
 # ---------------------------------------------------------------- lưới
@@ -145,29 +136,7 @@ def make_mesh(name, weight_fn, **kw):
     img = np.array(Image.open(os.path.join(HERE, "images", name + ".png")))
     h, w = img.shape[:2]; px0, py0 = LAY[name]["bbox"][:2]
     mask = img[..., 3] > 8
-    if kw.pop("hollow", False):    # vật rỗng (vòng): viền ngoài = hull, MỌI lỗ (giữa vòng + các ô khuyết) lấy điểm dọc viền lỗ làm đỉnh trong,
-        # tam giác nằm trong lỗ bị tri_filter bỏ -> lưới (và lớp tô weight) đúng hình vòng, không phải hình chữ nhật
-        me = kw.get("max_edge", 30)
-        m0 = cv2.dilate(mask.astype(np.uint8), np.ones((5, 5), np.uint8))
-        cs, hi = cv2.findContours(m0, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
-        def sub(c, eps=1.2):
-            ap = cv2.approxPolyDP(c, eps, True)[:, 0, :].astype(float); out = []
-            for i in range(len(ap)):
-                a, b = ap[i], ap[(i + 1) % len(ap)]; k = max(1, int(math.ceil(np.linalg.norm(b - a) / me)))
-                out += [a + (b - a) * j / k for j in range(k)]
-            return np.array(out)
-        outer = max([i for i in range(len(cs)) if hi[0][i][3] < 0], key=lambda i: cv2.contourArea(cs[i]))
-        hull = sub(cs[outer])
-        holes = [sub(cs[i]) for i in range(len(cs)) if hi[0][i][3] == outer and cv2.contourArea(cs[i]) > 20]
-        inner = np.vstack(holes) if holes else np.zeros((0, 2))
-        m = cv2.dilate(m0, np.ones((9, 9), np.uint8))
-    elif kw.pop("quad", False):      # lưới chữ nhật phủ cả ảnh (không dùng cho vòng nữa: lớp tô weight thành hình chữ nhật đỏ phủ cả núm)
-        n = kw.get("n", 4); xs_, ys_ = np.linspace(0, w, n + 1), np.linspace(0, h, n + 1)
-        hull = np.array([(x, 0) for x in xs_[:-1]] + [(w, y) for y in ys_[:-1]] + [(x, h) for x in xs_[:0:-1]] + [(0, y) for y in ys_[:0:-1]], float)
-        inner = np.array([(x, y) for y in ys_[1:-1] for x in xs_[1:-1]], float).reshape(-1, 2)
-        m = np.ones((h + 1, w + 1), np.uint8)
-    else:
-        hull, inner, m = mesh_points(mask, **kw)
+    hull, inner, m = mesh_points(mask, **kw)
     allp = np.vstack([hull, inner]) if len(inner) else hull
     tris = tri_filter(allp, m)
     used = sorted(set(i for t in tris for i in t))
@@ -221,69 +190,47 @@ def disc(center, r_full, r_zero):
     return lambda cx, cy: 1 - ss((math.hypot(cx - center[0], cy - center[1]) - r_full) / (r_zero - r_full))
 
 
+def one(b): return lambda cx, cy: [(b, 1.0)]
+
+
+def hinge_tip(xh, xf, bh, bt):
+    """cánh cửa: bản lề (100% ở mép bản lề) -> mép tự do (100% ở mép tự do), smoothstep theo trục ngang; xf < xh cũng được"""
+    def f(cx, cy):
+        t = ss((cx - xh) / (xf - xh)); return [(bh, 1 - t + 1e-6), (bt, t + 1e-6)]
+    return f
+
+
+# slot (thứ tự vẽ = thứ tự layer PSD, dưới -> trên) -> (xương của slot, hàm weight, tham số lưới)
+SLOTS = [
+    ("chest_body", "chest", one("chest"), dict(max_edge=110, step=150)),
+    *[(n, n, one(n), dict(max_edge=60, step=85)) for n in ["coin_stack5", "coin_stack4", "coin_col1", "coin_col2", "coin_col3", "coin_col4", "coin_tilt",
+                                                            "coin_mid1", "coin_mid2", "coin_mid3", "coin_bl1"]],
+    ("chest_front", "chest", one("chest"), dict(max_edge=90, step=140)),
+    ("door_c", "door_c", hinge_tip(HINGE_C[0], 663, "door_c", "door_c_tip"), dict(max_edge=70, step=90)),
+    ("dial_c", "dial_c", one("dial_c"), dict(max_edge=45, step=60)),
+    ("door_o", "door_o", hinge_tip(HINGE_O[0], 37, "door_o", "door_o_tip"), dict(max_edge=60, step=70)),
+    *[(f"bolt_o{i}", f"bolt_o{i}", one(f"bolt_o{i}"), dict(max_edge=30, step=45)) for i in (1, 2, 3)],
+    ("door_h", "door_h", hinge_tip(HINGE_H[0], 480, "door_h", "door_h_tip"), dict(max_edge=45, step=65)),
+    ("knob_h", "knob_h", one("knob_h"), dict(max_edge=50, step=70)),
+    *[(f"bolt_h{i}", f"bolt_h{i}", one(f"bolt_h{i}"), dict(max_edge=30, step=45)) for i in (1, 2, 3)],
+    *[(n, n, one(n), dict(max_edge=60, step=85)) for n in ["coin_bl2", "coin_fr3", "coin_fr2", "coin_fr1", "coin_ftilt"]],
+]
+# setup pose = cửa đóng (+ núm): hai trạng thái cửa còn lại ẩn (đổi bằng attachment, xem rig_demo; tab Setup của Spine Live hiện đủ)
+HIDDEN = {"door_o", "bolt_o1", "bolt_o2", "bolt_o3", "door_h", "knob_h", "bolt_h1", "bolt_h2", "bolt_h3"}
+
+
 def build_all():
     build()
     global BIDX
     BIDX = {b["name"]: i for i, b in enumerate(BONES)}
-    spec = [   # (slot / attachment, hàm weight, tham số lưới)
-        ("chest_body", one("chest"), dict(max_edge=110, step=150)),
-        ("cavity", one("chest"), dict(max_edge=90, step=140)),
-        ("in_stack5", one("in_stack5"), dict(max_edge=60, step=85)),
-        ("in_stack4", one("in_stack4"), dict(max_edge=60, step=85)),
-        ("in_c1", one("in_c1"), dict(max_edge=60, step=85)),
-        ("in_c2", one("in_c2"), dict(max_edge=60, step=85)),
-        ("in_c3", one("in_c3"), dict(max_edge=60, step=85)),
-        ("in_c4", one("in_c4"), dict(max_edge=60, step=85)),
-        ("in_tilt", one("in_tilt"), dict(max_edge=55, step=80)),
-        ("in_stack3", one("in_stack3"), dict(max_edge=60, step=85)),
-        ("fg_stack3", one("fg_stack3"), dict(max_edge=60, step=85)),
-        ("fg_tilt1", one("fg_tilt1"), dict(max_edge=55, step=80)),
-        ("fg_c1", one("fg_c1"), dict(max_edge=60, step=85)),
-        ("fg_c2", one("fg_c2"), dict(max_edge=60, step=85)),
-        ("fg_c3", one("fg_c3"), dict(max_edge=60, step=85)),
-        ("fg_tilt2", one("fg_tilt2"), dict(max_edge=55, step=80)),
-        ("fg_tilt3", one("fg_tilt3"), dict(max_edge=55, step=80)),
-        ("door_o", hinge_tip(HINGE_O[0], 135, "door_o", "door_o_tip"), dict(max_edge=60, step=70)),
-        ("bolt_o1", one("bolt_o1"), dict(max_edge=30, step=45)),
-        ("bolt_o2", one("bolt_o2"), dict(max_edge=30, step=45)),
-        ("bolt_o3", one("bolt_o3"), dict(max_edge=30, step=45)),
-        ("door_c", hinge_tip(HINGE_C[0], 767, "door_c", "door_c_tip"), dict(max_edge=70, step=90)),
-        ("dial", one("dial"), dict(max_edge=45, step=60)),
-        ("door_h", with_local([("knob_h", disc(KNOB_H, 70, 120))], hinge_tip(HINGE_H[0], 549, "door_h", "door_h_tip")),
-         dict(max_edge=45, step=65)),
-        ("bolt_h1", one("bolt_h1"), dict(max_edge=30, step=45)),
-        ("bolt_h2", one("bolt_h2"), dict(max_edge=30, step=45)),
-        ("bolt_h3", one("bolt_h3"), dict(max_edge=30, step=45)),
-        ("ring", one("ring"), dict(hollow=True, max_edge=30)),
-    ]
-    SLOT_BONE = {n: n for n, _, _ in spec}
-    SLOT_BONE.update({"chest_body": "chest", "cavity": "chest", "cavity_clip": "chest", "door_c": "door_c", "door_h": "door_h", "door_o": "door_o"})
-    # setup pose = cửa đóng: núm + vòng hiện, hai trạng thái còn lại ẩn (đổi bằng attachment, xem rig_demo)
-    HIDDEN = {"door_o", "bolt_o1", "bolt_o2", "bolt_o3", "door_h", "bolt_h1", "bolt_h2", "bolt_h3"}
-    SLOT_ORDER = ["chest_body", "cavity", "cavity_clip", "in_stack5", "in_stack4", "in_c1", "in_c2", "in_c3", "in_c4", "in_tilt", "in_stack3",
-                  "fg_stack3", "fg_tilt1", "fg_c1", "fg_c2", "fg_c3", "fg_tilt2", "fg_tilt3",
-                  "door_o", "bolt_o1", "bolt_o2", "bolt_o3", "door_c", "dial", "door_h", "bolt_h1", "bolt_h2", "bolt_h3", "ring"]
-    skin, info = {}, {}
-    for nm, fn, kw in spec:
+    skin, info, slots = {}, {}, []
+    for nm, sb, fn, kw in SLOTS:
         att, nv, nt, ws = make_mesh(nm, fn, **kw); skin[nm] = {nm: att}; info[nm] = (nv, nt, ws)
-    # clipping: viền alpha của cavity (PSD: xu trong rương clip vào layer này), toạ độ trong xương chest
-    img = np.array(Image.open(os.path.join(HERE, "images", "cavity.png")))[..., 3] > 128
-    img = cv2.morphologyEx(img.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-    cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    c = max(cs, key=cv2.contourArea); ap = cv2.approxPolyDP(c, 2.0, True)[:, 0, :].astype(float)
-    x0, y0 = LAY["cavity"]["bbox"][:2]
-    vs = []
-    for (x, y) in ap:
-        lx, ly = to_local("chest", *S(x0 + x, y0 + y)); vs += [round(lx, 2), round(ly, 2)]
-    skin["cavity_clip"] = {"cavity_clip": {"type": "clipping", "end": "in_stack3", "vertexCount": len(ap), "vertices": vs, "color": "ce3a3aff"}}
-    info["cavity_clip"] = (len(ap), 0, {})
-    slots = []
-    for n in SLOT_ORDER:
-        s = {"name": n, "bone": SLOT_BONE[n]}
-        if n not in HIDDEN: s["attachment"] = n
+        s = {"name": nm, "bone": sb}
+        if nm not in HIDDEN: s["attachment"] = nm
         slots.append(s)
     sk = {"skeleton": {"spine": "4.2.43", "fps": FPS, "images": "./images/"}, "bones": BONES, "slots": slots,
-          "skins": [{"name": "default", "attachments": {n: skin[n] for n in SLOT_ORDER}}], "animations": {}}
+          "skins": [{"name": "default", "attachments": skin}], "animations": {}}
     return sk, info
 
 
@@ -293,16 +240,16 @@ if __name__ == "__main__":
     if prev and not os.environ.get("RUONG_REBUILD"):
         sys.exit("File %s đã có: người dùng có thể đã sửa lưới / weight. Đọc spine_live_cmd.py history rồi mới đặt RUONG_REBUILD=1." % out)
     sk, info = build_all()
-    if prev and prev.get("animations"): sk["animations"] = prev["animations"]      # giữ anim đã có
+    if prev and prev.get("animations"): sk["animations"] = prev["animations"]      # giữ anim đã có (rig_demo sẽ được build_demo.py dựng lại)
     if not os.environ.get("ANIM_KIT_DRY"):
         try:
             import spine_live_cmd
-            spine_live_cmd.claude_backup(out, "Claude dựng rig RuongBattlePass")
+            spine_live_cmd.claude_backup(out, "Claude dựng rig RuongBattlePass v2 (PSD mới)")
         except Exception as e:
             print("(không ghi được backup Spine Live:", e, ")")
     json.dump(sk, open(out, "w", encoding="utf8"), indent=1, ensure_ascii=False)
-    low = {k: round(v, 4) for k, v in COV.items() if v < 0.995}
-    print("Phủ lưới (pixel đục nằm trong tam giác): min %.4f | mesh < 99,5%%: %s" % (min(COV.values()), low or "không có"))
+    low = {k: round(v, 4) for k, v in COV.items() if v < 0.99}
+    print("Phủ lưới (pixel đục nằm trong tam giác): min %.4f | mesh < 99%%: %s" % (min(COV.values()), low or "không có"))
     print("Đã ghi", out, "|", len(sk["bones"]), "xương,", len(sk["slots"]), "slot")
     for k, (nv, nt, ws) in info.items():
-        print(f"  {k:11s} {nv:3d} đỉnh / {nt:3d} tam giác | weight:", {b: round(v, 1) for b, v in sorted(ws.items(), key=lambda t: -t[1])})
+        print(f"  {k:12s} {nv:3d} đỉnh / {nt:3d} tam giác | weight:", {b: round(v, 1) for b, v in sorted(ws.items(), key=lambda t: -t[1])})

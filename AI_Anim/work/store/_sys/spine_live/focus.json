@@ -1,78 +1,6 @@
 {
- "seq": 81,
+ "seq": 99,
  "log": [
-  {
-   "t": "11:25:37",
-   "say": "Anim grab 150F: mèo idle, máy gắp hạ xuống, khép càng, nhấc lên, mèo giãy."
-  },
-  {
-   "t": "11:26:27",
-   "say": "grab v2: giãy mạnh hơn, chậm nhịp hơn (8F), chân quẫy nhỏ lại."
-  },
-  {
-   "t": "11:28:24",
-   "say": "grab v3: hạ xuống F4-26 (trước F6-46), nhấc F36-62 (trước F56-108); tổng 128F."
-  },
-  {
-   "t": "11:30:22",
-   "say": "grab v4: cần bắt đầu cao 3200 px, rơi nhanh dần F8-26, nhấc lên 2000 px trong ~30F."
-  },
-  {
-   "t": "11:34:17",
-   "say": "grab v5: chân trước quẫy nhẹ; F106-110 càng bật mở, F110-132 mèo rơi tự do, chạm đất dẹt + nảy 2 lần."
-  },
-  {
-   "t": "11:37:41",
-   "say": "grab v6: sửa khe hở chân trái (weight), rơi 13F, chạm đất dẹt nặng 0.58/1.42, nảy thấp."
-  },
-  {
-   "t": "11:38:10",
-   "say": "Chân trái bám thân hơn để hết hở khe khi mèo giãy."
-  },
-  {
-   "t": "11:39:59",
-   "say": "grab v7: nảy F128-135 cao 55 px, giãn 1.24 / 0.84; sau khi thả máy đứng yên."
-  },
-  {
-   "t": "11:44:10",
-   "say": "grab v8: chạm đất dẹt 0.74/1.24 (bớt bẹp), nảy cao 85 px."
-  },
-  {
-   "t": "11:46:46",
-   "say": "grab v9: F138 đổi mặt keo -> nam, mắt mở dần F138-140 (0.15 -> 0.55 -> 1)."
-  },
-  {
-   "t": "11:47:57",
-   "say": "grab v10 LOOP: sau khi thả mèo máy bay lên lại vị trí đầu (F129-153), F157 = F0."
-  },
-  {
-   "t": "11:50:31",
-   "say": "grab v11: F125 dẹt 0.94/1.10 (bớt bẹp 0.2), nảy nhanh: lên đỉnh F129-130, chạm lại F133, yên F141."
-  },
-  {
-   "t": "11:51:56",
-   "say": "grab v12: nảy lần 1 cao 255 px (trước 85), 6F; yên khoảng F142."
-  },
-  {
-   "t": "11:54:26",
-   "say": "grab v13: nảy lần 1 cao 170 px (giảm 0.1 chiều cao mèo)."
-  },
-  {
-   "t": "11:56:28",
-   "say": "Đã về bản #14 (grab loop, nảy 85 px, dẹt 0.74/1.24)."
-  },
-  {
-   "t": "14:15:39",
-   "say": "Đã thêm claw_back: thân máy gắp nguyên vẹn dưới mèo. Anim #14 giữ nguyên."
-  },
-  {
-   "t": "14:19:44",
-   "say": "Thân máy gắp nguyên vẹn dưới mèo: không còn móp, mép kẹp không cắt lẹm tai mèo."
-  },
-  {
-   "t": "14:20:50",
-   "say": "Thêm claw_front: thành kẹp che chốt phải như PSD; thân máy dưới mèo nên tai không bị lẹm."
-  },
   {
    "t": "14:26:13",
    "say": "Mèo tách 2: cat_body (cả mèo) dưới thân máy, cat_head (đầu + tai trái) trên thân máy."
@@ -120,16 +48,88 @@
   {
    "t": "13:56:31",
    "say": "Lưới vòng tròn giờ theo đúng hình vòng (127 đỉnh), không còn là hình chữ nhật; lớp tô weight không còn phủ đỏ cả hình chữ nhật"
+  },
+  {
+   "t": "08:55:09",
+   "say": "Mở lại file rương battle pass"
+  },
+  {
+   "t": "09:56:49",
+   "say": "Rig v2 từ PSD mới: mỗi đồng xu một xương, núm cửa không scale theo cửa"
+  },
+  {
+   "t": "10:37:31",
+   "say": "Anim active: rung nhẹ, nhún, nhảy lên mở cửa, xu bung ra rồi rơi về chỗ"
+  },
+  {
+   "t": "10:40:25",
+   "say": "Đã sửa: núm cửa đóng mang theo bóng, hoà cửa không còn xuyên thấu, xu bung rõ hơn"
+  },
+  {
+   "t": "10:41:39",
+   "say": "Xu ngoài nảy theo lúc xu trong rương bung"
+  },
+  {
+   "t": "10:46:24",
+   "say": "Bản mới: F0 xu nằm trong rương, nhảy nhanh hơn, cửa mở dứt khoát"
+  },
+  {
+   "t": "10:54:49",
+   "say": "Bản mới: cắt cứng đổi cánh cửa, cửa dội lại, xu rơi nhanh hơn"
+  },
+  {
+   "t": "10:59:54",
+   "say": "Bản mới: cửa quay theo một góc liên tục, nhảy lên xuống không treo"
+  },
+  {
+   "t": "11:00:40",
+   "say": "Chỉnh nhịp quay cửa + núm"
+  },
+  {
+   "t": "11:04:39",
+   "say": "Cửa mở trong 6F, biên độ scale nhỏ hơn"
+  },
+  {
+   "t": "11:11:11",
+   "say": "F19 cắt cửa mở hẳn có Shear, nhịp khép ở F32"
+  },
+  {
+   "t": "11:14:01",
+   "say": "Bỏ shear, F19 mỏng bằng scale"
+  },
+  {
+   "t": "11:20:41",
+   "say": "Bỏ giai đoạn cửa mở vừa: F17 cửa đóng hé, F18 cắt sang cửa mở hẳn"
+  },
+  {
+   "t": "11:23:09",
+   "say": "3 layer cửa chia đều, cắt cứng: đóng F16-17, mở vừa F18-19, mở hẳn từ F20"
+  },
+  {
+   "t": "11:28:36",
+   "say": "F19 cửa mở vừa hẹp (0,42), F20 cửa mở hẳn hẹp (0,40) rồi mở rộng"
+  },
+  {
+   "t": "11:31:12",
+   "say": "Bỏ dời ngang cửa mở hẳn: cánh chỉ scale quanh bản lề"
+  },
+  {
+   "t": "13:56:43",
+   "say": "Bỏ dời ngang cửa mở hẳn: cánh chỉ scale quanh bản lề"
+  },
+  {
+   "t": "15:11:43",
+   "say": "Đã cập nhật asset MuaHang theo PSD mới: bỏ 2 bánh mờ, anim idle giữ nguyên."
   }
  ],
- "json": "work/battle_pass/spine/RuongBattlePass/ruong.json",
- "anim": "rig_demo",
+ "json": "work/test/spine/MuaHang/muahang.json",
+ "anim": "idle",
  "frame": null,
  "view": {
-  "weight": ""
+  "bones": true
  },
- "say": "Lưới vòng tròn giờ theo đúng hình vòng (127 đỉnh), không còn là hình chữ nhật; lớp tô weight không còn phủ đỏ cả hình chữ nhật",
+ "say": "Đã cập nhật asset MuaHang theo PSD mới: bỏ 2 bánh mờ, anim idle giữ nguyên.",
  "what": "show",
- "t": "13:56:31",
+ "t": "15:11:43",
  "theme": "dark"
 }

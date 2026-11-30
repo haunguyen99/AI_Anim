@@ -1,0 +1,1156 @@
+{
+  "buttons": [
+    {
+      "centre": [
+        210.0,
+        50.0
+      ],
+      "colour": [
+        0.949999988079071,
+        0.800000011920929,
+        0.25
+      ],
+      "label": "Head",
+      "nodes": [
+        "CTL_Head_M"
+      ],
+      "shape": "rect",
+      "size": [
+        64.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        210.0,
+        78.0
+      ],
+      "colour": [
+        0.949999988079071,
+        0.800000011920929,
+        0.25
+      ],
+      "label": "Neck",
+      "nodes": [
+        "CTL_Neck_M"
+      ],
+      "shape": "rect",
+      "size": [
+        52.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        210.0,
+        106.0
+      ],
+      "colour": [
+        0.949999988079071,
+        0.800000011920929,
+        0.25
+      ],
+      "label": "Chest",
+      "nodes": [
+        "CTL_Chest_M"
+      ],
+      "shape": "rect",
+      "size": [
+        64.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        210.0,
+        134.0
+      ],
+      "colour": [
+        0.949999988079071,
+        0.800000011920929,
+        0.25
+      ],
+      "label": "Spine",
+      "nodes": [
+        "CTL_Spine1_M"
+      ],
+      "shape": "rect",
+      "size": [
+        64.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        210.0,
+        162.0
+      ],
+      "colour": [
+        0.949999988079071,
+        0.800000011920929,
+        0.25
+      ],
+      "label": "Hip",
+      "nodes": [
+        "CTL_RootX_M"
+      ],
+      "shape": "rect",
+      "size": [
+        64.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        210.0,
+        190.0
+      ],
+      "colour": [
+        0.949999988079071,
+        0.800000011920929,
+        0.25
+      ],
+      "label": "Root",
+      "nodes": [
+        "CTL_Root_M"
+      ],
+      "shape": "rect",
+      "size": [
+        84.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        210.0,
+        616.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.699999988079071,
+        0.7200000286102295
+      ],
+      "label": "Main",
+      "nodes": [
+        "CTL_Main"
+      ],
+      "shape": "rect",
+      "size": [
+        120.0,
+        24.0
+      ]
+    },
+    {
+      "centre": [
+        148.0,
+        98.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "Clav",
+      "nodes": [
+        "CTL_Scapula_R"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        272.0,
+        98.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "Clav",
+      "nodes": [
+        "CTL_Scapula_L"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        112.0,
+        122.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "Sh",
+      "nodes": [
+        "CTL_Shoulder_R"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        308.0,
+        122.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "Sh",
+      "nodes": [
+        "CTL_Shoulder_L"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        80.0,
+        150.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "El",
+      "nodes": [
+        "CTL_Elbow_R"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        340.0,
+        150.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "El",
+      "nodes": [
+        "CTL_Elbow_L"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        52.0,
+        178.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "Wr",
+      "nodes": [
+        "CTL_Wrist_R"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        368.0,
+        178.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "Wr",
+      "nodes": [
+        "CTL_Wrist_L"
+      ],
+      "shape": "rect",
+      "size": [
+        44.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        40.0,
+        236.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "IK Hand",
+      "nodes": [
+        "CTL_IKWrist_R"
+      ],
+      "shape": "circle",
+      "size": [
+        52.0,
+        52.0
+      ]
+    },
+    {
+      "centre": [
+        380.0,
+        236.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "IK Hand",
+      "nodes": [
+        "CTL_IKWrist_L"
+      ],
+      "shape": "circle",
+      "size": [
+        52.0,
+        52.0
+      ]
+    },
+    {
+      "centre": [
+        98.0,
+        212.0
+      ],
+      "colour": [
+        0.9700000286102295,
+        0.6200000047683716,
+        0.6200000047683716
+      ],
+      "label": "Pole",
+      "nodes": [
+        "CTL_PoleArm_R"
+      ],
+      "shape": "circle",
+      "size": [
+        28.0,
+        28.0
+      ]
+    },
+    {
+      "centre": [
+        322.0,
+        212.0
+      ],
+      "colour": [
+        0.6200000047683716,
+        0.7799999713897705,
+        0.9800000190734863
+      ],
+      "label": "Pole",
+      "nodes": [
+        "CTL_PoleArm_L"
+      ],
+      "shape": "circle",
+      "size": [
+        28.0,
+        28.0
+      ]
+    },
+    {
+      "centre": [
+        100.0,
+        262.0
+      ],
+      "colour": [
+        0.7200000286102295,
+        0.47999998927116394,
+        0.9200000166893005
+      ],
+      "label": "IK/FK",
+      "nodes": [
+        "CTL_ArmSwitch_R"
+      ],
+      "shape": "rect",
+      "size": [
+        48.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        320.0,
+        262.0
+      ],
+      "colour": [
+        0.7200000286102295,
+        0.47999998927116394,
+        0.9200000166893005
+      ],
+      "label": "IK/FK",
+      "nodes": [
+        "CTL_ArmSwitch_L"
+      ],
+      "shape": "rect",
+      "size": [
+        48.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        44.0,
+        296.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Búa",
+      "nodes": [
+        "CTL_HandSp_R"
+      ],
+      "shape": "rect",
+      "size": [
+        56.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        44.0,
+        322.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Weapon",
+      "nodes": [
+        "CTL_Weapon_R"
+      ],
+      "shape": "rect",
+      "size": [
+        56.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        376.0,
+        296.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.8799999952316284,
+        0.699999988079071
+      ],
+      "label": "Grip",
+      "nodes": [
+        "CTL_HandSp_L"
+      ],
+      "shape": "rect",
+      "size": [
+        56.0,
+        22.0
+      ]
+    },
+    {
+      "centre": [
+        150.0,
+        224.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Váy 1",
+      "nodes": [
+        "CTL_SkirtSide1_R"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        270.0,
+        224.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Váy 1",
+      "nodes": [
+        "CTL_SkirtSide1_L"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        191.0,
+        244.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Trước 1",
+      "nodes": [
+        "CTL_SkirtFront1_M"
+      ],
+      "shape": "rect",
+      "size": [
+        38.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        229.0,
+        244.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.8799999952316284,
+        0.699999988079071
+      ],
+      "label": "Sau 1",
+      "nodes": [
+        "CTL_SkirtBack1_M"
+      ],
+      "shape": "rect",
+      "size": [
+        38.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        150.0,
+        246.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Váy 2",
+      "nodes": [
+        "CTL_SkirtSide2_R"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        270.0,
+        246.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Váy 2",
+      "nodes": [
+        "CTL_SkirtSide2_L"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        191.0,
+        266.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "Trước 2",
+      "nodes": [
+        "CTL_SkirtFront2_M"
+      ],
+      "shape": "rect",
+      "size": [
+        38.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        229.0,
+        266.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.8799999952316284,
+        0.699999988079071
+      ],
+      "label": "Sau 2",
+      "nodes": [
+        "CTL_SkirtBack2_M"
+      ],
+      "shape": "rect",
+      "size": [
+        38.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        26.0,
+        26.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "KA1",
+      "nodes": [
+        "CTL_ScarfA1_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        60.0,
+        26.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "KA2",
+      "nodes": [
+        "CTL_ScarfA2_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        94.0,
+        26.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "KA3",
+      "nodes": [
+        "CTL_ScarfA3_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        128.0,
+        26.0
+      ],
+      "colour": [
+        0.44999998807907104,
+        0.800000011920929,
+        0.44999998807907104
+      ],
+      "label": "KA4",
+      "nodes": [
+        "CTL_ScarfA4_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        26.0,
+        48.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.8799999952316284,
+        0.699999988079071
+      ],
+      "label": "KB1",
+      "nodes": [
+        "CTL_ScarfB1_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        60.0,
+        48.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.8799999952316284,
+        0.699999988079071
+      ],
+      "label": "KB2",
+      "nodes": [
+        "CTL_ScarfB2_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        94.0,
+        48.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.8799999952316284,
+        0.699999988079071
+      ],
+      "label": "KB3",
+      "nodes": [
+        "CTL_ScarfB3_R"
+      ],
+      "shape": "rect",
+      "size": [
+        30.0,
+        18.0
+      ]
+    },
+    {
+      "centre": [
+        90.0,
+        350.0
+      ],
+      "colour": [
+        0.9700000286102295,
+        0.6200000047683716,
+        0.6200000047683716
+      ],
+      "label": "Thigh",
+      "nodes": [
+        "CTL_Hip_R"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        330.0,
+        350.0
+      ],
+      "colour": [
+        0.6200000047683716,
+        0.7799999713897705,
+        0.9800000190734863
+      ],
+      "label": "Thigh",
+      "nodes": [
+        "CTL_Hip_L"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        90.0,
+        400.0
+      ],
+      "colour": [
+        0.9700000286102295,
+        0.6200000047683716,
+        0.6200000047683716
+      ],
+      "label": "Knee",
+      "nodes": [
+        "CTL_Knee_R"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        330.0,
+        400.0
+      ],
+      "colour": [
+        0.6200000047683716,
+        0.7799999713897705,
+        0.9800000190734863
+      ],
+      "label": "Knee",
+      "nodes": [
+        "CTL_Knee_L"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        90.0,
+        450.0
+      ],
+      "colour": [
+        0.9700000286102295,
+        0.6200000047683716,
+        0.6200000047683716
+      ],
+      "label": "Ankle",
+      "nodes": [
+        "CTL_Ankle_R"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        330.0,
+        450.0
+      ],
+      "colour": [
+        0.6200000047683716,
+        0.7799999713897705,
+        0.9800000190734863
+      ],
+      "label": "Ankle",
+      "nodes": [
+        "CTL_Ankle_L"
+      ],
+      "shape": "rect",
+      "size": [
+        40.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        150.0,
+        392.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "Pole",
+      "nodes": [
+        "CTL_PoleLeg_R"
+      ],
+      "shape": "circle",
+      "size": [
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "centre": [
+        270.0,
+        392.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "Pole",
+      "nodes": [
+        "CTL_PoleLeg_L"
+      ],
+      "shape": "circle",
+      "size": [
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "centre": [
+        150.0,
+        478.0
+      ],
+      "colour": [
+        0.9200000166893005,
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "label": "IK Foot",
+      "nodes": [
+        "CTL_IKAnkle_R"
+      ],
+      "shape": "circle",
+      "size": [
+        64.0,
+        46.0
+      ]
+    },
+    {
+      "centre": [
+        270.0,
+        478.0
+      ],
+      "colour": [
+        0.30000001192092896,
+        0.550000011920929,
+        0.949999988079071
+      ],
+      "label": "IK Foot",
+      "nodes": [
+        "CTL_IKAnkle_L"
+      ],
+      "shape": "circle",
+      "size": [
+        64.0,
+        46.0
+      ]
+    },
+    {
+      "centre": [
+        150.0,
+        524.0
+      ],
+      "colour": [
+        0.9700000286102295,
+        0.6200000047683716,
+        0.6200000047683716
+      ],
+      "label": "Toes",
+      "nodes": [
+        "CTL_Toes_R"
+      ],
+      "shape": "rect",
+      "size": [
+        50.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        270.0,
+        524.0
+      ],
+      "colour": [
+        0.6200000047683716,
+        0.7799999713897705,
+        0.9800000190734863
+      ],
+      "label": "Toes",
+      "nodes": [
+        "CTL_Toes_L"
+      ],
+      "shape": "rect",
+      "size": [
+        50.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        90.0,
+        500.0
+      ],
+      "colour": [
+        0.7200000286102295,
+        0.47999998927116394,
+        0.9200000166893005
+      ],
+      "label": "IK/FK",
+      "nodes": [
+        "CTL_LegSwitch_R"
+      ],
+      "shape": "rect",
+      "size": [
+        48.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        330.0,
+        500.0
+      ],
+      "colour": [
+        0.7200000286102295,
+        0.47999998927116394,
+        0.9200000166893005
+      ],
+      "label": "IK/FK",
+      "nodes": [
+        "CTL_LegSwitch_L"
+      ],
+      "shape": "rect",
+      "size": [
+        48.0,
+        20.0
+      ]
+    },
+    {
+      "centre": [
+        382.0,
+        28.0
+      ],
+      "colour": [
+        0.699999988079071,
+        0.699999988079071,
+        0.7200000286102295
+      ],
+      "label": "All",
+      "nodes": [
+        "CTL_Main",
+        "CTL_Root_M",
+        "CTL_RootX_M",
+        "CTL_Spine1_M",
+        "CTL_ScarfB1_R",
+        "CTL_SkirtSide1_R",
+        "CTL_SkirtFront1_M",
+        "CTL_SkirtBack1_M",
+        "CTL_Hip_R",
+        "CTL_SkirtSide1_L",
+        "CTL_Hip_L",
+        "CTL_Chest_M",
+        "CTL_ScarfB2_R",
+        "CTL_SkirtSide2_R",
+        "CTL_SkirtFront2_M",
+        "CTL_SkirtBack2_M",
+        "CTL_Knee_R",
+        "CTL_SkirtSide2_L",
+        "CTL_Knee_L",
+        "CTL_Neck_M",
+        "CTL_Scapula_R",
+        "CTL_ScarfA1_R",
+        "CTL_Scapula_L",
+        "CTL_ScarfB3_R",
+        "CTL_Ankle_R",
+        "CTL_Ankle_L",
+        "CTL_Head_M",
+        "CTL_Shoulder_R",
+        "CTL_ScarfA2_R",
+        "CTL_Shoulder_L",
+        "CTL_Toes_R",
+        "CTL_Toes_L",
+        "CTL_Elbow_R",
+        "CTL_ScarfA3_R",
+        "CTL_Elbow_L",
+        "CTL_Wrist_R",
+        "CTL_ScarfA4_R",
+        "CTL_Wrist_L",
+        "CTL_ThumbFinger1_R",
+        "CTL_MiddleFinger1_R",
+        "CTL_Weapon_R",
+        "CTL_ThumbFinger1_L",
+        "CTL_MiddleFinger1_L",
+        "CTL_ThumbFinger2_R",
+        "CTL_MiddleFinger2_R",
+        "CTL_ThumbFinger2_L",
+        "CTL_MiddleFinger2_L",
+        "CTL_ThumbFinger3_R",
+        "CTL_MiddleFinger3_R",
+        "CTL_ThumbFinger3_L",
+        "CTL_MiddleFinger3_L",
+        "CTL_IKMid_M",
+        "CTL_IKChest_M",
+        "CTL_SpineSwitch_M",
+        "CTL_HipSwinger_M",
+        "CTL_IKWrist_R",
+        "CTL_PoleArm_R",
+        "CTL_ArmSwitch_R",
+        "CTL_IKWrist_L",
+        "CTL_PoleArm_L",
+        "CTL_ArmSwitch_L",
+        "CTL_IKAnkle_R",
+        "CTL_PoleLeg_R",
+        "CTL_LegSwitch_R",
+        "CTL_IKAnkle_L",
+        "CTL_PoleLeg_L",
+        "CTL_LegSwitch_L",
+        "CTL_HandSp_R",
+        "CTL_HandSp_L"
+      ],
+      "shape": "rect",
+      "size": [
+        48.0,
+        24.0
+      ]
+    }
+  ],
+  "format": "AnimationDCC tool picker",
+  "image": "",
+  "name": "Hero_Simple",
+  "version": 1
+}

@@ -100,5 +100,15 @@
   "hash": "c3762f6dfbe041be2497c609cc56833cec54d6d9",
   "pub": false,
   "group": "1795749662628750507"
+ },
+ {
+  "id": 11,
+  "t": "2026-11-30 15:09:58",
+  "who": "claude",
+  "what": "Claude cập nhật asset MuaHang (PSD mới, bỏ 2 bánh mờ)",
+  "from": null,
+  "hash": "2519c093ac80cae0ad71b8fabb472a34f6063859",
+  "pub": false,
+  "group": "1796025963947252816"
  }
 ]

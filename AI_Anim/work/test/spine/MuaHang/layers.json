@@ -236,28 +236,6 @@
    "smart": false
   },
   {
-   "name": "banhxe1",
-   "src": "banhxe1",
-   "x": 1144,
-   "y": 968,
-   "w": 106,
-   "h": 144,
-   "blend": "normal",
-   "opacity": 255,
-   "smart": false
-  },
-  {
-   "name": "banhxe2",
-   "src": "banhxe2",
-   "x": 1223,
-   "y": 971,
-   "w": 140,
-   "h": 140,
-   "blend": "normal",
-   "opacity": 255,
-   "smart": true
-  },
-  {
    "name": "star",
    "src": "star",
    "x": 968,
