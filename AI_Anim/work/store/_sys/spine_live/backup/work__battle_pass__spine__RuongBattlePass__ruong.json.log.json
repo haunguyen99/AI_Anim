@@ -1,12 +1,5 @@
 [
  {
-  "who": "user",
-  "what": "Về bản #5",
-  "keyed": null,
-  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796012492306983020.json",
-  "t": "2026-11-30 11:21:32"
- },
- {
   "who": "claude",
   "what": "Claude gen active (RuongBattlePass)",
   "keyed": null,
@@ -467,5 +460,12 @@
   },
   "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796024262909564755.json",
   "t": "2026-11-30 14:37:42"
+ },
+ {
+  "who": "user",
+  "what": "Về bản #8",
+  "keyed": null,
+  "name": "work__battle_pass__spine__RuongBattlePass__ruong.json__1796117336660880669.json",
+  "t": "2026-12-01 16:28:56"
  }
 ]

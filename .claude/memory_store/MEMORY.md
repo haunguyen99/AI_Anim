@@ -144,3 +144,4 @@
 - [Đối xứng tay bằng đường cong](feedback-mirror-arm-by-curves.md) — run/walk/idle: cùng đường cong + quỹ đạo thế giới, đọc FK/IK nguồn, lệnh mirror_limb
 - [Ref video cắt đoạn cụ thể](feedback-ref-video-cut-segment.md) — chỉ giữ đúng pha cần, ghi nguồn + mốc giờ, hợp concept
 - [Layer additive giật + delete_layer crash](frolvy-additive-layer-jerky-delete-crash.md) — RPG2 hero: không tạo layer; delete_layer làm Frolvy segfault; không xóa node không phải mình tạo (2026-11-30)
+- [Xưng hô em–anh](feedback-xung-ho-em-anh.md) — xưng "em", gọi user là "anh", không dùng tôi/bạn (user 2026-12-01)
