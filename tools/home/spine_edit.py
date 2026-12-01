@@ -13,7 +13,9 @@ import json, math, os
 
 import numpy as np
 
-KINDS = {"rotate": ["value"], "translate": ["x", "y"], "scale": ["x", "y"], "shear": ["x", "y"]}
+KINDS = {"rotate": ["value"], "translate": ["x", "y"], "scale": ["x", "y"], "shear": ["x", "y"],
+         # kênh đã tách X / Y (Spine 4.2: mỗi trục một timeline, key {time, value, curve})
+         "translatex": ["value"], "translatey": ["value"], "scalex": ["value"], "scaley": ["value"], "shearx": ["value"], "sheary": ["value"]}
 
 def ktime(t, fps=30):
     """thời gian key an toàn (2026-11-10, rà soát Spine Live): key nằm đúng frame -> ghi SỚM hơn mốc frame 0.00001 s,

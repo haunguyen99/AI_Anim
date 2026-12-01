@@ -105,6 +105,7 @@
 - [Spine Live in Claude only](spine-live-in-claude-only.md) — mở Spine Live chỉ trong khung trình duyệt của Claude, không ra Chrome
 - [Spine Live in Paseo](spine-live-in-paseo.md) — chạy trong Paseo: mở Spine Live bằng browser_* của Paseo, đẩy sửa thẳng lên trang, không đưa link
 - [Rig in Studio](rig-in-studio-not-maya.md) — rig theo rig mẫu .ma của team: làm trong Studio Rig (ref_skeleton tên mẫu + cfg.extra), không dựng trong Maya
+- [Runner6 Pyromancer](project-runner6-pyromancer.md) — Frolvy rig 2026-11-13 in HERO_PYROMANCER/Rig (from Ranger skeleton, twist + shoulder Global; chest Global not possible)
 - [Runner_Hybrid](project-runner-hybrid.md) — CasualRunner Unity D:\Project\runner-hybrid, Hero NOVA 5 clip (GDD Lark Anim & VFX), model chưa rig (2026-11-13)
 - [Runner_Hybrid không commit Unity](feedback-runner-hybrid-no-commit.md) — tuyệt đối không commit/push repo D:\Project\runner-hybrid (user 2026-11-13)
 - [Skin ống tay cứng](frolvy-skin-arm-sleeve-rigid.md) — vertex tay chỉ bám Shoulder, không xương thân; kiểm bằng camera cận, tính ngược trọng số (Nova 2026-11-13)
@@ -132,6 +133,15 @@
 - [Trợ lý ngocvb trên Linux](project-assistant-ngocvb-linux.md) — /assistant: chủ cấu hình qua tools/.tro_ly_owner, phòng You không tên cần room --set (2026-11-18)
 - [Paseo trên Linux](reference-paseo-linux-launcher.md) — chỉ dùng AppImage 0.16.x, lối tắt không có --gtk-version=3 (2026-11-19)
 - [Pet mesh v2 bài học](project-pet-mesh-v2-lessons.md) — thay mesh 6 Pet 18/11: so số mesh, tạo phiên "chưa làm", rig dáng gốc + texture lật, bẫy Frolvy Linux (2026-11-19)
+; Linux: ~/Applications/Frolvy-mcp (local scope), launch without ibus for Ctrl+Z
+- [Linux machine](reference-linux-machine.md) — python ~/.venvs/ai_anim (no pip/uv/Spine CLI), in-app browser has no WebGL → Spine Live cannot draw; self-check with render_spine.py
+- [Asset Split](project-asset-split.md) — web tool kiểu Photoshop tách asset 2D + Gen lấp khuyết + xuất PSD (2026-11-21); Codex hết hạn mức ảnh lúc thử
+- [Deck hướng dẫn Spine Live](project-spinelive-guide-deck.md) — 14 slide HTML cục bộ, ví dụ Cừu Sakura, work/test/spine/CuuSakura/_guide (2026-11-25)
+- [Pyromancer mesh mới](project-pyromancer-newmesh.md) — 2026-11-26 game+shop FBX mới bind vào Rig/rig_v2.fv + rig_v2_shop.fv; FBX về mét x100
+- [Lucky God IdleShop mocap](project-lucky-god-idleshop-mocap.md) — 2026-11-26 retarget FBX cũ lên rig Frolvy bằng key control FK; bẫy set_key/autoSnap
+- [Rương 3 skin](project-ruong-anim.md) — RuongAnim: 1 rig + 3 skin, Open/Idle chép từ win_treasure; Spine Live Skins tạo skin trong 1 file (2026-12-01)
+- [Skin trống = bounds invalid](project-spine-live-skins-pitfall.md) — default trống + skin mới trống làm player không đo được khung; Chrome headless + CDP để test UI trên Linux
+- [Spine Live Paint brush](project-spinelive-paint-brush.md) — Fix Weight Quét chọn + Paint brush + Ctrl+Z từng nét, playblast bỏ khỏi máy (2026-12-01)
 - [Rig demo anim](feedback-rig-demo-anim.md) — Spine: sau mỗi lệnh rig tự làm anim rig_demo + show lên Spine Live, không bắt tải lại (user 2026-11-19)
 - [Windy slide hình](project-windy-slide-illustration.md) — slide dạy Rigging 3D: hình Windy hạ Chest 4 cm, HeadEnd về đỉnh đầu (user 2026-11-25)
 - [Slide dùng thuật ngữ Anh](feedback-slide-english-terms.md) — slide Rigging: joint/control/skin/weight/bind..., giải thích bằng tiếng Việt (user 2026-11-26)

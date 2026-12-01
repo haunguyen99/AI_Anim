@@ -47,3 +47,4 @@ tools/syncsketch/.env
 # Windows-EFS encrypted, unreadable on Linux
 ComfyUIMCP/
 tools/.tro_ly_owner
+tools/asset_split/models/*.onnx

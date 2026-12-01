@@ -35,6 +35,10 @@
 - Mức suy nghĩ mặc định = **high** cho Claude Code và Paseo (`tools/ai_effort_high.py`, `setup_vscode.ps1` tự chạy); "medium" làm việc khó hời hợt. Mỗi việc lớn một phiên mới.
 - Key `llmpro` chỉ để trong `~/.claude/settings.json` của từng máy: không ghi vào repo, không in ra chat. Khi người dùng nhờ cài, chạy script, hỏi trước khi cài, và nhắc khởi động lại VS Code / app sau khi đổi endpoint.
 - Việc cần Artifact (trang review, Pose Lab trên claude.ai), trình duyệt trong app hay chia session: làm trong app Claude desktop.
+## File thử của Claude (người dùng, 2026-11-05)
+- Thử rig / anim trên bản sao, không trên file gốc: Spine dùng `tools/spine/trial.py new <json> <tên> --why "..."` (ảnh `spine_live_cmd.py snap` trên bản sao tự đăng ký; file phụ khác: `trial.py add`).
+- Có kết quả là `trial.py done <tên> --result "..."` ngay: kết quả ghi vào `<thư mục skeleton>/trials.md`, bản sao + ảnh thử + kho Hoàn tác / Phiên bản của bản sao bị xoá. Ảnh cần gửi người dùng thì `--keep`.
+- Thử ngoài Spine (Lab 3D...): file tạm để trong scratchpad; ghi kết quả thử vào sổ của nhân vật / clip rồi xoá file tạm.
 
 ## Trả lời
 - Mọi câu trả lời bằng tiếng Việt.

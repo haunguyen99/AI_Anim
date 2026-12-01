@@ -171,7 +171,7 @@ def main():
     base = os.path.join(ROOT, "work", "_pack")
     if "--out" in args:
         base = args[args.index("--out") + 1]
-    name = f"spinelive_codex_{date}"
+    name = f"spinelive_claude_codex_{date}"      # 2026-11-25: một gói cho cả Claude (CLAUDE.md + .claude/skills) và Codex (AGENTS.md + .agents/skills)
     out = os.path.join(base, name)
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -198,6 +198,11 @@ def main():
     write(os.path.join(sk, "spinelive", "SKILL.md"), SPINELIVE_SKILL)
 
     write(os.path.join(out, "AGENTS.md"), AGENTS_MD.format(date=time.strftime("%Y-%m-%d")))
+    # Claude Code đọc CLAUDE.md + .claude/skills/ (bản sao đúng nội dung .agents/skills/)
+    copy_tree(sk, os.path.join(out, ".claude", "skills"))
+    write(os.path.join(out, "CLAUDE.md"), "# Spine Live + anim Spine 2D (gói cho Claude / Codex)\n\nĐọc `AGENTS.md` ở cùng thư mục: luật làm việc, trả lời tiếng Việt, "
+          "bảng skill. Skill nằm ở `.claude/skills/` (Claude Code) và `.agents/skills/` (Codex), nội dung giống hệt nhau.\n"
+          "Claude Code có khung trình duyệt thì mở Spine Live bằng skill `spinelive`; không có thì đưa link `http://127.0.0.1:8781/spine?json=...`.\n")
     write(os.path.join(out, "setup.bat"), SETUP_BAT)
     write(os.path.join(out, "start_spine_live.bat"), START_BAT)
     write(os.path.join(out, "codex_config_example.toml"), CODEX_TOML)

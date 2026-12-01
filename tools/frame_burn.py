@@ -9,7 +9,7 @@
 """
 import json, os, subprocess, sys
 
-FONT = "C\\:/Windows/Fonts/consola.ttf"
+FONT = "C\\:/Windows/Fonts/consola.ttf" if os.name == "nt" else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"   # Linux 2026-11-18
 
 
 def probe(path):

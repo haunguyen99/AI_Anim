@@ -30,7 +30,7 @@ for s in "RL":
     PAR.update({f"Scapula_{s}": "Chest_M", f"Shoulder_{s}": f"Scapula_{s}", f"Elbow_{s}": f"Shoulder_{s}", f"Wrist_{s}": f"Elbow_{s}",
                 f"Hip_{s}": "Root_M", f"Knee_{s}": f"Hip_{s}", f"Ankle_{s}": f"Knee_{s}", f"Toes_{s}": f"Ankle_{s}"})
     for f in ["Middle", "Thumb", "Index", "Ring", "Pinky"]:
-        PAR[f"{f}Finger1_{s}"] = f"Wrist_{s}"; PAR[f"{f}Finger2_{s}"] = f"{f}Finger1_{s}"
+        PAR[f"{f}Finger1_{s}"] = f"Wrist_{s}"; PAR[f"{f}Finger2_{s}"] = f"{f}Finger1_{s}"; PAR[f"{f}Finger3_{s}"] = f"{f}Finger2_{s}"
 
 for e in CF.get("cfg", {}).get("extra", []): PAR[e["name"]] = e["parent"]   # joint phụ (giáp vai, túi…)
 

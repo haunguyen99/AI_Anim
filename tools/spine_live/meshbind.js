@@ -2,7 +2,7 @@
 // Góp ý người dùng (gom lại):
 //  - gộp sửa lưới + bind + weight thành Mesh/Bind; không tạo cửa sổ mới, dùng preview ngoài cùng, thông tin để ở mục công cụ;
 //  - Custom Mesh: layer phải tích "Mesh" mới có lưới (mặc định 4 điểm như ảnh); Add / Delete / Dời sửa trực tiếp (tự ghi,
-//    Ctrl+Z lùi); mọi thứ về trace gom vào mục "Auto trace" (bấm mới hiện): Số điểm, trace, ok thì Áp dụng lưới;
+//    Ctrl+Z lùi); mọi thứ về trace gom vào mục "Auto trace" (bấm mới hiện): Số điểm, trace, tự ghi file sau 0.5 s (2026-11-30: bỏ nút Áp dụng lưới / Lưu weight / Bỏ: mọi chỉnh sửa tự lưu);
 //    trace bám sát ảnh nhất có thể mà không cắt vào ảnh (server spine_edit._trace_points);
 //  - Bind: xương hiện trên preview, mục chỉ hiện xương đang chọn / đang bind; "Huỷ bind" xương đang chọn -> weight của nó
 //    chia sang các xương còn lại; bind xong xương cha của layer chuyển sang xương bind chính (server);
@@ -23,7 +23,7 @@
       <details id="mbTraceBox"><summary>Auto trace</summary>
         <label class="mbSl" title="Tổng số điểm của lưới (kéo là trace lại ngay để xem). Viền bám sát ảnh, không cắt vào ảnh">Số điểm
           <input id="mbPts" type="range" min="4" max="150" step="1" value="30"><input id="mbPtsN" type="number" min="4" max="150" value="30"></label>
-        <div class="row"><button id="mbTrace">Trace</button><button id="mbApply" class="primary" title="Ghi lưới trace vào file (giữ weight cũ bằng nội suy)">Áp dụng lưới</button><button id="mbCancel" title="Bỏ kết quả trace, về lưới trong file">Huỷ</button></div>
+        <div class="row"><button id="mbTrace" title="Trace lại: lưới mới tự ghi vào file (Ctrl+Z / Hoàn tác lùi)">Trace</button></div>
       </details>
       <details id="mbRemeshBox"><summary>Remesh (giảm điểm)</summary>
         <div class="mute">Giảm điểm trên chính lưới đang có (giữ chỗ đã sửa tay): giữ góc / chỗ cong trước, viền mới luôn bao trọn viền cũ, điểm trong chọn lại cho rải đều.</div>
@@ -32,7 +32,7 @@
         <label class="mbSl" title="Phần trăm số điểm dành cho điểm trong (giúp uốn mượt ở khớp). Mặc định giữ tỉ lệ của lưới cũ">Điểm trong %
           <input id="mbRmIn" type="range" min="0" max="60" step="1" value="20"><input id="mbRmInN" type="number" min="0" max="60" value="20"></label>
         <div id="mbRmInfo" class="mute"></div>
-        <div class="row"><button id="mbRemesh">Remesh</button><button id="mbRmApply" class="primary" title="Ghi lưới mới vào file (giữ weight cũ bằng nội suy)">Áp dụng lưới</button><button id="mbRmCancel" title="Bỏ kết quả, về lưới trong file">Huỷ</button></div>
+        <div class="row"><button id="mbRemesh" title="Remesh lại: lưới mới tự ghi vào file (Ctrl+Z / Hoàn tác lùi)">Remesh</button></div>
       </details>
     </div>
     <div id="mbBind" class="mbPane">
@@ -42,7 +42,19 @@
         <label title="Độ mềm khi trộn xương: cao = vùng chuyển giữa các xương rộng hơn">Mềm <input id="mbSoft" type="range" min="0.02" max="0.2" step="0.01" value="0.05"></label></div>
     </div>
     <div id="mbFix" class="mbPane">
-      <div class="mute">Bấm điểm (giữ <kbd>Ctrl</kbd> chọn nhiều) hoặc <b>giữ chuột giữa quét khung</b> (<kbd>Shift</kbd> thêm, <kbd>Ctrl</kbd> bớt), rồi chỉnh % từng xương đang bind. Bấm tên xương để chỉ tô weight của xương đó.</div>
+      <div class="seg" id="mbFixTools"><button data-t="sel" title="Quét chọn điểm (Q): kéo chuột trái trên khoảng trống để quét khung, bấm điểm để chọn">Quét chọn</button><button data-t="paint" title="Paint brush (B): chọn xương rồi kéo cọ trên mesh, như Paint Skin Weights của Maya">Paint brush</button></div>
+      <div id="mbSelHelp" class="mute">Bấm điểm (giữ <kbd>Ctrl</kbd> chọn nhiều) hoặc <b>kéo chuột trái trên khoảng trống để quét khung</b> (<kbd>Shift</kbd> thêm, <kbd>Ctrl</kbd> bớt; chuột giữa cũng quét), rồi chỉnh % từng xương đang bind. Bấm tên xương để làm sáng xương đó trên hình (màu các điểm vẫn hiện đủ mọi xương).</div>
+      <div id="mbPaintBox">
+        <div class="mute"><b>Paint brush</b>: bấm tên xương bên dưới (hoặc <kbd>Shift</kbd>+bấm xương trên hình), rồi kéo cọ trên mesh. Đang chọn điểm thì cọ chỉ tô các điểm đó (bỏ tích ô dưới để tô cả vùng cọ). <kbd>[</kbd> <kbd>]</kbd> đổi cỡ cọ.</div>
+        <div class="row"><span id="mbPBone" class="lpT"></span>
+          <select id="mbPMode" title="Thêm: cộng weight cho xương đang chọn. Bớt: giảm weight xương đó (phần dư chia cho xương khác). Làm mượt: trộn với điểm kề"><option value="add">Thêm</option><option value="sub">Bớt</option><option value="smooth">Làm mượt</option></select>
+          <label class="pill" title="Chỉ tô các điểm đang chọn (như mask của Maya). Không có điểm nào được chọn thì tô mọi điểm trong vùng cọ"><input type="checkbox" id="mbPMask" checked>Chỉ điểm đã chọn</label></div>
+        <div id="mbPInfo" class="mute"></div>
+        <label class="mbSl" title="Bán kính cọ (px màn hình). Phím [ nhỏ lại, ] to ra">Cỡ cọ
+          <input id="mbPSize" type="range" min="4" max="300" step="1" value="40"><input id="mbPSizeN" type="number" min="2" max="600" value="40"></label>
+        <label class="mbSl" title="Độ mạnh mỗi lần cọ chạm (0.01 – 1). Nhỏ = sơn nhẹ, kéo nhiều lần mới đậm">Mạnh
+          <input id="mbPStr" type="range" min="0.01" max="1" step="0.01" value="0.25"><input id="mbPStrN" type="number" min="0.01" max="1" step="0.01" value="0.25"></label>
+      </div>
       <div id="mbFixBones" class="row"></div>
       <div class="row"><button id="mbSelAll" title="Chọn mọi điểm của lưới (Ctrl+A)">Chọn hết</button><button id="mbSelNone" title="Bỏ chọn điểm (Esc)">Bỏ chọn</button></div>
       <div id="mbVtx"></div>
@@ -50,7 +62,7 @@
         <button id="mbSmooth">Auto smooth</button>
         <label>Mạnh <input id="mbSmK" type="range" min="0.1" max="1" step="0.05" value="0.5"></label>
         <label>Lần <input id="mbSmN" type="number" min="1" max="20" value="3" style="width:44px"></label></div>
-      <div class="row"><button id="mbSave" class="primary">Lưu weight</button><button id="mbDrop">Bỏ</button><span id="mbFixInfo" class="mute"></span></div>
+      <div class="row"><span id="mbFixInfo" class="mute">tự lưu sau mỗi chỉnh sửa</span></div>
     </div>`;
   $("secBone").after(box);
   const st = document.createElement("style");
@@ -66,10 +78,13 @@
     .mbc .mbx{margin-left:2px;padding:0 3px;border-radius:8px;font-weight:700;opacity:.65} .mbc .mbx:hover{opacity:1;background:#0003}
     #mbVtx{display:flex;flex-direction:column;gap:4px} .mbw{display:grid;grid-template-columns:auto 1fr 52px 16px;gap:6px;align-items:center;font-size:11px}
     .mbw .sw{width:10px;height:10px;border-radius:50%} .mbw input[type=range]{width:100%} .mbw input[type=number]{width:52px} .mbw b{cursor:pointer;color:var(--mute)}
+    #mbBox[data-ft="sel"] #mbPaintBox,#mbBox[data-ft="paint"] #mbSelHelp{display:none} #mbPaintBox{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+    #mbPBone{display:inline-flex;align-items:center;gap:5px;min-width:0}
     #meshOpen,#meshTool{display:none !important}`;
   document.head.appendChild(st);
 
-  const B = { m: store.get("mbMode", "mesh"), pick: [], chip: null, sel: [], per: null, world: null, slot: null, dirty: false, focus: null };
+  const B = { m: store.get("mbMode", "mesh"), ft: store.get("mbFixTool", "sel"), ps: { size: +store.get("mbPSize", "40"), str: +store.get("mbPStr", "0.25"), mode: store.get("mbPMode", "add"), mask: store.get("mbPMask", "1") === "1" },
+              stroke: null, cur: null, nb: null, pick: [], chip: null, sel: [], per: null, world: null, slot: null, dirty: false, focus: null };
   const E = { slot: null, att: null, mesh: false, w: 0, h: 0, hull: [], inner: [], tris: [], tool: store.get("mbTool", "add"), sel: null, drag: null,
               preview: false, A: null, Ai: null, undo: [], triT: 0, trT: 0, saveT: 0, saving: false, again: false,
               rmBase: null, rmT: 0, rmFor: "" };
@@ -93,11 +108,11 @@
   }
 
   function setM(m) {
-    if (m !== B.m && E.preview) cancelPreview(true);
+    if (m !== B.m) { flushMesh(); flushWeights() }
     B.m = m; store.set("mbMode", m); box.dataset.m = m;
     box.querySelectorAll("#mbTabs button").forEach(b => b.classList.toggle("primary", b.dataset.m === m));
     if (m === "bind") { B.pick = []; B.chip = null }
-    if (m === "fix") loadPer(); else if (B.dirty) dropFix();
+    if (m === "fix") loadPer();
     if (m === "mesh") loadMesh(true);
     render();
   }
@@ -143,7 +158,7 @@
       E.slot = s.data.name; E.att = a.name; E.w = aj.width; E.h = aj.height; E.mesh = aj.type === "mesh";
       if (E.mesh) { const n = aj.uvs.length / 2, P = []; for (let i = 0; i < n; i++) P.push([aj.uvs[2 * i] * E.w, aj.uvs[2 * i + 1] * E.h]); E.hull = P.slice(0, aj.hull); E.inner = P.slice(aj.hull) }
       else { E.hull = [[0, 0], [E.w, 0], [E.w, E.h], [0, E.h]]; E.inner = [] }
-      E.preview = false; E.sel = null; ed.dirty.delete("__mesh");
+      E.preview = false; E.rmBase = null; E.sel = null; ed.dirty.delete("__mesh");
       calcAffine(); retri();
     } catch (e) { setStatus("nạp lưới lỗi: " + e.message, "bad") }
     render();
@@ -158,7 +173,7 @@
   }
   function meshInfo() {
     $("mbMeshInfo").textContent = !E.slot ? "bấm chọn một layer ảnh trên hình" : !E.mesh ? "ảnh thường (4 góc): tích Mesh để tạo lưới"
-      : `${E.hull.length + E.inner.length} điểm (viền ${E.hull.length}, trong ${E.inner.length}) · ${E.tris.length} tam giác${E.preview ? " · đang xem trace: Áp dụng lưới để ghi" : E.saving ? " · đang ghi…" : ""}`;
+      : `${E.hull.length + E.inner.length} điểm (viền ${E.hull.length}, trong ${E.inner.length}) · ${E.tris.length} tam giác${E.preview || E.saving ? " · đang tự ghi…" : ""}`;
     $("mbIsMesh").checked = !!E.mesh; $("mbIsMesh").disabled = !E.slot || E.mesh;
     box.querySelectorAll("#mbTools button").forEach(b => b.disabled = !E.mesh);
     if ($("mbRemeshBox").open && E.mesh) rmLimits();
@@ -171,24 +186,25 @@
       const j = await edPost("/api/spine/mesh/apply", { json: cur.json, slot: E.slot, attachment: E.att, hull: E.hull, inner: E.inner });
       stamp = null; await build(snapshot());
       say(`${what}: ${j.vertices} điểm, ${j.triangles} tam giác${j.weighted ? " (giữ weight cũ)" : ""} · ${hhmmss()} · Ctrl+Z lùi`, "ok");
-      E.mesh = true; E.preview = false; ed.dirty.delete("__mesh");
+      E.mesh = true; if (!E.again && !E.pendWhat) { E.preview = false; ed.dirty.delete("__mesh") }
     } catch (e) { setStatus("ghi lưới lỗi: " + e.message, "bad") }
     E.saving = false;
     if (E.again) { E.again = false; writeMesh(what) } else setTimeout(() => { calcAffine(); meshInfo() }, 500);
   }
-  // sửa tay (Add / Delete / Dời): đang xem trace thì chỉ sửa bản xem; không thì tự ghi file sau 0.5 s
+  // Mọi chỉnh sửa lưới (Add / Delete / Dời / Trace / Remesh / hoàn tác) tự ghi file sau 0.5 s; đổi tab / đổi layer thì ghi ngay (flushMesh)
+  function schedMesh(what, ms = 500) { E.pendWhat = what; clearTimeout(E.saveT); E.saveT = setTimeout(() => { const w = E.pendWhat; E.pendWhat = null; if (w) writeMesh(w) }, ms) }
+  function flushMesh() { if (!E.pendWhat) return; clearTimeout(E.saveT); const w = E.pendWhat; E.pendWhat = null; writeMesh(w) }
   function edit(fn) {
     E.undo.push(JSON.stringify([E.hull, E.inner, E.mesh])); if (E.undo.length > 100) E.undo.shift();
-    fn(); retri(); meshInfo();
-    if (E.preview) { ed.dirty.add("__mesh"); return }
-    clearTimeout(E.saveT); E.saveT = setTimeout(() => writeMesh("đã sửa lưới"), 500);
+    fn(); retri(); meshInfo(); E.rmBase = null;
+    schedMesh("đã sửa lưới");
   }
   function undoMesh() {
     if (!E.undo.length) return false;
     const [h, i, m] = JSON.parse(E.undo.pop());
-    if (!m && E.mesh && !E.preview) { setStatus("lưới vừa tạo từ ảnh thường: dùng ↶ Hoàn tác ở đầu trang để về ảnh thường", ""); return true }
-    E.hull = h; E.inner = i; retri(); meshInfo();
-    if (!E.preview) { clearTimeout(E.saveT); E.saveT = setTimeout(() => writeMesh("hoàn tác lưới"), 300) }
+    if (!m && E.mesh && !E.pendWhat) { setStatus("lưới vừa tạo từ ảnh thường: dùng ↶ Hoàn tác ở đầu trang để về ảnh thường", ""); return true }
+    E.hull = h; E.inner = i; E.rmBase = null; retri(); meshInfo();
+    schedMesh("hoàn tác lưới", 300);
     return true;
   }
   function setTool(t) { E.tool = t; store.set("mbTool", t); box.querySelectorAll("#mbTools button").forEach(b => b.classList.toggle("primary", b.dataset.t === t)) }
@@ -203,17 +219,16 @@
     const n = +$("mbPts").value;
     try {
       const j = await edPost("/api/spine/mesh/trace", { json: cur.json, slot: E.slot, attachment: E.att, points: n });
-      if (!E.preview) E.undo.push(JSON.stringify([E.hull, E.inner, E.mesh]));
-      E.hull = j.hull; E.inner = j.inner; E.preview = true; E.rmBase = null; ed.dirty.add("__mesh"); retri(); meshInfo();
+      if (!E.pendWhat) E.undo.push(JSON.stringify([E.hull, E.inner, E.mesh]));
+      E.hull = j.hull; E.inner = j.inner; E.preview = true; E.rmBase = null; ed.dirty.add("__mesh"); retri(); meshInfo(); schedMesh("đã trace lưới");
       const tot = j.hull.length + j.inner.length;
-      setStatus(`trace: ${tot} điểm${tot > n ? " (tối thiểu để viền không cắt vào ảnh)" : ""} · ok thì bấm Áp dụng lưới`, "ok");
+      setStatus(`trace: ${tot} điểm${tot > n ? " (tối thiểu để viền không cắt vào ảnh)" : ""}  · tự ghi vào file`, "ok");
     } catch (e) { setStatus("trace lỗi: " + e.message, "bad") }
   }
-  function cancelPreview(silent) { E.preview = false; E.rmBase = null; ed.dirty.delete("__mesh"); loadMesh(true); if (!silent) setStatus("bỏ kết quả trace", "") }
-  // ---- Remesh (2026-11-03): giảm điểm trên lưới đang có, xem trước như trace, Áp dụng lưới mới ghi file ----
+  // ---- Remesh (2026-11-03): giảm điểm trên lưới đang có; 2026-11-30 tự ghi file như trace ----
   // E.rmBase = lưới gốc của lượt remesh (lưới trong file, hoặc kết quả trace đang xem): kéo thanh nhiều lần vẫn giảm từ gốc này.
   const rmSync = (id, v) => { $(id).value = v; $(id + "N").value = v };
-  function rmBaseNow() { return E.preview && E.rmBase ? E.rmBase : { hull: E.hull.map(p => [...p]), inner: E.inner.map(p => [...p]) } }
+  function rmBaseNow() { return E.rmBase ? E.rmBase : { hull: E.hull.map(p => [...p]), inner: E.inner.map(p => [...p]) } }
   function rmLimits() {   // thanh Số điểm: tối đa = số điểm lưới gốc; mặc định 60% và tỉ lệ điểm trong như lưới gốc
     const b = rmBaseNow(), tot = b.hull.length + b.inner.length; if (!tot) return;
     $("mbRmPts").max = tot; $("mbRmPtsN").max = tot;
@@ -222,7 +237,7 @@
       rmSync("mbRmPts", Math.max(4, Math.round(tot * 0.6)));
       rmSync("mbRmIn", Math.min(60, Math.round(b.inner.length / tot * 100)));
     }
-    if (!(E.preview && E.rmBase)) $("mbRmInfo").textContent = `lưới gốc: ${tot} điểm (viền ${b.hull.length}, trong ${b.inner.length})`;   // đang xem remesh: giữ dòng kết quả
+    if (!E.rmBase) $("mbRmInfo").textContent = `lưới gốc: ${tot} điểm (viền ${b.hull.length}, trong ${b.inner.length})`;   // đang xem remesh: giữ dòng kết quả
   }
   async function remesh() {
     if (!E.slot || !E.mesh) return setStatus("chọn một layer đã là mesh (Custom Mesh) trước", "bad");
@@ -231,26 +246,22 @@
     try {
       const j = await edPost("/api/spine/mesh/remesh", { json: cur.json, slot: E.slot, attachment: E.att, hull: base.hull, inner: base.inner,
                                                         points: n, innerPct: +$("mbRmIn").value });
-      if (!E.preview) { E.undo.push(JSON.stringify([E.hull, E.inner, E.mesh])); E.rmBase = base }
-      else if (!E.rmBase) E.rmBase = base;
-      E.hull = j.hull; E.inner = j.inner; E.preview = true; ed.dirty.add("__mesh"); retri(); meshInfo();
+      if (!E.pendWhat && !E.rmBase) E.undo.push(JSON.stringify([E.hull, E.inner, E.mesh]));
+      if (!E.rmBase) E.rmBase = base;
+      E.hull = j.hull; E.inner = j.inner; E.preview = true; ed.dirty.add("__mesh"); retri(); meshInfo(); schedMesh("đã remesh lưới");
       const now = j.hull.length + j.inner.length;
       $("mbRmInfo").textContent = `${tot} → ${now} điểm (viền ${j.hull.length}, trong ${j.inner.length}) · ${j.triangles} tam giác · lưới ${j.grow_pct < 0 ? "co " + (-j.grow_pct) : "phình " + j.grow_pct}%`
         + ` · điểm ảnh ngoài viền ${j.cut_px} px (lưới cũ ${j.old_cut_px})`;
-      setStatus(`remesh ${E.slot}: ${tot} → ${now} điểm · ok thì bấm Áp dụng lưới`, "ok");
+      setStatus(`remesh ${E.slot}: ${tot} → ${now} điểm · tự ghi vào file`, "ok");
     } catch (e) { setStatus("remesh lỗi: " + e.message, "bad") }
   }
   $("mbRemesh").onclick = remesh;
-  $("mbRmApply").onclick = () => { if (!E.preview || !E.rmBase) return setStatus("chưa có kết quả remesh: kéo Số điểm hoặc bấm Remesh", "bad"); writeMesh("đã remesh lưới") };
-  $("mbRmCancel").onclick = () => { cancelPreview(true); setStatus("bỏ kết quả remesh", "") };
   $("mbRemeshBox").addEventListener("toggle", () => { if ($("mbRemeshBox").open) rmLimits() });
   for (const id of ["mbRmPts", "mbRmIn"]) {
     $(id).oninput = () => { rmSync(id, +$(id).value); clearTimeout(E.rmT); E.rmT = setTimeout(remesh, 200) };
     $(id + "N").onchange = () => { rmSync(id, Math.max(+$(id).min, Math.min(+$(id).max, +$(id + "N").value || 0))); remesh() };
   }
   $("mbTrace").onclick = trace;
-  $("mbApply").onclick = () => { if (!E.preview) return setStatus("chưa có kết quả trace: kéo Số điểm hoặc bấm Trace", "bad"); writeMesh("đã áp dụng lưới trace") };
-  $("mbCancel").onclick = () => cancelPreview();
   const ptsSync = v => { $("mbPts").value = v; $("mbPtsN").value = v; store.set("mbPts", String(v)) };
   ptsSync(+store.get("mbPts", "30"));
   $("mbPts").oninput = () => { ptsSync(+$("mbPts").value); clearTimeout(E.trT); E.trT = setTimeout(trace, 200) };
@@ -277,7 +288,7 @@
   function loadPer() {
     B.per = null; B.sel = []; B.dirty = false; ed.dirty.delete("__weights");
     const r = readPer(); if (!r) return;
-    B.per = r.per; B.world = r.world; B.slot = ed.slot;
+    B.per = r.per; B.world = r.world; B.slot = ed.slot; B.attName = att()?.name;
     if (B.focus && !boundNames().includes(B.focus)) B.focus = null;
   }
   function applyRuntime() {   // dựng lại bones / vertices của attachment từ B.per (tư thế setup): xem biến dạng + màu ngay
@@ -290,7 +301,24 @@
     a.bones = bones; a.vertices = Float32Array.from(verts);
     try { weightCache.delete(a) } catch {}
   }
+  // Hoàn tác weight (2026-12-01, người dùng: "paint không Ctrl+Z được"): mỗi nét cọ / lần Auto smooth / lần kéo thanh % = một bước.
+  // Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z) trong Fix Weight lùi / làm lại các bước này trước; hết bước thì Ctrl+Z về Hoàn tác của trang.
+  const wSnap = () => ({ slot: B.slot, att: B.attName, per: B.per.map(d => ({ ...d })), sel: [...B.sel] });
+  function pushUndo() {
+    if (!B.per) return;
+    if (B.uFor !== B.slot + "|" + B.attName) { B.undo = []; B.redo = []; B.uFor = B.slot + "|" + B.attName }
+    B.undo.push(wSnap()); if (B.undo.length > 100) B.undo.shift(); B.redo = [];
+  }
+  function stepW(from, to, label) {
+    if (!B.per || !from.length) return false;
+    const t = from[from.length - 1]; if (t.slot !== B.slot || t.att !== B.attName) { from.length = 0; return false }
+    from.pop(); to.push(wSnap());
+    B.per = t.per; B.sel = t.sel; B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); render(); schedWeights();
+    setStatus(`${label} weight (còn ${from.length} bước)`, "ok"); return true;
+  }
+  const undoW = () => stepW(B.undo, B.redo, "hoàn tác"), redoW = () => stepW(B.redo, B.undo, "làm lại");
   function setW(bone, pct) {
+    if (Date.now() - (B.wT || 0) > 800) pushUndo(); B.wT = Date.now();   // một lần kéo thanh = một bước
     for (const i of B.sel) {
       const d = B.per[i], v = Math.max(0, Math.min(1, pct / 100)), others = Object.keys(d).filter(k => k !== bone);
       const rest = others.reduce((t, k) => t + d[k], 0);
@@ -299,9 +327,9 @@
       for (const k of others) d[k] = rest > 1e-6 ? d[k] / rest * (1 - v) : (1 - v) / others.length;
       for (const k of Object.keys(d)) if (d[k] < 0.0005 && k !== bone) delete d[k];
     }
-    B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); renderVtx();
+    B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); renderVtx(); schedWeights();
   }
-  function removeBone(bone) { for (const i of B.sel) { const d = B.per[i]; if (Object.keys(d).length < 2) continue; delete d[bone]; const t = Object.values(d).reduce((a, b) => a + b, 0); for (const k in d) d[k] /= t } B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); render() }
+  function removeBone(bone) { pushUndo(); for (const i of B.sel) { const d = B.per[i]; if (Object.keys(d).length < 2) continue; delete d[bone]; const t = Object.values(d).reduce((a, b) => a + b, 0); for (const k in d) d[k] /= t } B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); render(); schedWeights() }
   // Auto smooth (2026-11-03): mỗi lần lặp, điểm đích = (1 - k) * weight của nó + k * trung bình weight các điểm kề trên lưới
   // (cạnh tam giác). Có điểm chọn: chỉ các điểm đó đổi, điểm khác làm mốc. Mỗi điểm giữ tối đa 4 xương, tổng = 1.
   function smoothW() {
@@ -309,6 +337,7 @@
     if (!s || !isMesh(a) || !B.per) return setStatus("chọn một mesh đã Bind trước", "bad");
     const n = B.per.length, nb = Array.from({ length: n }, () => new Set()), t = a.triangles;
     for (let i = 0; i < t.length; i += 3) for (let e = 0; e < 3; e++) { const p = t[i + e], q = t[i + (e + 1) % 3]; nb[p].add(q); nb[q].add(p) }
+    pushUndo();
     const ids = B.sel.length ? [...B.sel] : [...Array(n).keys()];
     const k = +$("mbSmK").value, N = Math.max(1, Math.min(20, +$("mbSmN").value || 3));
     for (let it = 0; it < N; it++) {
@@ -324,26 +353,103 @@
       });
       ids.forEach((i, m) => { B.per[i] = next[m] });
     }
-    B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); render();
-    setStatus(`đã làm mượt weight ${ids.length} điểm (${N} lần, mạnh ${k}) · chưa lưu: bấm Lưu weight, Bỏ để huỷ`, "ok");
+    B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); render(); schedWeights();
+    setStatus(`đã làm mượt weight ${ids.length} điểm (${N} lần, mạnh ${k}) · tự lưu`, "ok");
   }
   $("mbSmooth").onclick = smoothW;
   $("mbSelAll").onclick = () => { if (B.per) { B.sel = [...B.per.keys()]; render() } };
   $("mbSelNone").onclick = () => { B.sel = []; render() };
-  function dropFix() { B.dirty = false; ed.dirty.delete("__weights"); if (!ed.dirty.size) ed.pending = false; stamp = null; build(snapshot()) }
-  $("mbDrop").onclick = dropFix;
-  $("mbSave").onclick = async () => {
-    const s = slotObj(), a = att(); if (!s || !B.per) return;
-    try {
-      await edPost("/api/spine/weights", { json: cur.json, slot: s.data.name, attachment: a.name, weights: B.per });
-      B.dirty = false; ed.dirty.delete("__weights"); if (!ed.dirty.size) ed.pending = false; stamp = null; build(snapshot()); setTimeout(() => { loadPer(); render() }, 700);
-      say("đã lưu weight " + s.data.name + " · " + hhmmss() + " (Ctrl+Z / Hoàn tác lùi)", "ok");
-    } catch (e) { setStatus("lưu weight lỗi: " + e.message, "bad") }
-  };
+  // Tự lưu weight (2026-11-30): mọi chỉnh sửa weight tự ghi file sau 0.7 s, giữ nguyên điểm đang chọn (không nạp lại loadPer)
+  function schedWeights() { clearTimeout(B.saveT); B.saveT = setTimeout(saveWeights, 700) }
+  function flushWeights() { if (B.dirty) { clearTimeout(B.saveT); return saveWeights() } return B.lastW }
+  function saveWeights() {
+    clearTimeout(B.saveT);
+    if (!B.dirty || !B.per || !B.slot || !B.attName) return B.lastW;
+    if (B.stroke) { schedWeights(); return B.lastW }   // đang kéo cọ dở: đợi hết nét
+    if (B.saving) { B.again = true; return B.lastW }
+    B.saving = true; B.dirty = false;
+    const per = B.per.map(d => ({ ...d })), slot = B.slot, attName = B.attName;
+    B.lastW = (async () => {
+      try {
+        await edPost("/api/spine/weights", { json: cur.json, slot, attachment: attName, weights: per });
+        B.msg = "đã tự lưu weight " + slot + " · " + hhmmss();
+        setStatus(B.msg + " (Ctrl+Z / Hoàn tác lùi)", "ok");
+        stamp = null; await build(snapshot());
+      } catch (e) { B.dirty = true; setStatus("lưu weight lỗi: " + e.message, "bad") }
+      B.saving = false;
+      if (B.dirty || B.again) ed.dirty.add("__weights");   // build() xoá cờ sửa dở: đặt lại nếu còn phần chưa ghi
+      if (B.again) { B.again = false; if (B.dirty) await saveWeights() }
+      else if (!B.dirty) { ed.dirty.delete("__weights"); if (!ed.dirty.size) ed.pending = false }
+      renderVtx();
+    })();
+    return B.lastW;
+  }
+  // ---- Paint brush (2026-12-01, người dùng: "vào chế độ quét chọn các điểm, paint brush và click xương để paint, [ ] đổi cỡ, chỉnh strength như Maya") ----
+  // Xương đang sơn = B.focus (bấm tên xương). Điểm chọn (B.sel) làm mask. Mỗi lần cọ chạm: add / sub / làm mượt weight điểm trong bán kính, mờ dần ra mép.
+  function setFixTool(t) {
+    B.ft = t === "paint" ? "paint" : "sel"; store.set("mbFixTool", B.ft); box.dataset.ft = B.ft;
+    box.querySelectorAll("#mbFixTools button").forEach(b => b.classList.toggle("primary", b.dataset.t === B.ft));
+    if (B.ft === "paint" && !B.focus) { const bn = boundNames(); if (bn.length) B.focus = bn[0] }
+    if (B.ft === "paint") B.cur = null;
+    render();
+  }
+  $("mbFixTools").onclick = ev => { const t = ev.target.closest("button")?.dataset.t; if (t) setFixTool(t) };
+  function setPaintSize(v) { B.ps.size = Math.max(2, Math.min(600, Math.round(v))); $("mbPSize").value = $("mbPSizeN").value = B.ps.size; store.set("mbPSize", String(B.ps.size)) }
+  function setPaintStr(v) { B.ps.str = Math.max(0.01, Math.min(1, Math.round(v * 100) / 100)); $("mbPStr").value = $("mbPStrN").value = B.ps.str; store.set("mbPStr", String(B.ps.str)) }
+  $("mbPSize").oninput = () => setPaintSize(+$("mbPSize").value); $("mbPSizeN").onchange = () => setPaintSize(+$("mbPSizeN").value || B.ps.size);
+  $("mbPStr").oninput = () => setPaintStr(+$("mbPStr").value); $("mbPStrN").onchange = () => setPaintStr(+$("mbPStrN").value || B.ps.str);
+  $("mbPMode").value = B.ps.mode; $("mbPMode").onchange = () => { B.ps.mode = $("mbPMode").value; store.set("mbPMode", B.ps.mode) };
+  $("mbPMask").checked = B.ps.mask; $("mbPMask").onchange = () => { B.ps.mask = $("mbPMask").checked; store.set("mbPMask", B.ps.mask ? "1" : "0"); render() };
+  setPaintSize(B.ps.size); setPaintStr(B.ps.str);
+  function neighbours(a) {
+    if (B.nb && B.nb.a === a) return B.nb.nb;
+    const n = a.worldVerticesLength / 2, nb = Array.from({ length: n }, () => new Set()), t = a.triangles;
+    for (let i = 0; i < t.length; i += 3) for (let e = 0; e < 3; e++) { const p = t[i + e], q = t[i + (e + 1) % 3]; nb[p].add(q); nb[q].add(p) }
+    B.nb = { a, nb }; return nb;
+  }
+  function paintOk() { return active() && B.m === "fix" && B.ft === "paint" && !!B.per && !!slotObj() && isMesh(att()) }
+  function dab(ev, at) {   // một lần cọ chạm tại con trỏ (hoặc tại điểm thế giới `at`)
+    const s = slotObj(), a = att(), bone = B.focus, sk = player.skeleton;
+    if (!bone || !B.per || !s || !isMesh(a)) return 0;
+    const v = at ? { x: at[0], y: at[1] } : toWorld(ev), R = B.ps.size * pxWorld(player), wv = worldVerts(s, a), nb = B.ps.mode === "smooth" ? neighbours(a) : null;
+    const mask = B.ps.mask && B.sel.length ? new Set(B.sel) : null, bound = boundNames();
+    const snap = B.ps.mode === "smooth" ? B.per.map(d => ({ ...d })) : null;
+    let hit = 0;
+    for (let i = 0; i < B.per.length; i++) {
+      if (mask && !mask.has(i)) continue;
+      const d0 = Math.hypot(wv[i * 2] - v.x, wv[i * 2 + 1] - v.y); if (d0 > R) continue;
+      const x = d0 / R, f = B.ps.str * (1 - x * x) ** 2, d = B.per[i]; hit++;
+      if (B.ps.mode === "smooth") {
+        const nbs = [...nb[i]]; if (!nbs.length) continue;
+        const avg = {}; for (const j of nbs) for (const [k, w] of Object.entries(snap[j])) avg[k] = (avg[k] || 0) + w / nbs.length;
+        for (const k of new Set([...Object.keys(d), ...Object.keys(avg)])) d[k] = (d[k] || 0) * (1 - f) + (avg[k] || 0) * f;
+      } else {
+        const w0 = d[bone] || 0, w1 = B.ps.mode === "add" ? w0 + f * (1 - w0) : w0 * (1 - f), rest = 1 - w0, rest1 = 1 - w1;
+        if (rest > 1e-6) { for (const k of Object.keys(d)) if (k !== bone) d[k] *= rest1 / rest }
+        else if (rest1 > 1e-6) {   // đang 100% xương này mà bớt: phần dư sang xương đã bind gần điểm nhất
+          const others = bound.filter(k => k !== bone); if (!others.length) continue;
+          const dist = k => { const b = sk.findBone(k); return segD([wv[i * 2], wv[i * 2 + 1]], [b.worldX, b.worldY], tip(b)) };
+          const near = others.reduce((p, k) => dist(k) < dist(p) ? k : p); d[near] = (d[near] || 0) + rest1;
+        }
+        d[bone] = w1;
+      }
+      const top = Object.entries(d).filter(([, w]) => w > 0.003).sort((p, q) => q[1] - p[1]).slice(0, 4), tot = top.reduce((t, [, w]) => t + w, 0) || 1;
+      for (const k of Object.keys(d)) delete d[k]; for (const [k, w] of top) d[k] = w / tot;
+    }
+    if (hit) { B.dirty = true; ed.dirty.add("__weights"); applyRuntime(); schedWeights() }
+    return hit;
+  }
+  function boneAt(w, r) {   // xương đã bind gần điểm w trong r (đơn vị thế giới)
+    let best = null, bd = r; const only = new Set(boundNames());
+    for (const b of player.skeleton.bones) { if (!b.active || !only.has(b.data.name)) continue; const d = segD(w, [b.worldX, b.worldY], tip(b)); if (d < bd) { bd = d; best = b } }
+    return best ? best.data.name : null;
+  }
+  function pickBone(n) { B.focus = n; render(); setStatus("sơn weight xương " + n, "ok") }
   // Bind (2026-11-05, người dùng: "chọn 1 xương và nhấn Bind thì sẽ là bind thêm chứ không phải chỉ bind 1 xương đấy"):
   // mesh đã có weight -> chỉ thêm xương mới (server "add": weight cũ giữ, xương mới nhận phần ở vùng gần nó);
   // mesh chưa có weight -> tính tự động cho các xương chọn. "Bind lại từ đầu" = tính lại cho mọi xương trong danh sách.
   async function doBind(fresh) {
+    await flushWeights(); flushMesh();
     const s = slotObj(), a = att();
     if (!s) return setStatus("bấm chọn một layer ảnh trên hình trước", "bad");
     if (!isMesh(a)) return setStatus("layer này là ảnh thường: vào Custom Mesh, tích Mesh rồi Bind", "bad");
@@ -368,6 +474,7 @@
   // Huỷ bind một xương (nút ✕ sau tên, 2026-11-05): weight của nó ở mỗi điểm chia sang các xương còn lại (theo tỉ lệ đang có;
   // điểm chỉ có xương đó thì về xương còn lại gần nhất); xương cha đang là xương bị huỷ thì chuyển sang xương bind chính còn lại.
   async function unbind(n) {
+    await flushWeights();
     const s = slotObj();
     if (!s || !n) return;
     const bound = att()?.bones ? boundNames() : [];
@@ -399,7 +506,7 @@
   function chip(n, cls) { return `<span class="mbc ${cls}" data-b="${n}" style="background:${css(bIdx(n))}">${n}</span>` }
   function renderVtx() {
     if (!B.per || !B.sel.length) { $("mbVtx").innerHTML = B.per ? `<span class="mute">${B.per.length} điểm · bấm một điểm trên hình</span>` : '<span class="mute">layer cần là mesh và đã Bind</span>'; return }
-    $("mbFixInfo").textContent = B.dirty ? "chưa lưu" : "";
+    $("mbFixInfo").textContent = B.dirty || B.saving ? "đang tự lưu…" : B.msg || "tự lưu sau mỗi chỉnh sửa";
     const agg = {};
     for (const i of B.sel) for (const [k, w] of Object.entries(B.per[i])) agg[k] = (agg[k] || 0) + w / B.sel.length;
     const keep = document.activeElement?.dataset?.b;   // đang kéo thanh của xương này: chỉ cập nhật số các thanh khác
@@ -408,8 +515,9 @@
       return;
     }
     // 2026-11-03: hiện đủ mọi xương đang bind (xương chưa có ở điểm chọn = 0%), kéo thanh nào là gán xương đó cho cả nhóm điểm
-    for (const n of boundNames()) agg[n] ??= 0;
-    $("mbVtx").innerHTML = `<span class="mute">${B.sel.length} điểm đang chọn</span>` + Object.entries(agg).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([n, w]) =>
+    const bnames = boundNames(), bo = n => { const i = bnames.indexOf(n); return i < 0 ? 999 : i };   // thứ tự cố định theo danh sách bind: kéo thanh không làm hàng nhảy
+    for (const n of bnames) agg[n] ??= 0;
+    $("mbVtx").innerHTML = `<span class="mute">${B.sel.length} điểm đang chọn</span>` + Object.entries(agg).sort((x, y) => bo(x[0]) - bo(y[0])).map(([n, w]) =>
       `<div class="mbw"><span class="sw" style="background:${css(bIdx(n))}"></span><span title="${n}">${n}</span>
         <input type="number" min="0" max="100" step="1" value="${(w * 100).toFixed(0)}" data-b="${n}">${w > 0 ? `<b data-rm="${n}" title="Bỏ xương này khỏi điểm">✕</b>` : "<span></span>"}
         <input type="range" min="0" max="100" step="1" value="${(w * 100).toFixed(0)}" data-b="${n}" style="grid-column:2/4"></div>`).join("");
@@ -430,13 +538,15 @@
       if (!B.per || B.slot !== s?.data.name) loadPer();
       $("mbFixBones").innerHTML = boundNames().map(n => chip(n, n === B.focus ? "sel" : "")).join("") || '<span class="mute">layer chưa bind</span>';
       renderVtx();
+      $("mbPInfo").textContent = !B.sel.length ? "Chưa chọn điểm nào: cọ tô mọi điểm trong vùng cọ (chọn điểm ở Quét chọn để giới hạn)" : B.ps.mask ? `Cọ chỉ tô ${B.sel.length} điểm đang chọn (điểm khác thu nhỏ trên hình)` : `Có ${B.sel.length} điểm chọn nhưng ô «Chỉ điểm đã chọn» đang tắt: cọ tô mọi điểm trong vùng cọ`;
+      $("mbPBone").innerHTML = B.focus ? "Sơn: " + chip(B.focus, "sel") : '<span class="mute">chưa chọn xương để sơn</span>';
     }
   }
   $("mbChips").onclick = ev => {
     const x = ev.target.closest(".mbx"); if (x) { ev.stopPropagation(); return unbind(x.dataset.x) }
     const r = ev.target.closest(".mbc"); if (r) { B.chip = B.chip === r.dataset.b ? null : r.dataset.b; render() }
   };
-  $("mbFixBones").onclick = ev => { const r = ev.target.closest(".mbc"); if (r) { B.focus = B.focus === r.dataset.b ? null : r.dataset.b; render() } };
+  $("mbFixBones").onclick = ev => { const r = ev.target.closest(".mbc"); if (r) { B.focus = B.ft === "paint" ? r.dataset.b : (B.focus === r.dataset.b ? null : r.dataset.b); render() } };
   $("mbVtx").addEventListener("input", ev => { const b = ev.target.dataset?.b; if (!b) return; const v = +ev.target.value; ev.target.parentElement.querySelectorAll(`input[data-b="${b}"]`).forEach(x => { if (x !== ev.target) x.value = v }); setW(b, v) });
   $("mbVtx").addEventListener("click", ev => { const r = ev.target.dataset?.rm; if (r) removeBone(r) });
 
@@ -498,9 +608,24 @@
       render(); return;
     }
     if (B.m === "fix" && B.per && slotObj()) {
+      if (B.ft === "paint") {   // cọ: Shift + bấm xương = chọn xương; còn lại kéo = sơn
+        if (!paintOk()) return;
+        ev.stopImmediatePropagation(); ev.preventDefault();
+        const nb = boneAt(w, (ev.shiftKey ? 14 : 8) * px);
+        if (ev.shiftKey) { if (nb) pickBone(nb); return }
+        // bấm đúng vào xương (không kéo) = chọn xương đó để sơn; kéo ra khỏi chỗ bấm = bắt đầu sơn
+        if (nb) { B.stroke = { last: w, start: w, pending: nb, sx: ev.clientX, sy: ev.clientY }; B.cur = w; try { $("stage").setPointerCapture(ev.pointerId) } catch {} return }
+        if (!B.focus) return setStatus("bấm tên một xương (hàng chip) hoặc bấm vào xương trên hình để chọn xương sơn", "bad");
+        pushUndo(); B.stroke = { last: w }; B.cur = w; dab(ev);
+        try { $("stage").setPointerCapture(ev.pointerId) } catch {} return;
+      }
       const wv = worldVerts(slotObj(), att()); let best = -1, bd = 12 * px;
       for (let i = 0; i < wv.length; i += 2) { const d = Math.hypot(wv[i] - w[0], wv[i + 1] - w[1]); if (d < bd) { bd = d; best = i / 2 } }
-      if (best < 0) return;
+      if (best < 0) {   // khoảng trống: kéo = quét khung chọn điểm (Shift thêm, Ctrl bớt); bấm không kéo = bỏ chọn
+        ev.stopImmediatePropagation(); ev.preventDefault();
+        B.box = { x0: v.x, y0: v.y, x1: v.x, y1: v.y, op: ev.shiftKey ? "add" : (ev.ctrlKey || ev.metaKey) ? "sub" : "set" };
+        try { $("stage").setPointerCapture(ev.pointerId) } catch {} return;
+      }
       ev.stopImmediatePropagation(); ev.preventDefault();
       B.sel = toggle(B.sel, best, ev.ctrlKey || ev.metaKey); if (!B.sel.length) B.sel = [best]; render();
     }
@@ -534,6 +659,27 @@
     B.sel = [...cur].sort((p, q) => p - q); render();
     setStatus(`quét ${hit.length} điểm · đang chọn ${B.sel.length} điểm`, "ok");
   }, true);
+  addEventListener("pointermove", ev => {   // vòng cọ theo con trỏ + kéo cọ
+    if (B.stroke) {
+      ev.stopImmediatePropagation();
+      const v = toWorld(ev), w = [v.x, v.y]; B.cur = w;
+      if (B.stroke.pending) {
+        if (Math.hypot(ev.clientX - B.stroke.sx, ev.clientY - B.stroke.sy) < 5) return;
+        if (!B.focus) { B.focus = B.stroke.pending; render() }   // chưa có xương sơn: lấy xương vừa bấm
+        B.stroke.pending = null; pushUndo(); dab(null, B.stroke.start);
+      }
+      if (Math.hypot(w[0] - B.stroke.last[0], w[1] - B.stroke.last[1]) >= 0.12 * B.ps.size * pxWorld(player)) { B.stroke.last = w; dab(ev) }
+      return;
+    }
+    B.cur = paintOk() && onStage(ev) && player ? (v => [v.x, v.y])(toWorld(ev)) : null;
+  }, true);
+  for (const t of ["pointerup", "pointercancel"]) addEventListener(t, ev => {
+    if (!B.stroke) return;
+    ev.stopImmediatePropagation();
+    const st = B.stroke; B.stroke = null;
+    if (st.pending) { pickBone(st.pending); return }   // chỉ bấm xương: chọn xương, không sơn
+    renderVtx(); schedWeights();
+  }, true);
   addEventListener("pointermove", ev => {
     if (!E.drag) return;
     ev.stopImmediatePropagation();
@@ -548,13 +694,24 @@
     if (!d.moved) return;
     E.undo.push(d.snap); if (E.undo.length > 100) E.undo.shift();
     retri(); meshInfo();
-    if (E.preview) { ed.dirty.add("__mesh"); return }
-    clearTimeout(E.saveT); E.saveT = setTimeout(() => writeMesh("đã dời điểm"), 400);
+    E.rmBase = null; schedMesh("đã dời điểm", 400);
   }, true);
-  addEventListener("keydown", ev => {   // Fix Weight: Ctrl+A chọn hết điểm, Esc bỏ chọn
+  addEventListener("keydown", ev => {   // Fix Weight: Ctrl+A chọn hết điểm, Esc bỏ chọn, Q quét chọn, B cọ, [ ] cỡ cọ
     if (!active() || B.m !== "fix" || !B.per) return;
     const el = document.activeElement;
-    if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT")) return;
+    if (el && (el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && el.type !== "range" && el.type !== "checkbox") || el.tagName === "SELECT")) return;
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey) {
+      const k = ev.key.toLowerCase();
+      if ((k === "z" && !ev.shiftKey && undoW()) || (k === "y" && redoW()) || (k === "z" && ev.shiftKey && redoW())) { ev.stopImmediatePropagation(); ev.preventDefault(); return }
+    }
+    if (!ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      const k = ev.key.toLowerCase();
+      if (k === "q" || k === "b") { ev.stopImmediatePropagation(); ev.preventDefault(); setFixTool(k === "b" ? "paint" : "sel"); return }
+      if (B.ft === "paint" && (ev.key === "[" || ev.key === "]")) {
+        ev.stopImmediatePropagation(); ev.preventDefault();
+        setPaintSize(B.ps.size + (ev.key === "]" ? 1 : -1) * Math.max(2, Math.round(B.ps.size * 0.12))); return;
+      }
+    }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "a") { ev.stopImmediatePropagation(); ev.preventDefault(); B.sel = [...B.per.keys()]; render() }
     else if (ev.key === "Escape" && B.sel.length) { ev.stopImmediatePropagation(); ev.preventDefault(); B.sel = []; render() }
   }, true);
@@ -615,7 +772,7 @@
     for (const b of sk.bones) {   // Bind: mọi xương (xương chọn đậm); Fix Weight: chỉ xương đã bind
       if (!b.active || (only && !only.has(b.data.name))) continue;
       const c = rgb(b.data.index), on = B.m === "bind" ? (B.pick.includes(b.data.name) || bnd.has(b.data.name)) : (!B.focus || b.data.name === B.focus), t = tip(b);
-      const col = new spine.Color(c[0], c[1], c[2], on ? 1 : 0.45);
+      const col = new spine.Color(c[0], c[1], c[2], on || B.m === "fix" ? 1 : 0.45);   // Fix Weight: mọi xương đủ màu, xương đang chọn dày hơn
       if (b.data.length) { sr.rectLine(true, b.worldX, b.worldY, t[0], t[1], (on ? 7 : 4) * px, new spine.Color(0, 0, 0, 0.5)); sr.rectLine(true, b.worldX, b.worldY, t[0], t[1], (on ? 5 : 2.5) * px, col) }
       sr.circle(true, b.worldX, b.worldY, (on ? 6 : 4) * px, col, 12);
     }
@@ -630,15 +787,19 @@
     const edge = new spine.Color(1, 1, 1, 0.12), hullC = new spine.Color(1, 1, 1, 0.55), nh = (a.hullLength || 0) / 2;
     for (let i = 0; i < tri.length; i += 3) for (const [x, y] of [[tri[i], tri[i + 1]], [tri[i + 1], tri[i + 2]], [tri[i + 2], tri[i]]]) sr.rectLine(true, w[x * 2], w[x * 2 + 1], w[y * 2], w[y * 2 + 1], 0.8 * px, edge);
     for (let i = 0; i < nh; i++) { const j = (i + 1) % nh; sr.rectLine(true, w[i * 2], w[i * 2 + 1], w[j * 2], w[j * 2 + 1], 1.5 * px, hullC) }
-    const R = 8 * px;
+    const R0 = 8 * px, masked = B.m === "fix" && B.ft === "paint" && B.ps.mask && B.sel.length > 0, selSet = new Set(B.sel);
     for (let i = 0; i < w.length / 2; i++) {   // điểm = bánh chia múi theo màu các xương đang bind (tỉ lệ = weight)
-      const on = B.sel.includes(i), x = w[i * 2], y = w[i * 2 + 1];
+      const on = selSet.has(i), x = w[i * 2], y = w[i * 2 + 1], R = masked && !on ? R0 * 0.55 : R0;
       sr.circle(true, x, y, (on ? R + 3.5 * px : R + 1.5 * px), on ? new spine.Color(1, 1, 1, 1) : new spine.Color(0, 0, 0, 0.85), 18);
       // đang chọn một xương (bấm ô tên): múi của xương đó sáng rõ, các múi khác tối đi; vẫn là bánh nhiều màu
       pie(sr, x, y, R, Object.entries(per[i]).sort((a, b) => b[1] - a[1]).map(([n, ww]) => {
-        const c = rgb(bIdx(n)), k = !focus || n === focus ? 1 : 0.3;
-        return [[c[0] * k, c[1] * k, c[2] * k], ww];
+        const c = rgb(bIdx(n));   // 2026-12-01: luôn hiện đủ màu mọi xương, không làm tối xương khác khi bấm một xương
+        return [c, ww];
       }));
+    }
+    if (B.cur && B.ft === "paint") {   // vòng cọ: màu xương đang sơn; vòng trong = nửa bán kính (vùng đậm)
+      const c = B.focus ? rgb(bIdx(B.focus)) : [1, 1, 1], col = new spine.Color(c[0], c[1], c[2], 1), R2 = B.ps.size * px;
+      for (const [r, wd, al] of [[R2, 2, 1], [R2 * 0.5, 1, 0.5]]) { col.a = al; for (let i = 0; i < 48; i++) { const a0 = i / 48 * Math.PI * 2, a1 = (i + 1) / 48 * Math.PI * 2; sr.rectLine(true, B.cur[0] + Math.cos(a0) * r, B.cur[1] + Math.sin(a0) * r, B.cur[0] + Math.cos(a1) * r, B.cur[1] + Math.sin(a1) * r, wd * px, col) } }
     }
     if (B.box) {   // khung quét chọn (chuột giữa): trắng = chọn mới, xanh = thêm, đỏ = bớt
       const b = B.box, c = b.op === "add" ? new spine.Color(0.3, 0.9, 1, 1) : b.op === "sub" ? new spine.Color(1, 0.35, 0.35, 1) : new spine.Color(1, 1, 1, 1);
@@ -652,12 +813,12 @@
     const sig = ed.slot + "|" + active() + "|" + B.m;
     if (sig === last) return;
     last = sig;
-    if (B.dirty && B.slot !== ed.slot) { B.dirty = false; ed.dirty.delete("__weights") }
-    if (E.preview && E.slot !== ed.slot) { E.preview = false; ed.dirty.delete("__mesh"); setStatus("bỏ kết quả trace chưa Áp dụng của " + E.slot, "") }
+    if (B.dirty && B.slot !== ed.slot) flushWeights()   // đổi layer giữa chừng: ghi luôn phần đã sửa
+    if (E.pendWhat && E.slot !== ed.slot) flushMesh()
     if (active() && player && !player.paused) player.pause();
     if (active()) { if (B.m === "mesh") loadMesh(); if (B.m === "bind") { B.pick = []; B.chip = null } if (B.m === "fix") loadPer() }
     render();
   }, 200);
-  setTool(E.tool); setM(B.m);
+  setTool(E.tool); setM(B.m); setFixTool(B.ft);
   window.spineMB = { draw, B, E, setM, meshWorld, grabs: () => active() };
 })();

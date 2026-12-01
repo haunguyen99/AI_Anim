@@ -12,6 +12,7 @@
     A.fit_diff(api, path)                           # 3. what the user moved since the last save
     A.restore_children(api, path)                   #    keep their joints, put the children back
     A.add_chains(api, rows, path)                   # 4. extra chains (skirt, scarf, cape) under Root/Chest
+    A.set_global(api, ("Shoulder",), 10)          #    FK shoulder Global (fit joint attr), before Build
     A.build(api, one_side=("ScarfA", "ScarfB"))     # 5. build + clean + snug controls + checks
 Rules (base joints only, Root_M = hip, DEF-only skin...) live in the frolvy_rig skill.
 """
@@ -263,6 +264,21 @@ def add_chains(api, rows, path=None):
     return not bad
 
 
+def set_global(api, joints=("Shoulder",), value=10):
+    """Global (FK orientation follows the world, not the parent) the Frolvy way: an int attr `global`
+    (0..10) on the FIT joint. Build / Rebuild then makes `Global` 0..10 on its FK control (default = value),
+    group CTL_<j>_<s>_global under the _grp, orient constraint global_CTL_* (_grp / MotionSystem) driven by
+    nodes global_CTL_*_world/_local, and an Orient IK orientGlobal_CTL_* (weight = 1 - fkIk) on the DEF.
+    Limb roots only (Shoulder, Hip); a Spine-module joint (Chest) gets nothing. value 0 = no Global built.
+    Hero Axe 2026-11-12 (user built it by "add attribute"; Claude had concluded it could not be done)."""
+    for j in joints:
+        if api.attr_info(j, "global"):
+            api.set_attr(j + ".global", float(value))
+        else:
+            api.add_attr(j, "global", float(value), 0.0, 10.0, "int", "", False)
+    return {j: api.get_attr(j + ".global") for j in joints}
+
+
 # ----------------------------------------------------------------- 5. build
 
 def build(api, one_side=(), prop_side="_R", save_to=None):
@@ -364,6 +380,21 @@ def bone_w(api, p, bones, blend=0.25):
     elif t < blend and pa:
         f = 0.5 * ramp(t, blend, 0.0); w = {a: 1 - f, pa: f}
     return w
+
+
+def bind_check(api, objs, tol=0.01):
+    """REAL skinned mesh vs rest mesh at the rest pose (Frolvy's own deformation, mesh_data posed=True).
+    Must be ~0. Pyromancer 2026-11-13: after open_scene the DEF joints' bind matrices came out identity, every
+    vertex moved by its joint's world position (Root 70, Head 128 cm) - api.rebuild_rig() before bind_skin fixed
+    it. A self-computed LBS from rest_matrix does NOT see this (it looked perfect while the mesh had exploded)."""
+    import math as _m
+    out = {}
+    for o in objs:
+        P = api.mesh_data(o)["positions"]; Q = api.mesh_data(o, True)["positions"]
+        out[o] = max(_m.dist(P[i:i + 3], Q[i:i + 3]) for i in range(0, len(P), 3))
+    bad = {o: round(v, 3) for o, v in out.items() if v > tol}
+    print("bind check (max rest offset):", {o: round(v, 3) for o, v in out.items()}, "BAD" if bad else "ok")
+    return not bad
 
 
 def write_skin(api, obj, fn, max_inf=4, min_w=0.01):

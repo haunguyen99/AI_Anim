@@ -14,7 +14,7 @@ Cầu nối lệnh (trang Spine Live phải đang mở; chạy bằng runtime Sp
   python tools/spine_live_cmd.py pose <json> --anim A [--frames 0,20] [--bones head,arm_R]   # góc / vị trí thế giới + local
   python tools/spine_live_cmd.py measure <json> --anim A [--from idle] [--attach arm_L2:basket_ctrl] [--slots eye_L] [--rot ear_L2,towel_L2] [--top 8]
         # loop (F0 vs Fcuối), nối với anim --from (vị trí + vận tốc đầu / cuối), xương giật nhất, vật bám trôi, ảnh slot theo frame, biên độ góc
-  python tools/spine_live_cmd.py snap <json> --anim A --frames 0,10,20 [--out x.png] [--cell 360x420] [--cols 4] [--bones]
+  python tools/spine_live_cmd.py snap <json> --anim A --frames 0,10,20 [--out x.png] [--cell 360x420] [--cols 4] [--bones] [--skin ruong1]
         [--nolabel] [--box x0,y0,x1,y1]   # bỏ dải nhãn; khung cố định (video: tools/spine/live_video.py)
         # contact sheet vẽ bằng runtime thật (thay render_spine.py khi rig có inherit / IK / clipping); mặc định <thư mục anim>/_live/snap.png
         # [--trial tên]: ảnh thuộc lần thử tools/spine/trial.py (tự nhận nếu <json> là bản sao / file gốc của lần thử đang mở) -> xoá khi done
@@ -238,7 +238,7 @@ def bridge_cmd(cmd, args):
     if not args or args[0].startswith("--"):
         print("thiếu <json>"); return 1
     js = args[0]
-    a = {"json": js, "anim": opt(args, "--anim")}
+    a = {"json": js, "anim": opt(args, "--anim"), "skin": opt(args, "--skin")}   # --skin <tên>: xem / chụp / đo theo skin (rig nhiều skin)
     if cmd == "pose":
         a.update(frames=csv(opt(args, "--frames"), True), bones=csv(opt(args, "--bones")))
     elif cmd == "measure":

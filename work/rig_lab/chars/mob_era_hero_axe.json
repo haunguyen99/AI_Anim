@@ -1,0 +1,77 @@
+{
+ "id": "mob_era_hero_axe",
+ "name": "Mob Era Hero Axe",
+ "ref_dir": "ref_mob_era_hero_axe",
+ "scale": 1,
+ "body": "body_shop.002",
+ "clothes": [
+  "qa_Hero_AxeTempest_LOD0_shop"
+ ],
+ "extra": [
+  "vk_Hero_AxeTempest_R",
+  "vk_Hero_AxeTempest_L"
+ ],
+ "names_from": "ref_mob_era_hero_axe_scarlett",
+ "cfg": {
+  "name": "body_shop.002",
+  "fingers": [
+   "Middle",
+   "Thumb"
+  ],
+  "fseg": 3,
+  "toes": true,
+  "toesEnd": false,
+  "fingerEnd": false,
+  "headEnd": true,
+  "dress": false,
+  "prop": false,
+  "weapon": false,
+  "extra": [
+   {
+    "name": "ThumbFinger4_R",
+    "parent": "ThumbFinger3_R",
+    "label": "Đầu ngón cái"
+   },
+   {
+    "name": "ThumbFinger4_L",
+    "parent": "ThumbFinger3_L",
+    "label": "Đầu ngón cái"
+   },
+   {
+    "name": "fur1_R",
+    "parent": "Head_M",
+    "label": "Nơ sau mũ"
+   },
+   {
+    "name": "fur2_R",
+    "parent": "fur1_R",
+    "label": "Dải nơ 1"
+   },
+   {
+    "name": "fur3_R",
+    "parent": "fur2_R",
+    "label": "Dải nơ 2"
+   },
+   {
+    "name": "fur4_R",
+    "parent": "fur3_R",
+    "label": "Dải nơ 3"
+   },
+   {
+    "name": "WeaponCtrl_R",
+    "parent": "Wrist_R",
+    "label": "Cầm rìu",
+    "noBody": true
+   },
+   {
+    "name": "WeaponCtrl_L",
+    "parent": "Wrist_L",
+    "label": "Cầm rìu",
+    "noBody": true
+   }
+  ]
+ },
+ "source": "Studio Nhập FBX 2026-11-09: Hero_Axe_Shop.fbx",
+ "auto_from_ref": true,
+ "rig_template": "Khung xương theo rig3D_hero_scarlett_dusk_chibi_game.ma (AdvancedSkeleton, 44 khớp), vị trí đo trên model Axe 2026-11-09"
+}

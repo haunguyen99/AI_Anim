@@ -189,10 +189,10 @@ def frame(t):
     canvas = BG.copy()
     for slot in data["slots"]:
         name = slot.get("attachment")
-        if not name:
+        stl = anim.get("slots", {}).get(slot["name"], {})
+        if not name and "attachment" not in stl:   # setup không có ảnh mà anim bật ảnh (vd rương: nắp trong) vẫn phải vẽ
             continue
         alpha = int(slot.get("color", "ffffffff")[6:8], 16) / 255
-        stl = anim.get("slots", {}).get(slot["name"], {})
         if "attachment" in stl:   # đổi / ẩn attachment theo thời gian (key cuối có time <= t)
             for k in stl["attachment"]:
                 if k.get("time", 0) <= t + 1e-6:

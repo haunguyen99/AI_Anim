@@ -57,6 +57,12 @@
   "RPG2_Hero": {
    "rig_url": ""
   },
+  "Mob_Era_Rider": {
+   "rig_url": ""
+  },
+  "Mob_Era_Hero_Axe": {
+   "rig_url": ""
+  },
   "Nova": {
    "rig_url": ""
   },
@@ -1356,6 +1362,117 @@
    "desc": "Pose bắn, sấy laser thì thân trên ngả về sau (dựa trên IdleGame)",
    "created": "2026-11-13",
    "updated": "2026-11-13"
+  },
+  {
+   "id": "mob_era_rider_ride_idle",
+   "character": "Mob_Era_Rider",
+   "stage": "p0",
+   "note": "Idle thở nhẹ trên dáng cưỡi của ride.fbx (Documents/Tungtq_TraineeSpine/Mob_Era)",
+   "review": {
+    "key": "mob_era_rider_ride_idle",
+    "clip": "Ride_Idle",
+    "title": "Mob_Era_Rider Ride Idle Review Lab",
+    "crumb": "Mob_Era_Rider · anim",
+    "name": "Ride_Idle",
+    "parts": [
+     "Thở (ngực)",
+     "Vai",
+     "Đầu",
+     "Tay cầm cương",
+     "Chân giữ yên"
+    ],
+    "url": ""
+   },
+   "pose": {
+    "key": "mob_era_rider_ride_idle",
+    "clip": "Mob_Era_Rider_Ride_Idle",
+    "title": "Mob_Era_Rider Ride Idle Pose Lab",
+    "url": ""
+   }
+  },
+  {
+   "id": "mob_era_rider_ride_throw",
+   "character": "Mob_Era_Rider",
+   "stage": "polish",
+   "note": "Ném tay phải khi cưỡi: key ref cuoinem.fbx (Age_Evolution) lắp lên ride_mainkey.fbx, giữ timing 22F ref, thân = main",
+   "review": {
+    "key": "mob_era_rider_ride_throw",
+    "clip": "Ride_Throw",
+    "title": "Mob_Era_Rider Ride Throw Review Lab",
+    "crumb": "Mob_Era_Rider · anim",
+    "name": "Ride_Throw",
+    "parts": [
+     "Tay phải (ném)",
+     "Bả vai",
+     "Cổ tay",
+     "Tay trái",
+     "Thân + chân (main)"
+    ],
+    "url": ""
+   },
+   "pose": {
+    "key": "mob_era_rider_ride_throw",
+    "clip": "Mob_Era_Rider_Ride_Throw",
+    "title": "Mob_Era_Rider Ride Throw Pose Lab",
+    "url": ""
+   }
+  },
+  {
+   "id": "mob_era_rider_ride_cheer",
+   "character": "Mob_Era_Rider",
+   "stage": "polish",
+   "note": "Cổ vũ khi cưỡi: retarget thân trên Mixamo Cheering While Sitting lên ride_mainkey, giữ timing 81F ref",
+   "review": {
+    "key": "mob_era_rider_ride_cheer",
+    "clip": "Ride_Cheer",
+    "title": "Mob_Era_Rider Ride Cheer Review Lab",
+    "crumb": "Mob_Era_Rider · anim",
+    "name": "Ride_Cheer",
+    "parts": [
+     "Tay phải (cổ vũ)",
+     "Thân + đầu",
+     "Tay trái (giữ đai)",
+     "Root + chân (main)"
+    ],
+    "url": ""
+   },
+   "pose": {
+    "key": "mob_era_rider_ride_cheer",
+    "clip": "Mob_Era_Rider_Ride_Cheer",
+    "title": "Mob_Era_Rider Ride Cheer Pose Lab",
+    "url": ""
+   }
+  },
+  {
+   "id": "mob_era_hero_axe_walk_atk",
+   "character": "Mob_Era_Hero_Axe",
+   "stage": "spline",
+   "frames": 24,
+   "fps": 30,
+   "note": "Walk + đòn giơ 2 rìu → bổ → về, 24F. Spline s5 (user chọn) ĐÃ GHI vào Maya Hero_Axe_anim_walk_atk.ma 2026-11-10 (key FK thân trên mỗi frame, chân/hông/dải nơ giữ walk); sao lưu work/mob_era/hero_axe_walk_atk/backup/",
+   "dir": "work/mob_era/hero_axe_walk_atk",
+   "review": {
+    "key": "mob_era_hero_axe_walk_atk",
+    "clip": "Walk_Atk",
+    "title": "Mob_Era_Hero_Axe Walk Atk Review Lab",
+    "crumb": "Mob_Era_Hero_Axe · anim",
+    "name": "Walk_Atk",
+    "parts": [
+     "Hai tay + rìu",
+     "Bả vai",
+     "Cổ tay",
+     "Ngực + đầu",
+     "Chân (walk giữ nguyên)"
+    ],
+    "url": ""
+   },
+   "pose": {
+    "key": "mob_era_hero_axe_walk_atk",
+    "clip": "Mob_Era_Hero_Axe_Walk_Atk",
+    "title": "Mob_Era_Hero_Axe Walk Atk Pose Lab",
+    "url": ""
+   },
+   "updated": "2026-11-10"
   },
   {
    "id": "ship202_idle",

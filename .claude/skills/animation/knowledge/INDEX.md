@@ -124,3 +124,5 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | **other_types.md** | |
 | `#template` | bắt đầu loại anim mới |
 | `#locomotion` `#hit` `#death` `#skill` `#other` | đặc trưng các loại chưa làm |
+| **asset_split.md** | |
+| `#asset-split` | tách asset 2D: chọn vùng, tách layer, gen lấp chỗ khuyết, xuất PSD |

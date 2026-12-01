@@ -113,6 +113,25 @@ def images_dir(js):
     return None
 
 
+_SKEL_CACHE = {}
+
+
+def skel_atlas(js):
+    """Atlas của skeleton, hoặc None nếu không phải skeleton / không có atlas. Có nhớ theo (mtime, kích thước file, mtime thư mục):
+    trước đây mỗi lần mở trang đọc + parse từng JSON (ổ chậm: /api/spine/list mất ~30 s), giờ chỉ stat."""
+    try:
+        st, sd = os.stat(js), os.stat(os.path.dirname(js))
+    except OSError:
+        return None
+    key = (st.st_mtime_ns, st.st_size, sd.st_mtime_ns)
+    hit = _SKEL_CACHE.get(js)
+    if hit and hit[0] == key:
+        return hit[1]
+    at = atlas_for(js) if is_skeleton(js) else None
+    _SKEL_CACHE[js] = (key, at)
+    return at
+
+
 def skeletons():
     out = []
     for anim in sorted(glob.glob(os.path.join(WORK, "*", "spine", "*"))):
@@ -124,9 +143,7 @@ def skeletons():
                  + sorted(glob.glob(os.path.join(anim, "export", "*.json"))))
         uis = ui_layouts(anim)
         for js in files:
-            if not is_skeleton(js):
-                continue
-            at = atlas_for(js)
+            at = skel_atlas(js)
             if not at:
                 continue
             tag = {"export": "export", "_live": "live"}.get(os.path.basename(os.path.dirname(js)), "build")
@@ -445,26 +462,89 @@ def ktime(t, fps=30):
     return round(t, 5)
 
 
-def _set_key(keys, t, vals, fields, kind):
-    """chèn / thay key ở thời điểm t; curve của key trước và key này đặt lại theo kind (ease / linear / stepped)."""
+def _slope(keys, i, f, dflt=0):
+    """độ dốc tại key i cho trường f: kẹp (clamped) như auto-tangent của Maya: đầu / cuối, cực trị, hai key kề bằng nhau -> 0 (phẳng, không vọt);
+    còn lại trung bình điều hoà của hai độ dốc kề (không vượt quá giá trị hai key)."""
+    n = len(keys)
+    if i <= 0 or i >= n - 1:
+        return 0.0
+    tm = lambda k: k.get("time", 0)
+    g = lambda k: k.get(f, dflt)
+    d0 = (g(keys[i]) - g(keys[i - 1])) / max(tm(keys[i]) - tm(keys[i - 1]), 1e-9)
+    d1 = (g(keys[i + 1]) - g(keys[i])) / max(tm(keys[i + 1]) - tm(keys[i]), 1e-9)
+    if d0 * d1 <= 1e-12:
+        return 0.0
+    return 2 * d0 * d1 / (d0 + d1)
+
+
+def _auto_curve(keys, j, fields, dflt=0):
+    """curve bezier mượt của đoạn j (key j -> j + 1) theo độ dốc kẹp; hai key giống nhau cho đoạn phẳng."""
+    a, b = keys[j], keys[j + 1]
+    ta, tb = a.get("time", 0), b.get("time", 0)
+    h = tb - ta
+    cc = []
+    for f in fields:
+        va, vb = a.get(f, dflt), b.get(f, dflt)
+        cc += [round(ta + h / 3, 4), round(va + _slope(keys, j, f, dflt) * h / 3, 4),
+               round(tb - h / 3, 4), round(vb - _slope(keys, j + 1, f, dflt) * h / 3, 4)]
+    return cc
+
+
+def _is_auto(keys, j, fields, dflt=0):
+    """đoạn j đang đúng là curve mượt tự động (không phải tay cầm người dùng chỉnh): chỉ những đoạn này mới được tự cập nhật khi key kề đổi."""
+    c = keys[j].get("curve")
+    if not isinstance(c, list) or len(c) != 4 * len(fields):
+        return False
+    want = _auto_curve(keys, j, fields, dflt)
+    rng = max([abs(x) for x in want] + [1.0])
+    return all(abs(p - q) <= 1e-3 + 2e-3 * rng for p, q in zip(c, want))
+
+
+def _set_key(keys, t, vals, fields, kind, dflt=0):
+    """chèn / thay key ở thời điểm t. kind: ease (mặc định, 2026-12-01: MƯỢT TỰ ĐỘNG: bezier theo độ dốc kẹp, hai key kề giống nhau thì đoạn phẳng;
+    cả các đoạn kề key đã là mượt tự động cũng được tính lại), linear, stepped."""
     tm = lambda k: k.get("time", 0)
     i = next((j for j, k in enumerate(keys) if abs(tm(k) - t) < 1e-4), None)
+    smooth = kind not in ("stepped", "linear")
+    pos = i if i is not None else sum(1 for k in keys if tm(k) < t)
+    pre = [keys[j] for j in range(max(0, pos - 3), min(len(keys) - 1, pos + 2)) if smooth and _is_auto(keys, j, fields, dflt)]
     if i is None:
-        i = sum(1 for k in keys if tm(k) < t)
+        i = pos
         keys.insert(i, {"time": ktime(t)})
     keys[i].update({f: round(v, 4) for f, v in zip(fields, vals)})
+    if smooth:
+        todo = {i - 1, i} | {keys.index(a) for a in pre if a in keys}
+        for j in sorted(todo):
+            if 0 <= j and j + 1 < len(keys):
+                keys[j]["curve"] = _auto_curve(keys, j, fields, dflt)
+        if i + 1 >= len(keys):
+            keys[i].pop("curve", None)
+        return
     for j in (i - 1, i):
         if j < 0 or j + 1 >= len(keys):
             if 0 <= j < len(keys) and j + 1 >= len(keys):
                 keys[j].pop("curve", None)
             continue
-        a, b = keys[j], keys[j + 1]
+        a = keys[j]
         if kind == "stepped":
             a["curve"] = "stepped"
-        elif kind == "linear":
-            a.pop("curve", None)
         else:
-            a["curve"] = sum((_ease(tm(a), a.get(f, 0), tm(b), b.get(f, 0)) for f in fields), [])
+            a.pop("curve", None)
+
+
+def _key_xy(tl, base, vals, dflt, t, kind):
+    """ghi key hai trục (translate / scale / shear): nếu xương đã tách X / Y (translatex...) thì ghi từng kênh riêng. Trả số kênh đã ghi."""
+    xy = ("x", "y")
+    if any(tl.get(base + a) for a in xy):
+        n = 0
+        for a, v in zip(xy, vals):
+            if tl.get(base + a) or abs(v - dflt) > (1e-4 if base == "scale" else 1e-3):
+                _set_key(tl.setdefault(base + a, []), t, [v], ["value"], kind, dflt); n += 1
+        return n
+    if tl.get(base) or any(abs(v - dflt) > (1e-4 if base == "scale" else 1e-3) for v in vals):
+        _set_key(tl.setdefault(base, []), t, list(vals), ["x", "y"], kind, dflt)
+        return 1
+    return 0
 
 
 def key_pose(b):
@@ -501,22 +581,16 @@ def key_pose(b):
         if "x" in v or "y" in v:
             dx = float(v.get("x", s.get("x", 0))) - s.get("x", 0)
             dy = float(v.get("y", s.get("y", 0))) - s.get("y", 0)
-            if tl.get("translate") or abs(dx) > 1e-3 or abs(dy) > 1e-3:
-                _set_key(tl.setdefault("translate", []), t, [dx, dy], ["x", "y"], kind)
-                n += 1
+            n += _key_xy(tl, "translate", [dx, dy], 0, t, kind)
         if "sx" in v or "sy" in v:   # scale timeline = hệ số nhân với scale setup
             bsx, bsy = s.get("scaleX", 1) or 1, s.get("scaleY", 1) or 1
             kx = float(v.get("sx", bsx)) / bsx
             ky = float(v.get("sy", bsy)) / bsy
-            if tl.get("scale") or abs(kx - 1) > 1e-4 or abs(ky - 1) > 1e-4:
-                _set_key(tl.setdefault("scale", []), t, [kx, ky], ["x", "y"], kind)
-                n += 1
+            n += _key_xy(tl, "scale", [kx, ky], 1, t, kind)
         if "shx" in v or "shy" in v:   # shear timeline = độ cộng thêm vào shear setup (công cụ Z, 2026-11-05)
             dx = float(v.get("shx", s.get("shearX", 0))) - s.get("shearX", 0)
             dy = float(v.get("shy", s.get("shearY", 0))) - s.get("shearY", 0)
-            if tl.get("shear") or abs(dx) > 1e-3 or abs(dy) > 1e-3:
-                _set_key(tl.setdefault("shear", []), t, [dx, dy], ["x", "y"], kind)
-                n += 1
+            n += _key_xy(tl, "shear", [dx, dy], 0, t, kind)
         if tl:
             bt[name] = tl
     if not n:
@@ -940,13 +1014,20 @@ def set_params(b):
     return {"log": log, "values": vals}
 
 
+def _skin_op(b):
+    import spine_skin   # làm nhiều skin trong một file
+    r = spine_skin.skin_op(b, safe, lambda js, L: backup(js, "user", L), _save_json, images_dir)
+    PENDING[b.get("json", "")] = {"who": "user", "what": r.get("label") or "Sửa skin"}
+    return r
+
+
 def handle_post(h, path, body):
     import spine_edit   # graph editor + sửa lưới mesh
+    import spine_joint   # Sửa xương kiểu phím D của Maya
     if path.startswith("/api/spine/br/"):   # cầu nối lệnh Claude <-> trang (spine_bridge.py)
         import spine_bridge
         return spine_bridge.handle_post(h, path, body)
-    fn = {"/api/spine/playblast": lambda b: __import__("spine_playblast").handle(b, safe, rel),   # quay video (spine_playblast.py)
-          "/api/spine/key": key_pose, "/api/spine/params": set_params, "/api/spine/file/delete": delete_file, "/api/spine/attachment": set_attachment, "/api/spine/note": lambda b: {"id": add_note(b)}, "/api/spine/undo": lambda b: _labeled(b, "Hoàn tác", undo), "/api/spine/redo": lambda b: _labeled(b, "Làm lại", redo),
+    fn = {"/api/spine/key": key_pose, "/api/spine/params": set_params, "/api/spine/file/delete": delete_file, "/api/spine/attachment": set_attachment, "/api/spine/note": lambda b: {"id": add_note(b)}, "/api/spine/undo": lambda b: _labeled(b, "Hoàn tác", undo), "/api/spine/redo": lambda b: _labeled(b, "Làm lại", redo),
           "/api/spine/version/restore": restore_version, "/api/spine/version/thumb": save_thumb,
           "/api/spine/version/publish": publish_version, "/api/spine/history/goto": history_goto, "/api/spine/anim": anim_op,
           "/api/spine/keyed/clear": clear_keyed, "/api/spine/keyed/delete": delete_keypose,
@@ -956,10 +1037,12 @@ def handle_post(h, path, body):
           "/api/spine/mesh/tri": spine_edit.tri_preview,
           "/api/spine/timelines": lambda b: spine_edit.set_timelines(b, safe, lambda js, L: backup(js, "user", L), _save_json),
           "/api/spine/reduce": lambda b, L="Giảm key": spine_edit.reduce_anim(b, safe, lambda js, L=L: backup(js, "user", L), _save_json),
+          "/api/spine/joint": lambda b, L="Sửa xương": spine_joint.move_joints(b, safe, lambda js, L=L: backup(js, "user", L), _save_json),
           "/api/spine/setup": lambda b, L="Lưu setup": spine_edit.set_setup(b, safe, lambda js, L=L: backup(js, "user", L), _save_json),
           "/api/spine/bind": lambda b, L="Bind weight": spine_edit.bind_auto(b, safe, lambda js, L=L: backup(js, "user", L), _save_json),
           "/api/spine/parent": lambda b, L="Đổi parent": spine_edit.set_parent(b, safe, lambda js, L=L: backup(js, "user", L), _save_json),
           "/api/spine/weights": lambda b, L="Lưu weight": spine_edit.set_weights(b, safe, lambda js, L=L: backup(js, "user", L), _save_json),
+          "/api/spine/skin": lambda b: _skin_op(b),
           "/api/spine/mesh/apply": lambda b, L="Áp dụng lưới": spine_edit.apply_mesh(b, safe, lambda js, L=L: backup(js, "user", L), _save_json)}.get(path)
     if not fn:
         return False
@@ -1017,6 +1100,11 @@ def handle_get(h, path, qs):
         return True
     if path == "/api/spine/anims":
         h.send_json(anims_for((qs.get("json") or [""])[0]))
+        return True
+    if path == "/api/spine/skin/images":
+        import spine_skin
+        js = safe((qs.get("json") or [""])[0])
+        h.send_json(spine_skin.list_images(js, images_dir) if js and os.path.isfile(js) else [])
         return True
     if path == "/api/spine/history":
         h.send_json(history((qs.get("json") or [""])[0]))

@@ -159,7 +159,7 @@
   function render() {
     if (win.hidden || !player?.skeleton) return;
     const sk = player.skeleton, s0 = ed.slot && sk.findSlot(ed.slot), at0 = s0?.getAttachment();
-    const sig = [S.tab, ed.slot, ed.sel?.data.name, [...S.hidden].join(","), sk.bones.length, sk.drawOrder.map(s => s.getAttachment()?.name).join(","),
+    const sig = [S.tab, ed.slot, ed.sel?.data.name, [...S.hidden].join(","), sk.bones.length, sk.skin?.name, sk.drawOrder.map(s => s.getAttachment()?.name).join(","),
                  (window.spineWeights?.W.list || []).join(","), at0?.bones?.length, at0?.vertices?.length, s0?.bone.data.name].join("|");
     if (sig === S.sig) return; S.sig = sig;
     win.querySelectorAll("#owTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === S.tab));
@@ -172,8 +172,8 @@
       }
     } else if (S.tab === "bones") {
       const ik = new Set(), tgt = new Set(); for (const c of sk.ikConstraints) { c.bones.forEach(b => ik.add(b)); tgt.add(c.target) }
-      const walk = (b, d) => { h += `<div class="owRow ${ed.sel === b ? "on" : ""}" data-bone="${b.data.name}" style="padding-left:${8 + d * 14}px"><span class="nm">${b.data.name}</span>${tgt.has(b) ? '<span class="tg">IK</span>' : ik.has(b) ? '<span class="tg">chuỗi IK</span>' : ""}</div>`; b.children.forEach(c => walk(c, d + 1)) };
-      sk.bones.filter(b => !b.parent).forEach(b => walk(b, 0));
+      const walk = (b, d) => { h += `<div class="owRow ${ed.sel === b ? "on" : ""}" data-bone="${b.data.name}" style="padding-left:${8 + d * 14}px"><span class="nm">${b.data.name}</span>${tgt.has(b) ? '<span class="tg">IK</span>' : ik.has(b) ? '<span class="tg">chuỗi IK</span>' : ""}</div>`; b.children.filter(c => c.active).forEach(c => walk(c, d + 1)) };
+      sk.bones.filter(b => !b.parent && b.active).forEach(b => walk(b, 0));
     } else h = weightTab(sk);
     body.innerHTML = h;
     body.querySelectorAll("[data-eye]").forEach(e => e.onclick = ev => { ev.stopPropagation(); const n = e.dataset.eye;

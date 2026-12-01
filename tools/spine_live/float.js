@@ -1,4 +1,4 @@
-// Cửa sổ nổi kéo được cho Properties + History (2026-11-04, người dùng: "cửa sổ history đang bị che quá nhiều, chuyển properties và
+// Cửa sổ nổi kéo được cho Properties + History (+ Skins, skins.js, 2026-11-20) (2026-11-04, người dùng: "cửa sổ history đang bị che quá nhiều, chuyển properties và
 // history thành loại có thể di chuyển tự do được, khi thu lại vẫn thu về cạnh, và xổ ra sẽ ở vị trí gần nhất trước đó").
 // Kéo thanh tiêu đề (Properties: dòng "Properties"; History: thanh "History") để dời; vị trí nhớ theo trình duyệt (store "pos.<tên>"),
 // luôn giữ trong khung xem. Thu (⟩) vẫn về tab ở cạnh phải như cũ; mở lại về đúng vị trí đã đặt. Chưa kéo lần nào: Properties ở góc
@@ -70,7 +70,7 @@
     try { S.handle.releasePointerCapture(ev.pointerId) } catch {}
     if (!d.moved) return;
     S.el.dataset.moved = "1"; S.justMoved = true; setTimeout(() => S.justMoved = false, 0);
-    store.set("pos." + (S.el.id === "edPanel" ? "props" : S.el.id === "histPanel" ? "hist" : S.el.id),
+    store.set("pos." + (S.el.id === "edPanel" ? "props" : S.el.id === "histPanel" ? "hist" : S.el.id === "skinPanel" ? "skins" : S.el.id),
               JSON.stringify({ x: parseFloat(S.el.style.left), y: parseFloat(S.el.style.top) }));
   };
   addEventListener("pointerup", end, true); addEventListener("pointercancel", end, true);
@@ -79,5 +79,6 @@
 
   const props = makeFloat($("edPanel"), $("secBone")?.querySelector(":scope > .secT"), "props");
   const hist = makeFloat($("histPanel"), $("histHead"), "hist");
-  window.spineFloat = { makeFloat, props, hist, ALL };
+  const skins = makeFloat($("skinPanel"), $("skinHead"), "skins");
+  window.spineFloat = { makeFloat, props, hist, skins, ALL };
 })();
