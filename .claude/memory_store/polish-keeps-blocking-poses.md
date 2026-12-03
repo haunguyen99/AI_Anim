@@ -16,3 +16,5 @@ user: "sao lại tự ý chỉnh sửa bản polish khác với blocking vậy",
 
 **How to apply:** trước khi chạy một bản polish mới, đối chiếu các key chính với blocking đã duyệt; mọi thay đổi pose (không chỉ
 overlap/secondary) phải được user đồng ý trước. Xem thêm [[studio-script-single-writer]].
+
+**Mở rộng 2026-12-03 (RPG2 hammer_right):** luật áp dụng cho cả bước **breakdown + refine** (không chỉ polish). Chỉ thêm key trung gian; pose blocking đã chốt không đổi giá trị / frame / nội suy quanh key. Ghi danh sách key đã chốt trước, so lại sau mỗi vòng, lệch thì hoàn tác. Thấy lỗi thì báo frame + bộ phận + đề xuất rồi chờ. Đã ghi vào brief `work/_subsessions/paseo/rpg2-hammer-right.md`.
