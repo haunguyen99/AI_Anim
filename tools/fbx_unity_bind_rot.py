@@ -1,4 +1,5 @@
 """Like fbx_add_bindpose.py + fbx_unity_bind.py, but for rigs whose bones have joint ORIENT (Lcl Rotation != 0 at bind), e.g.
+# 2026-12-04: Lcl Scaling duoc tinh vao ma tran (truoc day assert scale == 1, loi voi Hero RPG2: socket vu khi 0.85/0.5/0.4)
 Mecha Pup (Build Rig aims bones along X). The two tools assert 'no rotation' and refuse.
  - BindPose: world matrix of every bone = parent world x (T R S) of its Lcl values (FBX XYZ euler, R = Rz Ry Rx); mesh = identity.
  - Cluster Transform = inverse(TransformLink)   (Unity reads Transform as the bind pose; Frolvy writes identity there).
@@ -18,13 +19,15 @@ def local(o):
     blk = "\n".join(lines[o["span"][0]:o["span"][1] + 1])
     g = lambda n: [float(x) for x in re.search(r'P: "%s"[^\n]*"A",([^\n]*)' % n, blk).group(1).split(",")]
     tr, rot, sc = g("Lcl Translation"), g("Lcl Rotation"), g("Lcl Scaling")
-    assert all(abs(x - 1) < 1e-6 for x in sc), ("scale not 1", o["name"])
     ax, ay, az = [math.radians(x) for x in rot]
     cx, sx, cy, sy, cz, sz = math.cos(ax), math.sin(ax), math.cos(ay), math.sin(ay), math.cos(az), math.sin(az)
     Rx = [1, 0, 0, 0, 0, cx, sx, 0, 0, -sx, cx, 0, 0, 0, 0, 1]
     Ry = [cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]
     Rz = [cz, sz, 0, 0, -sz, cz, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
-    R = mul(Rz, mul(Ry, Rx)); R[12], R[13], R[14] = tr
+    R = mul(Rz, mul(Ry, Rx))
+    for c in range(3):   # M = T * R * S: scale the local axes (weapon sockets / helper joints carry scale, e.g. Hero RPG2 VK_t1_Sword 0.85)
+        for r in range(3): R[r + 4 * c] *= sc[c]
+    R[12], R[13], R[14] = tr
     return R
 cache = {}
 def world(i):

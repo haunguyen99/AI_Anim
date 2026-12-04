@@ -59,3 +59,69 @@
 ## 2026-12-03 - người dùng: "thôi back lại đi để anh tự sửa"
 - Đã xóa f10, f12, f14; trả f18 về đúng blocking (= f13). Còn đúng 9 key chốt (f0, 3, 7, 9, 11, 13, 18, 23, 30); 15 control chuyển động x 9 key khớp giá trị gốc, lệch 0; key đầu f23 có đủ. Đầu búa f13 = f18 = (41, 54, 61), f23 = (9, 66, 51). Đã lưu Hero_Hammer_Right_v2.fv (Desktop/DataHDD/Ngoc/RPG2).
 - Người dùng tự sửa tiếp, bé không key thêm nữa trừ khi được gọi.
+
+## 2026-12-03 17:26 - người dùng tự thêm breakdown, lưu v2, sang v3 để refine
+- Người dùng đã sửa + thêm breakdown trong v2 (key thêm ở f1, f2, f5, f15 trên một số control; 9 key blocking cũ vẫn còn). Bé lưu v2 đúng như người dùng làm: Desktop/DataHDD/Ngoc/RPG2/Hero_Hammer_Right_v2.fv (5.7 MB). Bản chuẩn chỉ đọc để đối chiếu: work/rpg2_hero_hammer/right/Hero_Hammer_Right_v2_LOCKED.fv (copy y nguyên).
+- Từ giờ làm refine trên Hero_Hammer_Right_v3.fv (cùng thư mục RPG2). Cửa sổ Frolvy trỏ v3. Luật: tất cả key trong v2 (blocking + breakdown của người dùng) là pose đã chốt, chỉ thêm key mới ở frame trung gian, không đổi giá trị / frame / nội suy; thấy lỗi thì báo rồi chờ.
+- Chưa làm gì ở v3.
+
+## 2026-12-03 - refine v3: khăn + váy sau trễ theo
+- Thử jiggle của Frolvy trên khăn A: đầu khăn lệch 35-90 cm khỏi đường người dùng, bay vọt lên / quật ra trước -> gỡ (delete_jiggle), không dùng.
+- Làm tay có kiểm soát (người dùng đồng ý "ok"): mỗi đốt khăn / váy sau xoay trễ theo hướng của chính nó ở frame trước (đốt 1 trễ 1 frame, đốt 2 trễ 2, ... đốt 4 trễ 4), trộn 70%, tối đa 30 độ so với bản gốc, hiệu ứng tắt dần từ f24 về 0 ở f30 (f0 và f30 giữ đúng idle). Giải từng frame f1-f29 trên control: ScarfA1-A4_R, ScarfB1-B3_R, SkirtBack1/2_M (key mỗi frame, chỉ xoay). Số đo: đầu khăn A lệch tối đa 31 cm (f3, f11), bước đầu khăn <= 15 cm/frame; khăn B <= 8 cm; váy sau <= 8 cm.
+- Không đụng: control thân, tay, búa (key list giữ nguyên, đầu búa f11 (-17,105,97), f13 (45,52,56), f18 (43,46,49), f23 (12,79,50) không đổi), 3 control váy người dùng key (SkirtSide1_R/L, SkirtFront1_M).
+- Chưa kiểm viewport. Baseline quỹ đạo cũ lưu ở /tmp/cloth_base.json (tạm). Đã lưu v3.
+- Để lại cho người dùng: búa f13->f14 phanh 42 -> 5 cm/frame rồi gần đứng yên f14-f18 (quá đà ~12 cm).
+
+## 2026-12-03 - refine v3: pose thân sau f13 (follow-through f14-f17)
+- Người dùng hỏi bé có thêm refine cho pose thân không. Đo: chân IK ổn (mũi chân cố định, gót phải nhấc theo key của người dùng), thân/vai/búa mượt, chỉ còn đoạn f13->f18 gần đứng yên (búa phanh 42 -> 5 cm/frame).
+- Thêm key f14, f15, f16, f17 (chưa có key) cho Spine1, Chest, Head, Shoulder_L, Elbow_L = giá trị đường cong hiện tại + quá đà theo hướng f11->f13: Spine1 0.45x, Chest 0.5x (đỉnh f15), Head 0.4x (đỉnh f16, trễ hơn ngực 1 frame), tay trái 0.5x (đỉnh f16). Biên độ: ngực ~4 độ, đầu ~9 độ, cột sống ~2 độ, tay trái ~2-4 độ. Key f13 và f18 của người dùng không đổi.
+- Hệ quả: búa quá đà thêm ~6 cm theo thân (đỉnh f15 (51, 47, 42)); bước búa f13->f18: 10, 7, 4, 3, 2 cm/frame (trước 5, 3, 2, 1, 1).
+- Chưa kiểm viewport. Đã lưu v3.
+
+## 2026-12-04 - kiểm lại danh sách refine của Director (bỏ khăn + váy), chỉ đo, không key
+- Phát hiện: điểm "WeaponEnd" mà bé và Director dùng làm "đầu búa" nằm ở chân đầu búa (t=61/96 trên trục mesh), không phải tâm đầu búa. Mesh búa Vk_t1_Hammer_lv2: dài 96, cán (thanh) t 0-48, đầu búa t 48-100 (192 đỉnh, bán kính bao ~34). Tay nắm ở t=34. Số liệu mới dùng tâm 192 đỉnh đầu búa (mesh_data posed).
+- Đường tâm đầu búa: f9 (-64,152,-31); f10 (-72,161,40); f11 (-14,100,108); f12 (27,43,85); f13 (55,40,39); f14 (54,38,34) ... f18 (50,36,29). Bước (cm/frame): f1.. 45,27,18,16,30,37,27,18,36,71,108,74,54,6,4,2,1,1,6,13,14,13,13,14,17,18,18,15,11,4. Góc rẽ đường búa f10 60, f11 58, f12 53, f13 46 độ (cung đều, không gập khúc). Phanh f13->f14: 54 -> 6 cm/frame; sau f13 đầu búa lùi về thân ~10 cm (không quá đà), hướng đang đi f12->f13 là (+28, -3, -46).
+- Không xuyên thân: khoảng cách ngắn nhất đỉnh đầu búa tới đỉnh mesh thân >= 5.0 cm (f13-f18), 7.7 ở f10.
+- Xoắn tay phải: cẳng tay xoay f11->f13 -10, -26, -19 độ/frame (tổng 56 độ), cánh tay trên +9/frame; không có nhảy > 30 độ/frame, không lật. Gót phải: y 9.7 -> 15.6 (f4-f7), giữ tới f23, về 9.7 ở f30.
+
+## 2026-12-04 09:2x - v3: refine theo danh sách Director đã kiểm (bỏ khăn + váy)
+- Lưu v3 từ v2 đang mở (Desktop/DataHDD/Ngoc/RPG2/Hero_Hammer_Right_v3.fv). v2 không đụng. Baseline key chốt (141 giá trị 15 control) ghi ở /tmp/hammer_v2_locked.json; sau refine so lại: 0 key mất, 0 key đổi (kể cả Head f23).
+- Key mới (chỉ frame chưa có key): f14, f15, f16, f17 (ngực 0.5x, cột sống 0.45x, đầu 0.4x trễ 1 frame, tay trái 0.5x theo hướng f11->f13; f14-f16 giải lại vai/khuỷu/cổ tay phải để đầu búa quá đà); f8 (hông dẫn, ngực/vai/búa trễ); f10 (hông +3, cột sống/ngực -1.5, đầu +5, cổ tay P +7, tay trái trễ); f12 (cổ tay P +8); f26 (cổ tay/vai/khuỷu P trễ nhẹ). Không làm: nắm tay (cần đổi key f11 đã chốt), khăn/váy (người dùng bỏ).
+- Đo tâm đầu búa: quá đà thực tế chỉ ~5-7 cm (đỉnh f15 (60,40,28) so f13 (55,40,39)) vì tay với tới hạn; phanh f13->f14 vẫn 56 -> 8 cm/frame (cần sửa f13/f18 mới mềm hơn, người dùng quyết). Bước đầu búa f6..f13 sau: 37,27,24,31,71,109,72,58; f24..f30: 14,15,14,17,19,16,7. Xoay tối đa/frame: vai P 66, khuỷu 75, cổ tay 76 (f11), ngực 29, đầu 18. Khoảng cách đầu búa-thân >= 5 cm.
+- Chưa xem viewport.
+
+## 2026-12-04 - v3: sửa đầu lắc f13-f18
+- Nguyên nhân: key đầu quá đà bé thêm ở f14-f17 (đỉnh f16) làm đầu quay ra rồi quay lại trong 3 frame (ry -31 -> -40 -> -31, rx -43 -> -47 -> -40), nhịp xoay thế giới 3.4, 3.8, 3.2, 4.8, 1.7, 3.2 độ/frame (dao động).
+- Sửa: xóa key đầu f14, f15, f16, f17 (chỉ key bé thêm). Đầu giờ giữa f13 (-43.1, -31.3, 6.0) và f18 (-39.7, -31.3, 6.1) đi theo đường cong của key người dùng; xoay thế giới 3.4, 5.8, 4.0, 2.9, 3.1, 2.2 độ/frame. Vẫn còn bob nhẹ do ngực quá đà (đầu cao y 113.5 -> 111.2 -> 113.5). Key f13, f18, f23 của đầu không đổi. Đã lưu v3.
+
+## 2026-12-04 - v3: trả key control đầu (CTL_Head_M) về bản chưa refine
+- Theo yêu cầu người dùng: chỉ đầu. Xóa 24 key đầu bé thêm (f8, f10, f12, f26; 4 frame x 6 kênh). Đầu còn đúng 9 key của v2: f0, 3, 7, 9, 11, 13, 18, 23, 30, giá trị lệch 0 so với baseline. Các control khác (ngực, cột sống, tay, v.v.) giữ nguyên refine. Đã lưu v3.
+- Lưu ý: ngực/cột sống/tay phải đã đổi theo refine nên đầu (con của ngực) vẫn có thể chuyển động khác v2 dù key đầu như cũ.
+
+## 2026-12-04 - overlap khăn + váy (Hero_Hammer_Right_Ov.fv, từ Right_Rf của người dùng)
+- Chỉ key 11 control khăn/váy (ScarfA2-4_R, ScarfB1-3_R, SkirtBack1/2_M, SkirtFront2_M, SkirtSide2_R/L) ở f1–f29, f0 và f30 giữ idle. Control người dùng đã key (ScarfA1_R, SkirtFront1_M, SkirtSide1_R/L) không đụng. Đối chiếu mọi control khác trước/sau: 0 channel-frame đổi, 0 key đổi.
+- Cách: mỗi đốt giữ hướng thế giới của chính nó ở frame trước (khăn trễ 1/2/3 frame, váy 1/2), trộn 70% khăn / 60% váy, tối đa 30° khăn / 20° váy lệch so với bản người dùng, tắt dần từ f24 về 0 ở f30. Đo: đầu khăn A tối đa 26 cm/frame, khăn B 5, váy 8–9 cm/frame.
+- Bản _Rf người dùng giữ nguyên. Chưa xuất FBX. Chưa xem viewport.
+
+## 2026-12-04 (sau) - overlap chạy lại trực tiếp trên Hero_Hammer_Right_Rf.fv đang mở (chưa lưu)
+- Cùng thuật toán và thông số như bản _Ov; không lưu file phiên bản mới (người dùng: "k lưu thành file ver mới"). Thay đổi nằm trong cửa sổ Frolvy, file trên đĩa chưa đổi, người dùng tự Ctrl+S. Đối chiếu control khác: 0 đổi. Hero_Hammer_Right_Ov.fv (làm lúc trước) vẫn còn trong thư mục RPG2.
+
+## 2026-12-04 (sau) - tăng sóng khăn trái-phải (trực tiếp trên file _Rf đang mở, chưa lưu)
+- Chỉ làm lại 6 đốt khăn (ScarfA2-4_R, ScarfB1-3_R): xóa overlap cũ về 0 rồi tính lại. Váy và control khác không đụng (đối chiếu 0 đổi).
+- Thông số mới: trễ khăn A 2/4/6 frame, khăn B 1/3/5 frame; trộn 85%; lệch tối đa 45°; phần xoay theo trục ngang (trái-phải, vuông góc trục khăn và trục X thế giới) nhân 2.2, tắt dần f24→f30. f30 = f0.
+- Chưa xem viewport; chưa có ref SyncSketch (không truy cập được).
+
+## 2026-12-04 (sau) - người dùng sửa lại key ScarfA1_R (f0,4,9,14,22,30) -> chạy lại overlap khăn như file Left (chưa lưu)
+- Cùng thuật toán + thông số như Left (trễ A 2/4/6, B 1/3/5 frame; 85%; max 45°; trục ngang x2.2; tắt dần f24-f30). Chỉ ghi lại 6 đốt khăn (A2-4, B1-3); ScarfA1_R, váy và control khác không đụng (0 đổi). Đo: khăn A lệch sóng max 46 cm, max 32 cm/frame; khăn B 14 cm, 5 cm/frame; f30=f0.
+
+## 2026-12-04 (sau) - tăng dao động sóng trái-phải khăn cho bằng file Left (trực tiếp trên Right_Rf, chưa lưu)
+- Lý do: key ScarfA1 của file phải ít dao động hơn file trái, overlap chỉ-trễ cho sóng nhỏ (đốt A2-A4 ry ±15-20° so với Left ±40°).
+- Làm lại 6 đốt khăn (A2-4, B1-3) từ về-0: trễ A 2/4/6, B 1/3/5 frame; trộn 90%; phần xoay trái-phải nhân 1.5 lúc gồng (f≤7) rồi tăng lên 5.5 từ f10, tắt dần f24→f30; thêm 1 nhịp sóng dội ngược (hump sin 10 frame từ f18, biên độ khăn A 25/30/35°, khăn B 15/20/25°, trễ pha 1.5 frame/đốt); chỉ lấy phần vẫy, bỏ xoắn quanh trục khăn; giới hạn xoay 60° và 60° giữa hai đốt kề nhau (hết giật rz 99°). Euler nối liền (không lật).
+- Đo đầu khăn A: X -10 → +12 (f7) → -85 (f18) → +32 (f27) → -10 (f30), max 43 cm/frame (Left: -86 → +36 → -47, 49 cm/frame). Khăn B: -6 → -64 (f18) → -19 (f27) → -32. Control khác: 0 đổi. File Left không đụng.
+
+## 2026-12-04 (sau) - người dùng sửa lại key ScarfA1_R (f0,9,14,22,30) -> chạy lại overlap khăn theo công thức Left (êm), trực tiếp trên Right_Rf (chưa lưu)
+- Bản "gain 5.5" trước đó bị bỏ vì giật (xoắn rz tới 99°/frame, đầu khăn 43 cm/frame). Dùng lại công thức Left: trễ A 2/4/6, B 1/3/5 frame, trộn 85%, trục ngang x2.2, tắt dần f24->f30; thêm 1 nhịp dội nhẹ sau cú chém dạng sin^2 (vào/ra êm, f17->f27, biên độ khăn A 42/48/54°, B 22/28/34°); giới hạn 60° tổng và 60° giữa hai đốt kề; Euler nối liền.
+- Đo: xoay giữa hai frame tối đa 30°, đầu khăn A tối đa 25 cm/frame, X đầu khăn A: -10 -> -84 (f17) -> +12 (f26) -> -10 (f30). Dội ngược nhỏ hơn Left (+36). Control khác 0 đổi; f30 = f0.
+
+## 2026-12-04 (sau nữa) - người dùng sửa lại ScarfA1_R (f0,6,13,18,25,30) -> chạy lại đúng công thức êm (trễ A 2/4/6, B 1/3/5; 85%; x2.2; dội sin^2 f17-27) trực tiếp trên Right_Rf, chưa lưu
+- Đo: xoay giữa hai frame tối đa 42°, đầu khăn A tối đa 27 cm/frame; X đầu khăn A: -10 -> -82 (f16) -> +13 (f23) -> -24 (f27) -> -10 (f30). Control khác 0 đổi; f30 = f0.
