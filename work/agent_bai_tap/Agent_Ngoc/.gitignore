@@ -1,0 +1,6 @@
+.env
+state/*
+logs/*
+!state/.gitkeep
+!logs/.gitkeep
+__pycache__/

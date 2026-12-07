@@ -36,5 +36,8 @@
 - Key `llmpro` chỉ để trong `~/.claude/settings.json` của từng máy: không ghi vào repo, không in ra chat. Khi người dùng nhờ cài, chạy script, hỏi trước khi cài, và nhắc khởi động lại VS Code / app sau khi đổi endpoint.
 - Việc cần Artifact (trang review, Pose Lab trên claude.ai), trình duyệt trong app hay chia session: làm trong app Claude desktop.
 
+## Anim đã chốt (người dùng, 2026-12-07)
+- Khi người dùng đã nói "chốt" một anim, các phiên sau **không tự ý chỉnh sửa** anim đó (key, pose, timing, layer, file .fv / FBX đã chốt) nếu không có yêu cầu sửa. Thấy lỗi thì chỉ báo, chờ người dùng bảo sửa; khi sửa thì làm trên bản / layer mới, không ghi đè bản chốt.
+
 ## Trả lời
 - Mọi câu trả lời bằng tiếng Việt.
