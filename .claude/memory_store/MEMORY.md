@@ -153,3 +153,10 @@
 - [Spine Live tự cập nhật (Paseo)](feedback-spinelive-auto-update-paseo.md) — ô "Tự cập nhật" mặc định bật; không bảo user reload sau khi ghi file
 - [Đối xứng tay bằng đường cong](feedback-mirror-arm-by-curves.md) — run/walk/idle: cùng đường cong + quỹ đạo thế giới, đọc FK/IK nguồn, lệnh mirror_limb
 - [Ref video cắt đoạn cụ thể](feedback-ref-video-cut-segment.md) — chỉ giữ đúng pha cần, ghi nguồn + mốc giờ, hợp concept
+- [Layer additive giật + delete_layer crash](frolvy-additive-layer-jerky-delete-crash.md) — RPG2 hero: không tạo layer; delete_layer làm Frolvy segfault; không xóa node không phải mình tạo (2026-11-30)
+- [Xưng hô em–anh](feedback-xung-ho-em-anh.md) — xưng "em", gọi user là "anh", không dùng tôi/bạn (user 2026-12-01)
+- [Tạo phiên con ≠ chạy](feedback-create-session-dont-start.md) — 'tạo subagent' chỉ tạo + chờ lệnh, không cho chạy việc ngay (user 2026-12-03)
+- [Subagent mặc định = Paseo](feedback-subagent-default-paseo.md) — 'mở subagent' = phiên con anh gõ trực tiếp được (agent-free), không Agent nền (user 2026-12-07)
+- [RPG2 Book Hit chốt](project-rpg2-book-hit.md) — Hit 15 key chốt 2026-12-07, file anim_hero_book_hit.fv, chưa xuất FBX; cách chuyển body từ Staff Hit + bài học tay
+- [Chốt anim thì không sửa](feedback-chot-anim-khong-sua.md) — anim đã 'chốt': phiên sau không tự ý sửa, chỉ sửa khi anh yêu cầu (user 2026-12-07)
+- [Book FBX anim-only export](reference-book-fbx-export.md) — RPG2 Hero_Book: export Frolvy→FBX chỉ joint (root có namespace, bỏ tiền tố, kiểm world), bẫy nhiều cửa sổ cùng file (2026-12-07)

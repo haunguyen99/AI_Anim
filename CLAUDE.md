@@ -40,5 +40,8 @@
 - Có kết quả là `trial.py done <tên> --result "..."` ngay: kết quả ghi vào `<thư mục skeleton>/trials.md`, bản sao + ảnh thử + kho Hoàn tác / Phiên bản của bản sao bị xoá. Ảnh cần gửi người dùng thì `--keep`.
 - Thử ngoài Spine (Lab 3D...): file tạm để trong scratchpad; ghi kết quả thử vào sổ của nhân vật / clip rồi xoá file tạm.
 
+## Anim đã chốt (người dùng, 2026-12-07)
+- Khi người dùng đã nói "chốt" một anim, các phiên sau **không tự ý chỉnh sửa** anim đó (key, pose, timing, layer, file .fv / FBX đã chốt) nếu không có yêu cầu sửa. Thấy lỗi thì chỉ báo, chờ người dùng bảo sửa; khi sửa thì làm trên bản / layer mới, không ghi đè bản chốt.
+
 ## Trả lời
 - Mọi câu trả lời bằng tiếng Việt.

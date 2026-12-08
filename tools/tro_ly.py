@@ -322,6 +322,9 @@ def ensure_session():
     if closed:   # phiên cũ đã đóng (Paseo mở lại): `paseo run` cùng tên không bật được, phải nhắn để đánh thức
         paseo_cmd.run_paseo(["send", "--no-wait", closed[0]["shortId"], NUDGE])
         return "đã đánh thức phiên đã đóng: " + closed[0]["shortId"]
+    for a in ag:   # phiên cùng tên đang lỗi (vd 401): xóa để tạo lại, không thì `paseo run` không tạo được
+        if a.get("name") == NAME and a.get("status") == "error":
+            paseo_cmd.run_paseo(["delete", a["shortId"]])
     body = open(BRIEF, encoding="utf-8").read().replace("assistant.py", "tro_ly.py")
     body = body.replace("haunv", OWNER).replace("Hậu", OWNER_NAME)
     if os.name != "nt":
