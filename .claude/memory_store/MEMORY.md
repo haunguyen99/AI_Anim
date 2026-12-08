@@ -149,3 +149,4 @@
 - [Subagent mặc định = Paseo](feedback-subagent-default-paseo.md) — 'mở subagent' = phiên con anh gõ trực tiếp được (agent-free), không Agent nền (user 2026-12-07)
 - [RPG2 Book Hit chốt](project-rpg2-book-hit.md) — Hit 15 key chốt 2026-12-07, file anim_hero_book_hit.fv, chưa xuất FBX; cách chuyển body từ Staff Hit + bài học tay
 - [Chốt anim thì không sửa](feedback-chot-anim-khong-sua.md) — anim đã 'chốt': phiên sau không tự ý sửa, chỉ sửa khi anh yêu cầu (user 2026-12-07)
+- [Book FBX anim-only export](reference-book-fbx-export.md) — RPG2 Hero_Book: export Frolvy→FBX chỉ joint (root có namespace, bỏ tiền tố, kiểm world), bẫy nhiều cửa sổ cùng file (2026-12-07)
