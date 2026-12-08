@@ -38,17 +38,17 @@ IMPACT_REC = 8                        # F hồi từ nhún về 1 (có vượt n
 LEAN = (-2.2, 1.2)                    # nghiêng lúc bay (về phía cửa), nghiêng lúc chạm đất (độ)
 # cửa (người dùng 2026-11-30): 3 bản vẽ CHIA ĐỀU, CẮT CỨNG (giật frame) từng layer, KHÔNG scale / hoà để chuyển giữa các layer: mỗi layer ở đúng setup (scale 1), mỗi layer 2F:
 # đóng (F16-17, vẫn là cửa đóng của setup) -> mở vừa (F18-19: cửa + núm lồi + 3 chốt) -> mở hẳn (từ F20). Scale chỉ còn dùng cho NHỊP KHÉP của cửa mở hẳn sau đó.
-SW_H, SW_O = 16, 18                   # frame cắt đóng -> mở vừa, mở vừa -> mở hẳn (cách đều 2F)
+SW_H, SW_O = 16, 17                   # frame cắt đóng -> mở vừa, mở vừa -> mở hẳn (người dùng 2026-12-08: nhanh hơn nữa, mỗi layer 1F)
 # người dùng 2026-11-30: F19 (cửa mở vừa) và F20 (cửa mở hẳn) thêm scaleX cho cánh cửa HẸP LẠI (cánh đang quay ngang tầm mắt), vẫn cắt cứng giữa các layer.
 # người dùng 2026-11-30: F16 -> F17 cửa đóng cũng scaleX HẸP VÀO trước (cánh bắt đầu quay), rồi F18 mới cắt cứng sang cửa mở vừa. Núm dial_c là con noScale nên không hẹp theo
 C_SCALE = {}   # người dùng 2026-11-30 (lần sau): bỏ scale cửa đóng, thay bằng ĐẨY NHANH nhịp mở: cắt sang mở vừa ngay F16 (lúc rời đất), mở hẳn F18
 H_SCALE = {SW_O - 1: 0.42}            # scaleX door_h ở frame cuối của layer mở vừa (F19); núm knob_h là con noScale nên KHÔNG hẹp theo
 # scaleX door_o: hẹp ở frame đầu (F20) rồi mở rộng ra (F21, F22 vượt nhẹ 1,02), yên 1,0; sau đó nhịp khép: chùng 0,99 (F26), KHÉP VÀO rõ nhất 0,82 (F32), vượt 1,03 (F36), yên 1,0 (F42)
-O_SCALE = [(SW_O, 0.40), (SW_O + 1, 0.78), (SW_O + 2, 1.02), (SW_O + 4, 1.0), (26, 0.99), (32, 0.82), (36, 1.03), (39, 0.995), (42, 1.0)]
+O_SCALE = [(SW_O, 0.30), (SW_O + 1, 0.9), (SW_O + 2, 1.26), (SW_O + 3, 0.95), (SW_O + 4, 1.05), (SW_O + 6, 1.0), (26, 0.99), (32, 0.82), (36, 1.03), (39, 0.995), (42, 1.0)]
 ALIGN = False                        # KHÔNG dời cửa mở hẳn: người dùng thấy dời F20 -> F21 làm thân cánh cửa trượt, trông giật. Cánh chỉ scale quanh bản lề (mép phải cố định). True = dời ngang ở F20 cho tâm lát hẹp trùng cửa mở vừa, về 0 trong 2F
 O_WOBBLE = (32, 44)                   # lắc mép tắt dần sau nhịp khép (nhỏ)
 # xu trong rương: (xương, trễ F, độ cao px, lệch ngang px (âm = sang trái, ra phía cửa mở), xoay độ, thời gian bay F)
-BURST0 = 19
+BURST0 = 18
 COINS = [("coin_col4", 0, 52, -14, -14, 9), ("coin_tilt", 1, 34, -18, 18, 9), ("coin_stack5", 1, 50, 8, 8, 10), ("coin_col3", 1, 44, -12, 10, 9),
          ("coin_col2", 2, 38, -8, -8, 9), ("coin_col1", 2, 30, -6, 6, 8), ("coin_mid3", 2, 50, 6, -10, 10), ("coin_mid2", 3, 40, 4, 8, 9),
          ("coin_mid1", 3, 30, 3, -6, 8), ("coin_stack4", 3, 40, 10, 6, 10)]
@@ -118,14 +118,15 @@ DO_TX = (hx_h + 0.5 * H_SCALE[SW_O - 1] * 227.0) - (hx_o - 0.5 * O_SCALE[0][1] *
 for f in range(SW_O, F):
     sx["door_o"][f] = track(O_SCALE, f)
     tx["door_o"][f] = DO_TX * (1 - K.ss(SW_O, SW_O + 2, f))
+    d0 = f - SW_O; rot["door_o_tip"][f] = 7.0 * math.exp(-d0 / 3.0) * math.sin(2 * math.pi * d0 / 6.0)   # người dùng 2026-12-08: cửa bật ra mạnh hơn: mép cánh giật ngay lúc bật (7 độ, tắt dần)
     if f >= O_WOBBLE[0]:
-        d = f - O_WOBBLE[0]; rot["door_o_tip"][f] = 3.0 * math.exp(-d / 5.0) * math.sin(2 * math.pi * d / 7.0)
+        d = f - O_WOBBLE[0]; rot["door_o_tip"][f] += 3.0 * math.exp(-d / 5.0) * math.sin(2 * math.pi * d / 7.0)
 print("cửa: đóng -> mở vừa F%d -> mở hẳn F%d | scale door_h:" % (SW_H, SW_O), H_SCALE, "| scale door_o:", {f: round(sx["door_o"][f], 3) for f in range(SW_O, 44, 1) if f < 26 or f % 2 == 0}, "| dời ngang door_o F20: %.1f" % DO_TX)
 
 # ---------------------------------------------------------------- núm cửa, CHỈ F15-18, CHỈ scale + vị trí (người dùng 2026-11-30: KHÔNG xoay núm)
 # dial_c F15: hẹp ngang nhẹ (núm bắt đầu quay theo cánh); knob_h F16-17 (con noScale, không hẹp theo cánh): rớt nhẹ theo đà nhảy rồi nhấc về, hẹp ngang dần theo cánh đang quay vào
-sx["dial_c"][SW_H - 1] = 0.9
-KNOB = {SW_H: (0.0, -4.0, 1.0), SW_H + 1: (0.0, 2.0, 0.82)}     # (tx, ty, scaleX)
+sy["dial_c"][SW_H - 1] = 0.85   # người dùng 2026-12-08: F15 bỏ scale ngang (X giữ 1), chỉ scale DỌC xuống 0,85
+KNOB = {SW_H: (0.0, -3.0, 0.8), SW_H + 1: (0.0, 2.0, 0.82)}     # (tx, ty, scaleX); người dùng 2026-12-08: cửa mở vừa chỉ còn 1F (F16, cánh đã hẹp 0,42) nên núm F16 phải hẹp ngang theo (trước 1,0: núm to chìa ra khỏi cánh)
 for f, (kx, ky, ks) in KNOB.items():
     tx["knob_h"][f] = kx; ty["knob_h"][f] = ky; sx["knob_h"][f] = ks
 

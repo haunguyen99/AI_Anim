@@ -1,30 +1,6 @@
 {
- "seq": 99,
+ "seq": 105,
  "log": [
-  {
-   "t": "14:26:13",
-   "say": "Mèo tách 2: cat_body (cả mèo) dưới thân máy, cat_head (đầu + tai trái) trên thân máy."
-  },
-  {
-   "t": "14:29:05",
-   "say": "cat_head: phần đầu + tai trái trên thân máy, mút phải mờ dần (hết gai nhọn)."
-  },
-  {
-   "t": "14:32:58",
-   "say": "cat_head dùng cùng lưới + weight với cat_body: hết rách tai / vết cắt."
-  },
-  {
-   "t": "14:33:37",
-   "say": "cat_head phủ cả nửa trái của mèo: viền trái luôn nằm trước chân trái máy gắp."
-  },
-  {
-   "t": "14:40:22",
-   "say": "Cắt lại mép thân mèo sắc theo mép kẹp + giảm biên độ lắc thân / đầu (K_BODY 0.4, K_STRETCH 0.5)."
-  },
-  {
-   "t": "14:40:59",
-   "say": "cat_head cắt theo càng / chốt phải: hết vệt cam trên chốt."
-  },
   {
    "t": "15:11:47",
    "say": "Rig rương battle pass: 32 xương, 29 slot; rig_demo chạy lần lượt cửa đóng > mở vừa > mở hẳn > xu trong rương > xu ngoài > cả rig"
@@ -120,16 +96,38 @@
   {
    "t": "15:11:43",
    "say": "Đã cập nhật asset MuaHang theo PSD mới: bỏ 2 bánh mờ, anim idle giữ nguyên."
+  },
+  {
+   "t": "14:54:34",
+   "say": "Cửa mở nhanh hơn: đóng F15, mở vừa F16 (1F), mở hẳn từ F17; xu bung từ F18"
+  },
+  {
+   "t": "15:08:04",
+   "say": "F16: núm hẹp ngang 0,8 theo cánh đã hẹp; F15 núm chỉ hẹp ngang (Y giữ 1)"
+  },
+  {
+   "t": "15:11:20",
+   "say": "F15: núm hẹp ngang 0,78, dọc giữ 1,0"
+  },
+  {
+   "t": "15:13:22",
+   "say": "F15: núm chỉ scale dọc xuống 0,85, ngang giữ 1,0"
+  },
+  {
+   "t": "15:24:44",
+   "say": "Cửa bật mạnh hơn: hẹp 0,30 -> bung vượt 1,12 (F19) -> giật ngược 0,96 -> 1,04 -> yên; mép cánh giật 7 độ"
+  },
+  {
+   "t": "15:25:51",
+   "say": "F19: cánh cửa bật ra ngoài xa nhất (scale 1,26), rồi về 0,95 -> 1,05 -> 1,0"
   }
  ],
- "json": "work/test/spine/MuaHang/muahang.json",
- "anim": "idle",
- "frame": null,
- "view": {
-  "bones": true
- },
- "say": "Đã cập nhật asset MuaHang theo PSD mới: bỏ 2 bánh mờ, anim idle giữ nguyên.",
+ "json": "work/battle_pass/spine/RuongBattlePass/ruong.json",
+ "anim": "active",
+ "frame": 19.0,
+ "view": {},
+ "say": "F19: cánh cửa bật ra ngoài xa nhất (scale 1,26), rồi về 0,95 -> 1,05 -> 1,0",
  "what": "show",
- "t": "15:11:43",
+ "t": "15:25:51",
  "theme": "dark"
 }
