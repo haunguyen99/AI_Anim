@@ -55,7 +55,7 @@ main{position:relative;min-height:0}
 #genKeys .gk{display:inline-flex;gap:3px;align-items:center;padding:1px 6px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
 #genKeys .gkx{margin-left:3px;color:#ff6b6b;cursor:pointer;font-weight:700} #genKeys .gkx:hover{color:#fff}
 #genKeys .gk.on{border-color:#ff7a28;background:#ff7a2822} #genKeys .gk span{text-decoration:underline dotted}
-#edAuto.on{background:#c62828;border-color:#ff5a4f;color:#fff;font-weight:700}
+.autoPill.on{background:#c62828;border-color:#ff5a4f;color:#fff;font-weight:700} .autoPill{cursor:pointer;user-select:none}
 #edPanel button.primary{border-color:var(--accent);color:var(--accent);font-weight:600}
 #edBone{color:var(--accent)} #edDirty{color:var(--bad)} #edHelp{color:var(--mute);line-height:1.35}
 #stage.editing{cursor:crosshair}
@@ -150,8 +150,8 @@ kbd{font:600 10px/1 ui-monospace,Consolas,monospace;padding:1px 4px;border:1px s
   <input type="checkbox" id="edit" checked hidden>
   <div id="toolMenu"><button id="toolBtn" title="Mở một công cụ (hiện dưới Properties bên phải)">Công cụ ▾</button><div id="toolList" hidden></div></div>
   <details id="viewMenu"><summary title="Lớp xem trên khung hình">Hiển thị ▾</summary><div class="menu">
-    <label><input type="checkbox" id="dBones">Xương</label>
-    <label><input type="checkbox" id="dMeshes">Lưới mesh</label>
+    <label title="Phím tắt Alt+1"><input type="checkbox" id="dBones">Xương <kbd>Alt+1</kbd></label>
+    <label title="Phím tắt Alt+2"><input type="checkbox" id="dMeshes">Lưới mesh <kbd>Alt+2</kbd></label>
     <label><input type="checkbox" id="dRegions">Vùng ảnh</label>
     <select id="wBone" aria-label="Tô weight theo xương" title="Tô màu weight của xương này lên mesh: xanh = 0, đỏ = 1"><option value="">Weight: tắt</option></select>
     <select id="bgSel" aria-label="Nền"><option value="checker">Nền ô</option><option value="#202020">Nền tối</option><option value="#f0f0f0">Nền sáng</option><option value="#00b140">Nền xanh</option></select>
@@ -175,16 +175,16 @@ kbd{font:600 10px/1 ui-monospace,Consolas,monospace;padding:1px 4px;border:1px s
   <div id="claude" hidden><button id="claudeX" title="Tắt thông báo này (hiện lại khi Claude có bước mới)">✕</button><button id="claudeBar" aria-expanded="false" title="Bấm để xem các bước trước"><b></b><span></span></button><ol id="claudeLog" hidden></ol></div>
   <div id="legend" hidden><span>weight 0</span><i></i><span>1</span></div>
   <div id="helpPop" hidden><b>Phím tắt</b>
-    <p>Bấm xương để chọn; đã chọn thì kéo ở đâu trên hình cũng chỉnh xương đó. <kbd>Q</kbd> chỉ chọn · <kbd>C</kbd> xoay · <kbd>V</kbd> dời · <kbd>X</kbd> scale · <kbd>Z</kbd> shear (gizmo chỉ hiện phần của công cụ đang chọn) · Shift đảo tạm xoay / dời. Xương trong IK: kéo = dời tay cầm IK.</p>
+    <p>Bấm xương để chọn; đã chọn thì kéo ở đâu trên hình cũng chỉnh xương đó. <kbd>Q</kbd> chỉ chọn · <kbd>C</kbd> xoay · <kbd>V</kbd> dời · <kbd>X</kbd> scale · <kbd>Z</kbd> shear (gizmo chỉ hiện phần của công cụ đang chọn) · Shift đảo tạm xoay / dời. Xương trong IK: kéo = dời tay cầm IK. <kbd>Ctrl</kbd> + bấm xương: chọn nhiều (bấm lại để bỏ), kéo / xoay / scale cả nhóm; xương chọn sau cùng là pivot (gizmo).</p>
     <p><kbd>K</kbd> key · Auto key: thả chuột là key · <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> lùi / làm lại (hết bước tạm thì lùi lần ghi file) · <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> chép / dán pose (Shift+Ctrl+C: mọi xương).</p>
-    <p>Cuộn chuột zoom · chuột giữa / phải / Alt+kéo dời khung nhìn · <kbd>+</kbd> <kbd>−</kbd> <kbd>F</kbd> · <kbd>←</kbd> <kbd>→</kbd> đổi frame · <kbd>Space</kbd> phát / dừng · <kbd>Esc</kbd> bỏ chọn · <kbd>T</kbd> cây layer / xương.</p>
+    <p>Cuộn chuột zoom · chuột giữa / phải / Alt+kéo dời khung nhìn · <kbd>+</kbd> <kbd>−</kbd> <kbd>F</kbd> · <kbd>←</kbd> <kbd>→</kbd> đổi frame · <kbd>Space</kbd> phát / dừng · <kbd>Esc</kbd> bỏ chọn · <kbd>T</kbd> cây layer / xương · <kbd>Alt+1</kbd> ẩn / hiện xương · <kbd>Alt+2</kbd> ẩn / hiện lưới mesh.</p>
     <p>Ghi chú cho Claude: gõ chữ, bấm <b>✎ Vẽ lên hình</b> để khoanh / kẻ chỗ cần sửa, rồi <b>Gửi ghi chú</b>. Claude đọc nét vẽ theo toạ độ xương.</p></div>
   <div id="edPanel" hidden>
     <section class="sec" id="secBone"><h3 class="secT">Properties<button id="edPublish" class="primary" title="Sửa tay xong: đưa bản hiện tại vào cột Phiên bản (không cần bấm Gen). Phiên bản chỉ tự lưu bản AI gen; sửa tay nằm ở tab History">⬆ Update</button><button id="dockBtn" title="Thu bảng vào cạnh phải">⟩</button></h3>
       <div id="boneProps">
       <div class="row"><b id="edBone">Bấm vào một xương</b><span id="edFrame"></span><span id="edDirty"></span></div>
       <div class="pg">Công cụ tay</div>
-      <div class="seg"><button id="tSel" title="Công cụ chọn (phím Q, như Maya): bấm chỉ để chọn xương / ảnh, kéo không đổi gì">Chọn <kbd>Q</kbd></button><button id="tRot" title="Công cụ xoay (phím C)">Xoay <kbd>C</kbd></button><button id="tMove" title="Công cụ dời (phím V)">Dời <kbd>V</kbd></button><button id="tScale" title="Công cụ scale (phím X): kéo = scale đều; kéo mũi tên gizmo = theo trục xương">Scale <kbd>X</kbd></button><button id="tShear" title="Công cụ shear (phím Z, như Spine): kéo trên hình = Shear Y (nghiêng trục Y quanh khớp); kéo mũi tên đầu tròn của gizmo: X = Shear X, Y = Shear Y (độ)">Shear <kbd>Z</kbd></button></div>
+      <div class="seg"><button id="tSel" title="Công cụ chọn (phím Q, như Maya): bấm chỉ để chọn xương / ảnh, kéo không đổi gì">Chọn <kbd>Q</kbd></button><button id="tRot" title="Công cụ xoay (phím C)">Xoay <kbd>C</kbd></button><button id="tMove" title="Công cụ dời (phím V)">Dời <kbd>V</kbd></button><button id="tScale" title="Công cụ scale (phím X): kéo = scale đều; kéo mũi tên gizmo = theo trục xương">Scale <kbd>X</kbd></button><button id="tShear" title="Công cụ shear (phím Z, như Spine): kéo trên hình = Shear Y (nghiêng trục Y quanh khớp); kéo mũi tên đầu tròn của gizmo: X = Shear X, Y = Shear Y (độ)">Shear <kbd>Z</kbd></button></div><div class="seg" id="spaceSeg" title="Hệ toạ độ của gizmo dời và công cụ Sửa xương (pivot): Local = hệ local của xương (cùng hệ với ô X / Y, trục của xương cha) · World = hệ thế giới"><button data-s="local">Local</button><button data-s="world">World</button></div>
       <div class="pg">Giá trị (local)</div>
       <div class="fields">
         <label title="Góc local (độ)">Xoay<input id="edRot" type="number" step="0.5"></label>
@@ -196,12 +196,12 @@ kbd{font:600 10px/1 ui-monospace,Consolas,monospace;padding:1px 4px;border:1px s
         <label title="Shear Y local (độ): nghiêng trục Y của xương">Sh Y<input id="edShY" type="number" step="0.5"></label>
       </div>
       <div class="pg">Trả về</div>
-      <div class="row"><button id="edReset" title="Xương đang chọn về setup pose">Về setup</button><button id="edRig" title="Xoay / X / Y / Scale của xương đang chọn về rig gốc của asset (bản Claude dựng rig gần nhất trong cột Phiên bản). Không chọn xương: mọi xương. Tab Setup: bấm Lưu setup để ghi">Về rig gốc</button><button id="edDrop" title="Bỏ mọi chỉnh sửa chưa key, về đúng anim tại frame này">Bỏ sửa</button></div>
+      <div class="row"><button id="edReset" title="Mọi xương về vị trí setup pose của file">Về setup</button><button id="edRig" style="display:none" title="Chỉ hiện khi chọn đúng 1 xương. Animate: xoay / X / Y / Scale của xương đó về rig gốc của asset (bản Claude dựng rig gần nhất trong cột Phiên bản). Setup: xương đó về bản sửa gần nhất đã lưu">Về rig gốc</button><button id="edDrop" title="Bỏ mọi chỉnh sửa chưa key, về đúng anim tại frame này">Bỏ sửa</button></div>
       <div class="pg setupOnly">Ghi vào file</div>
       <div class="row setupOnly"><button id="edSetup" class="primary setupOnly" title="Ghi tư thế đang chỉnh vào setup pose của file">Lưu setup</button></div>
       </div>
       <div id="keyRow" class="animOnly"><div class="pg">Key (ghi vào file)</div><div class="row"><button id="edKey" class="primary" title="Key pose đang sửa vào frame đang xem (phím K)">Key <kbd>K</kbd></button>
-        <button id="edAuto" title="Bật: kéo / xoay / nhập số là tự key vào frame đang xem">Auto key: TẮT</button>
+        <label class="pill autoPill" id="edAutoL" title="Tích: kéo / xoay / nhập số là tự key vào frame đang xem (không cần bấm Key)"><input type="checkbox" id="edAuto">Auto key</label>
         <select id="edCurve" title="Curve nối key mới với key trước / sau"><option value="ease">Ease</option><option value="linear">Linear</option><option value="stepped">Stepped</option></select></div>
       <label title="Key mọi xương (pose blocking đầy đủ); bỏ chọn thì chỉ key xương đã sửa"><input type="checkbox" id="edAll">Key toàn bộ xương</label></div>
     </section>
@@ -245,6 +245,7 @@ kbd{font:600 10px/1 ui-monospace,Consolas,monospace;padding:1px 4px;border:1px s
   <div id="animMenu"><button id="amBtn" title="Đổi anim (✕ trong danh sách: xoá anim)"><span id="amName">…</span> ▾</button><div id="amList" hidden></div></div>
   <button id="tlPlay" title="Phát / dừng (Space)">▶</button>
   <button id="tlLoop" title="Anim lặp (Loop) hay chạy 1 lần (dừng ở frame cuối như trong game) · bấm để đổi, lưu theo tên anim">⟳ Loop</button>
+  <label class="pill autoPill" id="tlAutoL" title="Auto key (cùng ô với mục Key ở Properties): tích thì kéo / xoay / nhập số là tự key vào frame đang xem"><input type="checkbox" id="tlAuto">Auto key</label>
   <span id="tlNum" title="Frame đang xem / tổng">F 0 / 0</span>
   <canvas id="tl" title="Bấm / kéo: tua tới frame · cuộn: giãn / thu · Shift+cuộn: trượt ngang · ô vàng: key của xương đang chọn · cột cam: keypose đã sửa"></canvas>
   <button id="tlOut" aria-label="Thu timeline" title="Thu timeline">−</button>
@@ -359,7 +360,7 @@ function overlay(p) {
   window.spineVersions?.grab(p);   // ảnh nhỏ cho cột phiên bản (trước khi vẽ lớp xương / lưới)
   vpSync(p);
   // ô Xương: hiện mọi xương; tắt mà đang Sửa có xương chọn: chỉ hiện xương đó (+ tay cầm IK liên quan), vẫn kéo được
-  const showAll = $("dBones").checked, showB = showAll || (ed.on && !!ed.sel), showM = $("dMeshes").checked, wName = window.spineMB?.grabs() ? "" : $("wBone").value;   // Mesh / Bind tự vẽ weight bằng điểm màu
+  const showAll = $("dBones").checked, showB = showAll || (ed.on && !!ed.sel) || !!window.spineJoint?.on(), showM = $("dMeshes").checked, wName = window.spineMB?.grabs() ? "" : $("wBone").value;   // Mesh / Bind tự vẽ weight bằng điểm màu
   $("legend").hidden = !wName;
   const sr = p.sceneRenderer, px = pxWorld(p), sk = p.skeleton;
   sr.begin();   // dấu + đỏ ở gốc skeleton (điểm chạm / điểm game căn anim), luôn hiện
@@ -368,6 +369,7 @@ function overlay(p) {
   window.spineSel?.draw(p, sr, px);           // khung sáng quanh layer đang chọn (outliner.js)
   window.spineWeights?.drawCursor(p, sr, px); // vòng cọ sơn weight (weights.js)
   window.spineSketch?.draw(p, sr, px);        // nét vẽ góp ý cho Claude (sketch.js)
+  window.spineJoint?.draw(p, sr, px);         // Sửa xương (phím D): vị trí cũ / mới của đầu xương (jointedit.js)
   window.spineMB?.draw(p, sr, px);            // Mesh/Bind: xương màu, điểm lưới tô theo weight (meshbind.js)
   sr.end();
   if (!showB && !showM && !wName) { sr.begin(); window.spineGizmo?.draw(p, sr, px); sr.end(); return }
@@ -395,8 +397,8 @@ function overlay(p) {
   const chain = new Set();
   for (const c of sk.ikConstraints) if (c.mix > 0) c.bones.forEach(b => chain.add(b));
   if (showB) for (const b of sk.bones) {   // kiểu Spine: hình thoi dài thon về đầu xương, viền đen, vòng ở khớp
-    if (!b.active || (!showAll && b !== ed.sel)) continue;
-    const sel = b.data.name === wName || b === ed.sel, dirty = ed.dirty.has(b.data.name);
+    if (!b.active || (!showAll && !edIsSel(b))) continue;
+    const sel = b.data.name === wName || edIsSel(b), dirty = ed.dirty.has(b.data.name);
     const kd = BONE_KINDS[boneKind(b, sk)], kk = kd.k;   // màu + độ lớn theo loại xương (màu trong file JSON không dùng để phân loại)
     const col = sel ? COL.selSp : dirty ? COL.dirty : chain.has(b) ? COL.ikSp : kd.col, len = b.data.length, x = b.worldX, y = b.worldY;
     if (len > 0) {
@@ -434,6 +436,7 @@ function boneAt(ev) {   // khớp xương gần con trỏ nhất (trong 12 px)
   const v = player.sceneRenderer.camera.screenToWorld(new spine.Vector3(ev.clientX - r.left, ev.clientY - r.top, 0), r.width, r.height);
   const lim = 12 * pxWorld(player); let best = null, bd = lim;
   for (const b of player.skeleton.bones) {
+    if (!b.active) continue;   // xương riêng của skin khác không hiện / không bắt
     const pts = [[b.worldX, b.worldY]];
     if (b.data.length > 0) pts.push([b.worldX + b.data.length * b.a * 0.5, b.worldY + b.data.length * b.c * 0.5]);
     for (const [x, y] of pts) { const d = Math.hypot(x - v.x, y - v.y); if (d < bd) { bd = d; best = b } }
@@ -442,8 +445,8 @@ function boneAt(ev) {   // khớp xương gần con trỏ nhất (trong 12 px)
 }
 function fillBones(p) {
   const sel = $("wBone"), want = sel.value;   // không nhớ qua lần mở trang (tô weight phủ mờ mọi mesh)
-  sel.innerHTML = '<option value="">Weight: tắt</option>' + p.skeleton.bones.map(b => `<option value="${b.data.name}">Weight: ${b.data.name}</option>`).join("");
-  sel.value = want && p.skeleton.findBone(want) ? want : "";   // findBone("") ném lỗi
+  sel.innerHTML = '<option value="">Weight: tắt</option>' + p.skeleton.bones.filter(b => b.active).map(b => `<option value="${b.data.name}">Weight: ${b.data.name}</option>`).join("");
+  sel.value = want && p.skeleton.findBone(want)?.active ? want : "";   // findBone("") ném lỗi; xương skin không dùng thì về "tắt"
 }
 
 function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.title = text; s.className = cls || "" }
@@ -729,6 +732,16 @@ $("stage").addEventListener("pointermove", ev => {
   tip.textContent = b.data.name + (b.parent ? " ← " + b.parent.data.name : "") + " · xoay " + b.rotation.toFixed(1) + "°";
 });
 $("stage").addEventListener("pointerleave", () => $("tip").hidden = true);
+// Alt+1: ẩn / hiện xương · Alt+2: ẩn / hiện lưới mesh (2026-12-01, người dùng). Dùng ev.code (Alt đổi ký tự trên một số bàn phím); không bắt khi đang gõ chữ / số.
+document.addEventListener("keydown", ev => {
+  if (!ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || (ev.code !== "Digit1" && ev.code !== "Digit2" && ev.code !== "Numpad1" && ev.code !== "Numpad2")) return;
+  const t = ev.target, typing = t.tagName === "TEXTAREA" || t.tagName === "SELECT" || (t.tagName === "INPUT" && !/^(checkbox|radio|button)$/.test(t.type));
+  if (typing) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const bones = ev.code.endsWith("1"), el = $(bones ? "dBones" : "dMeshes");
+  el.checked = !el.checked; el.dispatchEvent(new Event("change"));
+  setStatus((bones ? "xương: " : "lưới mesh: ") + (el.checked ? "hiện" : "ẩn") + " (Alt+" + (bones ? "1" : "2") + ")", "ok");
+}, true);
 // Phím: Space phát / dừng; ← → lùi / tới 1 frame (dừng lại nếu đang phát)
 document.addEventListener("keydown", ev => {
   // chỉ bỏ qua khi đang gõ chữ / số; focus ở nút (vừa bấm Xoay, Key pose...) vẫn nhận phím tắt
@@ -774,7 +787,74 @@ $("stage").addEventListener("click", ev => {   // tắt Sửa: bấm vào khớp
 // ---- Chế độ Sửa: kéo xương / tay cầm IK, chỉnh số, Key pose vào JSON, ghi chú cho Claude ----
 // Sửa áp lên bone.rotation / x / y (pose FK local, IK tự giải lại khi updateWorldTransform).
 // Key pose gửi giá trị local tuyệt đối; server (spine_live.py) đổi sang key tương đối với setup.
-const ed = { on: false, sel: null, dirty: new Set(), undo: [], redo: [], drag: null, pending: false, tool: store.get("edTool", "rotate") };
+const ed = { on: false, sel: null, sels: [], gid: 0, dirty: new Set(), undo: [], redo: [], drag: null, pending: false, tool: store.get("edTool", "rotate") };
+// Chọn nhiều xương trên hình (2026-12-01, người dùng: "chọn nhiều xương mới chỉ hiện trên graph, chưa thể di chuyển cùng lúc ở ngoài preview (cho pivot đi theo vật được chọn
+// sau)"): ed.sels = các xương đang chọn theo thứ tự chọn, ed.sel = xương chọn SAU CÙNG = pivot / gizmo. Ctrl (Cmd) + bấm xương: thêm vào (thành pivot) / bỏ ra nếu đã chọn;
+// bấm thường vào xương ngoài nhóm: chọn lại một xương; bấm (không kéo) vào xương trong nhóm: thu về xương đó. Xoay / dời / scale / shear áp cho cả nhóm
+// (xoay, scale, shear quanh khớp riêng từng xương, dời cùng một đoạn theo thế giới); một lần kéo = một bước Hoàn tác. Code khác gán ed.sel trực tiếp thì nhóm thu về một xương.
+function edSelSync() {
+  if (!ed.sels) ed.sels = [];
+  const last = ed.sels[ed.sels.length - 1];
+  if (ed.sel !== last) ed.sels = ed.sel ? [ed.sel] : [];
+  else if (ed.sels.some(b => !b.active)) { ed.sels = ed.sels.filter(b => b.active); if (!ed.sels.includes(ed.sel)) ed.sel = ed.sels[ed.sels.length - 1] || null }
+  return ed.sels;
+}
+const edIsSel = b => b === ed.sel || !!ed.sels?.includes(b);
+function edGroupBuild(primary, v, move, scale, shear, select, gid) {   // trạng thái đầu của các xương còn lại trong nhóm (+ đẩy bước Hoàn tác cùng nhóm)
+  const out = []; edSelSync(); if (ed.sels.length < 2) return out;
+  const seen = new Set([primary]);
+  for (const s of ed.sels) {
+    let b = s; if (!b.active) continue;
+    const ik = ikOf(b);
+    if (ik && !scale && !shear && !select) { if (!move) continue; b = ik.target }   // xương trong chuỗi IK: chỉ dời tay cầm IK, không xoay
+    if (seen.has(b)) continue; seen.add(b);
+    const P = b.parent, lp0 = P ? P.worldToLocal(new spine.Vector2(v.x, v.y)) : { x: v.x, y: v.y };
+    edPush(b); ed.undo[ed.undo.length - 1].g = gid;
+    out.push({ b, r0: b.rotation, x0: b.x, y0: b.y, sx0: b.scaleX, sy0: b.scaleY, shx0: b.shearX, shy0: b.shearY, lx: lp0.x, ly: lp0.y, bwx0: b.worldX, bwy0: b.worldY,
+               flip: P && P.a * P.d - P.b * P.c < 0 ? -1 : 1 });
+  }
+  return out;
+}
+function edMoveBone(b, st, v, d) {   // dời xương b theo con trỏ thế giới v; st = trạng thái đầu (d cho xương chính, mem cho xương trong nhóm)
+  if (d.axis && edSpace() === "world" && st.bwx0 !== undefined) {   // World: mũi tên theo trục thế giới -> đổi sang toạ độ local của xương cha
+    const vx = st.bwx0 + (d.axis === "x" ? v.x - d.wx0 : 0), vy = st.bwy0 + (d.axis === "y" ? v.y - d.wy0 : 0);
+    const l0 = b.parent ? b.parent.worldToLocal(new spine.Vector2(st.bwx0, st.bwy0)) : { x: st.bwx0, y: st.bwy0 };
+    const t = b.parent ? b.parent.worldToLocal(new spine.Vector2(vx, vy)) : { x: vx, y: vy };
+    b.x = st.x0 + t.x - l0.x; b.y = st.y0 + t.y - l0.y;
+  } else {
+    const lp = b.parent ? b.parent.worldToLocal(new spine.Vector2(v.x, v.y)) : { x: v.x, y: v.y };
+    if (d.axis !== "y") b.x = st.x0 + lp.x - st.lx;   // kéo mũi tên gizmo: chỉ theo một trục (Local: trục của xương cha)
+    if (d.axis !== "x") b.y = st.y0 + lp.y - st.ly;
+  }
+}
+function edGroupMove(d, v) {   // dời cả nhóm: mọi xương cùng đi một đoạn theo THẾ GIỚI (xương cha và con cùng chọn không bị dời đôi): đích tuyệt đối, cha trước con sau
+  if (!d.all) {
+    const P = d.b.parent, n = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l] };
+    d.ax0 = P ? n(P.a, P.c) : [1, 0]; d.ay0 = P ? n(P.b, P.d) : [0, 1];   // trục local của xương cha (lúc bấm) cho mũi tên gizmo ở chế độ Local
+    const depth = b => { let k = 0; for (let p = b.parent; p; p = p.parent) k++; return k };
+    d.all = [{ b: d.b, st: d }, ...d.mem.map(m => ({ b: m.b, st: m }))].sort((p, q) => depth(p.b) - depth(q.b));
+  }
+  let Dx = v.x - d.wx0, Dy = v.y - d.wy0;
+  if (d.axis) {
+    if (edSpace() === "world") { if (d.axis === "x") Dy = 0; else Dx = 0 }
+    else { const u = d.axis === "x" ? d.ax0 : d.ay0, t = Dx * u[0] + Dy * u[1]; Dx = t * u[0]; Dy = t * u[1] }
+  }
+  for (const { b, st } of d.all) {
+    const tx = st.bwx0 + Dx, ty = st.bwy0 + Dy, P = b.parent, l = P ? P.worldToLocal(new spine.Vector2(tx, ty)) : { x: tx, y: ty };
+    b.x = l.x; b.y = l.y; edApply();   // cập nhật ngay để xương con tính theo xương cha đã dời
+  }
+  for (const { b } of d.all) ed.dirty.add(b.data.name);
+}
+function edGroupFollow(d) {   // áp cho các xương còn lại trong nhóm đúng phần thay đổi của xương chính (d.da góc, d.ratio tỉ lệ, hoặc dời theo con trỏ d.v)
+  for (const m of d.mem || []) {
+    const b = m.b;
+    if (d.shear) { if (d.axis === "x") b.shearX = m.shx0 + d.da * m.flip; else b.shearY = m.shy0 + d.da * m.flip }
+    else if (d.scale) { if (d.axis === "x") b.scaleX = m.sx0 * d.ratio; else if (d.axis === "y") b.scaleY = m.sy0 * d.ratio; else { b.scaleX = m.sx0 * d.ratio; b.scaleY = m.sy0 * d.ratio } }
+    else if (d.move) continue;   // dời nhóm: edGroupMove xử lý cả nhóm
+    else b.rotation = m.r0 + d.da * m.flip;
+    ed.dirty.add(b.data.name);
+  }
+}
 const fpsOf = () => player?.skeleton?.data?.fps || FPS;
 const curFrame = () => Math.round((player?.playTime || 0) * fpsOf());
 const curAnim = () => player?.animationState?.getCurrent(0)?.animation.name || "";
@@ -803,19 +883,28 @@ function edApply() { player.skeleton.updateWorldTransform(2) }
 const edState = b => ({ name: b.data.name, r: b.rotation, x: b.x, y: b.y, sx: b.scaleX, sy: b.scaleY, shx: b.shearX, shy: b.shearY, dirty: ed.dirty.has(b.data.name) });
 function edPush(b) { ed.undo.push(edState(b)); ed.redo = []; if (ed.undo.length > 300) ed.undo.shift() }
 function edMark(b) { ed.dirty.add(b.data.name); edRefresh() }
+function edKeepSel() {   // hoàn tác / làm lại không làm mất nhóm đang chọn và pivot
+  const sels = ed.sels.slice(), sel = ed.sel;
+  return () => { if (sels.length > 1 && sels.every(b => b.active)) { ed.sels = sels; ed.sel = sel; edRefresh() } };
+}
 function edRestore(u, into) {   // đặt xương về trạng thái u, đẩy trạng thái hiện tại vào stack `into`
   const b = player.skeleton.findBone(u.name); if (!b) return;
-  into.push(edState(b));
+  const st0 = edState(b); if (u.g) st0.g = u.g; into.push(st0);
   b.rotation = u.r; b.x = u.x; b.y = u.y; b.scaleX = u.sx ?? b.scaleX; b.scaleY = u.sy ?? b.scaleY; b.shearX = u.shx ?? b.shearX; b.shearY = u.shy ?? b.shearY;
   u.dirty ? ed.dirty.add(u.name) : ed.dirty.delete(u.name);
-  ed.sel = b; edApply(); edRefresh();
+  ed.sel = b; ed.sels = [b]; edApply(); edRefresh();
 }
 // Ctrl+Z: lùi từng thao tác kéo / nhập số; hết thao tác chưa key thì lùi lần Key pose gần nhất (file về bản backup)
 function edUndoStep() {
   if (!player) return;
   if (window.spineWeights?.undo()) return;   // đang sơn weight: lùi một nét cọ
   const u = ed.undo.pop();
-  if (u) { edRestore(u, ed.redo); return setStatus("hoàn tác: " + u.name + " (còn " + ed.undo.length + " bước, Ctrl+Y làm lại)", "ok") }
+  if (u) {
+    const keep = edKeepSel();
+    edRestore(u, ed.redo);
+    let n = 1; if (u.g) while (ed.undo.length && ed.undo[ed.undo.length - 1].g === u.g) { edRestore(ed.undo.pop(), ed.redo); n++ }   // một lần kéo nhóm = một bước
+    keep(); return setStatus("hoàn tác: " + u.name + (n > 1 ? " +" + (n - 1) + " xương" : "") + " (còn " + ed.undo.length + " bước, Ctrl+Y làm lại)", "ok")
+  }
   if (ed.dirty.size) return;
   // hết thao tác chưa ghi: lùi đúng một lần ghi file (auto key, Key, curve, bản Claude gen...), Ctrl+Y làm lại
   if (!hist.data.undo[0]) return setStatus("không còn gì để hoàn tác", "");
@@ -827,7 +916,7 @@ let edClip = null;
 function edCopy(all) {
   if (!player) return;
   const e = player.animationState.getCurrent(0), keyed = e ? tlKeys(e.animation).bone : new Map();
-  const bones = all ? player.skeleton.bones : ed.sel ? [ed.sel] : player.skeleton.bones.filter(b => keyed.has(b.data.index));
+  const bones = (all ? player.skeleton.bones : ed.sel ? [ed.sel] : player.skeleton.bones.filter(b => keyed.has(b.data.index))).filter(b => b.active);
   edClip = { anim: curAnim(), frame: curFrame(), bones: {} };
   for (const b of bones) edClip.bones[b.data.name] = boneVals(b);
   const n = Object.keys(edClip.bones).length;
@@ -847,7 +936,12 @@ async function edPaste() {
 }
 function edRedoStep() {
   const u = ed.redo?.pop();
-  if (u && player) { edRestore(u, ed.undo); return setStatus("làm lại: " + u.name, "ok") }
+  if (u && player) {
+    const keep = edKeepSel();
+    edRestore(u, ed.undo);
+    if (u.g) while (ed.redo.length && ed.redo[ed.redo.length - 1].g === u.g) edRestore(ed.redo.pop(), ed.undo);
+    keep(); return setStatus("làm lại: " + u.name, "ok")
+  }
   if (hist.data.redo[0] && !ed.dirty.size) return fileRedo();   // hết bước tạm: làm lại lần ghi file vừa hoàn tác
   setStatus("không còn bước để làm lại", "");
 }
@@ -885,17 +979,21 @@ function edRefresh() {
   const b = ed.sel;
   const ik = b && ikOf(b);
   $("edBone").textContent = b ? b.data.name + (isIkTarget(b) ? " (tay cầm IK)" : ik ? " (trong IK " + ik.data.name + ": kéo = dời " + ik.target.data.name + ")" : "")
-    + (b.parent ? " ← " + b.parent.data.name : "") : "Bấm vào một xương";
+    + (b.parent ? " ← " + b.parent.data.name : "") + (ed.sels?.length > 1 ? "  (+" + (ed.sels.length - 1) + " xương cùng nhóm)" : "") : "Bấm vào một xương";
   $("tRot").classList.toggle("primary", ed.tool === "rotate"); $("tMove").classList.toggle("primary", ed.tool === "translate");
   $("tScale").classList.toggle("primary", ed.tool === "scale"); $("tSel").classList.toggle("primary", ed.tool === "select");
   $("tShear").classList.toggle("primary", ed.tool === "shear");
   for (const [id, v] of [["edRot", b?.rotation], ["edX", b?.x], ["edY", b?.y], ["edSX", b?.scaleX], ["edSY", b?.scaleY], ["edShX", b?.shearX], ["edShY", b?.shearY]])
     if (document.activeElement !== $(id)) $(id).value = b ? (+v).toFixed(id === "edSX" || id === "edSY" ? 3 : 1) : "";
+  $("edRig").style.display = b ? "" : "none";   // chỉ hiện khi chọn đúng 1 xương
+  $("edRig").textContent = document.body.classList.contains("mode-setup") ? "Về bản sửa" : "Về rig gốc";
   $("edFrame").textContent = player ? " · F" + curFrame() + " · " + curAnim() : "";
   $("edDirty").textContent = ed.dirty.size ? " · " + ed.dirty.size + " xương chưa key" : "";
 }
 function edAfterBuild(p) {   // sau khi nạp lại: chọn lại đúng xương theo tên
-  if (ed.sel) ed.sel = p.skeleton.findBone(ed.sel.data.name);
+  const keepNames = (ed.sels?.length ? ed.sels : ed.sel ? [ed.sel] : []).map(b => b.data.name), selName = ed.sel?.data.name;
+  ed.sels = keepNames.map(n => p.skeleton.findBone(n)).filter(Boolean); ed.sel = selName ? p.skeleton.findBone(selName) : null;
+  if (ed.sel && !ed.sels.includes(ed.sel)) ed.sels.push(ed.sel);
   ed.undo = []; ed.redo = []; ed.dirty.clear(); ed.pending = false;
   if (ed.on) edFillAnims(p);
   window.spineKeyed?.load(); histLoad(); window.spineAnims?.load();
@@ -933,7 +1031,7 @@ function boneVals(b) {   // giá trị local tuyệt đối gửi server (key / 
 }
 function edBones(all) {
   const out = {};
-  for (const b of player.skeleton.bones) if (all || ed.dirty.has(b.data.name))
+  for (const b of player.skeleton.bones) if (b.active && (all || ed.dirty.has(b.data.name)))   // xương skin không dùng: không key
     out[b.data.name] = boneVals(b);
   return out;
 }
@@ -966,15 +1064,27 @@ $("edGen").onclick = async () => {   // key pose đang sửa (nếu có) + yêu 
   } catch (e) { setStatus("gửi yêu cầu gen lỗi: " + e.message, "bad") }
 };
 $("edDrop").onclick = edDrop;
-$("edReset").onclick = () => { const b = ed.sel; if (!b) return; edPush(b); b.setToSetupPose(); edApply(); edMark(b); autoKey() };
+// 2026-11-30 (người dùng): Về setup = MỌI xương về setup pose của file; Về rig gốc chỉ cho đúng 1 xương đang chọn.
+$("edReset").onclick = () => {
+  if (!player) return;
+  let n = 0;
+  for (const b of player.skeleton.bones) { if (!b.active) continue; edPush(b); b.setToSetupPose(); ed.dirty.add(b.data.name); n++ }
+  edApply(); edRefresh(); autoKey();
+  setStatus(n + " xương về setup pose" + (mode === "setup" ? "" : " · Key để ghi vào anim") + " · Ctrl+Z lùi", "ok");
+};
 // 2026-11-03 (người dùng: "reset properties của xương về vị trí rig asset ban đầu"): khác Về setup (setup hiện tại của file,
 // có thể đã bị Lưu setup đổi), nút này lấy tư thế xương ở bản rig gốc trong cột Phiên bản (server /api/spine/rigbase).
 $("edRig").onclick = async () => {
   if (!player || !cur) return;
+  const sel = ed.sel; if (!sel) return;
+  if (mode === "setup") {   // Setup: xương này về bản sửa gần nhất đã lưu trong file (bỏ phần sửa dở của riêng nó)
+    edPush(sel); sel.setToSetupPose(); edApply(); edMark(sel);
+    return setStatus("xương " + sel.data.name + " về bản sửa gần nhất đã lưu · Ctrl+Z lùi", "ok");
+  }
   let j;
   try { j = await (await fetch("/api/spine/rigbase?json=" + encodeURIComponent(cur.json), { cache: "no-store" })).json() } catch (e) { j = { error: e.message } }
   if (j.error) return setStatus("không lấy được rig gốc: " + j.error, "bad");
-  const list = ed.sel ? [ed.sel] : player.skeleton.bones;
+  const list = [sel].filter(b => b.active);
   let n = 0;
   for (const b of list) {
     const v = j.bones[b.data.name]; if (!v) continue;
@@ -1010,8 +1120,8 @@ async function edKeyNow(auto) {
 }
 $("edKey").onclick = () => edKeyNow(false);
 ed.auto = store.get("autoKey", "0") === "1";
-function autoSync() { $("edAuto").classList.toggle("on", ed.auto); $("edAuto").textContent = "Auto key: " + (ed.auto ? "BẬT" : "TẮT") }
-$("edAuto").onclick = () => { ed.auto = !ed.auto; store.set("autoKey", ed.auto ? "1" : "0"); autoSync(); if (ed.auto && ed.dirty.size) edKeyNow(true) };
+function autoSync() { for (const id of ["edAuto", "tlAuto"]) $(id).checked = ed.auto; $("edAutoL").classList.toggle("on", ed.auto); $("tlAutoL").classList.toggle("on", ed.auto) }
+for (const id of ["edAuto", "tlAuto"]) $(id).onchange = () => { ed.auto = $(id).checked; store.set("autoKey", ed.auto ? "1" : "0"); autoSync(); setStatus(ed.auto ? "Auto key BẬT: sửa xương là tự key vào frame đang xem" : "Auto key tắt", "ok"); if (ed.auto && ed.dirty.size) edKeyNow(true) };
 autoSync();
 function autoKey() { if (ed.auto && ed.on && mode === "anim" && ed.dirty.size && !ed.dirty.has("__weights")) edKeyNow(true) }
 // file đổi do chính trang ghi: đọc lại anim đang xem từ JSON và thay timeline trong player (như graph), giữ frame / chọn / zoom
@@ -1062,6 +1172,12 @@ $("edRedo").onclick = () => { if (ed.dirty.size) return setStatus("đang sửa d
 // Công cụ C = xoay, V = dời (giữ Shift để đảo tạm). Xương trong chuỗi IK: IK luôn giải lại góc,
 // nên kéo nó = dời tay cầm IK của chuỗi (tay / chân đi theo ngay).
 function ikOf(b) { return player.skeleton.ikConstraints.find(c => c.mix > 0 && c.bones.includes(b)) }
+// Hệ toạ độ (2026-11-30): Local (mặc định, như trước) / World; dùng cho gizmo dời (V) và công cụ Sửa xương (D)
+let edSpaceV = store.get("space", "local") === "world" ? "world" : "local";
+const edSpace = () => edSpaceV;
+function edSetSpace(v) { edSpaceV = v === "world" ? "world" : "local"; store.set("space", edSpaceV); document.querySelectorAll("#spaceSeg button").forEach(b => b.classList.toggle("primary", b.dataset.s === edSpaceV)); try { edRefresh() } catch {} }
+$("spaceSeg").onclick = ev => { const b = ev.target.closest("button"); if (b) edSetSpace(b.dataset.s) };
+edSetSpace(edSpaceV);
 function edTool(t) { ed.tool = t; store.set("edTool", t); edRefresh() }
 $("stage").addEventListener("pointerdown", ev => {
   if (!ed.on || !player || ev.button !== 0 || ev.altKey) return;   // Alt + kéo: dời khung nhìn
@@ -1078,8 +1194,18 @@ $("stage").addEventListener("pointerdown", ev => {
   let hit = bonesOn ? pickBone(ev) : null;
   const slotHit = hit ? null : window.spineSel?.pickSlot(ev);
   if (!bonesOn && !slotHit) hit = pickBone(ev);
+  edSelSync();
   const prevSel = ed.sel, add = ev.ctrlKey || ev.metaKey;
-  if (hit) { ed.sel = hit; if (!add) ed.slot = null }   // chỉ giữ một lựa chọn; Ctrl = giữ cả ảnh đang chọn
+  let collapse = false;
+  if (hit) {
+    if (add && ed.sels.includes(hit)) {   // Ctrl + bấm xương đã chọn: bỏ khỏi nhóm (pivot về xương chọn trước đó)
+      ed.sels = ed.sels.filter(x => x !== hit); ed.sel = ed.sels[ed.sels.length - 1] || null; edRefresh(); return;
+    }
+    if (add) { ed.sels.push(hit); ed.sel = hit }   // Ctrl + bấm xương mới: thêm vào nhóm, thành pivot (chọn sau cùng)
+    else if (ed.sels.length > 1 && ed.sels.includes(hit)) { ed.sels = [...ed.sels.filter(x => x !== hit), hit]; ed.sel = hit; collapse = true }   // kéo cả nhóm từ một xương trong nhóm
+    else { ed.sels = [hit]; ed.sel = hit }
+    if (!add) ed.slot = null   // Ctrl = giữ cả ảnh đang chọn
+  }
   // chưa chọn xương: bấm vào ảnh = chọn ảnh (bấm lại = bỏ chọn), bấm chỗ trống = bỏ chọn ảnh.
   // đã chọn xương: kéo = chỉnh xương; bấm không kéo (xử lý lúc thả): trúng lại xương đó = bỏ chọn, trúng ảnh = chọn ảnh,
   // chỗ trống = bỏ chọn hết
@@ -1097,9 +1223,10 @@ $("stage").addEventListener("pointerdown", ev => {
   if (ik && !scale && !shear && !select) { b = ik.target; move = true; setStatus(ed.sel.data.name + " nằm trong chuỗi IK " + ik.data.name + ": đang dời tay cầm " + b.data.name, "ok") }
   const v = toWorld(ev), P = b.parent;
   const lp0 = P ? P.worldToLocal(new spine.Vector2(v.x, v.y)) : { x: v.x, y: v.y };
-  edPush(b);
+  edPush(b); const gid = ++ed.gid; ed.undo[ed.undo.length - 1].g = gid;
+  const mem = edGroupBuild(b, v, move, scale, shear, select, gid);   // các xương còn lại trong nhóm
   ed.drag = { b, move, scale, shear, select, add, sx0: b.scaleX, sy0: b.scaleY, shx0: b.shearX, shy0: b.shearY, wx0: v.x, wy0: v.y,
-              r0: b.rotation, x0: b.x, y0: b.y, lx: lp0.x, ly: lp0.y, slot: slotHit?.data.name, hitBone: hit, prevSel,
+              r0: b.rotation, x0: b.x, y0: b.y, lx: lp0.x, ly: lp0.y, bwx0: b.worldX, bwy0: b.worldY, slot: slotHit?.data.name, hitBone: hit, prevSel, mem, collapse,
               a0: Math.atan2(v.y - b.worldY, v.x - b.worldX), flip: P && P.a * P.d - P.b * P.c < 0 ? -1 : 1, moved: false };
   try { $("stage").setPointerCapture(ev.pointerId) } catch {}
 }, true);
@@ -1107,10 +1234,10 @@ $("stage").addEventListener("pointermove", ev => {
   const d = ed.drag; if (!d) { if (ed.on) window.spineGizmo?.hover(ev); return }
   ev.stopPropagation();
   if (d.select) return;
-  const v = toWorld(ev), b = d.b;
+  const v = toWorld(ev), b = d.b; d.v = v;
   if (d.shear) {   // shear (Z): góc quay quanh khớp từ lúc bấm -> Shear X (mũi tên X) / Shear Y (mặc định, mũi tên Y)
     let da = (Math.atan2(v.y - b.worldY, v.x - b.worldX) - d.a0) * 180 / Math.PI;
-    da = ((da + 540) % 360) - 180;
+    da = ((da + 540) % 360) - 180; d.da = da;
     if (d.axis === "x") b.shearX = d.shx0 + da * d.flip; else b.shearY = d.shy0 + da * d.flip;
   } else if (d.scale) {   // scale: tỉ lệ khoảng cách tới khớp (đều) hoặc hình chiếu lên trục xương (mũi tên gizmo)
     const ox = b.worldX, oy = b.worldY;
@@ -1121,26 +1248,28 @@ $("stage").addEventListener("pointermove", ev => {
     };
     if (d.axis) {
       const u = d.axis === "x" ? [b.a, b.c] : [b.b, b.d], l = Math.hypot(u[0], u[1]) || 1, uu = [u[0] / l, u[1] / l];
-      if (d.axis === "x") b.scaleX = d.sx0 * ratio(uu); else b.scaleY = d.sy0 * ratio(uu);
-    } else { const r = ratio(null); b.scaleX = d.sx0 * r; b.scaleY = d.sy0 * r }
+      d.ratio = ratio(uu);
+      if (d.axis === "x") b.scaleX = d.sx0 * d.ratio; else b.scaleY = d.sy0 * d.ratio;
+    } else { d.ratio = ratio(null); b.scaleX = d.sx0 * d.ratio; b.scaleY = d.sy0 * d.ratio }
   } else if (d.move) {
-    const lp = b.parent ? b.parent.worldToLocal(new spine.Vector2(v.x, v.y)) : { x: v.x, y: v.y };
-    if (d.axis !== "y") b.x = d.x0 + lp.x - d.lx;   // kéo mũi tên gizmo: chỉ theo một trục
-    if (d.axis !== "x") b.y = d.y0 + lp.y - d.ly;
+    if (d.mem?.length) edGroupMove(d, v); else edMoveBone(b, d, v, d);
   } else {
     let da = (Math.atan2(v.y - b.worldY, v.x - b.worldX) - d.a0) * 180 / Math.PI;
-    da = ((da + 540) % 360) - 180;
+    da = ((da + 540) % 360) - 180; d.da = da;
     b.rotation = d.r0 + da * d.flip;
   }
+  edGroupFollow(d);   // cả nhóm đi theo xương chính (pivot)
   d.moved = true; edApply(); edMark(b);
 }, true);
 for (const t of ["pointerup", "pointercancel"]) $("stage").addEventListener(t, ev => {
   if (!ed.drag) return;
   ev.stopPropagation();
-  if (ed.drag.gizmo) { if (!ed.drag.moved) ed.undo.pop(); window.spineGizmo.up(ed.drag) }
+  const popUndo = () => { for (let i = 0; i <= (ed.drag.mem?.length || 0); i++) ed.undo.pop() };   // bước Hoàn tác của xương chính + các xương trong nhóm
+  if (ed.drag.gizmo) { if (!ed.drag.moved) popUndo(); window.spineGizmo.up(ed.drag) }
   else if (!ed.drag.moved) {   // chỉ bấm, không kéo
-    ed.undo.pop(); const d = ed.drag;
-    if (d.hitBone) { if (d.hitBone === d.prevSel) ed.sel = null }    // bấm lại xương đang chọn: bỏ chọn
+    popUndo(); const d = ed.drag;
+    if (d.collapse) { ed.sels = [d.hitBone]; ed.sel = d.hitBone }     // bấm (không kéo) vào xương trong nhóm: chỉ còn xương đó
+    else if (d.hitBone) { if (d.hitBone === d.prevSel && !d.add) ed.sel = null }    // bấm lại xương đang chọn: bỏ chọn
     else if (d.slot) window.spineSel.select({ slot: d.slot, add: d.add })   // bấm vào ảnh: chọn ảnh (bấm lại ảnh đang chọn: bỏ chọn)
     else { ed.sel = null; ed.slot = null }                           // bấm chỗ trống: bỏ chọn hết
   }
@@ -1413,13 +1542,14 @@ $("stage").addEventListener("contextmenu", ev => ev.preventDefault());
 <script src="/spine/panel.js"></script>
 <script src="/spine/versions.js"></script>
 <script src="/spine/history.js"></script>
+<script src="/spine/skins.js"></script>
 <script src="/spine/mesh.js"></script>
 <script src="/spine/outliner.js"></script>
 <script src="/spine/weights.js"></script>
 <script src="/spine/bridge.js"></script>
-<script src="/spine/playblast.js"></script>
 <script src="/spine/sketch.js"></script>
 <script src="/spine/meshbind.js"></script>
+<script src="/spine/jointedit.js"></script>
 <script src="/spine/dock.js"></script>
 <script src="/spine/float.js"></script>
 <script src="/spine/layout.js"></script>

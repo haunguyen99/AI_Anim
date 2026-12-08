@@ -1,6 +1,6 @@
 // Spine Live: sửa lưới mesh kiểu Spine (Edit Mesh): trên ảnh của attachment, ở toạ độ px ảnh.
 // Dời / Thêm / Xoá điểm (gần viền = điểm viền, trong = điểm trong), Auto trace (server, OpenCV), xem trước tam giác,
-// Áp dụng: server chia tam giác, giữ weight bằng nội suy từ lưới cũ (region -> mesh: gắn xương của slot), ghi file + backup.
+// Tự ghi (2026-11-30, bỏ nút Áp dụng): mỗi chỉnh sửa lưới tự ghi file sau 0.5 s, không cần bấm gì; server chia tam giác, giữ weight bằng nội suy từ lưới cũ (region -> mesh: gắn xương của slot), ghi file + backup.
 // Dùng biến chung của index.html: player, cur, ed, edPost, build, snapshot, stamp, setStatus, hhmmss.
 (() => {
   const M = { open: false, raw: null, slot: null, att: null, img: null, w: 0, h: 0, hull: [], inner: [], tris: [], undo: [], redo: [],
@@ -26,7 +26,6 @@
       <button id="mClearIn" title="Xoá mọi điểm trong">Xoá điểm trong</button>
       <button id="mReset" title="Về lưới đang có trong file">Về ban đầu</button>
       <span class="msep"></span>
-      <button id="mApply" class="primary" title="Ghi lưới vào file JSON (giữ weight bằng nội suy từ lưới cũ)">Áp dụng</button>
       <button id="mClose">Đóng</button>
     </div>
     <div id="mInfo"></div>
@@ -66,8 +65,9 @@
     M.open = true; box.hidden = false; await pick(); cv.focus();
   }
   async function pick() {
+    if (M.last) await M.last;   // chờ lần tự ghi đang chạy (và nạp lại file) xong
     const o = M.opts[+$m("#mSlot").value]; if (!o) return;
-    M.slot = o.slot; M.att = o.att;
+    M.slot = o.slot; M.att = o.att; M.msg = "";
     const a = M.raw.skins[0].attachments[o.slot][o.att];
     M.img = new Image(); M.img.src = "/spine-live/f/" + imagesDir() + "/" + (a.path || o.att) + ".png?" + Date.now();
     await M.img.decode().catch(() => {});
@@ -76,13 +76,14 @@
       const n = a.uvs.length / 2, pts = []; for (let i = 0; i < n; i++) pts.push([a.uvs[2 * i] * M.w, a.uvs[2 * i + 1] * M.h]);
       M.hull = pts.slice(0, a.hull); M.inner = pts.slice(a.hull);
     } else { M.hull = [[0, 0], [M.w, 0], [M.w, M.h], [0, M.h]]; M.inner = [] }
-    M.orig = JSON.stringify([M.hull, M.inner]); M.undo = []; M.sel = null; fit(); retri();
+    M.orig = JSON.stringify([M.hull, M.inner]); M.undo = []; M.sel = null; fit(); retri(true);
   }
   function fit() { const W = cv.clientWidth, H = cv.clientHeight; M.k = Math.min(W / M.w, H / M.h) * 0.9; M.ox = (W - M.w * M.k) / 2; M.oy = (H - M.h * M.k) / 2 }
   const S = p => [M.ox + p[0] * M.k, M.oy + p[1] * M.k];
   const P = (x, y) => [(x - M.ox) / M.k, (y - M.oy) / M.k];
   function push() { M.undo.push(JSON.stringify([M.hull, M.inner])); M.redo = []; if (M.undo.length > 200) M.undo.shift() }
-  function retri() {   // xem trước tam giác (server chia, cùng cách lúc Áp dụng)
+  function retri(noSave) {   // xem trước tam giác (server chia, cùng cách lúc ghi); mọi chỉnh sửa lưới tự ghi file sau 0.5 s
+    if (!noSave) schedSave();
     clearTimeout(M.triTimer);
     M.triTimer = setTimeout(async () => {
       try { const j = await edPost("/api/spine/mesh/tri", { hull: M.hull, inner: M.inner, w: M.w, h: M.h }); M.tris = j.triangles; M.missing = j.missing }
@@ -107,7 +108,7 @@
     M.inner.forEach((p, i) => dot(p, "#ff3b5c", M.sel?.list === "inner" && M.sel.i === i));
     box.querySelectorAll("#mBar button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === M.tool));
     const miss = M.missing?.length ? ` · ${M.missing.length} cạnh viền chưa có tam giác (viền tự cắt?)` : "";
-    $m("#mInfo").textContent = `${M.slot} · ảnh ${M.w}×${M.h} · ${M.hull.length + M.inner.length} đỉnh (viền ${M.hull.length}, trong ${M.inner.length}) · ${(M.tris || []).length} tam giác${miss}`;
+    $m("#mInfo").textContent = `${M.slot} · ảnh ${M.w}×${M.h} · ${M.hull.length + M.inner.length} đỉnh (viền ${M.hull.length}, trong ${M.inner.length}) · ${(M.tris || []).length} tam giác${miss}${M.dirty || M.saving ? " · đang ghi…" : M.msg ? " · " + M.msg : ""}`;
   }
   (function loop() { try { draw() } catch (e) { console.warn(e) } requestAnimationFrame(loop) })();
 
@@ -195,7 +196,7 @@
   }
   $m("#mDens").oninput = () => { densApply(); clearTimeout(densT); densT = setTimeout(() => $m("#mTrace").click(), 220) };
   $m("#mDetail").oninput = () => $m("#mDetailV").textContent = $m("#mDetail").value;
-  $m("#mSlot").onchange = () => pick();
+  $m("#mSlot").onchange = () => { flush(); pick() };
   $m("#mTrace").onclick = async () => {
     try {
       const j = await edPost("/api/spine/mesh/trace", { json: cur.json, slot: M.slot, attachment: M.att, detail: +$m("#mDetail").value, maxEdge: +$m("#mEdge").value, spacing: +$m("#mSpace").value });
@@ -205,14 +206,29 @@
   };
   $m("#mClearIn").onclick = () => { if (!M.inner.length) return; push(); M.inner = []; M.sel = null; retri() };
   $m("#mReset").onclick = () => { push(); [M.hull, M.inner] = JSON.parse(M.orig); M.sel = null; retri() };
-  $m("#mApply").onclick = async () => {
-    try {
-      const j = await edPost("/api/spine/mesh/apply", { json: cur.json, slot: M.slot, attachment: M.att, hull: M.hull, inner: M.inner });
-      setStatus(`đã ghi lưới ${M.slot}: ${j.vertices} đỉnh, ${j.triangles} tam giác${j.weighted ? ", giữ weight cũ (nội suy)" : ""}${j.droppedDeform ? ", bỏ " + j.droppedDeform + " deform cũ" : ""} · ${hhmmss()}`, "ok");
-      close(); stamp = null; build(snapshot());
-    } catch (e) { setStatus("ghi lưới lỗi: " + e.message, "bad") }
-  };
-  function close() { M.open = false; box.hidden = true }
+  // Tự ghi: chỉnh sửa nào cũng đặt hẹn 0.5 s, đóng cửa sổ / đổi slot thì ghi ngay. Không đóng cửa sổ, không dựng lại lưới đang sửa.
+  function schedSave() { M.dirty = true; clearTimeout(M.saveT); M.saveT = setTimeout(save, 500) }
+  function flush() { if (M.dirty) { clearTimeout(M.saveT); save() } }
+  function save() {
+    clearTimeout(M.saveT);
+    if (!M.dirty || !M.slot) return M.last;
+    if (M.saving) { M.again = true; return M.last }
+    M.saving = true; M.dirty = false;
+    const slot = M.slot, att = M.att, hull = M.hull.map(p => [...p]), inner = M.inner.map(p => [...p]);
+    M.last = (async () => {
+      try {
+        const j = await edPost("/api/spine/mesh/apply", { json: cur.json, slot, attachment: att, hull, inner });
+        M.msg = `đã tự ghi lưới ${slot}: ${j.vertices} đỉnh, ${j.triangles} tam giác${j.weighted ? ", giữ weight cũ (nội suy)" : ""}${j.droppedDeform ? ", bỏ " + j.droppedDeform + " deform cũ" : ""} · ${hhmmss()}`;
+        setStatus(M.msg, "ok");
+        stamp = null; await build(snapshot());
+        M.raw = await (await fetch("/spine-live/f/" + cur.json, { cache: "no-store" })).json();
+      } catch (e) { M.dirty = true; M.msg = "ghi lưới lỗi: " + e.message; setStatus(M.msg, "bad") }
+      M.saving = false;
+      if (M.again) { M.again = false; if (M.dirty) await save() }
+    })();
+    return M.last;
+  }
+  function close() { flush(); M.open = false; box.hidden = true }
   $m("#mClose").onclick = close;
   openBtn.onclick = () => M.open ? close() : open();
   M.close = close;

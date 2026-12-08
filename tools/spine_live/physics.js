@@ -53,7 +53,7 @@
   bind("phCycle", "cycle"); bind("phHier", "hier"); bind("phStep", "step", true);
   bind("phGrav", "grav", true); bind("phWind", "wind", true);
 
-  function descendants(b, out) { out.push(b.data.name); for (const c of b.children) descendants(c, out); return out }
+  function descendants(b, out) { out.push(b.data.name); for (const c of b.children) if (c.active) descendants(c, out); return out }
   function renderList() {
     $("phList").innerHTML = P.bones.length ? P.bones.map(n => `<span class="pc">${n}<b data-n="${n}" title="Bỏ">✕</b></span>`).join("")
       : '<span style="color:var(--mute)">chọn xương trên hình rồi bấm "+ xương đang chọn"</span>';
@@ -82,8 +82,9 @@
     const F = fpsOf(), N = Math.round(anim.duration * F);
     if (N < 2) throw new Error("anim quá ngắn (" + N + " frame)");
     const sk = new spine.Skeleton(sd);
+    if (player.skeleton.skin) sk.setSkinByName(player.skeleton.skin.name);   // cùng skin đang dùng (xương riêng của skin)
     const ikBones = new Set(); for (const c of sk.ikConstraints) c.bones.forEach(b => ikBones.add(b.data.name));
-    const order = P.bones.map(n => sk.findBone(n)).filter(Boolean).sort((a, b) => a.data.index - b.data.index);
+    const order = P.bones.map(n => sk.findBone(n)).filter(b => b && b.active).sort((a, b) => a.data.index - b.data.index);
     const skipped = order.filter(b => ikBones.has(b.data.name)).map(b => b.data.name);
     const targets = order.filter(b => !ikBones.has(b.data.name));
     const offs = {};                                   // tên xương -> góc overlap (local, độ) theo frame 0..N

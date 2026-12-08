@@ -3,7 +3,7 @@
 // từ file được chỉ định (không đụng player đang hiện), rồi trả kết quả. Không có eval.
 //   pose    {json, anim, frames, bones}          góc / vị trí thế giới + giá trị local của xương theo frame
 //   measure {json, anim, from?, attach?, slots?, rot?, top?}   loop, nối với anim khác, độ giật, vật bám, slot
-//   snap    {json, anim, frames, cell?, cols?, bones?, bg?}     contact sheet PNG (dataURL) vẽ bằng WebGL
+//   snap    {json, anim, frames, cell?, cols?, bones?, bg?, skin?}     contact sheet PNG (dataURL) vẽ bằng WebGL
 (() => {
   const cid = Math.random().toString(36).slice(2, 9);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -43,8 +43,19 @@
     if (!a) throw new Error("không có anim " + name + " (có: " + sd.animations.map(x => x.name).join(", ") + ")");
     return a;
   }
-  function poser(sd, anim) {
+  function poser(sd, anim, skin) {
     const sk = new spine.Skeleton(sd);
+    if (skin) sk.setSkinByName(skin);          // 2026-11-20: --skin <tên> (rig nhiều skin, skin bone + constraint theo skin)
+    else {
+      // 2026-12-01: rig không còn skin default có ảnh (vd rương 3 skin) -> không có skin thì getBounds ra vô cực, snap hỏng:
+      // dùng skin đang xem trên trang, không có thì skin đầu tiên có attachment
+      const has = s => !!s && s.getAttachments().length > 0;
+      if (!has(sd.defaultSkin)) {
+        const viewed = typeof player !== "undefined" ? player?.skeleton?.skin : null;
+        const pick = has(viewed) && viewed !== sd.defaultSkin ? viewed : sd.skins.find(s => s !== sd.defaultSkin && has(s));
+        if (pick) sk.setSkin(pick);
+      }
+    }
     const fps = sd.fps || 30;
     const at = f => {
       sk.setToSetupPose();
@@ -63,7 +74,7 @@
     ping: async () => ({ cid, file: cur?.json, anim: curAnim?.(), frame: curFrame?.(), visible: !document.hidden }),
 
     async pose(a) {
-      const sd = await data(a.json), anim = a.anim ? animOf(sd, a.anim) : null, P = poser(sd, anim);
+      const sd = await data(a.json), anim = a.anim ? animOf(sd, a.anim) : null, P = poser(sd, anim, a.skin);
       const names = a.bones?.length ? a.bones : sd.bones.map(b => b.name);
       const frames = a.frames?.length ? a.frames : [0];
       const out = {};
@@ -155,7 +166,7 @@
   }
   async function snapSheet(a) {
     const [cw, ch] = a.cell || [360, 420], cols = a.cols || Math.min(4, (a.frames || [0]).length);
-    const G = await glFor(a.json, cw, ch), sd = G.sd, anim = a.anim ? animOf(sd, a.anim) : null, P = poser(sd, anim);
+    const G = await glFor(a.json, cw, ch), sd = G.sd, anim = a.anim ? animOf(sd, a.anim) : null, P = poser(sd, anim, a.skin);
     const frames = a.frames?.length ? a.frames : [0];
     // khung chung cho mọi frame (để so chuyển động)
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;

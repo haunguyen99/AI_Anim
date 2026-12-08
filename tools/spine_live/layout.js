@@ -1,7 +1,7 @@
 // Bố cục không che hình (2026-11-05, người dùng: "sửa lại UI của spine live sao cho thân thiện logic hơn"; chọn: không che hình,
 // xếp lại thanh trên, Properties theo nhóm, timeline dễ đọc). Khảo sát trước đó: ở khung 775 px cột Phiên bản (178 px) + Properties
 // (300 px) + thanh Claude phủ gần 2/3 khung hình.
-//  - Cột trái = Phiên bản, cột phải = Properties (+ công cụ) trên, History dưới; khung hình nằm giữa (#stage co theo --padL / --padR).
+//  - Cột trái = Phiên bản, cột phải = Properties (+ công cụ) trên, Skins (2026-11-20, skins.js; chỉ khi file có nhiều skin) giữa, History dưới; khung hình nằm giữa (#stage co theo --padL / --padR).
 //  - Vẫn giữ cửa sổ nổi (người dùng 2026-11-04): nút ⧉ trên tiêu đề thả Properties / History ra kéo tự do; ⇥ gắn lại vào cột.
 //  - Thu (⟩) Properties / History như cũ; thu cả hai thì cột phải biến mất, hình rộng ra. Khung hẹp (< 860 px) tự thu Phiên bản
 //    thành dải dọc (không ghi nhớ; rộng ra thì về như người dùng đặt).
@@ -27,9 +27,12 @@
     #rightCol[hidden]{display:none !important}
     #rightCol > #edPanel{position:static !important;width:auto !important;max-height:none !important;flex:0 1 auto;min-height:0;overflow:auto;
       border:0 !important;border-radius:0 !important;box-shadow:none !important;left:auto !important;top:auto !important}
+    #rightCol > #skinPanel{position:static !important;width:auto !important;max-height:none !important;flex:1 1 240px;min-height:190px;
+      border:0 !important;border-top:1px solid var(--line) !important;border-radius:0 !important;box-shadow:none !important;left:auto !important;top:auto !important}
+    #rightCol > #skinPanel[hidden]{display:none !important}
     #rightCol > #histPanel{position:static !important;width:auto !important;max-height:none !important;flex:1 1 140px;min-height:110px;
       border:0 !important;border-top:1px solid var(--line) !important;border-radius:0 !important;box-shadow:none !important;left:auto !important;top:auto !important}
-    #rightCol > #edPanel .flt-h,#rightCol > #histPanel .flt-h{cursor:default}
+    #rightCol > #edPanel .flt-h,#rightCol > #skinPanel .flt-h,#rightCol > #histPanel .flt-h{cursor:default}
     .layBtn{padding:0 6px !important;margin-left:4px;font-size:11px}
     /* lớp phủ trong khung hình: tránh hai cột */
     #claude{left:calc(var(--padL) + 12px) !important;right:calc(var(--padR) + 12px);top:auto !important;bottom:10px;max-width:none !important}
@@ -41,11 +44,11 @@
     #msg{left:calc(var(--padL) + 16px) !important;right:calc(var(--padR) + 16px) !important}
     #legend{right:calc(var(--padR) + 12px) !important}
     #helpPop{right:calc(var(--padR) + 12px) !important}
-    #dockTab,#histTab{z-index:7}
+    #dockTab,#skinTab,#histTab{z-index:7}
     /* tab mở lại khi thu: nằm trong cột (ngang); thu cả hai thì cột thành dải dọc 28 px */
-    #rightCol > #dockTab,#rightCol > #histTab{position:static;writing-mode:horizontal-tb;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+    #rightCol > #dockTab,#rightCol > #skinTab,#rightCol > #histTab{position:static;writing-mode:horizontal-tb;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
     #rightCol.tabsOnly{width:28px}
-    #rightCol.tabsOnly > #dockTab,#rightCol.tabsOnly > #histTab{writing-mode:vertical-rl;padding:10px 4px;text-align:center}
+    #rightCol.tabsOnly > #dockTab,#rightCol.tabsOnly > #skinTab,#rightCol.tabsOnly > #histTab{writing-mode:vertical-rl;padding:10px 4px;text-align:center}
     /* thanh trên: nhóm theo việc */
     header .hsep{width:1px;align-self:stretch;margin:2px 2px;background:var(--line)}
     header #status{order:0}
@@ -61,37 +64,38 @@
   // ---- cột phải ----
   const col = document.createElement("aside"); col.id = "rightCol";
   main.appendChild(col);
-  const ED = $("edPanel"), HI = $("histPanel");
-  const docked = { props: store.get("lay.props", "1") === "1", hist: store.get("lay.hist", "1") === "1" };
-  function headOf(el) { return el === ED ? $("secBone")?.querySelector(":scope > .secT") : $("histHead") }
+  const ED = $("edPanel"), HI = $("histPanel"), SK = $("skinPanel");
+  const docked = { props: store.get("lay.props", "1") === "1", hist: store.get("lay.hist", "1") === "1", skins: store.get("lay.skins", "1") === "1" };
+  function headOf(el) { return el === ED ? $("secBone")?.querySelector(":scope > .secT") : el === SK ? $("skinHead") : $("histHead") }
   function addBtn(el, key) {
     const h = headOf(el); if (!h || h.querySelector(".layBtn")) return;
     const b = document.createElement("button"); b.className = "layBtn";
-    const fold = h.querySelector("#dockBtn, #histFold");
+    const fold = h.querySelector("#dockBtn, #histFold, #skFold");
     h.insertBefore(b, fold || null);
     const upd = () => { b.textContent = docked[key] ? "⧉" : "⇥"; b.title = docked[key] ? "Thả ra thành cửa sổ nổi (kéo tự do)" : "Gắn lại vào cột phải" };
     b.onclick = ev => { ev.stopPropagation(); docked[key] = !docked[key]; store.set("lay." + key, docked[key] ? "1" : "0"); place(); upd() };
     upd();
   }
   function place() {
-    for (const [el, key] of [[ED, "props"], [HI, "hist"]]) {
+    for (const [el, key] of [[ED, "props"], [SK, "skins"], [HI, "hist"]]) {
       if (!el) continue;
       if (docked[key]) { if (el.parentElement !== col) col.appendChild(el) }
       else if (el.parentElement === col) { main.appendChild(el); window.spineFloat?.[key]?.restore?.() }
     }
     // tab mở lại: theo panel của nó (trong cột thì vào cột, nổi thì về cạnh phải khung như cũ)
-    const DT = $("dockTab"), HT = $("histTab");
+    const DT = $("dockTab"), HT = $("histTab"), ST = $("skinTab");
     if (DT) docked.props ? (DT.parentElement !== col && col.prepend(DT)) : (DT.parentElement === col && main.appendChild(DT));
+    if (ST) docked.skins ? (ST.parentElement !== col && col.appendChild(ST)) : (ST.parentElement === col && main.appendChild(ST));
     if (HT) docked.hist ? (HT.parentElement !== col && col.appendChild(HT)) : (HT.parentElement === col && main.appendChild(HT));
-    // thứ tự trong cột: [tab Properties] Properties  History [tab History]
-    for (const el of [DT, ED, HI, HT]) if (el && el.parentElement === col) col.appendChild(el);
+    // thứ tự trong cột: [tab Properties] Properties  [tab Skins] Skins  History [tab History]
+    for (const el of [DT, ED, ST, SK, HI, HT]) if (el && el.parentElement === col) col.appendChild(el);
     sync();
   }
   const vis = el => el && !el.hidden && !el.classList.contains("docked") && !el.classList.contains("folded") && el.offsetParent !== null;
   let narrowAuto = false, wasNarrow = null;
   function sync() {
     const open = [...col.children].filter(c => !c.hidden && !c.classList.contains("docked") && !c.classList.contains("folded"));
-    const panels = open.filter(c => c === ED || c === HI);
+    const panels = open.filter(c => c === ED || c === HI || c === SK);
     const any = open.length > 0;
     col.hidden = !any; col.classList.toggle("tabsOnly", any && !panels.length);
     const V = $("verPanel");
@@ -110,7 +114,7 @@
   // nút Thu của Phiên bản: người dùng bấm thì bỏ chế độ tự thu
   $("verFold")?.addEventListener("click", () => { narrowAuto = false; setTimeout(sync, 0) });
   new MutationObserver(sync).observe(col, { subtree: false, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
-  for (const el of [ED, HI, $("verPanel"), $("dockTab"), $("histTab")]) if (el) new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class", "hidden"] });
+  for (const el of [ED, HI, SK, $("verPanel"), $("dockTab"), $("histTab"), $("skinTab")]) if (el) new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ["class", "hidden"] });
   addEventListener("resize", sync);
   new ResizeObserver(sync).observe(main);
 
@@ -144,7 +148,7 @@
     } catch {}
   }, 300);
 
-  addBtn(ED, "props"); addBtn(HI, "hist");
+  addBtn(ED, "props"); addBtn(SK, "skins"); addBtn(HI, "hist");
   place();
   setTimeout(sync, 300); setInterval(sync, 1500);
   window.spineLayout = { sync, place, docked };

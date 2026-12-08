@@ -1,6 +1,6 @@
 // Spine Live: weight như Spine (tab Setup). Chọn xương -> "+ xương" vào danh sách bind; chọn mesh -> Bind (weight tự động);
 // Sơn weight (W): chọn xương trong danh sách, kéo cọ trên mesh: Thêm / Bớt / Làm mượt; xem ngay biến dạng + màu weight.
-// Lưu weight ghi file (POST /api/spine/weights). Ctrl+Z lùi từng nét cọ. Sửa dở: ed.dirty có "__weights" để trang không nạp đè.
+// Tự lưu (2026-11-30, bỏ nút Lưu weight / Bỏ): hết mỗi nét cọ tự ghi file (POST /api/spine/weights) sau 0.6 s. Ctrl+Z lùi từng nét cọ. Sửa dở: ed.dirty có "__weights" để trang không nạp đè.
 // Dùng biến chung của index.html: player, cur, ed, mode, toWorld, pxWorld, edPost, build, snapshot, stamp, setStatus, hhmmss, weightCache.
 (() => {
   const Wt = { list: [], paint: false, bone: null, mode: "add", strength: 0.35, size: 40, sess: null, undo: [], down: false, cursor: null };
@@ -20,10 +20,7 @@
       <label title="Độ mạnh mỗi lần quét">Mạnh <input id="wStr" type="range" min="0.02" max="1" step="0.02" value="0.35"></label>
       <label title="Cỡ cọ (px màn hình)">Cỡ <input id="wSize" type="range" min="8" max="200" step="2" value="40"></label>
     </div>
-    <div class="row">
-      <button id="wSave" class="primary" title="Ghi weight đã sơn vào file">Lưu weight</button>
-      <button id="wDrop" title="Bỏ weight đã sơn, nạp lại từ file">Bỏ</button>
-    </div>`;
+    <div class="row"><span id="wSaveInfo" class="mute">tự lưu sau mỗi nét cọ</span></div>`;
   document.getElementById("secBone").after(sec);
   const st = document.createElement("style");
   st.textContent = `
@@ -36,15 +33,15 @@
   function slotAt() { const s = ed.slot && player?.skeleton?.findSlot(ed.slot); const at = s?.getAttachment(); return s && at ? { s, at } : null }
   function onSelect() {   // đổi mesh: danh sách bind = xương mesh đang bind
     const o = slotAt();
-    if (o && Wt.sess && Wt.sess.slot !== o.s.data.name && Wt.sess.dirty) { setStatus("mesh trước còn weight chưa lưu: Lưu weight hoặc Bỏ", "bad") }
+    if (o && Wt.sess && Wt.sess.slot !== o.s.data.name && Wt.sess.dirty) saveSess()   // đổi mesh giữa chừng: ghi luôn phần đã sơn
     if (o && o.at instanceof spine.MeshAttachment) Wt.list = window.spineSel.boundBones(o.at).length ? window.spineSel.boundBones(o.at) : [o.s.bone.data.name];
     render();
   }
   function render() {
     const o = slotAt();
     q("#wMesh").textContent = !o ? "bấm chọn một mesh trên hình (hoặc tab Layer)" : o.at instanceof spine.MeshAttachment
-      ? `${o.s.data.name}: ${o.at.worldVerticesLength / 2} đỉnh, ${o.at.bones ? "đã bind " + window.spineSel.boundBones(o.at).length + " xương" : "chưa bind"}${Wt.sess?.dirty ? " · weight chưa lưu" : ""}`
-      : `${o.s.data.name} là ảnh (region): mở Lưới… → Áp dụng để thành mesh rồi bind`;
+      ? `${o.s.data.name}: ${o.at.worldVerticesLength / 2} đỉnh, ${o.at.bones ? "đã bind " + window.spineSel.boundBones(o.at).length + " xương" : "chưa bind"}${Wt.sess?.dirty ? " · đang tự lưu…" : ""}`
+      : `${o.s.data.name} là ảnh (region): mở Lưới… để thành mesh rồi bind`;
     q("#wChips").innerHTML = Wt.list.map(n => `<span class="wChip ${n === Wt.bone ? "on" : ""}" data-b="${n}">${n}<i data-x="${n}">×</i></span>`).join("") || '<span style="color:var(--mute)">(chưa có)</span>';
     q("#wChips").querySelectorAll(".wChip").forEach(c => c.onclick = ev => {
       if (ev.target.dataset.x) { Wt.list = Wt.list.filter(n => n !== ev.target.dataset.x); if (Wt.bone === ev.target.dataset.x) Wt.bone = null }
@@ -145,22 +142,27 @@
     Wt.cursor = Wt.paint && mode === "setup" && player ? toWorld(ev) : null;
     if (Wt.down) dab(ev);
   });
-  for (const t of ["pointerup", "pointercancel", "pointerleave"]) document.getElementById("stage").addEventListener(t, () => { if (Wt.down) { Wt.down = false; render() } });
+  for (const t of ["pointerup", "pointercancel", "pointerleave"]) document.getElementById("stage").addEventListener(t, () => { if (Wt.down) { Wt.down = false; render(); schedSave() } });
   function undo() {   // Ctrl+Z: lùi một nét cọ
     if (!Wt.sess || !Wt.undo.length) return false;
     Wt.sess.table = Wt.undo.pop(); rebuild();
-    if (!Wt.undo.length) { Wt.sess.dirty = false; ed.dirty.delete("__weights") }
+    Wt.sess.dirty = true; ed.dirty.add("__weights"); schedSave();   // lùi một nét cũng tự ghi
     render(); setStatus("weight: lùi một nét cọ (còn " + Wt.undo.length + ")", "ok"); return true;
   }
-  q("#wSave").onclick = async () => {
-    if (!Wt.sess?.dirty) return setStatus("chưa sơn gì để lưu", "");
-    const bs = player.skeleton.bones;
-    const weights = Wt.sess.table.map(m => Object.fromEntries([...m].map(([k, w]) => [bs[k].data.name, +w.toFixed(4)])));
-    try { const j = await edPost("/api/spine/weights", { json: cur.json, slot: Wt.sess.slot, attachment: Wt.sess.at.name, weights });
-      endSess(); stamp = null; build(snapshot()); setStatus("đã lưu weight " + j.vertices + " đỉnh · " + hhmmss() + " (Ctrl+Z để hoàn tác)", "ok") }
-    catch (e) { setStatus("lưu weight lỗi: " + e.message, "bad") }
-  };
-  q("#wDrop").onclick = () => { if (!Wt.sess) return; endSess(); stamp = null; build(snapshot()); setStatus("đã bỏ weight chưa lưu", "ok") };
+  let saveT = 0, saving = false;
+  function schedSave() { clearTimeout(saveT); saveT = setTimeout(saveSess, 600) }
+  async function saveSess() {
+    clearTimeout(saveT);
+    if (!Wt.sess?.dirty) return;
+    if (Wt.down || saving) return schedSave();   // đang sơn dở / đang ghi: đợi
+    saving = true;
+    const bs = player.skeleton.bones, sess = Wt.sess;
+    const weights = sess.table.map(m => Object.fromEntries([...m].map(([k, w]) => [bs[k].data.name, +w.toFixed(4)])));
+    try { const j = await edPost("/api/spine/weights", { json: cur.json, slot: sess.slot, attachment: sess.at.name, weights });
+      endSess(); stamp = null; build(snapshot()); setStatus("đã tự lưu weight " + j.vertices + " đỉnh · " + hhmmss() + " (Ctrl+Z để hoàn tác)", "ok") }
+    catch (e) { setStatus("lưu weight lỗi: " + e.message, "bad"); schedSave() }
+    saving = false;
+  }
   // vòng cọ trên khung xem
   const CUR = new spine.Color(1, 0.82, 0.1, 0.9);
   function drawCursor(p, sr, px) {
@@ -169,5 +171,5 @@
     for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, b = (i + 1) / N * Math.PI * 2; sr.rectLine(true, c.x + Math.cos(a) * R, c.y + Math.sin(a) * R, c.x + Math.cos(b) * R, c.y + Math.sin(b) * R, 1.5 * px, CUR) }
   }
   setInterval(() => { if (mode === "setup" && !sec.hidden) render() }, 400);
-  window.spineWeights = { paintDown, undo, drawCursor, onSelect, endSess, W: Wt, isDirty: () => !!Wt.sess?.dirty };
+  window.spineWeights = { paintDown, undo, drawCursor, onSelect, endSess, flush: saveSess, W: Wt, isDirty: () => !!Wt.sess?.dirty };
 })();

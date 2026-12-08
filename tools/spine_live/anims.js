@@ -94,9 +94,12 @@
   }
   $("animDel").onclick = () => armDelete($("animDel"), () => delAnim(curAnim()), "Xoá " + curAnim() + "?");
   // Skin (2026-10-30, rig Hộp quà: 1 bộ xương, 7 skin): chọn skin; skin default trống thì tự lấy skin đầu tiên; nhớ theo file
+  // 2026-11-20: danh sách skin dùng chung với cửa sổ Skins dưới Properties (skins.js); xương riêng của skin (skins[].bones) chỉ
+  // active khi skin đó đang dùng: đổi skin xong bỏ chọn / bỏ sửa dở của xương bị ẩn, nạp lại danh sách xương, vẽ lại ngay.
+  const skinList = sk => sk.data.skins.filter(x => x.name !== "default" || x.attachments.some(a => a && Object.keys(a).length));
   function skinSync() {
     if (!player || !cur) return;
-    const sk = player.skeleton, skins = sk.data.skins.filter(x => x.name !== "default" || x.attachments.some(a => a && Object.keys(a).length));
+    const sk = player.skeleton, skins = skinList(sk);
     $("skinRow").hidden = skins.length < 2 && !(skins.length === 1 && skins[0].name !== "default");
     const sel = $("skinPick"), sig = skins.map(x => x.name).join("|");
     if (sel.dataset.sig !== sig) { sel.innerHTML = skins.map(x => `<option value="${x.name}">${x.name}</option>`).join(""); sel.dataset.sig = sig }
@@ -107,12 +110,17 @@
     if (document.activeElement !== sel && curSkin) sel.value = curSkin;
   }
   function setSkin(name) {
-    const sk = player.skeleton; sk.setSkinByName(name); sk.setSlotsToSetupPose();
+    const sk = player.skeleton; sk.setSkinByName(name); sk.setSlotsToSetupPose();   // setSkin của runtime đã gọi updateCache khi skin đổi
     const st = player.animationState, e = st.getCurrent(0);
     if (e) { sk.setBonesToSetupPose(); setTrack(e, player.playTime || 0); st.apply(sk) }
     sk.updateWorldTransform(2); store.set("skin." + cur.json, name); $("skinPick").value = name;
+    // xương riêng của skin khác vừa tắt: bỏ chọn, bỏ sửa dở, bỏ khỏi danh sách tô weight / Bind
+    if (ed.sel && !ed.sel.active) ed.sel = null;
+    for (const n of [...ed.dirty]) { const b = sk.findBone(n); if (b && !b.active) ed.dirty.delete(n) }
+    const mb = window.spineMB?.B; if (mb) { mb.pick = mb.pick.filter(n => sk.findBone(n)?.active); if (mb.chip && !sk.findBone(mb.chip)?.active) mb.chip = null }
+    fillBones(player); edRefresh(); window.spineWeights?.onSelect?.(); window.spineSkins?.render();
   }
   $("skinPick").onchange = () => { if (player) { setSkin($("skinPick").value); setStatus("skin: " + $("skinPick").value, "ok") } };
   setInterval(() => { try { skinSync() } catch {} }, 300);
-  window.spineAnims = { load, sync, meta, delAnim, desc: () => $("animDesc").value.trim() };
+  window.spineAnims = { load, sync, meta, delAnim, skinList, setSkin, desc: () => $("animDesc").value.trim() };
 })();

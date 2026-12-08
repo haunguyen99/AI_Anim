@@ -21,7 +21,7 @@
   function axes(b) {   // trục X / Y local của xương cha trong hệ world (x, y của xương tính theo hệ này)
     const P = b.parent, n = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l] };
     if (ed.tool === "scale" || ed.tool === "shear") return [n(b.a, b.c), n(b.b, b.d)];   // scale / shear: trục của chính xương
-    return P ? [n(P.a, P.c), n(P.b, P.d)] : [[1, 0], [0, 1]];
+    return P && edSpace() !== "world" ? [n(P.a, P.c), n(P.b, P.d)] : [[1, 0], [0, 1]];   // Local: trục xương cha; World: trục thế giới
   }
   // mỗi công cụ chỉ có phần gizmo của nó (người dùng 2026-11-02): C = vòng xoay, V = mũi tên + ô dời, X = mũi tên đầu vuông + ô giữa,
   // Q (chọn) = không có gizmo
@@ -48,11 +48,12 @@
     const b = target(), prevSel = ed.sel;
     if (!player.paused) player.pause();
     const v = toWorld(ev), P = b.parent, lp0 = P ? P.worldToLocal(new spine.Vector2(v.x, v.y)) : { x: v.x, y: v.y };
-    edPush(b);
-    const scale = ed.tool === "scale" && h !== "rot", shear = ed.tool === "shear" && h !== "rot";
-    ed.drag = { b, move: h !== "rot" && !scale && !shear, scale, shear, sx0: b.scaleX, sy0: b.scaleY, shx0: b.shearX, shy0: b.shearY, wx0: v.x, wy0: v.y,
+    edPush(b); const gid = ++ed.gid; ed.undo[ed.undo.length - 1].g = gid;
+    const scale = ed.tool === "scale" && h !== "rot", shear = ed.tool === "shear" && h !== "rot", move = h !== "rot" && !scale && !shear;
+    const mem = edGroupBuild(b, v, move, scale, shear, false, gid);   // các xương còn lại trong nhóm đi theo pivot (xương chọn sau cùng)
+    ed.drag = { b, move, scale, shear, sx0: b.scaleX, sy0: b.scaleY, shx0: b.shearX, shy0: b.shearY, wx0: v.x, wy0: v.y, mem,
                 axis: h === "x" || h === "y" ? h : null, gizmo: h, prevSel, hitBone: null,
-                r0: b.rotation, x0: b.x, y0: b.y, lx: lp0.x, ly: lp0.y,
+                r0: b.rotation, x0: b.x, y0: b.y, lx: lp0.x, ly: lp0.y, bwx0: b.worldX, bwy0: b.worldY,
                 a0: Math.atan2(v.y - b.worldY, v.x - b.worldX), flip: P && P.a * P.d - P.b * P.c < 0 ? -1 : 1, moved: false };
     try { $("stage").setPointerCapture(ev.pointerId) } catch {}
     edRefresh();

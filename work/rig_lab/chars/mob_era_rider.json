@@ -1,0 +1,15 @@
+{
+ "id": "mob_era_rider",
+ "name": "Mob Era Rider",
+ "ref_dir": "ref_mob_era_rider",
+ "scale": 1,
+ "body": "base",
+ "clothes": [],
+ "extra": [],
+ "names_from": "ref_mob_era_rider",
+ "cfg": {
+  "name": "base"
+ },
+ "source": "Studio Nhập FBX 2026-10-29: ride.fbx",
+ "note": "Rig chưa dựng: đặt clothes / cfg trước khi chạy build_char.py"
+}

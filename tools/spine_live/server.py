@@ -146,6 +146,8 @@ if __name__ == "__main__":
     lan = "--lan" in sys.argv
     print(f"Spine Live: http://127.0.0.1:{PORT}/spine")
     log(f"bật server cổng {PORT}" + (" (LAN)" if lan else ""))
+    import threading   # làm nóng danh sách skeleton ở nền (ổ chậm: lần quét đầu ~30-50 s), trang mở sau đó là có ngay
+    threading.Thread(target=lambda: spine_live.skeletons(), daemon=True).start()
     if IDLE_EXIT > 0:
         import threading
 

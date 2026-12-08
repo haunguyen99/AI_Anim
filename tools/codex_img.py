@@ -24,6 +24,12 @@ import time
 
 
 def find_codex():
+    if os.name != "nt":   # Linux / macOS: app ChatGPT-Codex cài sẵn codex
+        import shutil
+        for c in (shutil.which("codex"), "/usr/lib/chatgpt/resources/codex"):
+            if c and os.path.exists(c):
+                return c
+        sys.exit("Không thấy codex (app ChatGPT/Codex chưa cài?)")
     root = os.path.join(os.environ.get("LOCALAPPDATA", ""), "OpenAI", "Codex", "bin")
     cands = glob.glob(os.path.join(root, "*", "codex.exe"))
     if not cands:
@@ -87,7 +93,8 @@ def main():
         if not os.path.isfile(r):
             sys.exit("Không thấy ảnh ref: " + r)
     codex = find_codex()
-    lock = os.path.join(os.environ.get("TEMP", "."), "codex_img.lock")
+    import tempfile
+    lock = os.path.join(tempfile.gettempdir(), "codex_img.lock")
     while True:  # xếp hàng: một codex exec mỗi lúc
         try:
             fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
