@@ -1,114 +1,6 @@
 {
- "seq": 105,
+ "seq": 132,
  "log": [
-  {
-   "t": "15:11:47",
-   "say": "Rig rương battle pass: 32 xương, 29 slot; rig_demo chạy lần lượt cửa đóng > mở vừa > mở hẳn > xu trong rương > xu ngoài > cả rig"
-  },
-  {
-   "t": "15:12:24",
-   "say": "Đã sửa lưới vòng tròn (trước đó lưới bỏ mất phần vòng mảnh)"
-  },
-  {
-   "t": "15:28:25",
-   "say": "Mèo bám theo đúng key hang bạn đã sửa: hết trôi trái phải."
-  },
-  {
-   "t": "16:23:53",
-   "say": "Nhịp lắc nhẹ hơn: K_BODY 0.2, K_STRETCH 0.15. Mèo không còn ăn vào cây gắp."
-  },
-  {
-   "t": "13:51:54",
-   "say": "Đã tắt chế độ tô weight (xanh = 0, đỏ = 1) nên hết vùng đỏ"
-  },
-  {
-   "t": "13:56:31",
-   "say": "Lưới vòng tròn giờ theo đúng hình vòng (127 đỉnh), không còn là hình chữ nhật; lớp tô weight không còn phủ đỏ cả hình chữ nhật"
-  },
-  {
-   "t": "08:55:09",
-   "say": "Mở lại file rương battle pass"
-  },
-  {
-   "t": "09:56:49",
-   "say": "Rig v2 từ PSD mới: mỗi đồng xu một xương, núm cửa không scale theo cửa"
-  },
-  {
-   "t": "10:37:31",
-   "say": "Anim active: rung nhẹ, nhún, nhảy lên mở cửa, xu bung ra rồi rơi về chỗ"
-  },
-  {
-   "t": "10:40:25",
-   "say": "Đã sửa: núm cửa đóng mang theo bóng, hoà cửa không còn xuyên thấu, xu bung rõ hơn"
-  },
-  {
-   "t": "10:41:39",
-   "say": "Xu ngoài nảy theo lúc xu trong rương bung"
-  },
-  {
-   "t": "10:46:24",
-   "say": "Bản mới: F0 xu nằm trong rương, nhảy nhanh hơn, cửa mở dứt khoát"
-  },
-  {
-   "t": "10:54:49",
-   "say": "Bản mới: cắt cứng đổi cánh cửa, cửa dội lại, xu rơi nhanh hơn"
-  },
-  {
-   "t": "10:59:54",
-   "say": "Bản mới: cửa quay theo một góc liên tục, nhảy lên xuống không treo"
-  },
-  {
-   "t": "11:00:40",
-   "say": "Chỉnh nhịp quay cửa + núm"
-  },
-  {
-   "t": "11:04:39",
-   "say": "Cửa mở trong 6F, biên độ scale nhỏ hơn"
-  },
-  {
-   "t": "11:11:11",
-   "say": "F19 cắt cửa mở hẳn có Shear, nhịp khép ở F32"
-  },
-  {
-   "t": "11:14:01",
-   "say": "Bỏ shear, F19 mỏng bằng scale"
-  },
-  {
-   "t": "11:20:41",
-   "say": "Bỏ giai đoạn cửa mở vừa: F17 cửa đóng hé, F18 cắt sang cửa mở hẳn"
-  },
-  {
-   "t": "11:23:09",
-   "say": "3 layer cửa chia đều, cắt cứng: đóng F16-17, mở vừa F18-19, mở hẳn từ F20"
-  },
-  {
-   "t": "11:28:36",
-   "say": "F19 cửa mở vừa hẹp (0,42), F20 cửa mở hẳn hẹp (0,40) rồi mở rộng"
-  },
-  {
-   "t": "11:31:12",
-   "say": "Bỏ dời ngang cửa mở hẳn: cánh chỉ scale quanh bản lề"
-  },
-  {
-   "t": "13:56:43",
-   "say": "Bỏ dời ngang cửa mở hẳn: cánh chỉ scale quanh bản lề"
-  },
-  {
-   "t": "15:11:43",
-   "say": "Đã cập nhật asset MuaHang theo PSD mới: bỏ 2 bánh mờ, anim idle giữ nguyên."
-  },
-  {
-   "t": "14:54:34",
-   "say": "Cửa mở nhanh hơn: đóng F15, mở vừa F16 (1F), mở hẳn từ F17; xu bung từ F18"
-  },
-  {
-   "t": "15:08:04",
-   "say": "F16: núm hẹp ngang 0,8 theo cánh đã hẹp; F15 núm chỉ hẹp ngang (Y giữ 1)"
-  },
-  {
-   "t": "15:11:20",
-   "say": "F15: núm hẹp ngang 0,78, dọc giữ 1,0"
-  },
   {
    "t": "15:13:22",
    "say": "F15: núm chỉ scale dọc xuống 0,85, ngang giữ 1,0"
@@ -120,14 +12,124 @@
   {
    "t": "15:25:51",
    "say": "F19: cánh cửa bật ra ngoài xa nhất (scale 1,26), rồi về 0,95 -> 1,05 -> 1,0"
+  },
+  {
+   "t": "09:16:12",
+   "say": "Demo CatDua: dưa lên thớt, dao chém 10 nhát, 3 lát bay lên khay"
+  },
+  {
+   "t": "09:17:34",
+   "say": "CatDua demo: F0 nhấc dưa, F10 dao vào, F32 bắt đầu 10 nhát, F87 ra 3 lát, F100 lát ở khay"
+  },
+  {
+   "t": "09:20:46",
+   "say": "CatDua: chỉ dùng 7 PNG nguồn, đã bỏ glow"
+  },
+  {
+   "t": "09:26:59",
+   "say": "F92: 3 lát gom ở góc thớt, không còn loé sáng (đã bỏ glow)"
+  },
+  {
+   "t": "09:28:53",
+   "say": "Đã tắt nền ref, chỉ còn anim cut"
+  },
+  {
+   "t": "09:32:16",
+   "say": "Dao nằm đúng vệt thái (nghiêng 27 độ), che mép vạch cắt"
+  },
+  {
+   "t": "09:42:17",
+   "say": "3 lát dàn ra trên thớt; dao không còn giật ở F20"
+  },
+  {
+   "t": "09:51:59",
+   "say": "7 lát dàn ra trên thớt; dao đứng yên F15-F31"
+  },
+  {
+   "t": "09:56:59",
+   "say": "5 lát, xếp sát nhau"
+  },
+  {
+   "t": "10:04:58",
+   "say": "Dao vào F10-18, chém luôn từ F21, không còn đoạn thừa"
+  },
+  {
+   "t": "10:09:05",
+   "say": "Cuối anim dao hồi về đúng chỗ frame đầu, không biến mất"
+  },
+  {
+   "t": "10:16:58",
+   "say": "F77-85: dao lướt qua hàng lát, lát bật ra dàn dần; F85-93 dao hồi về"
+  },
+  {
+   "t": "10:19:58",
+   "say": "F85-91: dàn xong, hold 6 frame rồi dao mới hồi về (F91-99)"
+  },
+  {
+   "t": "10:27:41",
+   "say": "7 nhát: F21-F57"
+  },
+  {
+   "t": "10:56:28",
+   "say": "F59-67: dao lướt, dưa nhỏ dần bên phải, lát hiện + dàn bên trái"
+  },
+  {
+   "t": "11:06:16",
+   "say": "Dưa tách 7 lát layer; dao nằm giữa các lát nhờ draw order (F21-57)"
+  },
+  {
+   "t": "11:07:49",
+   "say": "Dao ngả 50 độ lúc thái, quay 55 độ mỗi nhát"
+  },
+  {
+   "t": "11:09:02",
+   "say": "F30: nhịp nhấc dao ngả 28 độ, không dựng thẳng"
+  },
+  {
+   "t": "11:13:53",
+   "say": "Nhát chặt: dao bổ xuống theo pháp tuyến lưỡi, nhấc lên chéo phải"
+  },
+  {
+   "t": "11:17:06",
+   "say": "Thớt đứng yên; dao xoay lên xuống quanh cán mỗi nhát"
+  },
+  {
+   "t": "11:18:39",
+   "say": "Dao vừa xoay vừa dịch: nhấc chéo lên phải, hạ xuống rãnh"
+  },
+  {
+   "t": "11:35:32",
+   "say": "Biên độ xoay còn ~25 độ (nhấc ngả 50, hạ ngả 75)"
+  },
+  {
+   "t": "14:06:40",
+   "say": "F58-F62: dao vẫn dưới dưa, dưa mờ dần, không còn giật lớp"
+  },
+  {
+   "t": "14:10:59",
+   "say": "F60: nhịp nhấc dao thêm sau nhát cuối; F63 hạ xuống bắt đầu lướt dàn"
+  },
+  {
+   "t": "14:44:28",
+   "say": "Lát dàn + dao lướt theo đường cong anh vẽ"
+  },
+  {
+   "t": "14:46:44",
+   "say": "Dao lướt sát dưa, che chỗ chuyển; lát xếp sát nhau"
+  },
+  {
+   "t": "14:54:52",
+   "say": "Bản 26 + hàng lát cong nhẹ (võng 12)"
   }
  ],
- "json": "work/battle_pass/spine/RuongBattlePass/ruong.json",
- "anim": "active",
- "frame": 19.0,
- "view": {},
- "say": "F19: cánh cửa bật ra ngoài xa nhất (scale 1,26), rồi về 0,95 -> 1,05 -> 1,0",
+ "json": "work/test/spine/CatDua/catdua.json",
+ "anim": "cut",
+ "frame": 76.0,
+ "view": {
+  "ui": ""
+ },
+ "say": "Bản 26 + hàng lát cong nhẹ (võng 12)",
  "what": "show",
- "t": "15:25:51",
+ "t": "14:54:52",
  "theme": "dark"
 }
