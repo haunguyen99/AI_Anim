@@ -1,86 +1,6 @@
 {
- "seq": 132,
+ "seq": 152,
  "log": [
-  {
-   "t": "15:13:22",
-   "say": "F15: núm chỉ scale dọc xuống 0,85, ngang giữ 1,0"
-  },
-  {
-   "t": "15:24:44",
-   "say": "Cửa bật mạnh hơn: hẹp 0,30 -> bung vượt 1,12 (F19) -> giật ngược 0,96 -> 1,04 -> yên; mép cánh giật 7 độ"
-  },
-  {
-   "t": "15:25:51",
-   "say": "F19: cánh cửa bật ra ngoài xa nhất (scale 1,26), rồi về 0,95 -> 1,05 -> 1,0"
-  },
-  {
-   "t": "09:16:12",
-   "say": "Demo CatDua: dưa lên thớt, dao chém 10 nhát, 3 lát bay lên khay"
-  },
-  {
-   "t": "09:17:34",
-   "say": "CatDua demo: F0 nhấc dưa, F10 dao vào, F32 bắt đầu 10 nhát, F87 ra 3 lát, F100 lát ở khay"
-  },
-  {
-   "t": "09:20:46",
-   "say": "CatDua: chỉ dùng 7 PNG nguồn, đã bỏ glow"
-  },
-  {
-   "t": "09:26:59",
-   "say": "F92: 3 lát gom ở góc thớt, không còn loé sáng (đã bỏ glow)"
-  },
-  {
-   "t": "09:28:53",
-   "say": "Đã tắt nền ref, chỉ còn anim cut"
-  },
-  {
-   "t": "09:32:16",
-   "say": "Dao nằm đúng vệt thái (nghiêng 27 độ), che mép vạch cắt"
-  },
-  {
-   "t": "09:42:17",
-   "say": "3 lát dàn ra trên thớt; dao không còn giật ở F20"
-  },
-  {
-   "t": "09:51:59",
-   "say": "7 lát dàn ra trên thớt; dao đứng yên F15-F31"
-  },
-  {
-   "t": "09:56:59",
-   "say": "5 lát, xếp sát nhau"
-  },
-  {
-   "t": "10:04:58",
-   "say": "Dao vào F10-18, chém luôn từ F21, không còn đoạn thừa"
-  },
-  {
-   "t": "10:09:05",
-   "say": "Cuối anim dao hồi về đúng chỗ frame đầu, không biến mất"
-  },
-  {
-   "t": "10:16:58",
-   "say": "F77-85: dao lướt qua hàng lát, lát bật ra dàn dần; F85-93 dao hồi về"
-  },
-  {
-   "t": "10:19:58",
-   "say": "F85-91: dàn xong, hold 6 frame rồi dao mới hồi về (F91-99)"
-  },
-  {
-   "t": "10:27:41",
-   "say": "7 nhát: F21-F57"
-  },
-  {
-   "t": "10:56:28",
-   "say": "F59-67: dao lướt, dưa nhỏ dần bên phải, lát hiện + dàn bên trái"
-  },
-  {
-   "t": "11:06:16",
-   "say": "Dưa tách 7 lát layer; dao nằm giữa các lát nhờ draw order (F21-57)"
-  },
-  {
-   "t": "11:07:49",
-   "say": "Dao ngả 50 độ lúc thái, quay 55 độ mỗi nhát"
-  },
   {
    "t": "11:09:02",
    "say": "F30: nhịp nhấc dao ngả 28 độ, không dựng thẳng"
@@ -120,16 +40,96 @@
   {
    "t": "14:54:52",
    "say": "Bản 26 + hàng lát cong nhẹ (võng 12)"
+  },
+  {
+   "t": "09:00:15",
+   "say": "Dựng CatCarot: cà rốt + thớt + dao của CatDua"
+  },
+  {
+   "t": "09:00:43",
+   "say": "CatCarot xong bản đầu: 4 nhát, 5 khúc"
+  },
+  {
+   "t": "09:04:34",
+   "say": "CatCarot: khúc đổi thành 5 lát tròn từ PSD"
+  },
+  {
+   "t": "09:17:57",
+   "say": "CatCarot: thêm hành động rạch khe trước khi thái"
+  },
+  {
+   "t": "09:21:36",
+   "say": "Rạch chậm hơn: 18 frame"
+  },
+  {
+   "t": "09:36:26",
+   "say": "Rạch chậm hơn nữa: 28 frame"
+  },
+  {
+   "t": "09:46:22",
+   "say": "Các khúc thưa ra chút sau mỗi nhát"
+  },
+  {
+   "t": "09:51:21",
+   "say": "Đã về v6, xoá v7"
+  },
+  {
+   "t": "09:58:49",
+   "say": "Bỏ thưa khúc: các khúc đứng yên sau nhát thái"
+  },
+  {
+   "t": "10:39:17",
+   "say": "Dao nghiêng sang rạch chậm hơn"
+  },
+  {
+   "t": "11:01:00",
+   "say": "Giảm nhịp scale lát cuối"
+  },
+  {
+   "t": "11:06:04",
+   "say": "Bỏ đoạn rạch"
+  },
+  {
+   "t": "11:07:10",
+   "say": "F20 dao nằm trên cà rốt"
+  },
+  {
+   "t": "11:22:58",
+   "say": "Dựng anim chop: chặt khúc lá, rạch, cắt miếng"
+  },
+  {
+   "t": "11:23:42",
+   "say": "chop: khúc lá vừa bị hất"
+  },
+  {
+   "t": "11:24:56",
+   "say": "Khúc lá bị hất ra ngoài thớt"
+  },
+  {
+   "t": "11:34:58",
+   "say": "Dao lướt tới F99 mới dừng"
+  },
+  {
+   "t": "11:38:47",
+   "say": "Dao lướt liên tục tới F105"
+  },
+  {
+   "t": "11:41:39",
+   "say": "Bỏ đoạn dừng: dao trượt rồi về idle"
+  },
+  {
+   "t": "11:43:00",
+   "say": "Dao lướt dàn nhanh hơn"
   }
  ],
- "json": "work/test/spine/CatDua/catdua.json",
- "anim": "cut",
- "frame": 76.0,
+ "json": "work/test/spine/CatCarot/catcarot_chop.json",
+ "anim": "chop",
+ "frame": 92.0,
  "view": {
   "ui": ""
  },
- "say": "Bản 26 + hàng lát cong nhẹ (võng 12)",
+ "say": "Dao lướt dàn nhanh hơn",
  "what": "show",
- "t": "14:54:52",
+ "t": "11:43:00",
  "theme": "dark"
 }
