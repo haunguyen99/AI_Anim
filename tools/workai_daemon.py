@@ -42,7 +42,9 @@ def toast(title, body):
           "$n.Visible=$true;$n.BalloonTipTitle=$env:WA_T;$n.BalloonTipText=$env:WA_B;$n.ShowBalloonTip(10000);"
           "Start-Sleep -Seconds 12;$n.Dispose()")
     env = dict(os.environ, WA_T=title[:60], WA_B=body[:250])
-    if os.name != "nt":  # Linux: thông báo desktop nếu có notify-send
+    if os.name != "nt":  # Linux: mặc định TẮT thông báo (ngocvb 2026-12-11); bật lại: tạo file work/store/_sys/watch/toast_on
+        if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "work", "store", "_sys", "watch", "toast_on")):
+            return
         try:
             subprocess.Popen(["notify-send", title[:60], body[:250]])
         except OSError:

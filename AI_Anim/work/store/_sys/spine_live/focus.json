@@ -1,10 +1,6 @@
 {
- "seq": 152,
+ "seq": 153,
  "log": [
-  {
-   "t": "11:09:02",
-   "say": "F30: nhịp nhấc dao ngả 28 độ, không dựng thẳng"
-  },
   {
    "t": "11:13:53",
    "say": "Nhát chặt: dao bổ xuống theo pháp tuyến lưỡi, nhấc lên chéo phải"
@@ -120,6 +116,10 @@
   {
    "t": "11:43:00",
    "say": "Dao lướt dàn nhanh hơn"
+  },
+  {
+   "t": "13:55:06",
+   "say": "Mở lại Spine Live"
   }
  ],
  "json": "work/test/spine/CatCarot/catcarot_chop.json",
@@ -128,8 +128,8 @@
  "view": {
   "ui": ""
  },
- "say": "Dao lướt dàn nhanh hơn",
+ "say": "Mở lại Spine Live",
  "what": "show",
- "t": "11:43:00",
+ "t": "13:55:06",
  "theme": "dark"
 }

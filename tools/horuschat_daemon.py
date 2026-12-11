@@ -83,9 +83,14 @@ def main():
                 return
             time.sleep(30)
     st, cache = load(), {}
-    if not st.get("cursor"):
+    stale = False
+    try:   # máy tắt lâu: mốc cũ chưa hết hạn sẽ phát lại cả tuần tin cũ (spam) -> bỏ, chỉ canh từ bây giờ
+        stale = time.time() - time.mktime(time.strptime(st.get("beat", ""), "%Y-%m-%dT%H:%M:%S")) > 3600
+    except ValueError:
+        pass
+    if not st.get("cursor") or stale:
         new_cursor(hc, st)
-        log("đặt mốc ban đầu")
+        log("đặt mốc ban đầu" if not stale else "mốc cũ hơn 1 giờ (máy tắt lâu), đặt lại từ bây giờ, không phát lại tin cũ")
     log("bắt đầu canh " + me["user_id"])
     while True:
         try:
@@ -110,11 +115,14 @@ def main():
             if r.get("next_cursor"):
                 st["cursor"] = r["next_cursor"]
             save(st)
-            for why, ev in found:
+            for n, (why, ev) in enumerate(found):
                 o = {"why": why, **slim(ev)}
                 with open(INBOX, "a", encoding="utf8") as f:
                     f.write(json.dumps(o, ensure_ascii=False) + "\n")
-                D.toast(f"HorusChat: {why} · {o.get('from')}", (o.get("text") or "")[:200])
+                if len(found) <= 3:   # nhiều tin một lượt: chỉ một thông báo gộp, không nổ cả loạt
+                    D.toast(f"HorusChat: {why} · {o.get('from')}", (o.get("text") or "")[:200])
+                elif n == 0:
+                    D.toast(f"HorusChat: {len(found)} tin mới", "Xem hộp thư trợ lý / HorusChat")
                 log(f"báo: {why} từ {o.get('from')}")
             if r.get("has_more"):
                 continue
