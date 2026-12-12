@@ -66,3 +66,36 @@ Tay trái cứng vì mọi khớp cùng đến key một lúc rồi đứng. Là
 - Bẫy Frolvy: set_attr đôi khi KHÔNG ăn (đọc lại ra giá trị cũ) -> giải LM trên CTL_HandSp_R hỏng (dư 20–50 cm) và ghi nhầm vào key lân cận. Ghi bằng api.move_key(path, f, f, value) (chắc chắn), set_attr phải đọc lại + thử lại tới 5 lần.
 - Bù đàn khi vặn lòng tay: bảng phi (độ vặn cổ tay) -> HandSp (6 số) lấy từ các nghiệm cũ, nội suy tuyến tính; sai lệch so với đàn gốc <= 4 cm.
 - Đàn bay: cộng vào HandSp dao động chậm (xoay ±3.5–4.5°, dịch ±2–2.5 cm, chu kỳ 23–37 frame, vào dần f8–16, ra dần f66–78) + xung có tắt dần: f24 (hông hạ, đàn trôi lên +5), f37 (phóng, đàn quất +9°). Lệch tối đa 5.8 cm so với đàn cứng; f0/f82 = 0.
+
+## Vòng 10 (2026-12-12): đàn lẹm vào tay / đầu
+- Đo bằng lưới mesh (mọi LOD đàn lv2/4/5/6 vs toàn thân + mũ, đầu ≥9 cm, tay/thân ≥5 cm): đàn lẹm tay phải + tay trái ở f9–20 (nâng) và tay phải + cẳng tay ở f67–80 (thu về, vì đàn về idle sớm trong khi tay còn cao 20 cm).
+- Sửa: dời CTL_HandSp_R theo vector đẩy ra (giải Jacobian 3x3, ghi bằng move_key), chỉ key chẵn, làm mượt 1-2-1: nâng đàn thêm ~11 cm ở f14–16, ~22 cm ở f72–76 (đàn hạ cùng tay về idle). f0/f82 không đổi.
+- Bẫy: key lẻ thêm vào HandSp làm đàn giật (xóa); dùng khoảng cách đỉnh–đỉnh, chưa có test xuyên thật.
+- Bản trước: handsp_truoc_tranh_tay.json (giá trị 6 kênh các key chẵn).
+
+## Vòng 11 (2026-12-12): nhịp bay đàn bớt rung
+- Đàn rung vì HandSp key chẵn + tay đổi nhịp đột ngột (gia tốc đàn 9 cm/f² ở f38–40, jerk 5–12 nhiều chỗ).
+- Làm: lấy pose thế giới đàn (vị trí + 9 số xoay) từng frame, lọc 1-2-1 lặp 6 lần (σ≈1,7 frame, lệch tối đa 5 cm), giải LM 6 bậc CTL_HandSp_R từng frame (key MỌI frame, spline), f0/f82 giữ nguyên. Sau đó đẩy lại f12–18 và f67–78 cho đủ khoảng cách tay/đầu.
+- Kết quả: gia tốc max 3,3 cm/f² (f16), tốc độ max 9,3 cm/f, xoay max 0,67°/f; tay/thân >=3,1 cm (f15), đầu >=9,3 cm.
+- Bản trước: handsp_truoc_lam_muot_bay.json (giá trị 6 kênh mọi frame).
+
+## Vòng 12 (2026-12-12): sửa pose tay trái nhịp dồn lực (f33)
+- Phát hiện: tay trái chỉ còn 7 key thưa (f0,19,26,36,42,55,82), f26–36 là pose "cánh gà" (cổ tay x 36–39, khuỷu x 38, bàn tay cắm vào mũ).
+- Làm lại f20–41 (key mỗi frame, spline): f26–36 cổ tay (6,108,58) khuỷu ~(25,99,47) trước ngực, góc cổ tay ~10°; đường f22→26 đi vòng ngoài (9,119,50) tránh mũ; f31–36 giữ góc f30 (tay theo thân khi ngả/chồm); thu f37–41 = lerp góc f36->f42 + IK reg 0,6 (không lật Euler, Δ<=21°/f).
+- Mũ (hood) trước mặt tới z 46–58 ở y 124–140; bàn tay thẳng cách mũ >= 6,7 cm (trước: 0 cm).
+- Bẫy: set_attr trên channel có key ~0,11 s/lần (solver chậm ~20 s/frame); đo va chạm tay–đầu phải bỏ UL (vai) khỏi tập đầu; headidx cũ (y>122) dính vai.
+- Bản trước: tay_trai_truoc_sua_pose_f33.json (góc 9 kênh f19–42).
+
+## Vòng 13 (2026-12-12): tay trái "gãy" ở dồn lực -> duỗi thẳng
+- Pose vòng 12 khuỷu gập 106° (nhìn từ trên thấy hình chữ Z: cánh tay trước -> cẳng tay gập vào trong). Anh phản hồi "gãy".
+- Làm lại f23–36: cổ tay đích (8,111,67) trước ngực, khuỷu 132°->148° (bé tay thẳng dần), cổ tay gập <=7°, f31–36 giữ góc f30 (theo thân). Thu f37–41 giải lại từ f36 mới (Δ<=25°/f). Hood clr >=5,7 cm.
+- Kiểm tra bằng ảnh dây (wireframe) tự vẽ từ mesh_data: top/front/side, tô UL đỏ, FL xanh lá, HL xanh dương -> /tmp/larm_f32c.png (hàm render trong ghi chú vòng này; dựng PNG bằng zlib, không cần PIL).
+- Bản trước: tay_trai_truoc_duoi_thang.json.
+
+## Vòng 14 (2026-12-12): nhầm tay -> sửa TAY PHẢI gãy ở dồn lực
+- Ảnh anh gửi nhìn từ trên: cánh tay bên cạnh đàn là tay PHẢI (đàn nằm phía -x), vòng 12–13 bé sửa nhầm tay trái. Anh báo "chưa thấy thay đổi".
+- Tay phải f26–36: cổ tay gập 55–67° (idle 17°), khuỷu 93° và dang ra 19 cm -> hình chữ Z.
+- Làm: tay phải f23–36 cổ tay (-24,106,66) khuỷu 117°->142°, cổ tay gập 18° (cuộn lòng tay rx 55 giữ, yaw ry -20, rz 5); f31–36 giữ góc f30; f37–41 lerp góc f36->f42 + IK reg 0,5 (không lật, Δ<=21°/f).
+- Đàn: giải lại LM CTL_HandSp_R f23–41 về đúng pose thế giới cũ (/tmp/lyre_M_final.json), sai <0,1 cm; nâng nhẹ f28–34 (+3,5 cm) cho tay/thân >=5,5 cm.
+- Kiểm bằng ảnh dây tự vẽ (/tmp/rarm_f32.png): thẳng từ vai tới ngón.
+- Bản trước: tay_phai_truoc_duoi_thang.json (góc tay phải + HandSp f18–45).
