@@ -50,6 +50,9 @@
 - Vải/phụ kiện: con lắc, trục ở điểm đính, biên độ rõ (~25°) → timing_spline.md#secondary-cloth
 - Loop: F cuối = F1, phát f1..f(N-1), bắt đầu ở đáy; idle/run/walk trên Frolvy: sau MỖI lượt sửa chạy `loop_seam.smooth(api)` (đóng key cuối = key đầu từng layer + cùng tiếp tuyến chỗ nối); clip game non-loop kết thúc bằng Idle đứng yên → timing_spline.md#loop
 
+## Sửa anim: giữ pose idle gốc (người dùng, 2026-12-14)
+- Khi được yêu cầu chỉnh sửa anim, **không tự ý đổi pose idle gốc đã có trong file** (key / pose idle, thường F0 và F-cuối, và mọi key người dùng đã có). Pose đầu / cuối của clip luôn khớp idle gốc. Muốn đổi thì hỏi người dùng trước; sửa chỉ ở frame mới / layer mới, đúng yêu cầu → xem thêm memory `polish-keeps-blocking-poses`, `keep-existing-keys-when-editing`.
+
 ## Review & ghi chú
 - Mắt trước: REF|ANIM có shading mọi view, gọi tên lỗi; IoU mù trước/sau → review_process.md#eye-vs-iou
 - Tự đo trước khi gửi, báo số + tác dụng phụ → review_process.md#self-measure

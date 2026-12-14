@@ -43,5 +43,8 @@
 ## Anim đã chốt (người dùng, 2026-12-07)
 - Khi người dùng đã nói "chốt" một anim, các phiên sau **không tự ý chỉnh sửa** anim đó (key, pose, timing, layer, file .fv / FBX đã chốt) nếu không có yêu cầu sửa. Thấy lỗi thì chỉ báo, chờ người dùng bảo sửa; khi sửa thì làm trên bản / layer mới, không ghi đè bản chốt.
 
+## Sửa anim: giữ pose idle gốc (người dùng, 2026-12-14)
+- Khi được yêu cầu chỉnh sửa anim, **không được tự ý thay đổi pose idle gốc đã có trong file** (pose / key idle, và mọi key người dùng đã có). Cần đổi thì hỏi trước; sửa trên frame mới hoặc layer mới, theo đúng phần được yêu cầu. Pose đầu và cuối clip vẫn khớp idle gốc. Chi tiết: `.claude/skills/animation/knowledge/CORE.md`.
+
 ## Trả lời
 - Mọi câu trả lời bằng tiếng Việt.

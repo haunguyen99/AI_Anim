@@ -99,3 +99,62 @@ Tay trái cứng vì mọi khớp cùng đến key một lúc rồi đứng. Là
 - Đàn: giải lại LM CTL_HandSp_R f23–41 về đúng pose thế giới cũ (/tmp/lyre_M_final.json), sai <0,1 cm; nâng nhẹ f28–34 (+3,5 cm) cho tay/thân >=5,5 cm.
 - Kiểm bằng ảnh dây tự vẽ (/tmp/rarm_f32.png): thẳng từ vai tới ngón.
 - Bản trước: tay_phai_truoc_duoi_thang.json (góc tay phải + HandSp f18–45).
+
+## Vòng 15 (2026-12-14): nhịp đàn lúc ra đòn nghiêng về trước theo ref hero_scarf_lyre_shoot.mov
+- Ref là video Maya nhìn từ trên (59f, 30 fps), chỉ có vị trí đàn trên mặt đất; không đo được độ cao/nghiêng/xoay người (anh chọn "chỉ dùng video", không cho đọc .ma).
+- Theo dõi đàn từng frame (ref/lyre_sel.json): idle f0–5 -> vòng sau f5–23 -> bay ra trước f24–30 (ease-out: 0,27/0,52/0,73/0,86/0,92/0,95) -> giữ f30–44 trôi thêm ~10% -> thu về f44–51 (1,09→0). Bảng trọng số w ở ref/ref_w_table.json (khóa = frame Skill = ref+12).
+- Ghép ref f24–47 -> Skill f36–59 (+12). Áp lên pose đàn hiện có: dời thêm w*(3,-4,26) cm và chúi trước w*40° (quay quanh trục x thế giới, đỉnh đàn về +z), giải lại CTL_HandSp_R f37–63 (LM, sai <0,02 cm). f0–36 và f64–82 giữ nguyên; f82 lệch idle 0,04 cm.
+- Số đo: chúi 38° ở f42, giữ 39–42° f44–56, về 0° ở f63; tốc độ bay ra 12,3 cm/f (f37) rồi tắt dần, thu về max 13,3 cm/f (f59); đàn–thân >=4,9 cm, đầu >=9 cm.
+- KHÔNG copy: nhân vật xoay người của ref, nhịp đàn f0–35 của ref (đàn bay vòng sau lưng) — Skill giữ nhịp nâng/gồng/dồn lực do anh duyệt.
+- Góc 40° và dời 26 cm về trước là ước lượng (video trên xuống không đo được) -> cần anh duyệt bằng mắt.
+- Bản trước: handsp_truoc_ref_nghieng.json.
+
+## Vòng 16 (2026-12-14): clone anim ref hero_scarf_lyre_shoot (ước lượng từ video)
+- Anh chọn "ước lượng từ video". Ref = Maya, camera trên xuống, 59 frame. Hiểu từ video: f0–5 idle -> f5–10 xoay trái ~90° nâng tay đưa đàn ra trước -> f10–18 giữ -> f18–27 xoay phải (CW) ~215° quất đàn -> f27–44 giữ ra đòn, nhìn theo hướng đàn (~-120°) -> f44–51 xoay về idle -> f51–58 idle (đàn đứng yên đúng chỗ idle).
+- Làm: lấy anim Skill hiện có (440 kênh CTL) làm thư viện pose, ép lại 59 frame theo mốc: n0–5 = src0–6, n5–10 = src6–16, n10–18 = src16–22, n18–27 = src22–40 (nâng->phóng), n27–44 = src40–54 (giữ), n44–51 = src54–82 (thu), n51–58 = idle; lọc 1-2-1 x2 mốc thời gian. Mọi kênh key từng frame 0–58, xóa key 59–82, frame range 0–58.
+- Thêm xoay cả người bằng CTL_Main.ry: 0 -> +90 (n10) -> +94 (n18) -> -122 (n27) -> -116..-120 (n44) -> 0 (n51). (+ry = quay sang trái nhân vật; đàn xoay theo vì HandSp con của tay.)
+- Chỗ KHÔNG giống 100%: tư thế thân/tay từng frame vẫn là pose của Skill cũ (không đo được độ cao/gập từ video trên xuống); đàn của RPG2 to và cao hơn đàn nhỏ trong ref; không có cúi người ra trước như ref; hướng xoay f18–27 suy ra từ vị trí đàn.
+- Kiểm: tay không nhảy >40°/frame, đàn–thân >=3,8 cm, đàn–đầu >=8 cm, f0=f58 = idle. Dựng ảnh so ref|bản mình bằng phép chiếu ước lượng (cell 100 cm, scale rig 1,6) -> /tmp/lyre_ref2/cmp2_*.png.
+- File: Dan/anim_hero_lyre_skill_ref.fv (mới). Bản trước clone: Dan/Hero_Lyre_Skill_v3_truoc_clone_ref.fv (= anim_hero_lyre_skill.fv cũ). Giá trị gốc: gia_tri_skill_truoc_clone_ref.json.
+
+## Vòng 17 (2026-12-14): clone từ file Maya ref (Hero_Scarf_Lyre_Shoot.ma) — anh gửi file
+- Parse key (ref/parse_ma.py, sample_ma.py -> ma_sampled.json, 59 frame). Rig ref = AdvancedSkeleton FK tay/xương sống, IK chân, weapon_CTL.
+- Đàn: weapon_CTL là khung CỐ ĐỊNH trong thế giới (hồi quy tuyến tính với đường đàn trong video: sai 1 px), trục (X, Z, -Y) so với thế giới Maya => đàn thế giới = idle + (dX, -dZ, dY); hướng đàn cố định (ref không xoay đàn). Giải CTL_HandSp_R dạng đóng (Fp = W·L^-1) -> sai 0.
+- Thân/tay: delta từ idle ref áp lên idle của anh (không đổi idle): xoay delta qua Q (cuộn quanh trục X cho khuỷu: R 270°, L 90°; xương sống/đầu Q = hoán trục X->Y, phi=270°), RootX trực tiếp, chân IKLeg->CTL_IKAnkle, pole, ngón (middleCurl).
+- Camera video hiệu chuẩn: world X = lên-trái, Z = lên-phải, ô lưới 175 cm; proj(x,y,z)=(447-0.389x+0.36z, 312-0.297x-0.343z-0.272y).
+- CHƯA chắc: trục xoay của vai/cổ tay/xương sống (đoán, điểm so video mơ hồ); PoleLeg ref lệch rất lớn (162 cm) chưa kiểm chân kỹ.
+- File: Dan/anim_hero_lyre_skill_clone_ref.fv (59 frame). Bản trước: anim_hero_lyre_skill_ref.fv, anim_hero_lyre_skill.fv.
+
+## Vòng 18 (2026-12-14): check anatomy bản clone ref
+- Lỗi tìm thấy: (1) gối duỗi thẳng 179–180° f6–18, f26–37 + chân phải nhón lên 16 cm f8–18 (hông ref cao +7 cm, lùi 24 cm, chân IK với không tới); (2) tay phải f10–19 chui vào mũ (0,3 cm); (3) cẳng tay trái dính thân 0,1–0,9 cm f1–6, f24–54.
+- Sửa: hạ CTL_RootX_M.ty tối đa 9 cm (làm mượt) -> gối <=168°, mắt cá đúng đất; dạng tay phải f8–21 (Scapula rz -25, Shoulder rz -10); dạng tay trái f1–6, f22–57, f44–49 (rz -15/-12 + bump); giải lại CTL_HandSp_R dạng đóng để đàn giữ đúng đường ref.
+- Sau sửa: cẳng tay–mũ >=3,4 cm, cẳng tay trái–thân >=4,0 cm, đàn–đầu/thân không chạm, nhảy khớp max 46°/f ở f20 (cú quất), gối <=168°.
+- File: Dan/anim_hero_lyre_skill_clone_ref_v2.fv.
+
+## Vòng 19 (2026-12-14): giật nhịp clone ref
+- So tốc độ/gia tốc xoay từng khớp: bản clone = ref (vai/khuỷu/cổ tay/cột sống y hệt); đàn bay 95–99 cm/f ở f21–23 cũng y hệt ref (quất nhanh, giữ f0–18 rồi bật f19). => cú quất f19–23 là nhịp gốc của ref.
+- Nghi giật thêm do key còn kiểu stepped sót từ blocking cũ (key f40+ của file Skill cũ) lẫn key spline mới => đặt lại toàn bộ 25.301 key (440 kênh x 59 frame) về spline.
+- File: Dan/anim_hero_lyre_skill_clone_ref_v3.fv.
+
+## Vòng 20 (2026-12-14): làm mềm f25–48 (clone ref)
+- Trước: dừng đột ngột sau cú quất (gia tốc xoay tổng 68–91 ở f24–26, đàn 59 cm/f² ở f24), hold f30–44 đứng chết.
+- Làm: lọc 1-2-1 x4 trên mọi kênh f23–52 (trọng số mờ dần hai đầu); thêm lọc x5 riêng cho đoạn dừng f20–34; thêm thở rất nhẹ ở hold f29–48 (ngực/đầu/vai ±0,6–0,9°, đàn bồng ±1 cm); giải lại CTL_HandSp_R dạng đóng cho đường đàn đã lọc.
+- Sau: gia tốc xoay tổng f25–52 tối đa 36 (cao nhất ở f26), đàn <=16 cm/f² sau f24, f0/f58 vẫn đúng idle, gối <=161°, chân chạm đất.
+- File: Dan/anim_hero_lyre_skill_clone_ref_v4.fv. Bản trước v3 giữ nguyên.
+
+## Vòng 21 (2026-12-14): đàn cuối clip (f48–58) cứng đứng yên
+- Ref cho đàn về idle ở f51 rồi đứng yên tuyệt đối f51–58 (tốc độ 0) -> nhìn cứng.
+- Làm: f48–58 thêm dao động tắt dần quanh idle (bồng lên +3 cm rồi lắng, nghiêng ±7°, chu kỳ 12 frame, tắt dần về 0 ở f58, f58 lệch idle 0,06 cm); giải lại CTL_HandSp_R dạng đóng.
+- File: Dan/anim_hero_lyre_skill_clone_ref_v5.fv (v4 giữ nguyên).
+
+## Vòng 22 (2026-12-14): tay phải f4–18 giật
+- Nguyên nhân: (1) bump dạng tay phải của vòng 18 lên rất gắt (scapula rz đổi 20° trong 2 frame f8–10 -> gia tốc cổ tay 13 ở f9, 10 ở f11); (2) hãm đột ngột sau cú vung f2–4 (cổ tay 38 -> 8 cm/f, gia tốc 22–27 ở f4–5).
+- Sửa: đổi bump thành ramp f4–10 (dài 6 frame) và nhả f19–21; lọc 1-2-1 x3 kênh tay phải f1–19, thêm x4 cho f1–15 (mờ dần); giải lại CTL_HandSp_R dạng đóng f1–24.
+- Sau: cổ tay phải gia tốc f9–18 <=2,5 (trước 13), f4–5 còn 11–12 (trước 22–27); tốc độ cổ tay giảm trơn 31->5 cm/f; cẳng tay–mũ >=4,3 cm. f19–21 là cú quất gốc ref.
+- File: Dan/anim_hero_lyre_skill_clone_ref_v6.fv.
+
+## Vòng 23 (2026-12-14): hồi về f53–58 giật
+- Nguyên nhân: sau lọc vòng 20 (trọng số hết ở f52) còn gãy dốc ở f51–53 (cổ tay phải 22->14->8 cm/f), rồi tay phải/chân trái lại trôi đều 7°/f tới f58 và dừng đột ngột (gia tốc f58 =16).
+- Sửa: lọc 1-2-1 x5 mọi kênh f44–58 (đệm 8 frame idle phía sau để về êm), rồi trộn dần về idle f51–58 (sst, 7 frame) -> tốc độ về 0 ở f58; giải lại HandSp dạng đóng (đường đàn lọc x3 + dao động tắt dần cũ).
+- Sau: cổ tay phải 19 -> 0,5°/f (f58), khuỷu phải 16 -> 0,1°/f, chân trái 5 -> 0; gia tốc tổng đều ~15/frame, không còn đỉnh; f58 = idle chính xác.
+- File: Dan/anim_hero_lyre_skill_clone_ref_v7.fv.
