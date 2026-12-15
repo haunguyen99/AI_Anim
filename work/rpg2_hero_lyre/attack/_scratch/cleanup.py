@@ -1,0 +1,5 @@
+api.look_through('')
+api.delete_node('camera4')
+print([n for n in api.ls() if 'camera' in n.lower()])
+api.set_frame(0)
+print(api.save_scene('/home/ngocvb/Desktop/DataHDD/Ngoc/RPG2/Dan/Hero_Lyre_attack_V3.fv'))

@@ -12,7 +12,7 @@ F0, F1 = 0, 48
 FPS = 30.0
 IDLE = [-32.24159240722656, -40.11790466308594, 11.439847946166992, 171.02613830566406, 17.68509864807129, -11.465888023376465]
 
-P = dict(pitch=75.0, yaw=-90.0, side=0.0, shift=[0.0, 0.0, 0.0],
+P = dict(pitch=75.0, yaw=-90.0, side=0.0, shift=[0.0, 0.0, 0.0], strum=[0.0, 0.0, 0.0], strum_pitch=0.0, win=[15, 19, 23, 27], pluck=14,
          s={0: 0, 1: 0.10, 2: 0.45, 3: 0.85, 4: 1.0, 28: 1.0, 29: 0.80, 30: 0.50, 31: 0.22, 32: 0.07, 33: 0.0, 48: 0.0})
 _pf = '/tmp/lyre_work/params.json'
 if os.path.exists(_pf):
@@ -115,9 +115,10 @@ try:
     # ---------- vị trí: đàn bay theo tay, hai lớp làm mượt, kéo nhẹ về tay trái ----------
     PULL = 0.22
     def kpull(f): return PULL * smooth(7, 13, f) * (1 - smooth(15, 19, f))
+    def wstrum(f): return smooth(P['win'][0], P['win'][1], f) * (1 - smooth(P['win'][2], P['win'][3], f))
     def tgt(f):
         base = add([G[f][i][3] for i in range(3)], off)
-        return add(base, sc(sub(WL[f], base), kpull(f)))
+        return add(add(base, sc(sub(WL[f], base), kpull(f))), sc(P['strum'], wstrum(f)))
     W1 = W2 = 2 * math.pi * 4.6
     Z1, Z2 = 1.0, 0.85
     steps = 8
@@ -144,7 +145,7 @@ try:
         pl = add(sc(PP[f], 1 - w), sc(pt, w))
         bob = [1.0 * math.sin(2 * math.pi * f / 48), 2.6 * math.sin(2 * math.pi * f / 24), 1.2 * math.sin(2 * math.pi * f / 48)]
         pw = add(pl, bob)
-        tf = f - 14
+        tf = f - P['pluck']
         if tf >= 0:
             dv = sub(WL[f], pw); dn = norm(dv) or 1.0
             pw = add(pw, sc(dv, -3.0 * math.exp(-tf / 3.5) * math.sin(2 * math.pi * tf / 4.0) / dn))
@@ -163,7 +164,7 @@ try:
         s = s_of(f)
         # ref: xoay mặt đàn về phía tay trái (yaw quanh trục đứng) rồi đổ về phía trước (pitch quanh trục ngang X = hướng ngang người)
         Rref = mul3(axis_angle([0, 1, 0], math.radians(P['side'] * s)),
-                    mul3(axis_angle([1, 0, 0], math.radians(P['pitch'] * s)),
+                    mul3(axis_angle([1, 0, 0], math.radians(P['pitch'] * s + P['strum_pitch'] * wstrum(f))),
                          axis_angle([0, 1, 0], math.radians(P['yaw'] * s))))
         Rw = mul3(Rlean, mul3(Rref, R0))
         Gr = rot3(G[f]); Gp = [G[f][i][3] for i in range(3)]

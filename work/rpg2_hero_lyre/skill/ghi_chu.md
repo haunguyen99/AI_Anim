@@ -158,3 +158,25 @@ Tay trái cứng vì mọi khớp cùng đến key một lúc rồi đứng. Là
 - Sửa: lọc 1-2-1 x5 mọi kênh f44–58 (đệm 8 frame idle phía sau để về êm), rồi trộn dần về idle f51–58 (sst, 7 frame) -> tốc độ về 0 ở f58; giải lại HandSp dạng đóng (đường đàn lọc x3 + dao động tắt dần cũ).
 - Sau: cổ tay phải 19 -> 0,5°/f (f58), khuỷu phải 16 -> 0,1°/f, chân trái 5 -> 0; gia tốc tổng đều ~15/frame, không còn đỉnh; f58 = idle chính xác.
 - File: Dan/anim_hero_lyre_skill_clone_ref_v7.fv.
+
+## Vòng 24 (2026-12-15): tay phải gãy f38–48, tay trái cần mềm hơn
+- Tay phải: cánh tay buông thẳng xuống nhưng cẳng tay lệch ra sau, cổ tay gập 41° -> hình gãy ở khuỷu/cổ tay. Sửa bằng giải số FK (ref/armfix.py): cổ tay đích = vai + (-7,-47,-8), khuỷu gập nhẹ về trước (pole (0.2,0.1,1)), góc cổ tay hướng về idle (107,-13,1); thêm dạng tay rz -9/-6 f33–52. Kết quả: khuỷu ~128°, cổ tay gập 5–8°.
+- Tay trái: khuỷu 103° kẹp sát đai, cổ tay gần chạm thân -> đưa cổ tay ra trước/xuống thêm 7 cm theo hướng vai->cổ tay (giảm dần f44–48), pole ra ngoài/ra sau, góc cổ tay về idle trái (-19,-1,-1): khuỷu 116–131°, cổ tay gập 9–17°.
+- Chuyển tiếp: trộn trọng số f35–38 và f48–51; lọc nhẹ 1-2-1 x2 (và x3 cho tay phải f31–45).
+- Đàn: giải lại CTL_HandSp_R dạng đóng để giữ đúng đường ref (bản đầu bị hỏng vì set_attr không ăn -> dựng lại đích từ đường ref đã lọc + bồng thở, dev <=7 cm so với ref, gia tốc <=7).
+- Còn: cẳng tay phải sát thân/váy 0,3–1 cm f37–48 (tay buông cạnh hông).
+- File: Dan/anim_hero_lyre_skill_clone_ref_v8.fv (v7 giữ nguyên).
+
+## Vòng 25 (2026-12-15): đặt tay theo hình anh vẽ (f38–48)
+- Anh vẽ đường mong muốn: tay phải buông thẳng xuống, hơi chếch trước, nắm đấm cạnh đùi; tay trái cánh tay xuống-ra ngoài, cẳng tay xuống-vào trong, nắm đấm cạnh đai.
+- Đặt đích trực tiếp (giải số FK): R cổ tay = vai+(-2,-50,+7), khuỷu = vai+(-1,-26,+4); L khuỷu = vai+(14,-22,2), cổ tay = khuỷu+(-5,-20,+4); góc cổ tay về idle. Trộn f35–38 / f48–51, lọc nhẹ 1-2-1 (x2, thêm x4 cho f32–44).
+- Số: khuỷu phải 168–172° (gần thẳng, chưa khoá), cổ tay phải gập 5–8°; khuỷu trái 117–118°, cổ tay trái gập 10–16°. Nhảy khớp max 20°/f ở f35–37. Đàn giải lại dạng đóng, gia tốc <=7.
+- Bản trước pose anh vẽ: tay_f30_56_truoc_ve_pose_anh.json (giá trị v8).
+- File: Dan/anim_hero_lyre_skill_clone_ref_v9.fv.
+
+## Vòng 26 (2026-12-15): check anatomy v9 -> nguyên nhân thật của "gãy" = xoắn skin
+- Đo xoắn quanh trục xương giữa các khớp liên tiếp (swing-twist, so với idle): tay phải upper-arm xoắn -56° và forearm xoắn -90…-97° ở f22–36; hold f38–48 upper -56°, forearm ~0 -> skin ống tay (game rig không có twist joint) bị bóp như kẹo => đó là chỗ "gãy" anh khoanh, không phải đường tay.
+- Sửa: cân bằng xoắn giữa Elbow.rx và Wrist.rx (Elbow += (f-u)/2, Wrist -= cùng giá trị) theo trọng số độ thẳng khuỷu (>135°), f16–53. Hold f37–49: upper/forearm còn -28°/-28° (từ -56°/0). Hướng bàn tay giữ nguyên. Đàn giải lại dạng đóng (giữ đúng đường cũ).
+- CHƯA giải: f19–36 xoắn tay phải còn lớn (upper -59…-70°, forearm -80…-97°) vì ref xoay lòng tay (Wrist rx 126 -> 12) -> cần twist joint hoặc giảm xoay lòng tay nếu anh muốn hết bóp skin.
+- Khuỷu phải 172° ở hold, khuỷu trái 173–176° ở f19–22 (gần duỗi cứng).
+- File: Dan/anim_hero_lyre_skill_clone_ref_v10.fv.

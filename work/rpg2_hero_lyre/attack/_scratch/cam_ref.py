@@ -1,0 +1,7 @@
+c=api.create_camera()
+for a in ('tx','ty','tz','rx','ry','rz'): api.set_attr(c+'.'+a, api.get_attr('camera1.'+a))
+for a in ('ncp','fcp'): api.set_attr(c+'.'+a, api.get_attr('camera1.'+a))
+api.set_attr(c+'.fl',110.0)
+api.look_through(c)
+api.set_frame(12)
+print(c, api.current_frame())
