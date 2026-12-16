@@ -5,7 +5,7 @@ NodeAttribute, AnimationCurveNode/AnimationCurve and connections; Definitions co
 Frolvy exports the whole scene and has no "export selected", and deleting nodes before export
 does not stop them being written (2026-11-02), so G-LumberCity clips are cleaned here.
 
-usage: py tools/fbx_ascii_keep.py in.fbx out.fbx [--root root] [--root other] [--no-meshes]
+usage: py tools/fbx_ascii_keep.py in.fbx out.fbx [--root root] [--root other] [--no-meshes] [--drop <joint>]...
 """
 import argparse
 import collections
@@ -45,7 +45,7 @@ def parse(text):
     return lines, objs, conns
 
 
-def keep_part(text, roots=("root",), meshes=True):
+def keep_part(text, roots=("root",), meshes=True, drop_names=()):
     lines, objs, conns = parse(text)
     by_id = {o["id"]: o for o in objs}
     kids = collections.defaultdict(list)
@@ -69,6 +69,14 @@ def keep_part(text, roots=("root",), meshes=True):
             continue
         keep.add(n)
         todo += [k for k in kids[n] if by_id.get(k, {}).get("type") == "Model"]
+    if drop_names:   # Frolvy still writes joints that were deleted in the scene (ghosts): drop them by name, with their children
+        gone, todo2 = set(), [o["id"] for o in models if o["name"].split("::")[-1] in drop_names]
+        while todo2:
+            n = todo2.pop()
+            if n not in gone:
+                gone.add(n)
+                todo2 += [k for k in kids[n] if by_id.get(k, {}).get("type") == "Model"]
+        keep -= gone
     if meshes:
         keep |= {o["id"] for o in models if o["sub"] == "Mesh"}
     drop = {o["id"] for o in models if o["id"] not in keep}
@@ -123,9 +131,10 @@ def main():
     ap.add_argument("dst")
     ap.add_argument("--root", action="append")
     ap.add_argument("--no-meshes", action="store_true")
+    ap.add_argument("--drop", action="append", help="joint name (and its children) to remove, e.g. ghosts of deleted joints")
     a = ap.parse_args()
     text = open(a.src, encoding="utf-8").read()
-    out, kept, n_drop = keep_part(text, tuple(a.root or ["root"]), not a.no_meshes)
+    out, kept, n_drop = keep_part(text, tuple(a.root or ["root"]), not a.no_meshes, tuple(a.drop or ()))
     open(a.dst, "w", encoding="utf-8", newline="\n").write(out)
     print("kept %d models, dropped %d -> %s" % (len(kept), n_drop, a.dst))
 

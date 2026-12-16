@@ -1,0 +1,23 @@
+[
+ {
+  "id": 1,
+  "t": "2026-12-16 15:56:30",
+  "who": "",
+  "what": "bản đầu (lúc mở)",
+  "from": null,
+  "hash": "79b3060ee5fe29c2997ae80e7eebd9ead9dfb75f",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 2,
+  "t": "2026-12-16 16:18:57",
+  "who": "claude",
+  "what": "Claude gen run (chạy tại chỗ)",
+  "from": null,
+  "hash": "904aa75ada884db334ef4613ff3e6e4840118c9c",
+  "pub": false,
+  "group": "1797412217693284877",
+  "merged": 8
+ }
+]

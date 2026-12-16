@@ -1,0 +1,90 @@
+{
+ "seq": 19,
+ "log": [
+  {
+   "t": "15:41:25",
+   "say": "Rig xô vàng: 18 xương, 9 mesh có weight + 7 ảnh region"
+  },
+  {
+   "t": "15:46:33",
+   "say": "rig_demo: từng xương lắc lần lượt, cuối cùng cả rig cùng lắc"
+  },
+  {
+   "t": "15:49:59",
+   "say": "rig_demo: từng xương lắc lần lượt, cuối cùng cả rig cùng lắc"
+  },
+  {
+   "t": "15:50:01",
+   "say": "rig_demo: từng xương lắc lần lượt, cuối cùng cả rig cùng lắc"
+  },
+  {
+   "t": "15:50:03",
+   "say": "rig_demo: từng xương lắc lần lượt, cuối cùng cả rig cùng lắc"
+  },
+  {
+   "t": "15:59:00",
+   "say": "Blue: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "15:59:00",
+   "say": "Purple: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "15:59:00",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:13:10",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:13:12",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:16:03",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:16:04",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:16:05",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:16:06",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:16:08",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:16:09",
+   "say": "Yellow: layer đã tách + rig (xương, mesh weight), rig_demo: từng xương lắc lần lượt"
+  },
+  {
+   "t": "16:19:16",
+   "say": "Blue: anim run chạy tại chỗ, loop"
+  },
+  {
+   "t": "16:19:17",
+   "say": "Purple: anim run chạy tại chỗ, loop"
+  },
+  {
+   "t": "16:19:17",
+   "say": "Yellow: anim run chạy tại chỗ, loop"
+  }
+ ],
+ "json": "work/bucket_run/spine/Yellow/Yellow.json",
+ "anim": "run",
+ "frame": null,
+ "view": {
+  "bones": true
+ },
+ "say": "Yellow: anim run chạy tại chỗ, loop",
+ "what": "show",
+ "t": "16:19:17"
+}

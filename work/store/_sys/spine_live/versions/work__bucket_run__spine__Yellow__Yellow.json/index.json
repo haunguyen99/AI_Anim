@@ -1,0 +1,95 @@
+[
+ {
+  "id": 1,
+  "t": "2026-12-16 15:41:38",
+  "who": "",
+  "what": "bản đầu (lúc mở)",
+  "from": null,
+  "hash": "6ef6eaae620e315a882a8d15178b6a534f114c8a",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 2,
+  "t": "2026-12-16 15:42:24",
+  "who": "",
+  "what": "file đổi (ngoài Spine Live)",
+  "from": null,
+  "hash": "9197d490eccd22e1b630a3075fcec98e4eb07ab6",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 3,
+  "t": "2026-12-16 15:44:34",
+  "who": "",
+  "what": "file đổi (ngoài Spine Live)",
+  "from": null,
+  "hash": "bf4766ca87f3e08809665676598e7c6efaf76c34",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 4,
+  "t": "2026-12-16 15:48:49",
+  "who": "claude",
+  "what": "Claude gen rig_demo (demo rig)",
+  "from": null,
+  "hash": "2b5c3969b5a5a95cfd700ce508b70601e71e5020",
+  "pub": false,
+  "group": "1797410485226337485",
+  "merged": 4
+ },
+ {
+  "id": 5,
+  "t": "2026-12-16 15:49:18",
+  "who": "",
+  "what": "file đổi (ngoài Spine Live)",
+  "from": null,
+  "hash": "513929fe0f972e6434f6b2aaf083fd4401ae6b1f",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 6,
+  "t": "2026-12-16 15:51:21",
+  "who": "claude",
+  "what": "Claude gen rig_demo (demo rig)",
+  "from": null,
+  "hash": "a9bcb82d6491f39a975bd09374698ad360140cb6",
+  "pub": false,
+  "group": "1797410485226337485",
+  "merged": 3
+ },
+ {
+  "id": 7,
+  "t": "2026-12-16 16:10:29",
+  "who": "claude",
+  "what": "Claude gen run (chạy tại chỗ)",
+  "from": null,
+  "hash": "ffbbc60088f67d21cdba4ca168abf1bb6b1efe8e",
+  "pub": false,
+  "group": "1797412217693284877"
+ },
+ {
+  "id": 8,
+  "t": "2026-12-16 16:12:17",
+  "who": "",
+  "what": "file đổi (ngoài Spine Live)",
+  "from": null,
+  "hash": "8aa02205ddf4b52a67bf3f141b985e63608aa1fa",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 9,
+  "t": "2026-12-16 16:18:57",
+  "who": "claude",
+  "what": "Claude gen run (chạy tại chỗ)",
+  "from": null,
+  "hash": "67aa5820eacc571052750e54741f44fcb5dbbbb2",
+  "pub": false,
+  "group": "1797412217693284877",
+  "merged": 7
+ }
+]

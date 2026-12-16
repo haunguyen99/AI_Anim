@@ -1,0 +1,957 @@
+{
+  "format": "AnimationDCC fit skeleton",
+  "joints": [
+    {
+      "attrs": [
+        {
+          "default": 1.0,
+          "enum_names": [],
+          "keyable": false,
+          "max": 1.0,
+          "min": 0.0,
+          "name": "helperSet",
+          "type": "bool",
+          "value": 0.0
+        },
+        {
+          "default": 1.0,
+          "enum_names": [],
+          "keyable": false,
+          "max": 1.0,
+          "min": 0.0,
+          "name": "bendyLimbs",
+          "type": "bool",
+          "value": 0.0
+        }
+      ],
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "root",
+      "name": "Root",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": -1,
+      "radius": 5.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        0.0,
+        70.72000122070313,
+        1.1050000190734863
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "spine",
+      "name": "Spine1",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 0,
+      "radius": 4.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        -0.0,
+        16.375699996948242,
+        0.9523000121116638
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "thigh",
+      "name": "Hip",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 0,
+      "radius": 3.299999952316284,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -10.067299842834473,
+        -4.538099765777588,
+        -0.14550000429153442
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "chest",
+      "name": "Chest",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 1,
+      "radius": 4.5,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        0.0,
+        20.55579948425293,
+        -2.7086000442504883
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "knee",
+      "name": "Knee",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 2,
+      "radius": 3.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -0.4108000099658966,
+        -29.542400360107422,
+        1.0825999975204468
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "neck",
+      "name": "Neck",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 3,
+      "radius": 2.5,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        0.0,
+        15.524499893188477,
+        1.5750000476837158
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "prop",
+      "name": "Clo1",
+      "orient": [
+        -90.0,
+        8.783330917358398,
+        -90.0
+      ],
+      "parent": 3,
+      "radius": 2.5,
+      "rotate": [
+        -0.4442678689956665,
+        0.5449966192245483,
+        -0.5184628963470459,
+        0.4866219460964203
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        -12.023712158203125,
+        14.861000061035156,
+        -15.810600280761719
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "clavicle",
+      "name": "Scapula",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 3,
+      "radius": 2.0999999046325684,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -4.592599868774414,
+        10.826199531555176,
+        -0.3521000146865845
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "ankle",
+      "name": "Ankle",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 4,
+      "radius": 2.5,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -0.17720000445842743,
+        -26.7721004486084,
+        -3.3543999195098877
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "head",
+      "name": "Head",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 5,
+      "radius": 4.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        0.0,
+        9.394700050354004,
+        0.26350000500679016
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "prop",
+      "name": "Clo2",
+      "orient": [
+        -6.76080480843666e-06,
+        9.710900030768244e-07,
+        -0.609542191028595
+      ],
+      "parent": 6,
+      "radius": 2.5,
+      "rotate": [
+        -5.895324051152784e-08,
+        8.788068939225013e-09,
+        -0.005319233983755112,
+        0.9999858736991882
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        24.953126907348633,
+        -6.854340881545795e-07,
+        -4.5422325456456747e-07
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "shoulder",
+      "name": "Shoulder",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 7,
+      "radius": 3.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -11.974699974060059,
+        0.0020000000949949026,
+        -1.9386999607086182
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "toe",
+      "name": "Toes",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 8,
+      "radius": 1.7999999523162842,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -0.6575000286102295,
+        -6.138400077819824,
+        8.917400360107422
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "heel",
+      "name": "Heel",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 8,
+      "radius": 1.2000000476837158,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -0.34470000863075256,
+        -9.567399978637695,
+        -6.687699794769287
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "",
+      "name": "HeadEnd",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 9,
+      "radius": 2.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        0.0,
+        63.11050033569336,
+        -4.244800090789795
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "prop",
+      "name": "Clo3",
+      "orient": [
+        8.305889613244299e-13,
+        1.204759762004487e-13,
+        -2.3906757831573486
+      ],
+      "parent": 10,
+      "radius": 2.5,
+      "rotate": [
+        7.268610795988385e-15,
+        8.999160728875833e-16,
+        -0.0208610687404871,
+        0.999782383441925
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        35.05440139770508,
+        3.961090442317072e-06,
+        -2.520421048757271e-06
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "elbow",
+      "name": "Elbow",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 11,
+      "radius": 2.700000047683716,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -25.550800323486328,
+        -0.06400000303983688,
+        -0.5184999704360962
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "",
+      "name": "ToesEnd",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 12,
+      "radius": 1.2000000476837158,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -2.834399938583374,
+        -3.522700071334839,
+        9.025400161743164
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "foot_outer",
+      "name": "FootSideOuter",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 12,
+      "radius": 1.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -8.187199592590332,
+        -3.428999900817871,
+        -3.60509991645813
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "foot_inner",
+      "name": "FootSideInner",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 12,
+      "radius": 1.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        6.31279993057251,
+        -3.428999900817871,
+        -3.60509991645813
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "prop",
+      "name": "Clo4",
+      "orient": [
+        -9.684381165117375e-20,
+        6.51694609107008e-21,
+        -1.9332919120788574
+      ],
+      "parent": 15,
+      "radius": 2.5,
+      "rotate": [
+        -8.440418896242899e-22,
+        7.112048697312036e-23,
+        -0.016870351508259773,
+        0.9998576641082764
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        30.53400421142578,
+        3.4044742278638296e-06,
+        -3.5844466310663847e-06
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "wrist",
+      "name": "Wrist",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 16,
+      "radius": 2.200000047683716,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -20.818300247192383,
+        0.14820000529289246,
+        0.5964000225067139
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "",
+      "name": "Clo5",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 20,
+      "radius": 1.5,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "centre",
+      "translate": [
+        24.831132888793945,
+        3.4979045722138835e-06,
+        -3.2681768971087877e-06
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "thumb",
+      "name": "ThumbFinger1",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 21,
+      "radius": 1.2000000476837158,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -4.553400039672852,
+        -6.109000205993652,
+        8.826000213623047
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "finger",
+      "name": "MiddleFinger1",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 21,
+      "radius": 1.399999976158142,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -10.32759952545166,
+        -0.4090999960899353,
+        1.2026000022888184
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "thumb",
+      "name": "ThumbFinger2",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 23,
+      "radius": 1.0,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -7.902200222015381,
+        -1.1512000560760498,
+        7.892300128936768
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "finger",
+      "name": "MiddleFinger2",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 24,
+      "radius": 1.2000000476837158,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -7.03410005569458,
+        -1.2338000535964966,
+        0.04919999837875366
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "",
+      "name": "ThumbFinger3",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 25,
+      "radius": 0.6000000238418579,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -3.6080000400543213,
+        -0.5037000179290771,
+        3.645900011062622
+      ]
+    },
+    {
+      "draw_label": false,
+      "draw_style": "bone",
+      "label": "",
+      "name": "MiddleFinger3",
+      "orient": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": 26,
+      "radius": 0.800000011920929,
+      "rotate": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rotation_order": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale_compensate": false,
+      "side": "right",
+      "translate": [
+        -6.892000198364258,
+        -1.208400011062622,
+        0.04820000007748604
+      ]
+    }
+  ],
+  "name": "aby_fit_user_v1",
+  "version": 1
+}

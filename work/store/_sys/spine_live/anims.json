@@ -1,0 +1,32 @@
+{
+ "work/bucket_run/spine/Yellow/Yellow.json": {
+  "rig_demo": {
+   "loop": true,
+   "t": "2026-12-16 16:17:56"
+  },
+  "run": {
+   "loop": true,
+   "t": "2026-12-16 16:17:56"
+  }
+ },
+ "work/bucket_run/spine/Blue/Blue.json": {
+  "rig_demo": {
+   "loop": true,
+   "t": "2026-12-16 16:17:52"
+  },
+  "run": {
+   "loop": true,
+   "t": "2026-12-16 16:17:52"
+  }
+ },
+ "work/bucket_run/spine/Purple/Purple.json": {
+  "rig_demo": {
+   "loop": true,
+   "t": "2026-12-16 16:17:54"
+  },
+  "run": {
+   "loop": true,
+   "t": "2026-12-16 16:17:54"
+  }
+ }
+}

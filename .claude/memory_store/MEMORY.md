@@ -161,3 +161,7 @@
 - [Chốt anim thì không sửa](feedback-chot-anim-khong-sua.md) — anim đã 'chốt': phiên sau không tự ý sửa, chỉ sửa khi anh yêu cầu (user 2026-12-07)
 - [Book FBX anim-only export](reference-book-fbx-export.md) — RPG2 Hero_Book: export Frolvy→FBX chỉ joint (root có namespace, bỏ tiền tố, kiểm world), bẫy nhiều cửa sổ cùng file (2026-12-07)
 - [Giữ pose idle gốc](feedback-keep-original-idle-pose.md) — sửa anim theo yêu cầu: không tự ý đổi pose idle gốc trong file, hỏi trước (user 2026-12-14)
+- [RPG2 Lyre Attack](project-rpg2-lyre-attack.md) — V3 40F nhịp ref .ma, rig ref khác trục V3, bài học ghi key khi play (2026-12-15)
+- [Frolvy 0.9.95](frolvy-0-9-95-whats-new.md) — Linux lên 0.9.95 (16/12): tính năng mới, lỗi layer additive/delete đã sửa, cách đọc changelog
+- [Abysswalker rig](project-abysswalker-rig.md) — rig Abysswalker = bản sao rig Windy, thân trùng; skin theo luật, kiếm 100% joint112 (2026-12-16)
+- [Bucket Run rig](project-bucket-run-rig.md) — 3 xô chạy (xanh/tím/vàng) tách layer + rig Spine từ 1 ảnh phẳng 2026-12-16, chưa có anim chạy

@@ -1,0 +1,33 @@
+[
+ {
+  "id": 1,
+  "t": "2026-12-16 15:58:24",
+  "who": "",
+  "what": "bản đầu (lúc mở)",
+  "from": null,
+  "hash": "f6ec3ca70f56125c2ee04de221961eb074bff498",
+  "pub": false,
+  "group": null
+ },
+ {
+  "id": 2,
+  "t": "2026-12-16 15:58:45",
+  "who": "claude",
+  "what": "Claude gen rig_demo (demo rig)",
+  "from": null,
+  "hash": "30e75b89347031c32bc91716e43147747131b81e",
+  "pub": false,
+  "group": "1797410485226337485"
+ },
+ {
+  "id": 3,
+  "t": "2026-12-16 16:17:56",
+  "who": "claude",
+  "what": "Claude gen run (chạy tại chỗ)",
+  "from": null,
+  "hash": "d30b9ea733daa9c79c84a3557fffc21281ef6066",
+  "pub": false,
+  "group": "1797412217693284877",
+  "merged": 7
+ }
+]

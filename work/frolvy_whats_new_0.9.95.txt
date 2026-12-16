@@ -1,0 +1,106 @@
+* Added since you last looked. Help > What's New opens this list again.
+* Rotate rings: a press a few pixels off a thin ring catches that ring instead of turning the node freely, the top, front and side views draw the near half of each ring so a drag turns the right way, and a ring facing the camera square on is drawn whole.
+* Ctrl+Z now takes back a selection too, as in Maya. A selection that changed with an edit, such as creating or deleting a node, undoes together with that edit.
+* Tool Picker: drag a box over empty canvas to pick every button it touches, Shift to add. A click on empty canvas clears the selection. In the viewport's right-click menu, Select Filter is now on the first level and Selection Mode is under More.
+* Graph Editor: Auto Tangents with every key of a curve picked puts the curve back on auto, so its slopes keep following later key moves. With only some keys picked it sets those keys' slopes as before.
+* Blocking View, from the Timeline or Animation menu: Stepped Preview shows every key held until the next without changing a tangent, and Ghost Keys ghosts the poses either side. Silhouette in the viewport Show menu draws meshes flat and dark.
+* Timeline keys: dragging picked keys shows in red the keys they would replace, Del with nothing picked deletes the keys on the playhead, and Shift+box now replaces the pick while Ctrl+Shift+box adds to it, in the Graph Editor too.
+* Paste Keys and Paste Pose now match nodes by name. Pasting onto the nodes you copied, in any order, puts each node's keys back on that node. Pasting onto some of them, or onto those plus others, touches only the copied ones. A selection that mixes copied and other nodes is refused with a reason.
+* Installing an update no longer stops on Frolvy-mcp.exe while an AI client is open. The installer closes it for you, and the AI client may need to reconnect to Frolvy afterwards.
+* The default cameras no longer take keys, so zooming a top, front or side view under Auto Key leaves the timeline alone. Keys already on them are removed when a scene opens.
+* Auto snap now holds on a limb that has keys: the controls get keys on this frame, between keys too, so the pose survives a frame change.
+* The floor grid no longer changes size as a character moves, so you can read distance and foot sliding from it.
+* Guided tracks for the interface, animation, rigging and modeling. Open them from Help > Tutorials or from Learn on the Home screen.
+* Every menu and submenu has a dashed row at the top. It turns the menu into a panel of its own that stays open.
+* Animation > Keys > Paste Keys Special > Connect offsets pasted keys so the curve carries on from where it stands, as in Maya.
+* Rigging > Skin > Go to Bind Pose puts a bound skeleton back the way it was bound. It is on the right-click menu too.
+* Right-click a row of a viewport menu and choose Put on Ring to give it a direction on the hold menu. More > Reset Ring undoes it.
+* World, Local and Gimbal sit above the ring of the hold menu, and the key above Tab cycles through them.
+* Generate... in the Tool Picker lays out its buttons from the rig's control curves.
+* In face mode, H, Ctrl+H and Shift+H hide and show single faces.
+* The Home screen has an Autosaves page, with a thumbnail of each spare copy.
+* Right-click menus show only what applies, search as you type, and bring up the rows you use most. Right-click a row to pin it or give it a shortcut.
+* Press {0} and drag an arrow of the gizmo to move the face you just extruded.
+* Select a joint or control to add Jiggle to. One joint takes the chain down to the tip; two or more make the chain in the order you picked them.
+* {0} is not below {1}. Pick the chain from the root down.
+* A jiggle needs at least two nodes: pick a joint that has a child, or pick two nodes.
+* Added {0} on {1} nodes. Press Play to see it.
+* There is no jiggle that is on to make keys from.
+* Made keys from {0} jiggle(s) on {1} nodes and switched them off. The keys hold the motion now.
+* Nothing jiggles yet. Select a tail, hair or ear chain and press Add Jiggle.
+* Jiggle adds secondary motion: the chain lags behind the body and swings after it stops. Bounce sets how long it keeps swinging, Weight how heavy it feels. It updates by itself after every change. Export and playblast use it as it is; press Make Keys only when you want to edit the motion by hand.
+* Physics > Add Jiggle gives a tail, hair or an ear secondary motion in one click.
+* Closing Frolvy while an AI client is connected through MCP no longer leaves the window not responding. If the AI is running a command, Frolvy closes once that command finishes.
+* Graph Editor: Auto tangents belong to each key, as in Maya. A handle you set by hand stays put, and every other key keeps adjusting its slope as keys around it move. Auto Tangents puts just the picked keys back on Auto.
+* Physics: one small panel per kind (Jiggle, Colliders, Rigid Bodies, Ragdolls) under Physics > Panels, one Delete Physics, and a PHYSICS block in the Channel Box for the selected node.
+* Timeline: right-click > Key Colour now colours the keys themselves, so a coloured key keeps its colour wherever you move, retime, copy or paste it. Scenes saved with frame colours open with those colours on their keys.
+* Jiggle on Rig Builder controls now moves the joints too, not just the controls. An arm on IK is posed by its IK: set fkIk to 0 to jiggle it.
+* How big the whole interface is drawn: text, buttons, fields and spacing together. Drag the slider or type a percentage (50 to 300); it changes when you let go or press Enter, and is kept for next time. Larger for a high-resolution screen or bigger text, smaller to fit more on screen.
+* A Santa hat on the Frolvy face, standing in a little snow, in the Tool Box, and a small hat on the Home page. Auto puts it on from 15 December to 1 January. Only a look: nothing is saved in the scene.
+* File > Preferences > UI Scale makes the whole interface bigger or smaller: drag the slider or type a percentage. Text, buttons and spacing change together.
+* Pick faces or vertices, then right-click > Paint Skin Weights Tool: the brush and Flood change only the picked area. While painting, the pick shows as dots so the weight colours stay visible.
+* Vertices are drawn smaller (4 px), and Vertex Size in the viewport's right-click menu or File > Preferences > Mesh sets how big.
+* A scene opens with each view on the camera it was looking through when saved, so a locked shot camera stays the one you see.
+* An FBX file with several takes now brings one action per take, and Export FBX can write every action into one file (or just one chosen action): File > Export > FBX, then pick Actions.
+* Dropping an FBX on a scene asks Add, Update Mesh & Anim or Update Anim, like Maya: the update matches nodes and objects by name and leaves the rest alone.
+* Hold Shift while dragging a motion trail handle to move both handles together, which keeps the key smooth.
+* The program is now called Fovy on screen: window titles, menus and the website. The files, the Documents\Frolvy folder and the download names keep the old spelling, so nothing you have is moved.
+* Skinned characters exported as FBX now open right in Unity and Maya instead of tearing apart. FBX is written binary by default; tick ASCII in the Export dialog for a text file. Re-export FBX files made with an older version.
+* Mesh > Harden Edge, Soften Edge and Soften/Harden Edges set hard and soft edges like Maya, on picked edges, faces, vertices or whole objects. They are saved with the scene and exported.
+* Space now starts and stops playback. The < and > keys step to the previous and next key from any panel, not only the Timeline.
+* The program opens maximized, filling the screen.
+* The program is called Frolvy on screen again, the same name as on the sign-in email and the downloads.
+* A code screen that waits for an emailed code has a Send Again button, for a code that came late or not at all.
+* The MCP window connects Claude Desktop, Claude Code and Cursor to Frolvy with one button.
+* Animation > Smooth Loop Seam closes a looping clip without a jump at the seam, and a walk keeps its travel.
+* AI apps now run Python code and file calls without asking. To be asked again, untick Preferences > AI Agents > Always allow code and files.
+* The Ask card has Always allow for one kind of call. Ask Again in Preferences > AI Agents takes it back.
+* Preferences > AI Agents now has the lesson sharing consent, to give or take back at any time.
+* With several things selected, the move and rotate handle now stands on the one picked last, as in Maya.
+* Once you agree to share lessons, they are sent on their own while you are signed in. An earlier yes no longer counts, so you are asked again.
+* FBX import reads the file's unit, so a mesh from Blender no longer comes in a hundred times small.
+* An FBX Null (a Maya group or empty transform) now comes in as a group, shown, instead of a joint. Scenes you already saved are not changed.
+* FBX and glTF export keep those groups in place with their animation, including what layers and constraints do to them when Bake Rig is on.
+* The viewport bar has Mesh and Curves checkboxes beside Grid and Bones, per view.
+* Auto clavicle now follows an FK arm too, not only the IK hand.
+* Bind, set weights and hammer now warn when Max Influences cut weight away. api.set_max_influences sets the limit from a script.
+* Deleting a key in the Graph Editor keeps the view where it was, instead of jumping back to frame 0.
+* On an FK control, the motion trail now shows every key as a ring. Drag a ring and the FK parent above it turns to put the key where you let go, and its rotation is keyed. api.set_trail_point does the same from a script.
+* A rotate ring seen edge-on, drawn as a straight line because its axis lies across the screen, can now be grabbed anywhere along that line. Drag along the line to turn it. This works in World, Local and Gimbal.
+* Motion trails, ghosts and Bake Keys now read each frame's own rig dials and driven keys. Parts a rig moves through them, such as arms under an animated spine, were previously right only at the current frame.
+* If an FK/IK switch is keyed FK on one key and IK on the next, turning it the rest of the way between those keys now snaps the limb onto the pose it shows. The limb no longer pops.
+* For Christmas the Frolvy face in the Tool Box wears a Santa hat and stands in a little snow, from 15 December to 1 January. Preferences > Holiday Effects turns it on or off at any time.
+* Viewport 2 and 3, made with New Viewport, now come back where you left them after a restart, instead of leaving an empty half beside the first viewport.
+* Rigging > Constrain > Space Switch... lets any node change which node it follows. Pick the spaces, then the Target last: the Target gets a keyable space dial, and switching it (right-click > More > Switch Space, or the Channel Box) keys the change and keeps the Target where it is, with no pop.
+* Release and Attach a constraint at a frame: let a weapon leave the hand at a frame and animate it freely from there, or put it back. The node does not jump.
+* Paste Keys, Paste Pose and the Pose Library now match controls between two copies of a rig under different namespaces by their names, not by pick order.
+* Space Switch now works on any rig, Rig Builder FK controls and hand-wired controls included. The control follows the space in position and rotation, and the joints it drives follow it all the way, through any chain of wires. Translate is unlocked so the control can move on its own. Deleting the control or its space groups removes the switch cleanly.
+* Freeze Transformation works on curves, groups, locators and joints too, not only meshes, and freezes everything below the picked node in one undo step. Joints move their rotation into Joint Orient. Nodes that cannot be frozen (keyed, constrained, driven) are skipped and named.
+* Frozen controls no longer jump when you snap, match, bake, switch spaces or release a constraint, and Control Shapes scale and rotate about the pivot. Freezing a negative scale keeps the mesh facing out, and blend shapes keep their shape.
+* The Outliner has a search field: type part of a name and only the matching nodes stay, with the nodes above them opened. * and ? match the whole name, so *_ctrl finds every control. Ctrl+F over the Outliner jumps to the field, Escape clears it.
+* Add Layer now makes an additive layer, as in Maya: what you key on it adds to the animation underneath, so the base keeps playing. Add Override makes a layer that replaces what is below. Objects read the whole layer stack in the Channel Box, and a gizmo drag keyed on an additive layer no longer doubles the pose. Deleting a layer no longer crashes.
+* Auto Key is on when Frolvy starts, and the app remembers if you turn it off. Scripts can switch it with api.set_auto_key().
+* For a looping shot such as a walk cycle: the last frame runs on into the first without a jump. On by itself when a curve already cycles.
+* Select what the jiggle should stay out of: a joint, an object or a locator.
+* Added {0} collider(s). Jiggles stay out of them from now on.
+* Select the objects that should fall, or that others should hit.
+* {0} object(s) will fall and collide. Press Play to see it; the floor is already there.
+* {0} object(s) now stay put, or follow their animation, and other bodies hit them.
+* Made keys from the simulation and switched it off. The keys hold the motion now.
+* Nothing falls yet. Select objects and press Make Dynamic.
+* Make Dynamic makes an object fall, bounce and knock into others; Make Passive makes it something they hit, still or animated. The floor is already there. A dynamic object follows its own animation until its start frame, then flies on with the speed it had, so a throw is animated and the fall is simulated.
+* Select any joint of a skeleton to make it a ragdoll.
+* {0} will fall from its start frame. Press Play to see it.
+* No ragdoll yet. Select a joint of a character and press Make Ragdoll.
+* Make Ragdoll turns the whole skeleton into bodies joined at the joints. It follows its animation until its start frame, then falls with the speed it had. Limp drops like a sack, Stunt braces a little, Stiff keeps reaching for the animated pose while it tumbles. Make Keys turns the fall into keys on every joint.
+* The jobs the built-in Rigging and Animation agents are doing, through an AI connected over MCP (Help > AI Assistant). The agent works stage by stage; a stage marked with a dot waits for you. Look at what it made, then Approve to let it carry on, or Request Changes with a note saying what to fix. Only you can approve: the agent cannot do it for you. Notes and saved versions stay with the scene.
+* No agent job yet. Connect an AI over MCP and ask it to rig a character or animate a shot.
+* Sent back. The agent reads your notes the next time it checks the job.
+* Write what should change first.
+* Delete this job with its notes? The saved versions stay on disk.
+* {0} was approved outside this panel. Undo it if that was not what you meant.
+* Lessons the agents learned from you can help every Frolvy user. Once you agree, established lessons are sent on their own while you are signed in. Only lessons written entirely in body-region words, rig types and review codes are sent, so no node, file or character name ever leaves your machine. The panel lists what is waiting to go, Show What Is Sent shows the exact rows, and you can withdraw a lesson at any time; a withdrawn lesson is not sent again unless you press Share Again. On the server a lesson only counts once at least five people have shared the same one, and a person reviews it before it ships to everyone in an update.
+* I agree that Frolvy sends my established lessons on its own, with my account, to improve the agents for everyone. Frolvy may use them in future releases. I can withdraw them at any time.
+* No lesson is ready to share yet: a lesson needs three approvals and only shared words.
+* These lessons are sent on their own while you are signed in:
+* An AI client reads the scene and edits it freely, and every edit can be undone. Your approval of a stage always waits for you on an Ask card in this window. With Always allow code and files on (the default), Python code and file calls run unasked, and Python can read, delete and send anything you can. Turn it off and they wait on the card too. For your approval of a stage, a client with its own form asks you there instead. The agent cannot answer for you. Ask every edit makes scene edits wait too, and code and files with them. Run saved macros lets a macro you read and saved run without asking. Always allow on the card stops asking about that kind of call; Ask Again below takes it back.
