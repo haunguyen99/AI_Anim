@@ -137,6 +137,8 @@ def cmd_hook():
         ev = json.load(sys.stdin).get("hook_event_name") or "UserPromptSubmit"
     except Exception:
         ev = "UserPromptSubmit"
+    if ev == "SessionStart":        # dọn ghi chú đã bỏ còn sót ở bộ nhớ của máy này (retired.txt), im lặng
+        subprocess.run([sys.executable, "-I", "tools/claude_memory.py", "prune"], cwd=R, capture_output=True, timeout=20)
     s, now = load(), time.time()
     if now - s.get("last_check", 0) > CHECK_EVERY:
         unc, unp, rem = report(s, fetch=now - s.get("last_fetch", 0) > FETCH_EVERY)

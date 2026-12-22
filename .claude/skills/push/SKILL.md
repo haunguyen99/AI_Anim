@@ -15,7 +15,7 @@ Nhánh `spine-live` đã bỏ (người dùng 2026-11-11, đã đưa Spine Live 
 
 1. **Xem trước:** `.venv\Scripts\python.exe -I tools\push_source.py --dry-run`. In ra danh sách THÊM / SỬA / XOÁ và các file có thay đổi chưa commit.
 2. **Kiểm trước khi đẩy**, dừng và hỏi người dùng nếu có một trong các điều sau:
-   - có file XOÁ (xoá khỏi GitHub): nêu rõ danh sách và lý do, chờ đồng ý;
+   - có file XOÁ (xoá khỏi GitHub): nêu rõ danh sách và lý do, chờ đồng ý. Ngoại lệ: file có tên trong `.claude/memory_store/retired.txt` (kiến thức đã gộp / bỏ, `claude_memory.py prune` tự dọn) thì xoá được, chỉ báo số lượng;
    - file lạ không phải mã nguồn (dữ liệu, file lớn, file có vẻ chứa khóa/mật khẩu);
    - file đang sửa dở do một phiên Claude khác (cùng thư mục): hỏi có đẩy bản hiện tại không.
    Chỉ đẩy một việc khi phiên khác đang sửa dở file khác: `--only <file / thư mục…>` (chỉ các file này, không xoá gì) và `--committed` (lấy bản đã commit, bỏ phần chưa commit), xem trước bằng `--dry-run` cùng tham số.

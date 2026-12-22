@@ -38,7 +38,7 @@
 
 ## Bộ nhớ Claude (giữ qua đổi tài khoản / máy)
 - Bản sao bộ nhớ ở `.claude/memory_store/` (trong git). Nếu `MEMORY.md` trong bộ nhớ phiên đang trống hoặc thiếu, chạy `.venv/Scripts/python.exe -I tools/claude_memory.py restore` rồi đọc `.claude/memory_store/MEMORY.md`.
-- Sau khi ghi / sửa memory: chạy `tools/claude_memory.py backup` để bản sao luôn mới. Xoá memory thì xoá ở cả hai nơi (lệnh này không xoá).
+- Sau khi ghi / sửa memory: chạy `tools/claude_memory.py backup` để bản sao luôn mới. Bỏ memory: thêm đường dẫn vào `.claude/memory_store/retired.txt`, chạy `claude_memory.py prune` (mọi máy tự dọn theo).
 
 ## VS Code + Claude Code (máy mới / người mới)
 - Team dùng được Claude trong VS Code (extension `anthropic.claude-code`), song song với app Claude desktop. Cài và cấu hình theo `docs/vscode_pilot.md` mục 7: `tools/setup_vscode.ps1 -Install` cài VS Code + extension; `-Endpoint lan` (IP LAN `http://192.168.10.29:40741`, trong công ty) hoặc `-Endpoint public` (`https://llmpro.horusjsc.com`, ở ngoài).

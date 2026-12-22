@@ -10,13 +10,19 @@ Script chép nó vào .claude/memory_store/ (nằm trong git của dự án) và
 Kèm cấu hình MCP: .mcp.json + .claude/settings.local.json -> .claude/mcp_store (git),
 khoá .env của MCP chat -> .claude/mcp_store/secrets (git bỏ qua). restore chỉ ghi file MCP còn thiếu, --force ghi đè.
 
-Restore chỉ ghi thêm / ghi đè file cùng tên, không xoá file đang có ở đích.
+  python tools/claude_memory.py prune               # dọn file đã bỏ (cũng tự chạy trong backup / restore)
+Restore chỉ ghi thêm / ghi đè file cùng tên. Riêng file có tên trong .claude/memory_store/retired.txt (đã gộp / bỏ) thì bị
+dọn ở cả hai bên: CHUYỂN vào work/store/_sys/retired/ (không xoá hẳn), bỏ dòng trong MEMORY.md, và ghi việc xoá vào git
+trên máy (commit chỉ gồm các file đó) để lịch tự đẩy không đưa chúng lên GitHub lại.
+Backup không ghi đè bản mới trong repo bằng bản cũ còn ở bộ nhớ phiên (so với lịch sử git của file).
 MEMORY.md (chỉ mục) được gộp theo dòng, không ghi đè.
 """
 import argparse
 import re
 import shutil
+import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -35,7 +41,78 @@ def live_dir() -> Path:
 
 
 def files(d: Path):
-    return {f.relative_to(d).as_posix(): f for f in d.rglob("*") if f.is_file()} if d.exists() else {}
+    return {f.relative_to(d).as_posix(): f for f in d.rglob("*") if f.is_file() and f.name != RETIRED.name} if d.exists() else {}
+
+
+RETIRED = STORE / "retired.txt"
+RETIRED_KEEP = ROOT / "work" / "store" / "_sys" / "retired"
+MEM_PREFIX = ".claude/memory_store/"
+
+
+def git(*a):
+    try:
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, timeout=60)
+    except Exception:
+        return None
+
+
+def retired():
+    """Đường dẫn (theo gốc repo) của file đã bỏ. Chỉ nhận file trong .claude/, không nhận '..'."""
+    if not RETIRED.exists():
+        return []
+    ls = [l.strip() for l in RETIRED.read_text(encoding="utf-8").splitlines()]
+    return [l for l in ls if l.startswith(".claude/") and ".." not in l and not l.endswith(("MEMORY.md", "retired.txt"))]
+
+
+def clean_index(d: Path, gone):
+    """Bỏ dòng MEMORY.md trỏ tới file đã bỏ."""
+    idx = d / "MEMORY.md"
+    if not idx.exists():
+        return
+    old = idx.read_text(encoding="utf-8").splitlines()
+    new = [l for l in old if not any(m in gone for m in re.findall(r"\]\(([^)]+\.md)\)", l))]
+    if new != old:
+        idx.write_text("\n".join(new) + "\n", encoding="utf-8", newline="\n")
+
+
+def prune() -> int:
+    """Dọn file đã bỏ ở repo + bộ nhớ phiên. Trả số file đã chuyển đi."""
+    paths = retired()
+    if not paths:
+        return 0
+    n, live = 0, live_dir()
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    for p in paths:
+        places = [("repo", ROOT / p)]
+        if p.startswith(MEM_PREFIX):
+            places.append(("memory", live / p[len(MEM_PREFIX):]))
+        for side, f in places:
+            if f.is_file():
+                to = RETIRED_KEEP / stamp / side / p
+                to.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(f), str(to))
+                n += 1
+    gone = {p[len(MEM_PREFIX):] for p in paths if p.startswith(MEM_PREFIX)}
+    for d in (STORE, live):
+        clean_index(d, gone)
+    r = git("ls-files", "-z", "--", *paths)
+    tracked = [x for x in (r.stdout.decode("utf-8", "replace").split("\0") if r and r.returncode == 0 else []) if x]
+    if tracked and not (ROOT / ".git" / "MERGE_HEAD").exists():
+        git("commit", "-q", "-o", "-m", f"knowledge: bỏ {len(tracked)} file đã gộp (retired.txt)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>", "--", *tracked)
+    if n:
+        print(f"Đã dọn {n} file kiến thức cũ đã gộp / bỏ -> {RETIRED_KEEP / stamp} (lấy lại được)")
+    return n
+
+
+def is_old_version(rel: str, data: bytes) -> bool:
+    """Nội dung này trùng một bản CŨ của file trong git (bộ nhớ phiên chưa cập nhật)?"""
+    norm = lambda b: b.replace(b"\r\n", b"\n")
+    r = git("log", "--format=%H", "--", MEM_PREFIX + rel)
+    for c in (r.stdout.decode().split() if r and r.returncode == 0 else []):
+        b = git("show", f"{c}:{MEM_PREFIX}{rel}")
+        if b and b.returncode == 0 and norm(b.stdout) == norm(data):
+            return True
+    return False
 
 
 def merge_index(src: Path, dst: Path) -> bool:
@@ -62,6 +139,9 @@ def copy_all(src: Path, dst: Path) -> int:
             n += merge_index(f, t)
             continue
         if t.exists() and t.read_bytes() == f.read_bytes():
+            continue
+        if dst == STORE and t.exists() and is_old_version(rel, f.read_bytes()):
+            shutil.copy2(t, f)          # bộ nhớ phiên còn bản cũ: cập nhật nó, không đè bản mới
             continue
         t.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, t)
@@ -135,6 +215,7 @@ def backup(with_sessions: bool):
     src = live_dir()
     if not src.exists():
         sys.exit(f"Không thấy bộ nhớ ở {src}")
+    prune()
     n = copy_all(src, STORE)
     print(f"Đã chép {n} file thay đổi -> {STORE} (tổng {len(files(STORE))})")
     mcp_backup()
@@ -156,6 +237,7 @@ def restore(force=False, if_empty=False):
     if if_empty and idx.exists() and idx.stat().st_size > 0:
         print(f"Bộ nhớ phiên đã có ({len(files(dst))} file ở {dst}): bỏ qua, không đè.")
         return
+    prune()
     n = copy_all(STORE, dst)
     print(f"Đã khôi phục {n} file -> {dst} (tổng {len(files(dst))})")
     mcp_restore(force)
@@ -164,9 +246,9 @@ def restore(force=False, if_empty=False):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["backup", "restore", "status"])
+    ap.add_argument("cmd", choices=["backup", "restore", "status", "prune"])
     ap.add_argument("--sessions", action="store_true")
     ap.add_argument("--force", action="store_true", help="restore: ghi đè cả file MCP đang có")
     ap.add_argument("--if-empty", action="store_true", help="restore: chỉ khôi phục khi bộ nhớ phiên đang trống (dùng trong setup.ps1)")
     a = ap.parse_args()
-    {"backup": lambda: backup(a.sessions), "restore": lambda: restore(a.force, a.if_empty), "status": status}[a.cmd]()
+    {"backup": lambda: backup(a.sessions), "restore": lambda: restore(a.force, a.if_empty), "status": status, "prune": prune}[a.cmd]()

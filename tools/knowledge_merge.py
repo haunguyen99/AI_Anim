@@ -186,6 +186,8 @@ def main():
     for how, f in rep:
         print(f"{how:50} {f}")
     print(f"Tổng {len(rep)} file cần gộp / xem" + ("" if apply else " (xem trước, chưa ghi; thêm --apply)"))
+    if apply and scope != "code":          # file đã gộp / bỏ (retired.txt): dọn luôn ở repo + bộ nhớ phiên
+        subprocess.run([sys.executable, "-I", "tools/claude_memory.py", "prune"], cwd=R)
     if apply and manual:
         print("CẦN XEM TAY (xung đột / không có gốc), xong mới đẩy:", *manual, sep="\n  "); return 2
     return 0
