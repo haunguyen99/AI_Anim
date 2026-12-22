@@ -28,7 +28,7 @@ ALLOW = [
     ".claude/settings.json", ".claude/output-styles/**",
     ".claude/usage/*.jsonl",   # số lần gọi công cụ mỗi máy (tools/tool_usage.py), người dùng 2026-11-21
     ".claude/skills/**", ".claude/agents/**", ".claude/rules/**", "Docs/VFX/**", "contexte/**", ".claude/memory_store/**", "docs/**", "tools/**",
-    "work/clips.json", "work/patch_localdb.py", "work/jobs/index.json", "work/jobs/*.md",
+    "work/clips.json", "work/patch_localdb.py", "work/jobs/index.json", "work/jobs/may_truc.json", "work/jobs/*.md",
     "work/pose_lab/index.html", "work/pose_lab/*.py", "work/pose_lab/fbx/*.py", "work/pose_lab/fbx/*.js", "work/pose_lab/fbx/test.html",
     "work/review_page/index.html", "work/review_page/*.py",
     "work/rig_lab/template.html", "work/rig_lab/*.py", "work/rig_lab/*.json", "work/rig_lab/chars/*.json",

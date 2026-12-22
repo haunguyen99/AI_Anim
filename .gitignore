@@ -42,6 +42,7 @@ tools/bap/.env
 tools/subsession/titles_cache.json
 tools/workai/.env.*
 tools/.profile
+tools/.runner
 tools/syncsketch/.env
 
 # Windows-EFS encrypted, unreadable on Linux

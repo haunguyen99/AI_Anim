@@ -5,11 +5,13 @@ Mỗi order một thẻ trong work/jobs/index.json (+ nhật ký work/jobs/<id>.
   python -I tools/jobs.py new <id> --title "..." --from @user:host --room <phòng> --thread <event_id gốc> [--event <event_id tin order>] [--file tên] [--project <tên dự án WorkAI>] [--note "..."]
   python -I tools/jobs.py ls [--all]                  # việc đang mở (hoặc tất cả)
   python -I tools/jobs.py get <id>
-  python -I tools/jobs.py find --thread <event_id>     # tìm việc theo thread / tin: in id + phiên Paseo
-  python -I tools/jobs.py set <id> <trạng thái> [--session <id Paseo>] [--note "..."]
+  python -I tools/jobs.py find --thread <event_id>     # tìm việc theo thread / tin: in id + phiên làm
+  python -I tools/jobs.py set <id> <trạng thái> [--session <id phiên>] [--note "..."]
   python -I tools/jobs.py log <id> "<ghi chú>"
   python -I tools/jobs.py progress <id> "<đang làm gì, xong gì, còn gì>" [--pct 0-100] [--eta "<dự kiến>"]   # cập nhật tiến độ (hiện ở ls, ghi vào nhật ký thẻ)
-  python -I tools/jobs.py start <id>                   # dựng brief từ mẫu + tạo phiên Paseo cho việc, ghi id phiên vào thẻ
+  python -I tools/jobs.py start <id>                   # dựng brief từ mẫu + tạo phiên làm (Claude nền; Paseo nếu tools/.runner ghi "paseo"), ghi phiên + máy vào thẻ
+  python -I tools/jobs.py send <id> "<tin>"             # chuyển tin vào phiên làm của việc
+  python -I tools/jobs.py logs <id> [--tail 30]          # nhật ký phiên làm của việc
   python -I tools/jobs.py access [--project <tên>]      # dự án WorkAI mà tài khoản AI đang thuộc (có --project: báo CÓ / CHƯA)
   python -I tools/jobs.py ask-add <id>                  # AI chưa thuộc dự án của order: nhắn người order / PM trong thread xin add (chỉ hỏi một lần)
   python -I tools/jobs.py say <id> --text "..." [--file <đường dẫn>] [--tag-hau] [--no-burn] [--sync]   # file video (mp4/mov/webm) tự được ghi số frame lên hình (tools/frame_burn.py) trước khi gửi; --no-burn để gửi nguyên bản   # --sync: tải video lên review SyncSketch của việc (mỗi việc một review, bản mới = phiên bản mới) và đưa link vào tin
@@ -18,7 +20,7 @@ Mỗi order một thẻ trong work/jobs/index.json (+ nhật ký work/jobs/<id>.
 
 `say` chỉ gửi được vào thread / phòng ghi trong thẻ (phiên làm việc không gửi lung tung được). Danh tính HorusChat theo tools/identity.py.
 """
-import json, os, subprocess, sys, time
+import json, os, socket, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -30,6 +32,36 @@ STATUSES = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao", "dong", "huy"
 OPEN = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao")
 HAU = "@haunv:localhost"
 HAU_DM = "!ix3d4pF50OCLntvV:localhost"  # chat riêng Hậu - AI
+
+
+def runner():
+    """Cách chạy phiên làm trên máy này: biến AI_RUNNER > file tools/.runner > claude."""
+    v = os.environ.get("AI_RUNNER", "").strip()
+    if not v:
+        try:
+            v = open(os.path.join(ROOT, "tools", ".runner"), encoding="utf8").read().strip()
+        except OSError:
+            pass
+    v = (v or "claude").lower()
+    if v not in ("claude", "paseo"):
+        sys.exit(f"Cách chạy phiên không hợp lệ: {v} (claude | paseo)")
+    return v
+
+
+def session_cmd(run, args):
+    p = subprocess.run([PY, "-I", os.path.join(ROOT, "tools", run + "_cmd.py")] + args,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+    return p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()
+
+
+def own_session(c, jid):
+    """(cách chạy, khoá phiên) của việc; dừng nếu phiên nằm ở máy khác."""
+    if not c.get("session"):
+        sys.exit(f"Việc '{jid}' chưa có phiên làm: jobs.py start {jid}")
+    if c.get("machine") != socket.gethostname():
+        sys.exit(f"Phiên của việc '{jid}' nằm ở máy {c.get('machine') or 'cũ (không ghi tên)'}, không phải máy này.")
+    run = c.get("runner") or "paseo"
+    return run, (jid if run == "claude" else c["session"])
 
 
 def load():
@@ -115,7 +147,7 @@ def main():
     elif cmd == "ls":
         for jid, c in d.items():
             if "--all" in a or c["status"] in OPEN:
-                out({k: c.get(k) for k in ("id", "status", "title", "from", "session", "progress", "pct", "eta", "progress_at")})
+                out({k: c.get(k) for k in ("id", "status", "title", "from", "session", "machine", "progress", "pct", "eta", "progress_at")})
     elif cmd == "get":
         out(need(d, a[0]))
     elif cmd == "find":
@@ -159,6 +191,9 @@ def main():
     elif cmd == "start":
         jid = a[0]
         c = need(d, jid)
+        if c.get("session") and c["status"] in OPEN and "--force" not in a:
+            sys.exit(f"Việc '{jid}' đã có phiên {c['session']} ở máy {c.get('machine') or 'cũ (không ghi tên)'}. "
+                     f"Mở lại ở máy này: jobs.py start {jid} --force (chỉ khi phiên cũ đã dừng).")
         tpl = open(os.path.join(ROOT, "tools", "subsession", "briefs", "job_template.md"), encoding="utf8").read()
         body = tpl
         for k, v in (("{ID}", jid), ("{TITLE}", c["title"]), ("{FROM}", c["from"] or ""), ("{ROOM}", c["room"] or ""),
@@ -167,18 +202,28 @@ def main():
         os.makedirs(JOBS, exist_ok=True)
         bp = os.path.join(JOBS, jid + ".brief.md")
         open(bp, "w", encoding="utf8").write(body)
-        p = subprocess.run([PY, "-I", os.path.join(ROOT, "tools", "paseo_cmd.py"), "run", jid, "@" + bp],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
-        txt = (p.stdout or "") + (p.stderr or "")
-        print(txt.strip())
+        run = runner()
+        rc, txt = session_cmd(run, ["run", jid, "@" + bp])
+        print(txt)
         import re
-        m = re.search(r"id ([0-9a-f]{7})", txt)
-        if m:
-            c["session"] = m.group(1)
+        m = re.search(r"Đã tạo phiên .* id ([0-9a-f]{7,8})", txt)
+        if rc == 0 and m:
+            c["session"], c["runner"], c["machine"] = m.group(1), run, socket.gethostname()
             save(d)
-            log(jid, f"Mở phiên Paseo {m.group(1)}")
+            log(jid, f"Mở phiên {run} {m.group(1)} trên máy {c['machine']}")
         else:
             sys.exit(1)
+    elif cmd in ("send", "logs"):
+        if not a or (cmd == "send" and len(a) < 2):
+            sys.exit('send <id> "<tin>"  |  logs <id> [--tail N]')
+        jid = a.pop(0)
+        run, key = own_session(need(d, jid), jid)
+        rc, txt = session_cmd(run, [cmd, key] + ([" ".join(a)] if cmd == "send" else a))
+        print(txt)
+        if rc:
+            sys.exit(rc)
+        if cmd == "send":
+            log(jid, "Chuyển vào phiên làm: " + " ".join(a)[:120])
     elif cmd == "access":
         proj = opt(a, "--project")
         rows = wa_projects()

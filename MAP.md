@@ -162,6 +162,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | Đường dẫn | Nội dung |
 |---|---|
 | `tools/ai_animation.py` + `tools/claude_cmd.py` | Chạy AI Animation bằng Claude nền, không cần Paseo (2026-12-22): `ai_animation.py on/off/status` = lễ tân + bộ canh HorusChat trên **một máy trực** (ghi ở `work/jobs/may_truc.json`, máy khác đang trực thì từ chối bật); `claude_cmd.py run/ls/logs/send/inbox/flush/stop` = phiên nền, `jobs.py start/send/logs` gọi qua nó (đổi lại Paseo: ghi `paseo` vào `tools/.runner`). Làm anim thì nhiều máy cùng được. Quy trình: `docs/quy_trinh_nhan_viec_horuschat.md` |
+| `tools/ai_animation_app.py` + `.svg` | App nhỏ (GTK, Linux, chạy bằng `/usr/bin/python3`) bật / tắt Quản lý (lễ tân + bộ canh) và từng Agent, nút Mở để gõ trực tiếp với phiên. `--install` thêm biểu tượng vào menu + desktop (2026-12-22) |
 | `docs/quy_trinh_nhan_viec_horuschat.md` + `tools/jobs.py` + `tools/subsession/briefs/job_template.md` + `horuschat_intake.md` | Quy trình nhận và xử lý order qua HorusChat (2026-11-13): lễ tân `le-tan-horuschat` (nhận tin, phân loại, mở thẻ + phiên làm) → phiên làm mỗi order (kế hoạch, làm, demo, giao, gửi thẳng vào thread, không cần người dùng duyệt) ; sổ thẻ `work/jobs/index.json` + `<id>.md` ; `jobs.py new/ls/find/set/start/say` |
 | `tools/subsession/briefs/` | Brief mẫu: `horuschat_intake.md` lễ tân, `job_template.md` phiên làm, `tro_ly_ca_nhan.md` trợ lý |
 | `tools/horuschat_cli.py`, `tools/horuschat_mcp/` | HorusChat bằng dòng lệnh (phiên nền) / MCP |
