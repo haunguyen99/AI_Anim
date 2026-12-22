@@ -5,7 +5,7 @@ description: Tắt Agent trợ lý cá nhân của Hậu (dừng phiên Paseo "t
 
 # /assistant_off: tắt trợ lý cá nhân
 
-Công cụ: `.venv/Scripts/python.exe -I tools/assistant.py` (Linux: `python3 -I`). Trả lời tiếng Việt, ngắn. Người dùng đã ra lệnh thì làm luôn, không hỏi lại.
+Công cụ: `.venv/Scripts/python.exe -I tools/tro_ly.py` (Linux: `python3 -I`). Trả lời tiếng Việt, ngắn. Người dùng đã ra lệnh thì làm luôn, không hỏi lại.
 
 ## Làm
 1. `tro_ly.py off` (nhắn "Trợ lý sắp tắt" vào You, đặt cờ `work/store/_sys/watch/tro_ly_off`, dừng phiên Paseo `tro-ly`). Cờ tắt giữ nguyên qua khởi động lại máy: trợ lý chỉ bật lại khi `/assistant_on`.

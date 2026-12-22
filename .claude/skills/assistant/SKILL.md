@@ -7,7 +7,7 @@ description: Tạo và quản lý Agent trợ lý cá nhân của Hậu (phiên 
 
 Trợ lý là **một phiên Paseo chạy lâu** tên `tro-ly`, dùng **tài khoản của người dùng** (danh tính `haunv`), khác với lễ tân `le-tan` của AI Animation (tài khoản `animationa`). Việc của trợ lý: canh HorusChat + WorkAI của người dùng, lọc cái đáng biết, ghi sổ việc, soạn nháp trả lời, nhắc hạn. Kênh trao đổi với chủ là phòng **You (yourself)** trên HorusChat (tin trợ lý có 🤖 đầu dòng). Trả lời tiếng Việt, ngắn.
 
-Thành phần (đã có trong repo): công cụ `tools/assistant.py`, brief `tools/subsession/briefs/tro_ly_ca_nhan.md` (luật của trợ lý, sửa ở đây), sổ việc `work/assistant/todo.json`, nhật ký `work/assistant/nhat_ky.md`. Python: `.venv/Scripts/python.exe -I` (Linux: `python3 -I`).
+Thành phần (đã có trong repo): công cụ `tools/tro_ly.py`, brief `tools/subsession/briefs/tro_ly_ca_nhan.md` (luật của trợ lý, sửa ở đây), sổ việc `work/assistant/todo.json`, nhật ký `work/assistant/nhat_ky.md`. Python: `.venv/Scripts/python.exe -I` (Linux: `python3 -I`).
 
 ## Khi gõ /assistant [yêu cầu]
 1. **Không tham số / "trợ lý đang thế nào":** chạy `tro_ly.py status`, báo bằng lời: bật hay tắt, phiên (id, running / idle), 2 bộ canh nền haunv, phòng You tìm thấy chưa, thiếu khóa nào, số việc mở. Có `todo ls` thì liệt kê việc mở.

@@ -20,18 +20,18 @@ Tin của trợ lý trong You luôn có 🤖 đầu dòng. Tin bạn gõ **khôn
 3. **Khoá HorusChat của bạn:** HorusChat → Settings → API Keys → tạo key, chọn quyền `messages:read`, `messages:send`, `rooms:read`, `users:read`. Key chỉ hiện một lần, chép ngay.
 4. **Token WorkAI của bạn** (token đăng nhập tài khoản WorkAI của bạn; chưa biết lấy thế nào thì hỏi Hậu).
 5. **Điền khoá vào file** (không dán vào chat, không gửi ai, không đưa lên git; các file này tự bị git bỏ qua):
-   - `tools/horuschat_mcp/.env.haunv`
+   - `tools/horuschat_mcp/.env.<chủ>`
      ```
      HORUSCHAT_BASE_URL=https://chat.horusjsc.com
      HORUSCHAT_API_KEY=<key của bạn>
      ```
-   - `tools/workai/.env.haunv`
+   - `tools/workai/.env.<chủ>`
      ```
      WORKAI_TOKEN=<token của bạn>
      ```
-   Tên file có chữ `haunv` là tên danh tính cố định của công cụ, **bạn cứ dùng đúng tên này** nhưng nội dung là khoá của bạn.
+   `<chủ>` là tên tài khoản HorusChat của bạn (vd `ngocvb`), giống tên ghi ở bước 7.
 6. **Phòng You:** mở HorusChat, vào phòng "You (yourself)" (chat với chính mình), nhắn một tin bất kỳ nếu phòng còn trống.
-7. **Sửa tên chủ trong brief:** mở `tools/subsession/briefs/tro_ly_ca_nhan.md`, đổi "Hậu" và `@haunv:localhost` thành tên và id HorusChat của bạn (dùng Tìm / Thay thế). Việc này để trợ lý biết chủ là ai.
+7. **Khai chủ trợ lý:** tạo file `tools/.tro_ly_owner`, trong đó ghi đúng một dòng là tên tài khoản của bạn (vd `ngocvb`). Không cần sửa brief: công cụ tự đổi tên chủ khi tạo phiên. Không có file này thì chủ mặc định là `haunv`.
 
 ## Bật / tắt
 
@@ -60,8 +60,8 @@ Việc nguy hiểm (gửi khoá, xoá dữ liệu, đẩy GitHub, đổi quyền
 
 | Thấy | Làm |
 |---|---|
-| "Thiếu khoá của haunv" | Chưa điền khoá ở bước 5. Điền rồi gõ lại `/assistant_on` |
-| "Chưa tìm thấy phòng You" | Nhắn một tin vào "You (yourself)" rồi bật lại. Vẫn không được: báo Hậu để chỉ phòng bằng tay |
+| "Chưa bật được, thiếu khoá của tài khoản …" | Chưa điền khoá ở bước 5. Điền rồi gõ lại `/assistant_on` |
+| "Chưa tìm thấy phòng You" | Nhắn một tin vào "You (yourself)" rồi bật lại. Phòng không có tên thì chỉ bằng tay: `tools/tro_ly.py room --set <id phòng>` |
 | "Phòng You không an toàn" | Có người khác trong phòng hoặc phòng mã hoá. Trợ lý dừng ở đó: dùng phòng khác chỉ có mình bạn |
 | "Paseo chưa chạy" | Mở app Paseo rồi bật lại |
 | Phiên đứng im không trả lời | Vào app Paseo, xem phiên `tro-ly`; có thể đang chờ bạn bấm "cho phép" một lệnh |

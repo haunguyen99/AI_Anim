@@ -1,7 +1,7 @@
-"""Anim layers in Frolvy for EDITS of an existing anim (user 2026-11-04: every requested edit goes on a layer,
-never straight on the Base layer). Run INSIDE Frolvy through MCP execute_code:
+"""Anim layers in Frolvy for EDITS of an existing anim (user 2026-11-04: every requested edit goes on a layer).
+NOT for RPG2 Hero (user 2026-11-10: no new layers, edit Base); other projects: ask first. Run INSIDE Frolvy through MCP execute_code:
 
-    import sys; sys.path.insert(0, r"E:\\AI Animation\\.claude\\skills\\frolvy_rig\\scripts")
+    import sys; sys.path.insert(0, "<repo>/.claude/skills/frolvy_rig/scripts")
     import importlib, frolvy_layers as FL; importlib.reload(FL)
     L = FL.start_fix(api, "fix_r1_hand")                    # new additive layer on top, made active
     FL.key(api, L, {"CTL_Hand_R.rx": 25.0}, 30, hold=(24, 36))   # 25 = TOTAL value wanted on screen

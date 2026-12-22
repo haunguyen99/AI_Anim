@@ -1,4 +1,4 @@
-# Mẫu bảng fit skeleton (Boss Bastion, 2026-10-31)
+# Mẫu bảng fit skeleton (boss giáp nặng, 2026-10-31)
 
 Script đầy đủ đã dùng: chép từ đây, thay số đo theo model mới. Mét, Y lên, mặt nhìn +Z, phải = −X; chỉ vẽ giữa + phải.
 Root ở hông (rig game). Sau khi nạp, người dùng thường chỉnh tay vài joint; lưu lại bằng `api.save_fit_skeleton`.

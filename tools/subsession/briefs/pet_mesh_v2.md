@@ -11,7 +11,7 @@ Bạn làm MỘT Pet (tên và cổng ở prompt). Trả lời tiếng Việt, l
 
 ## Luật (đọc trước khi làm)
 - `.claude/skills/frolvy_rig/` và `.claude/skills/frolvy_auto_rig/`, `.claude/skills/animation/knowledge/CORE.md`.
-- Memory trong `.claude/memory_store/`: frolvy-bind-pose-and-empty-curve.md (bind khi mọi control = 0, rồi set_frame(3); set_frame(0); đừng xóa hết key một channel; đừng dựng lại rig trong cùng scene), frolvy-game-rig-base-joints-only.md (skin chỉ DEF, tối đa 4 influence), frolvy-fit-controls-after-build.md, keep-existing-keys-when-editing.md (KHÔNG đổi key đã có), frolvy-loop-seam-smooth.md, project-pets-float.md (Pet bay lơ lửng), feedback-self-fix-twist.md (tự dò xoắn rồi sửa).
+- Luật bắt buộc: bind khi mọi control = 0 (`set_frame(3); set_frame(0)`), đừng xóa hết key một channel, đừng dựng lại rig trong cùng scene, skin chỉ DEF tối đa 4 influence, vẽ lại control sau Build (`.claude/skills/frolvy_rig/`); KHÔNG đổi key đã có, tự dò xoắn rồi sửa (`animation/knowledge/details/review_process.md#keep-user-keys`, `user_blocking.md`); loop thì chạy `loop_seam.smooth`; Pet bay lơ lửng (`pet.md`).
 - Pet BAY LƠ LỬNG: không tiếp đất. Hướng mặt +Z, Y lên (rig cũ đúng như vậy).
 
 ## Cách làm gợi ý

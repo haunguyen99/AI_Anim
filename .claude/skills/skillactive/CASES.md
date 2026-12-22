@@ -2,7 +2,7 @@
 
 Đọc mục gần nhất trước khi làm; thêm mục mới sau mỗi lần duyệt (mẫu ở cuối). Cột quan trọng nhất: **người dùng tự key gì**. Đó là phần công thức chưa đạt; lần sau đặt pose cho phần đó trước.
 
-## Cừu Sakura cưỡi cá koi — 2026-11-02 · `work/test/spine/CuuSakura/`
+## Nhân vật cưỡi vật sống (cá)
 - **Yêu cầu**: "làm Active (chuyển từ frame đầu cuối idle): Cá giãy nhảy lên như hình (ctrl tổng cá bay lên, cong người như giãy, cừu cũng hớn hở overlapped (như dáng cưỡi bò tót nhảy)" + ảnh ref.
 - **v1** (6,3 phút gen): key mốc + sóng giãy nhiều nhịp + physics.
   - Ngay trong lượt: khăn / chuông lật 180° → cứng hơn lúc nhảy + chặn `tanh`.
@@ -32,10 +32,10 @@
   - physics của AI cho khăn, tai, chuông, vây, sừng;
   - mix 168F; xuất atlas scale 1.3.
 - **Thời gian**: 6 lượt, 20,8 phút gen + 35,2 phút người dùng; ~95 thao tác sửa tay (~15 phút).
-- **Cấu hình chốt**: `.claude/skills/skillactive/examples/cuusakura_active_cfg.py` + `work/test/spine/CuuSakura/active_user_keys.json` (khớp tuyệt đối `build_active.py`).
+- **Cấu hình chốt**: `.claude/skills/skillactive/examples/ride_active_cfg.py`.
 - **Lần sau**: hỏi người dùng key pose `thân vật cưỡi` / `đầu nhân vật` trước; không thay key tay bằng physics khi chưa hỏi.
 
-## Cừu cầm ô — 2026-10-31 · `work/test/spine/SheepUmbrella/`
+## Nhân vật treo dưới ô, tay kia xách giỏ
 - **Yêu cầu v2**: "active cần có hành động mạnh hơn để gây chú ý khi chuyển idle-active-idle, key đầu cuối của active là từ idle. Ô bay nhanh dứt khoát nhẹ lên trên rồi từ từ hạ xuống, lúc bay nhanh lên cừu cũng bị overlapped xoay người tiến về phía trước, tay cầm giỏ trái cây cũng giơ lên" (bản loop 60F cũ bị bỏ).
 - **v3** — góp ý "đang giật cục quá mạnh … bay lên nhanh chứ không phải giật cục", ô xoay về bên phải → smootherstep, ô lên 55 px chếch phải, nghiêng 6°.
 - **v4** — góp ý "trục xoay của ô xoay luôn chứ không hold … bay xoay lên nhanh nhưng mượt" → mốc nối spline C2 liên tục (không dừng ở mốc), ô lên ~70 px, nghiêng 7° rồi quay về ngay.
@@ -48,31 +48,32 @@
   - nhắm mắt F20–49 (người dùng chỉnh 27 → 20, mở lại F50).
 - **Người dùng tự key**: không (sửa qua lời).
 
-## Cừu Back to School (6 bóng bay) — 2026-11-13 · `work/_inbox/tung-backtoschool/spine/`
-- **Yêu cầu** (Tùng): "Active: bay nhẹ lên lắc 1 lần như gió thổi" (idle: "lơ lửng nhẹ nhàng, các object overlapped nhẹ nhàng, nhịp có thể khác nhau nhẹ nhàng"; rig "lấy ctrl tổng từ bóng, dây, rồi kéo xương xuống người").
+## Nhân vật treo dưới chùm bóng bay (6 bóng)
+- **Yêu cầu** : "Active: bay nhẹ lên lắc 1 lần như gió thổi" (idle: "lơ lửng nhẹ nhàng, các object overlapped nhẹ nhàng, nhịp có thể khác nhau nhẹ nhàng"; rig "lấy ctrl tổng từ bóng, dây, rồi kéo xương xuống người").
 - v1 (bay 90 px, gió 7°, 2-3 nhịp lắc): "idle oki, active chưa ổn lắm" (mơ hồ) → tự soi: bay quá thấp (7% chiều cao) + bóng lắc 2-3 lần = rung.
 - v2: bay 150 px có hạ lấy đà, một cú gió 9°, chuỗi bóng ít wind (0.3x lúc active) → "nhịp lắc cuối mạnh quá, thân dưới đứt rời thân trên".
 - v3: bỏ nảy lại cuối, giảm lim; quần dính hông (`fade`), bỏ body2 khỏi chain → "ổn hơn, chuyển active -> idle hơi khựng".
 - v4-v5: mục 4b (đường hạ giảm dần, BLEND rộng, giảm chấn chân tay, bỏ chain tay trái, `smooth_tail.py` σ 5.5) → "tách 2 anim, chỉ playblast active" → "Oki rồi".
-- **Giao**: idle 90F loop + active 72F một lần, 45 xương, export JSON + atlas `.atlas.txt` + PNG 2 MB + `.spine`; zip 1.8 MB gửi Tùng.
-- **Thời gian**: 5 vòng góp ý của Hậu (qua lễ tân), ~10-15 phút mỗi vòng; dựng rig + idle + active đầu ~60 phút. Người dùng tự key: không.
-- **Cấu hình chốt**: `work/_inbox/tung-backtoschool/spine/{build_rig.py, idle_cfg.py, active_cfg.py, smooth_tail.py}`; khác preset: bóng = chuỗi 3 xương, active 150 px, gió một thùy.
+- **Giao**: idle 90F loop + active 72F một lần, 45 xương, export JSON + atlas `.atlas.txt` + PNG 2 MB + `.spine`.
+- **Thời gian**: 5 vòng góp ý của người dùng (qua lễ tân), ~10-15 phút mỗi vòng; dựng rig + idle + active đầu ~60 phút. Người dùng tự key: không.
+- **Khác preset**: khác preset: bóng = chuỗi 3 xương, active 150 px, gió một thùy.
 - **Lần sau**: đo tốc độ cuối active trước khi gửi (mục 4b); đo chiều cao bay theo % nhân vật; lọc `animations` chỉ idle + active khi xuất.
 
-## Char4 ông giáo sư — active lắc ống nghiệm (đang làm, 2026-11-18) · `work/test/spine/Char4/build_active.py`
+## Người đứng nửa thân — cử chỉ tay lắc ống nghiệm
 - Không phải nhảy / cưỡi: cử chỉ tay. Script riêng: idle nền giãn đúng 1 vòng + lớp hành động 0 ở 2 đầu (WIN 8F, Hermite dốc 0 hai đầu, không ngoại suy); tay theo mốc GÓC (IK theo điểm cổ tay bắt bắp tay sau áo xoay 54°).
 - Góp ý: "nhịp lắc bắt đầu nửa đường đưa lên, lắc dần" · "con ngươi nhìn theo ống" · "ngả đầu + ngực ngước nhìn" · "đập vào mặt F56" = cả người lao từ ngả sau ra trước (mắt dời 100 px / 16F) cùng lúc ống lao vào -> ngả nhỏ, ngó chậm 38F, tư thế soi tìm bằng FK (khoảng cách ống - mắt đo bằng `pose`) · "mắt nhắm sớm hơn" (nhắm trước khi ống tới) · "chuyển hơi giật nhanh" -> 120F lên 168F.
 - Người dùng tự key nhiều (F27 mắt, F46 tay cao 50°, soi F55-87, F68 cổ tay -25°): lọc đúng xương đổi, lần đầu uốn đường cong qua key (`active_user_keys.json`), khi đổi timing thì chuyển thành mốc tư thế.
+- "Thêm anim physic của tóc và râu" → lò xo đuổi theo góc thế giới xương cha, nhân cửa sổ về 0 hai đầu. "Lông mày cần nhíu xuống thêm… không bị đè mesh vào nhau" → sửa weight da quanh mày, không giảm biên độ.
+- **Giao**: idle 90F + active 168F; bản giao gọn dùng biến thể `active_wide` (không nheo mắt) đổi tên thành `active`.
 
 ---
 Mẫu mục mới:
 ```
-## <Nhân vật> — <ngày> · <thư mục>
+## <loại nhân vật + tình huống>   (không ghi tên nhân vật, dự án, đường dẫn)
 - Yêu cầu: "<nguyên văn>" (+ ref)
 - vN (phút gen): đã làm gì · góp ý "<nguyên văn>"
 - Người dùng tự key: <xương, frame, số thao tác> (lý do suy ra)
 - Giao: <anim, độ dài, xuất>
 - Thời gian: N lượt, gen / người dùng
-- Cấu hình chốt: <active_cfg.py + active_user_keys.json>
 - Lần sau: <điều cần làm khác>
 ```

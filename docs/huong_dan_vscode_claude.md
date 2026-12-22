@@ -1,6 +1,6 @@
 # Hướng dẫn dùng Claude Code trong VS Code (team Animation)
 
-Cập nhật: 2026-11-05 · Người liên hệ: Nguyễn Văn Hậu (lead Anim)
+Cập nhật: 2026-11-05 · Người liên hệ: Nguyễn Văn người dùng (lead Anim)
 
 Claude Code chạy được ngay trong VS Code. Bạn vừa nói chuyện với AI, vừa xem file, ảnh, video và git ở cùng một cửa sổ. Bản này dùng chung bộ quy tắc, skill, bộ nhớ và kết nối phần mềm (Frolvy, Maya, Spine, HorusChat, ComfyUI) với app Claude desktop. Bạn có thể dùng song song với app desktop.
 
@@ -9,7 +9,7 @@ Claude Code chạy được ngay trong VS Code. Bạn vừa nói chuyện với 
 ## 1. Chuẩn bị
 
 - Máy Windows 10/11, có `git` và repo **AI Animation** (vd `E:\AI Animation`).
-- **Key AI:** xin anh Hậu. Key là của riêng bạn: **không** gửi lên nhóm chat, **không** đưa vào repo hay git.
+- **Key AI:** xin anh người dùng. Key là của riêng bạn: **không** gửi lên nhóm chat, **không** đưa vào repo hay git.
 - Ngồi trong mạng công ty thì dùng đường LAN (nhanh hơn ~15–20 %). Ở ngoài thì dùng đường Internet (mục 6).
 
 ## 2. Đặt key (làm một lần)
@@ -19,7 +19,7 @@ Tạo file `C:\Users\<tên-máy-bạn>\.claude\settings.json` (tạo thư mục 
 ```json
 {
   "env": {
-    "ANTHROPIC_AUTH_TOKEN": "<key anh Hậu cấp>",
+    "ANTHROPIC_AUTH_TOKEN": "<key anh người dùng cấp>",
     "ANTHROPIC_BASE_URL": "http://192.168.10.29:40741",
     "ANTHROPIC_MODEL": "claude-opus[1m]"
   }
@@ -61,7 +61,7 @@ Máy mới thì nạp thêm bộ nhớ dự án cho Claude:
 
 1. Mở repo: `code "E:\AI Animation"`, hoặc mở VS Code rồi vào *File → Open Folder*.
 2. Bấm biểu tượng **Claude ✱** ở góc trên phải vùng soạn thảo hoặc thanh bên trái. Khung chat **Claude Code** hiện ra.
-3. Trong ô chat, gõ `/` → chọn **MCP** → bật các server của dự án. Đúng là thấy **Connected** cho frolvy, maya, spine, horuschat, comfyui (rocketchat là chat cũ, tắt cũng được).
+3. Trong ô chat, gõ `/` → chọn **MCP** → bật các server của dự án. Đúng là thấy **Connected** cho spine, harness và các server đã khai trên máy (`.mcp.json` của repo nay chỉ khai `spine` và `harness`; frolvy, maya, horuschat, comfyui phải khai riêng trên từng máy; chưa có thì hỏi anh người dùng).
 4. Thử: *"Đọc MAP.md, cho biết clip nào đang chờ góp ý"*.
 
 ## 5. Dùng hằng ngày

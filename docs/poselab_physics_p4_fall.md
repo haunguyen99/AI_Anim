@@ -4,14 +4,14 @@
 
 ## 1. Mục tiêu
 
-Giúp làm anim ngã và chết của nhân vật nặng như Gaygor cho đúng cân nặng:
+Giúp làm anim ngã và chết của nhân vật nặng như boss chùy cho đúng cân nặng:
 - **Timing đổ người:** so cú đổ trong anim với cú đổ theo vật lý, để biết đang đổ quá chậm (nhẹ như bông) hay quá nhanh.
 - **Nằm trên sàn:** lưng, vai, đầu, tay, khiên, chùy không lún xuống sàn. Lớp vật lý cũng không đẩy chúng xuyên sàn.
 - **Đập xuống sàn rồi lắng:** khi người chạm đất, tay, chân, chùy còn văng và nảy nhẹ rồi mới nằm yên. Phần này dùng lò xo của giai đoạn 1, nay biết sàn.
 
 **Ngoài gói này:** ragdoll tự tạo cú ngã, tự sinh anim chết. Ragdoll dễ cho cú ngã nhẽo, mất chất diễn; người làm anim vẫn đặt pose kể chuyện, công cụ chỉ đo và thêm chuyển động phụ.
 
-## 2. Mốc vật lý của Gaygor (tính trước, 2026-10-25)
+## 2. Mốc vật lý của boss chùy (tính trước, 2026-10-25)
 
 Coi thân như một khối cứng đổ quanh mép bàn chân. Trọng tâm cao 0,98 m (không chùy) hoặc 1,19 m (có chùy 15 %), bán kính quán tính 0,3 m.
 
@@ -49,7 +49,7 @@ Coi thân như một khối cứng đổ quanh mép bàn chân. Trọng tâm cao
 
 ## 4. Nghiệm thu
 
-Hiện chưa có anim chết của Gaygor (xem mục 6, câu 1).
+Hiện chưa có anim chết của boss chùy (xem mục 6, câu 1).
 - **Đường đổ:** dựng thử cú đổ cứng quanh gót chân trên Pose Lab, với nhiều góc và đà khác nhau. Đường đổ trong anim phải trùng đường tham chiếu (lệch dưới 1 frame lúc chạm đất). Làm chậm cú đổ đi 30 % thì phải báo "chậm hơn".
 - **Sàn:** cho người nằm, hạ thấp 5 cm. Phải báo "lún sàn" đúng khúc, đúng frame.
 - **Vật lý:** khi chạm sàn, tay và chùy văng ra rồi lắng, không xuyên sàn, không rung.
@@ -65,7 +65,7 @@ Hiện chưa có anim chết của Gaygor (xem mục 6, câu 1).
 
 ## 6. Cần bạn quyết
 
-1. **Clip để thử:** chỉ dựng cú đổ thử trên Pose Lab, hay làm luôn **Gaygor Die** thật bằng quy trình C (bản thiết kế, pose kể chuyện, blocking…) và dùng gói này trong lúc làm? Đề xuất: **dựng cú đổ thử để nghiệm thu công cụ**, còn Gaygor Die làm thành clip riêng khi bạn cần, vì nó cần các cổng duyệt riêng.
+1. **Clip để thử:** chỉ dựng cú đổ thử trên Pose Lab, hay làm luôn **boss chùy Die** thật bằng quy trình C (bản thiết kế, pose kể chuyện, blocking…) và dùng gói này trong lúc làm? Đề xuất: **dựng cú đổ thử để nghiệm thu công cụ**, còn boss chùy Die làm thành clip riêng khi bạn cần, vì nó cần các cổng duyệt riêng.
 2. **Nảy khi chạm sàn** cho tay và chùy: 15 % tốc độ, hay không nảy (chỉ lắng)? Đề xuất: **15 %**.
 3. **Ngưỡng "lún sàn":** đề xuất **2 cm**, giống ngưỡng xuyên thân.
 
@@ -98,4 +98,4 @@ Có trên trang Pose Lab của Hit, Attack 50 và Walk (bảng Cân bằng và b
   - Cú ngã, vùng đỡ khi nằm, lún sàn: `--balance` trên `phys_check/attack_fall_bal.json` cho cùng cú ngã (F5–25, 20 / 16,6 frame, ease-out), cùng lỗi, và 91 frame lún sàn như trang.
 - Thời gian: quét cân bằng có cú ngã trên Attack (68 frame) mất khoảng 0,23 s.
 
-**Chưa làm:** "Mức có sẵn cho anim chết" và nút gợi ý phần nên mềm (mục 3.3). Hiện dùng nút preset Gaygor và chỉnh từng phần.
+**Chưa làm:** "Mức có sẵn cho anim chết" và nút gợi ý phần nên mềm (mục 3.3). Hiện dùng nút preset boss chùy và chỉnh từng phần.

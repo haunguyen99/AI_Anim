@@ -15,7 +15,7 @@ Tay, khiên, vũ khí và vạt khố không xuyên vào người.
 
 ## 2. Đo thử trước khi thiết kế (2026-10-25)
 
-Mình dựng thử hình con nhộng (capsule) cho 17 khúc của Gaygor, tự lấy từ lưới (mỗi đỉnh thuộc xương có trọng số lớn nhất, bán kính = phân vị 60 %). Sau đó quét các clip đã duyệt, chỉ tính chỗ lẹm hơn lúc nghỉ (F1) quá 2 cm:
+Mình dựng thử hình con nhộng (capsule) cho 17 khúc của boss chùy, tự lấy từ lưới (mỗi đỉnh thuộc xương có trọng số lớn nhất, bán kính = phân vị 60 %). Sau đó quét các clip đã duyệt, chỉ tính chỗ lẹm hơn lúc nghỉ (F1) quá 2 cm:
 
 | Clip | Cặp bị báo xuyên |
 |---|---|
@@ -86,7 +86,7 @@ Cách dựng hình phải sửa đúng hai điểm này. Không được tin s�
 
 ## 8. Ước lượng
 
-- Dựng hình và hiệu chỉnh trên Gaygor, gồm xem tận mắt: 1 buổi.
+- Dựng hình và hiệu chỉnh trên boss chùy, gồm xem tận mắt: 1 buổi.
 - Báo xuyên trên trang (dải, danh sách, tô đỏ): nửa buổi.
 - Va chạm trong vật lý và bản Python: 1 buổi.
 - Nghiệm thu, tài liệu: nửa buổi.

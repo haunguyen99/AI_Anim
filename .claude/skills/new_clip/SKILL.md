@@ -15,7 +15,7 @@ Mọi clip nằm trong **sổ clip** `work/clips.json` (đọc/ghi bằng `tools
 | analysis, p0 | `animation` (phân tích → P0 theo mức) | `work/<dự án>/<job>/analysis.md`, P0 | `stage <id> p0` |
 | blocking → spline → polish | Pose Lab | version trên Pose Lab | `pose-version`, `build`, `set-url <id> pose` |
 | duyệt | Review Lab (`/check_fb` đọc note) | video playblast, note theo frame | `review-version`, `build`, `set-url <id> review` |
-| export | `export_clip.py` / Pose Lab Xuất FBX | FBX Unity | `stage <id> export` |
+| export | theo `knowledge/details/export.md` (FBX của team, Pose Lab Xuất FBX, hoặc Frolvy) | FBX Unity | `stage <id> export` |
 
 Rig Lab chưa xuất FBX có skin và Pose Lab chưa đọc `rig.json` hay xương twist của Rig Lab (xem `/rig`, phần "Chưa làm"). Chuỗi hiện nối ở mức đăng ký, trang và link, chưa nối dữ liệu rig tự động.
 
@@ -26,14 +26,14 @@ Người dùng bắt đầu từ Home (`tools/home/start.bat`, http://127.0.0.1:
 ## Khi gõ /new_clip
 
 1. **Xem sổ:** `clip_registry.py list`. Nếu người dùng chỉ hỏi trạng thái thì trả lời từ đây rồi dừng.
-2. **Hỏi người dùng một lần, gộp** (`AskUserQuestion`), chỉ những gì chưa biết: nhân vật (có sẵn hay mới), tên clip, số frame và fps, có ref hay không (nơi để file), có prop và khớp cha của prop, tên bộ phận cho khung ghi note (mặc định: Vai, Tay phải, Tay trái, Chùy, Chân là của Gaygor; nhân vật khác phải đưa danh sách).
+2. **Hỏi người dùng một lần, gộp** (`AskUserQuestion`), chỉ những gì chưa biết: nhân vật (có sẵn hay mới), tên clip, số frame và fps, có ref hay không (nơi để file), có prop và khớp cha của prop, tên bộ phận cho khung ghi note (mặc định: Vai, Tay phải, Tay trái, Chùy, Chân là của boss chùy; nhân vật khác phải đưa danh sách).
 3. **Nhân vật mới (chưa có `rig_url`):** làm `/rig` chế độ 3 trước, ghi link Rig Lab vào sổ rồi mới làm P0.
 4. **Đăng ký:** `clip_registry.py new <Nhân vật> <Clip> [--parts "A,B,C"] [--stage analysis]`. Lệnh in id (vd `testchar_walk`).
 5. **Phân tích rồi P0** theo skill `animation` (viết phân tích chi tiết, chờ duyệt; P0 theo mức). Mỗi khi qua giai đoạn: `clip_registry.py stage <id> <giai đoạn>`.
-   **Không có ref, không có blocking, chỉ có yêu cầu bằng lời** (brief ghi "Ref: không" hoặc chỉ có mô tả): đi **quy trình C** (`knowledge/details/text_brief.md`): ở bước 2 hỏi gộp thêm độ dài, loop/một lần, camera game, sự kiện gameplay, pose đầu/cuối (mặc định Idle F1); rồi bản thiết kế + bảng timing (chờ duyệt) → pose 10% trên Pose Lab → blocking → như quy trình B.
-   **Người dùng muốn tự key blocking** (không có ref, họ sẽ tự đặt pose): đi **quy trình B bản Frolvy** (`user_blocking.md` mục "Bản 2026-10-31"): AI auto-rig nhân vật trên Frolvy qua MCP `frolvy` → duyệt rig → người dùng key trên Frolvy → "key xong" → AI xuất FBX sang Studio → khớp file → như dưới. Giai đoạn trong sổ: `rig` → `blocking` (note "chờ user key trên Frolvy") → `polish` → `export`.
-   **Ref là FBX blocking của chính rig** (vd brief ghi `Assets/<Nv>/Blocking/*.fbx`): đi **quy trình B** (`animation` → `knowledge/details/user_blocking.md`): hỏi mục đích một lần (nạp vào Pose Lab làm tiếp / chỉ làm ref / review trước), nạp file thành version Pose Lab (`make_model.py`, mode keys, interp step), chờ "khớp file", rồi phân tích → sửa lỗi → pose chuyển tiếp → polish → FBX. Giai đoạn trong sổ: `blocking` → `polish` → `export`.
-6. **Trang Pose Lab (khi có P0 hoặc anim đầu tiên):** xuất model (`models/<id>_p0_v1.json`) và ảnh ref (`make_ref_sprites.py`), rồi
+   **Không có ref, không có blocking, chỉ có yêu cầu bằng lời** (brief ghi "Ref: không" hoặc chỉ có mô tả): đi **quy trình C** (`knowledge/details/text_brief.md`): ở bước 2 hỏi gộp thêm độ dài, loop/một lần, camera game, sự kiện gameplay, pose đầu/cuối (mặc định Idle F1); rồi bản thiết kế + bảng timing (chờ duyệt) → ảnh key pose (chờ duyệt) → pose 10% → blocking → như quy trình B.
+   **Người dùng muốn tự key blocking** (không có ref, họ sẽ tự đặt pose): đi **quy trình B bản Frolvy** (`knowledge/details/user_blocking.md#bản-2026-10-31`): AI auto-rig nhân vật trên Frolvy qua MCP `frolvy` → duyệt rig → người dùng key trên Frolvy → "key xong" → AI xuất FBX sang Studio → khớp file → như dưới. Giai đoạn trong sổ: `rig` → `blocking` (note "chờ user key trên Frolvy") → `polish` → `export`.
+   **Ref là FBX blocking của chính rig** (vd brief ghi `Assets/<Nv>/Blocking/*.fbx`): đi **quy trình B** (`animation` → `knowledge/details/user_blocking.md`): hỏi mục đích một lần (nạp vào Pose Lab làm tiếp / chỉ làm ref / review trước), nạp file thành version Pose Lab (mode keys, interp step, đúng RotationOrder từng xương), chờ "khớp file", rồi phân tích → sửa lỗi → pose chuyển tiếp → polish → FBX. Giai đoạn trong sổ: `blocking` → `polish` → `export`.
+6. **Trang Pose Lab (khi có P0 hoặc anim đầu tiên):** xuất model (`models/<id>_p0_v1.json`, rig team: `tools/poselab_model.py`) và ảnh ref (`work/pose_lab/make_ref_sprites.py`), rồi
    `clip_registry.py pose-version <id> --version p0_v1 --label "..." --glb models/<file>.json --frames N [--keys 1 --mode keys --note "..."]`
    → `clip_registry.py build` → `Artifact` đăng `work/pose_lab/pages/<id>/index.html` (**không** truyền `url`; trang mới) → `clip_registry.py set-url <id> pose <url>`.
 7. **Trang Review Lab (khi có playblast đầu tiên):** frame và video vào `work/review_page/clips/`, rồi

@@ -4,7 +4,7 @@
 
 ## 1. Mục tiêu
 
-Cho người làm anim thấy nhân vật có đứng vững không, và báo những chỗ mà một nhân vật nặng như Gaygor sẽ ngã thật.
+Cho người làm anim thấy nhân vật có đứng vững không, và báo những chỗ mà một nhân vật nặng như boss chùy sẽ ngã thật.
 
 - **Thấy trên model:**
   - vùng đỡ trên sàn: bàn chân đang chạm đất, cộng vũ khí đang chống xuống đất;
@@ -17,7 +17,7 @@ Cho người làm anim thấy nhân vật có đứng vững không, và báo nh
 
 **Gói ngã/chết (gói riêng, làm sau giai đoạn 3; user 2026-10-25 "làm thành gói riêng"):**
 - Sàn cho mọi khúc thân: lưng, vai, đầu, tay khi nằm không lún sàn, cả khi báo lỗi lẫn trong lớp vật lý. Dùng lại hình con nhộng và cách chạm không nảy.
-- Đường "đổ theo vật lý" (người đổ quanh mép bàn chân như khúc gỗ, chừng 24–30 frame với Gaygor) vẽ cạnh đường trọng tâm thật để so timing.
+- Đường "đổ theo vật lý" (người đổ quanh mép bàn chân như khúc gỗ, chừng 24–30 frame với boss chùy) vẽ cạnh đường trọng tâm thật để so timing.
 - Cú đập xuống sàn rồi lắng: nối lò xo của giai đoạn 1 với điểm chạm sàn.
 Giai đoạn 3 đã lo phần lúc bắt đầu ngã (điểm bắt) và tốc độ rơi (mục "lơ lửng").
 
@@ -36,13 +36,13 @@ Trọng tâm tính từ thể tích các lõi con nhộng của giai đoạn 2. 
 **Kết luận:**
 - Clip đã duyệt không có chỗ nào thật sự mất thăng bằng.
 - Phép "trọng tâm trong vùng chân" đơn thuần báo sai ở mọi bước chân. Phải xét theo **bước**, tính **vũ khí chống đất** vào vùng đỡ, và ngưỡng chạm đất khoảng 5 cm.
-- **Vũ khí nặng làm lệch trọng tâm:** thêm chùy vào thì trọng tâm Gaygor cao lên 20–35 cm và dịch về phía chùy. Độ nặng của vũ khí phải là một thông số.
+- **Vũ khí nặng làm lệch trọng tâm:** thêm chùy vào thì trọng tâm boss chùy cao lên 20–35 cm và dịch về phía chùy. Độ nặng của vũ khí phải là một thông số.
 
 ## 3. Cách tính
 
 - **Khối lượng:**
   - mỗi khúc thân tỉ lệ với thể tích lõi con nhộng (đã có từ giai đoạn 2);
-  - vũ khí có thanh **"Độ nặng vũ khí"**, tính theo % khối lượng cơ thể. Mặc định cho Gaygor: 15 %, chỉnh được.
+  - vũ khí có thanh **"Độ nặng vũ khí"**, tính theo % khối lượng cơ thể. Mặc định cho boss chùy: 15 %, chỉnh được.
 - **Vùng đỡ:**
   - bao lồi của các điểm bề mặt bàn chân và vũ khí cách sàn dưới 5 cm;
   - dải chạm đất do người dùng tô (đã có trên trang) được ưu tiên hơn cách đo tự động.
@@ -83,7 +83,7 @@ Trọng tâm tính từ thể tích các lõi con nhộng của giai đoạn 2. 
 ## 7. Cần bạn quyết
 
 1. **Nút "Đưa trọng tâm vào chân"** (chỉ cho frame đang xem, do người bấm): làm trong giai đoạn này không? Đề xuất: **có**, vì sửa cân bằng đơn giản và ít đụng tới chất diễn hơn sửa xuyên.
-2. **Độ nặng vũ khí mặc định của Gaygor:** đề xuất **15 % khối lượng cơ thể**. Bạn có số liệu từ thiết kế game thì dùng số đó.
+2. **Độ nặng vũ khí mặc định của boss chùy:** đề xuất **15 % khối lượng cơ thể**. Bạn có số liệu từ thiết kế game thì dùng số đó.
 3. **Ngưỡng báo:** điểm bắt ra ngoài vùng đỡ quá **5 cm** và kéo dài quá **3 frame** khi không có bước. Đề xuất giữ như vậy.
 
 ## 8. Đã làm (2026-10-25)
@@ -104,7 +104,7 @@ Trọng tâm tính từ thể tích các lõi con nhộng của giai đoạn 2. 
   - **Walk trong bản xem thử trên máy:** dải chạm đất tô sai (trống ở F37–F41, nên báo "rời đất"). Trang báo đúng là dải sai, không phải anim sai.
   - **Báo đúng:** ngả người và lùi hông ở Hit F22–F31 (trọng tâm ra ngoài chân 7–8 cm) bị báo "nghiêng quá F22–F32".
   - **Không báo (đúng):**
-    - dời hông sang ngang 40 cm: hai chân Gaygor dang rộng 76 cm, vẫn đỡ được;
+    - dời hông sang ngang 40 cm: hai chân boss chùy dang rộng 76 cm, vẫn đỡ được;
     - bỏ bước lùi của Hit: hai chân đứng rộng vẫn đỡ được cú giật, nên bước lùi là chất diễn chứ không bắt buộc.
   - **Nút "Đưa trọng tâm vào chân"** ở F26: trọng tâm từ ngoài 8 cm thành trong 5 cm (dời hông 14 cm), bàn chân trượt 0 cm.
   - **Tốc độ:** quét cả clip (va chạm thân + cân bằng) 48–68 ms.

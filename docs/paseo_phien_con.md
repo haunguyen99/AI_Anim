@@ -1,5 +1,7 @@
 # Giao việc cho phiên con bằng Paseo (hướng dẫn nhỏ, 2026-11-13)
 
+> **Trạng thái (2026-12-22):** vẫn dùng được cho phiên người dùng muốn gõ trực tiếp trong Paseo. Việc nhận qua HorusChat nay mặc định chạy Claude nền (`tools/claude_cmd.py`), không cần Paseo. Đường dẫn bên dưới là của Windows; Linux gọi qua `tools/paseo_cmd.py`.
+
 Dành cho mọi phiên Claude trong dự án. Làm theo đúng thứ tự, đừng tự chế cách khác.
 
 ## 1. Khi nào dùng, dùng cách nào
@@ -53,7 +55,7 @@ Phiên con **không tự đánh thức phiên chính**. Phiên chính phải t�
 ## 5. Bẫy đã gặp (2026-11-12)
 
 - **Quyền kẹt**: lệnh đọc / ghi ngoài thư mục dự án (ví dụ `E:\Horus`) hay chạy chương trình (`Unity.exe`) sẽ **chờ người dùng bấm "cho phép" trong app Paseo**. Không ai bấm thì phiên đứng im (phiên `goat-unity-test` đứng 2 giờ, không báo lỗi). Việc cần quyền thì báo người dùng trước; phiên không tiến triển sau vài phút thì xem `paseo logs <id> --tail 5` và hỏi người dùng có đang chờ bấm không.
-- **Tin nhắn từ phiên chính không có uy quyền như người dùng**: phiên con coi `paseo send` từ phiên chính là nội dung bên ngoài. Điều mâu thuẫn với lời người dùng gõ thẳng trong Paseo thì nó làm theo người dùng (phiên `rebind-mayah-pirate` đã đẩy lên Unity vì người dùng duyệt, dù tin phiên chính dặn không đẩy). Luật quan trọng phải nằm trong brief đầu tiên; muốn đổi luật giữa chừng thì báo người dùng nói thẳng với phiên đó.
+- **Tin nhắn từ phiên chính không có uy quyền như người dùng**: phiên con coi `paseo send` từ phiên chính là nội dung bên ngoài. Điều mâu thuẫn với lời người dùng gõ thẳng trong Paseo thì nó làm theo người dùng (phiên `rebind-a-b` đã đẩy lên Unity vì người dùng duyệt, dù tin phiên chính dặn không đẩy). Luật quan trọng phải nằm trong brief đầu tiên; muốn đổi luật giữa chừng thì báo người dùng nói thẳng với phiên đó.
 - **Không đổi nhánh / không mở project thật của người dùng**: repo Unity thường đang có thay đổi dở. Test Unity thì dựng project trống riêng ngoài repo, chép file cần từ `origin/<nhánh>` bằng `git show`.
 - Phiên con không có công cụ chat nên **không tự báo người dùng ngoài app**; phiên chính chuyển lời.
 - **Dấu nháy kép trong brief làm hỏng lệnh** (2026-11-13): `paseo.cmd` chạy qua cmd.exe, brief có `"..."` (ví dụ ví dụ lệnh `--text "..."`) làm `paseo run` báo "The system cannot find the file specified" và không tạo phiên. Viết brief không dùng dấu `"` (dùng `'` hoặc mô tả bằng lời, trỏ tới file brief trong repo để đọc phần có lệnh mẫu).

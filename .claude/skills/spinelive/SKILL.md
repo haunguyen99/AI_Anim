@@ -5,40 +5,40 @@ description: Mở Spine Live (trang xem / sửa skeleton Spine 2D chạy trên m
 
 # /spinelive: mở Spine Live trong Claude, file gần nhất
 
-Trả lời bằng tiếng Việt, ngắn. Spine Live: `tools/spine_live/` (trang), `tools/home/spine_live.py` + `spine_edit.py` + `spine_bridge.py` (xử lý), server riêng `tools/spine_live/server.py` cổng 8781 (tách khỏi Home 2026-11-05; Home `/spine` chỉ chuyển sang). Luật làm Spine ở skill `spine2d`.
+Trả lời bằng tiếng Việt, ngắn. Luật làm Spine ở skill `spine2d`; lệnh, công cụ trên trang và bẫy ở `.claude/skills/spine2d/references/spine-live.md`.
+
+**Chỉ mở trong khung trình duyệt của app đang làm việc, không đẩy ra Chrome** (người dùng 2026-11-05: "mở spinelive ngay trong claude ... chỉ mở trong claude, không đẩy ra ngoài chrome"). Không dùng `Start-Process`, Claude in Chrome. Không dùng `start.bat` / `start.sh` của `tools/spine_live/`: cả hai tự mở trình duyệt ngoài.
 
 ## Khi gõ /spinelive [từ khoá | list]
 
-1. **Server Spine Live:** `curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://127.0.0.1:8781/api/spine/list`.
-   - Ra `200`: dùng server đang chạy (có thể do người dùng bật bằng `tools/spine_live/start.bat, tools/home/start.bat` hoặc phiên khác). Không khởi động lại.
-   - Không ra `200`: `.venv/Scripts/python.exe -I tools/spine_live/ensure_server.py` (Bash thường, không nền): bật server
-     **chạy riêng** (tách hẳn khỏi app, không cửa sổ), đợi tới khi `/api/spine/ping` trả lời rồi thoát.
-     2026-11-10: trước đây `preview_start {name: "spine-live"}` chạy server như tiến trình con của khung xem trước nên đóng
-     khung là tắt server; giờ mục `spine-live` trong `.claude/launch.json` chỉ có `url` (gắn vào server đang chạy).
-     Kiểm sống: `curl http://127.0.0.1:8781/api/spine/ping`; log: `work/store/_sys/spine_live/server.log` (+ `server_stdout.log`).
+1. **Server:** `curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://127.0.0.1:8781/api/spine/ping`.
+   - Ra `200`: dùng server đang chạy, không khởi động lại.
+   - Không ra `200`: `.venv/Scripts/python.exe -I tools/spine_live/ensure_server.py` (Bash thường, không nền). Lệnh bật server **chạy riêng**, đợi tới khi trả lời rồi thoát. Đóng khung trình duyệt không tắt server.
+   - Linux: phải là Python có numpy (`.venv/bin/python -I …` nếu chưa có lối tắt `.venv/Scripts`; môi trường tạo bằng `bash tools/setup.sh`). Python hệ thống không numpy thì trang mở được nhưng snap / mesh / weight lỗi 500.
+   - Log: `work/store/_sys/spine_live/server.log`, `server_stdout.log`.
 2. **Chọn file:** `.venv/Scripts/python.exe -I tools/spine_live_recent.py [từ khoá]`.
-   - In một dòng JSON `{json, label, kind, sửa lúc, url}`: file skeleton có lần sửa gần nhất (Claude gen, người dùng Key / sửa lưới trên Spine Live đều tính), lọc theo từ khoá nếu có.
-   - Người dùng gõ `list` / "chọn file": `... spine_live_recent.py --list 8`, đưa danh sách và hỏi file nào (AskUserQuestion, tối đa 4 lựa chọn gần nhất).
+   - In một dòng JSON `{json, label, kind, sửa lúc, url}`: skeleton có lần sửa gần nhất (Claude gen, người dùng Key / sửa lưới đều tính).
+   - Người dùng gõ `list` / "chọn file": thêm `--list 8`, đưa danh sách và hỏi file nào.
    - `{"error": ...}`: báo đúng câu đó; không khớp từ khoá thì chạy `--list 8` để gợi ý.
-3. **Mở trong Claude:**
-   - Đã có tab Spine Live trong khung trình duyệt (`tabs_context`, origin `http://127.0.0.1:8781`): `navigate` tab đó tới `url`.
-   - Chưa có: `preview_start` với `{url: <url>}` (hoặc `{name: "spine-live"}` rồi `navigate`).
-4. **Kiểm đã chạy** (không chụp màn hình, `CLAUDE.md`): `javascript_tool` đợi tối đa ~5 s tới khi `player?.skeleton` có, đọc tên anim `player.skeleton.data.animations.map(a => a.name)` và `document.getElementById("status").textContent`.
-   `player` khai báo bằng `let` ở script trang: đọc thẳng `player`, **không** dùng `window.player` (luôn `undefined`).
-   - `tabs_context` báo **pane hidden** (khung trình duyệt đang thu lại): player không chạy được (không có requestAnimationFrame, trang báo "player không khởi động sau 10 s"). Tự hiện khung bằng `mcp__ccd_view__show_pane {pane: "preview"}` rồi chạy lại bước 3–4.
-   - **Chỉ mở trong Claude** (người dùng 2026-11-05: "mở spinelive ngay trong claude ... chỉ mở trong claude, không đẩy ra ngoài chrome"): không mở Spine Live ở Chrome / trình duyệt thường (`Start-Process`, Claude in Chrome), không đưa link để người dùng tự mở ngoài.
-   - Lỗi nạp file: đọc `#msg` của trang + `read_console_messages`; thử đọc JSON / atlas bằng `spine.SkeletonJson` trong trang để biết lỗi do file hay do trang.
-5. **Báo một dòng:** đã mở file nào (label + sửa lúc), các anim có trong file (không gửi link để mở ngoài Claude).
+3. **Mở** theo app đang chạy (bảng dưới).
+4. **Kiểm đã chạy** (không chụp màn hình): đợi tối đa ~5 s tới khi `player?.skeleton` có, đọc `player.skeleton.data.animations.map(a => a.name)` và `document.getElementById("status").textContent`.
+   - `player` khai báo bằng `let`: đọc thẳng `player`, **không** dùng `window.player` (luôn `undefined`).
+   - Không có công cụ chạy JS trên trang: `tools/spine_live_cmd.py status`.
+   - Lỗi nạp file: đọc `#msg` của trang + console; thử đọc JSON / atlas bằng `spine.SkeletonJson` để biết lỗi do file hay do trang.
+5. **Báo một dòng:** đã mở file nào (label + sửa lúc), các anim có trong file.
 
-## Khi chạy trong VS Code (không có `preview_start`)
+## Mở theo app
 
-Extension Claude Code trong VS Code không có khung trình duyệt của app Claude (`ToolSearch` không ra `preview_start` / `mcp__ccd_view__show_pane`). Đừng dừng lại báo "không mở được" (lỗi 2026-11-06), làm thế này:
-1. **Server chưa chạy** (bước 1 không ra `200`): tự bật, cửa sổ thu nhỏ, chạy tiếp sau khi lệnh xong:
-   `Start-Process -WindowStyle Minimized -WorkingDirectory "G:\Claude2Danim\AI_Anim" -FilePath ".venv\Scripts\python.exe" -ArgumentList "-I","tools\spine_live\server.py"` (PowerShell), rồi đợi `curl` ra `200`.
-   **Không** dùng `tools/spine_live/start.bat` / `tools/home/start.bat`: hai file đó tự mở Chrome.
-2. **Mở trang:** chọn file như bước 2, rồi đưa link `http://127.0.0.1:8781/spine?json=...` (đúng `url` của `spine_live_recent.py`) thành một dòng riêng trong câu trả lời và nói người dùng bấm vào. Dự án đặt `workbench.browser.openLocalhostLinks: true` (`.vscode/settings.json`) nên link `127.0.0.1` bấm trong chat mở ngay trong trình duyệt tích hợp của VS Code, không ra Chrome. Đây là ngoại lệ của "không đưa link" ở bước 4: trong VS Code, đó là cách mở trong cửa sổ đang làm.
-3. **Kiểm đã mở:** không có `javascript_tool`; đợi người dùng bấm rồi `tools/spine_live_cmd.py status` (thấy trang đang mở + file) thay cho bước 4.
+| App | Cách mở |
+|---|---|
+| Claude desktop | Có tab origin `http://127.0.0.1:8781` (`tabs_context`): `navigate` tới `url`. Chưa có: `preview_start {url}`. Báo **pane hidden** thì `mcp__ccd_view__show_pane {pane: "preview"}` rồi mở lại (khung ẩn thì player không vẽ). Không đưa link |
+| Paseo | (người dùng 2026-11-06: "link trực tiếp với những trang spine và update kéo trực tiếp sửa lên những trang spine trong ứng dụng Paseo") `browser_list_tabs` → `browser_navigate` tab Spine Live, chưa có thì `browser_new_tab`; kiểm bằng `browser_evaluate`. Không đưa link. Lỗi `browser_disabled` / `browser_no_host`: nói rõ, vẫn đẩy bằng `spine_live_cmd.py show` cho trang đã mở |
+| VS Code | Không có khung trình duyệt của Claude: đưa `url` thành một dòng riêng để người dùng bấm (ngoại lệ duy nhất của "không đưa link"). Mở trong trình duyệt tích hợp cần `workbench.browser.openLocalhostLinks: true` ở `.vscode/settings.json`; repo hiện không có file này, thiếu thì link ra Chrome. Kiểm bằng `spine_live_cmd.py status` |
+
+Linux, trang báo "browser does not support WebGL": app Claude tự tắt GPU, xem `.claude/memory_store/reference-machines.md`.
 
 ## Sau khi mở
-- Đẩy bước đang làm lên trang: `tools/spine_live_cmd.py show <json> --anim <a> [--frame N] [--say "..."]` (trang ở chế độ Theo Claude tự nhảy theo); `status` để xem trang nào đang mở.
-- Ghi chú / pose người dùng gửi từ trang: `tools/spine_live_cmd.py notes --bones`.
+
+- Đẩy bước đang làm: `tools/spine_live_cmd.py show <json> --anim <a> [--frame N] [--say "..."]` (trang Theo Claude tự nhảy).
+- Ghi chú / pose người dùng gửi: `tools/spine_live_cmd.py notes --bones`.
+- Ghi file xong chỉ báo "đã ghi", không bảo người dùng tải lại trang (2026-11-20). Họ vẫn không thấy đổi: khung có đang ẩn không, rồi `curl ".../api/spine/stat?json=..."` xem `t` có đổi không, server có chạy đúng bản repo không.

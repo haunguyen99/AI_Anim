@@ -6,6 +6,8 @@ set -e
 f="$1"
 [ -f "$f" ] || { echo "Không thấy file: $f"; exit 1; }
 APP="$HOME/Applications/Frolvy-0.9.69-x86_64.AppImage"
+[ -x "$APP" ] || APP="$(command -v frolvy || true)"   # máy cài Frolvy bằng gói (/opt/frolvy)
+[ -n "$APP" ] || { echo "Không thấy Frolvy trên máy này"; exit 1; }
 nohup "$APP" --no-sandbox "$f" >/tmp/frolvy_open.log 2>&1 &
 name="$(basename "$f")"
 for _ in $(seq 1 20); do

@@ -1,6 +1,6 @@
 """Whole game-rig flow in Frolvy, as used on Hero RPG2 (2026-11-04). Run INSIDE Frolvy (MCP execute_code):
 
-    import sys; sys.path.insert(0, r"D:\\Project\\AI_Anim\\.claude\\skills\\frolvy_auto_rig\\scripts")
+    import sys; sys.path.insert(0, "<repo>/.claude/skills/frolvy_auto_rig/scripts")
     import importlib, auto_rig as A; importlib.reload(A)
 
     A.survey(api)                                   # 1. meshes, shells (pieces), open sheets
@@ -18,10 +18,12 @@ Rules (base joints only, Root_M = hip, DEF-only skin...) live in the frolvy_rig 
 """
 import json
 import math
+import os
 import re
 import sys
 
-for _p in (r"D:\Project\AI_Anim\.claude\skills\frolvy_rig\scripts", r"D:\Project\AI_Anim\tools\frolvy_plugins\fit_controls"):
+_REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4))   # any machine
+for _p in (os.path.join(_REPO, ".claude", "skills", "frolvy_rig", "scripts"), os.path.join(_REPO, "tools", "frolvy_plugins", "fit_controls")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import frolvy_rig_tools as R      # noqa: E402

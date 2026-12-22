@@ -1,57 +1,56 @@
-# Các loại chưa làm (khung trống) + mẫu file loại anim
-Khi làm loại mới: tạo `details/<loại>.md` theo mẫu dưới, thêm dòng vào `INDEX.md`, xoá mục tương ứng ở đây.
+# Các loại chưa có file riêng: Walk/Run, Hit, Death, Skill/Showcase, thao tác máy + mẫu file loại anim
+Loại nào đủ bài thì tách thành `details/<loại>.md` theo mẫu, thêm dòng vào `INDEX.md`, xoá mục ở đây.
 
 ## template
-Mẫu cho mỗi file loại anim:
-1. **Đặc trưng & mục tiêu** - anim này cần truyền đạt gì, chuẩn game (loop hay không, độ dài, root motion).
-2. **Công thức** - các bước dựng đã chứng minh hiệu quả, theo thứ tự.
-3. **Tham số đã duyệt** - theo từng nhân vật/clip (để làm mốc cho lần sau).
-4. **Feedback của người duyệt** - câu gốc (tiếng Việt) -> nguyên tắc rút ra.
-5. **Lỗi đã gặp & cách sửa** - triệu chứng, nguyên nhân đo được, cách sửa.
-6. **Checklist QA riêng** - số đo phải kiểm trước khi gửi review (checklist chung: `qa_anatomy.md#pre-send-checklist`).
-7. **Công cụ** - script và hàm dùng cho loại này.
-Khi clip được duyệt -> ghi tham số cuối vào mục 3 và cập nhật trạng thái trong `INDEX.md`.
+1. **Đặc trưng & mục tiêu**: anim này cần truyền đạt gì, chuẩn game (loop, độ dài, root motion).
+2. **Công thức**: các bước dựng đã chứng minh, theo thứ tự.
+3. **Tham số đã duyệt** theo nhân vật / clip.
+4. **Feedback**: câu gốc → nguyên tắc.
+5. **Lỗi đã gặp & cách sửa**: triệu chứng, nguyên nhân đo được, cách sửa.
+6. **Checklist QA riêng** (chung: `qa_anatomy.md#pre-send-checklist`).
 
 ## locomotion
-Walk / Run (di chuyển chu kỳ) - chưa làm.
-- 2026-10-22 Gaygor Walk (ref 57F, 30fps, in-place, chùy gác vai): thử mocap từ ref (user: "kết hợp mocap trước rồi AI clean"). MediaPipe bắt 0-51/57 frame (top 0). RTMPose-x Halpe26 (rtmlib, onnx CPU, bbox từ silhouette; `work/boss_gaygor/walk/mocap_rtm.py`): score TB 0,1-0,5, nhảy tới 500 px, thân trên/tay bị chùy làm nhiễu, side view sai nặng; chân/bàn chân front+back còn dùng được (score 0,4-0,57). Người-pose model không hợp khỉ đột cầm chùy - chỉ nên dùng làm nhịp bước, không làm nguồn 3D.
-- Phân tích Walk: lịch bước chân đo từ dải sát sàn 0-4/4-12 cm + chiều cao điểm thấp nhất mỗi chân (front/back), đối chiếu đáy nhún đỉnh silhouette (trùng lúc gót chạm); front/back lệch 1-9 cm khi hai chân chồng nhau, nên gót/mũi tách bằng so sánh 2 góc. Gaygor Walk: 56F, 2 bước lệch nhau (trái 8,7 cm/14F, phải 4,7 cm/7F), nhún ~20 cm 2 lần/chu kỳ, đảo ngang 17 cm 1 lần.
-- Dựng scene Walk (2026-10-22): `build_attack_v4.py` đổi hằng số (px/m, gốc lưới = đường lưới ĐẬM đo bằng độ sáng, sàn y=934,5); `Ref_left` hiển thị file `right.mov` nên overlay phải ghép đúng (ghép nhầm = nhân vật quay ngược). Blender -b ghi ảnh theo đường dẫn tuyệt đối.
-- Loop, thường có root motion hoặc in-place; chân bám đất trong pha chống (trượt = 0); nhịp bước, nhún hông, đánh tay đối pha.
+Walk / Run. Đã làm: boss chùy Walk 57F (bản b16, chờ góp ý), nhân vật bay áo rộng walk 48F. Loop in-place, chân trụ trượt = 0, nhịp bước, nhún hông, tay đối pha.
+- **Nhịp hông:** đáy nhún trùng gót chạm, đỉnh lúc chân vung qua chân trụ; xoay hông cùng pha chân → `legs_feet.md#hip-height`. Gối / đùi lúc nhấc chân → `legs_feet.md#knee-dir`.
+- **Phân tích bước từ ref:** dải sát sàn 0–4 / 4–12 cm + điểm thấp nhất mỗi chân ở front / back, đối chiếu đáy nhún của đỉnh silhouette. boss chùy: 2 bước lệch nhau (8,7 cm/14F, 4,7 cm/7F), nhún ~20 cm 2 lần / chu kỳ, đảo ngang 17 cm 1 lần.
+- **Mocap từ video không dùng được** cho nhân vật không phải người cầm prop to (MediaPipe / RTMPose, 2026-10-22): chỉ lấy nhịp bước.
+- **Walk "cứng nhắc":** quét tầm xoay từng xương trước (đầu, cổ, khố đứng im, khuỷu bị khoá). Thân trễ hông 2F, đầu 50 % trễ 2F, khố trễ 3F + bị đùi đẩy, khuỷu trễ vai 3–5F. Vác vật nặng: vai đi cùng hông; đích = chuyển động cũ dời trễ + ~20 % xoay ngược, không
+  bao giờ lấy trung bình làm đích.
+- Tay run / walk: `arms_hands.md#mirror-arm`. Loop: `timing_spline.md#loop`.
 
 ## hit
-Hit / Hurt (trúng đòn) - chưa làm.
-- Ngắn, không loop; phản ứng theo hướng đòn, đầu/ngực dẫn, hồi về tư thế chờ.
+Hit / Hurt. Đã duyệt: boss chùy Hit 32F (polish_v7), hero sách bay Hit F0–F14 (chốt 2026-12-07).
+- Ngắn, không loop; phản ứng theo hướng đòn, ngực dẫn, đầu / tay / prop trễ (0,15–0,2 quãng BD), hồi về Idle F1.
+- Đo độ ngả thân từ hông tới **cổ** (khớp ngực không dời khi ngực xoay quanh nó). Nâng prop "khỏi vai" bằng dời tay không đủ vì vai cũng nhô theo ngực: đặt và đo khoảng hở so với vai (8,5 cm nghỉ → 17 → 14 → 11 → 8,5).
+- Tay có khiên đi theo thân: `arms_hands.md#free-arm`. Lắc đầu tỉnh lại: `timing_spline.md#jitter`. Mềm tay + prop: `timing_spline.md#inertia-layer`, `#prop-overlap-weight`.
+- **Chép Hit từ nhân vật khác (Book ← Staff):** lấy delta xoay THẾ GIỚI so F0 áp lên Idle của mình (không chép euler local khi rig khác trục), biên độ 60 % (100 % "nghiêng quá"), chân IK giữ chỗ; tay kia = lật gương trễ 1–1,5F theo đường thế giới. Hỏi rõ "14f" là F0–F14
+  hay đủ 14 key.
 
 ## death
-Death (chết) - chưa làm.
-- Không loop; mất trọng lượng có kiểm soát, va chạm sàn, settle; frame cuối giữ yên.
+Death. Đã làm: boss chùy Die 72F (polish_v2, chờ góp ý), hero sách bay Dead (đã xuất).
+- Không loop; mất trọng lượng có kiểm soát, va sàn, settle; frame cuối giữ yên. Ngã phải mềm như ragdoll, không như tượng đổ (user duyệt 2026-10-26).
+- Hỏi gộp: kiểu chết, nguyên nhân, prop buông hay giữ, độ dài. Ragdoll trong clip: `physics.md#ragdoll-in-clip`, `#ragdoll-goal`, `#falls`.
+- Nhìn ở cam game trước khi gửi: hông lùi 22 cm, thân ngửa 16° vẫn đọc như dáng khom; phải 28 cm / 24° / đầu ngửa 18° mới ra "mất thăng bằng ra sau".
 
 ## skill
-Skill / Cast / Special - chưa làm.
-- Anticipation rõ, khoảnh khắc tung chiêu đọc được từ camera game, hiệu ứng ăn khớp timing.
-
-- **Showcase nối idle (Pyromancer, 2026-11-13, v1 + v2 bị trả):** hỏi / tóm tắt hành động bằng 1 câu cho user xác nhận trước khi dựng — v2 vẫn giữ pha ôm mặt + bùng của ref, user: "bỏ giai đoạn đẩy xuống: chỉ bước chân phải lên rồi dang rộng 2 tay ưỡn thẳng người và cười rồi về idle". Ref chỉ là gợi ý diễn xuất; ref có co gối nhưng user muốn "bước chân lên khi giơ" + "người vươn lên hạ xuống" + "rung rung kiểu cười đắc chí". Dáng idle có chân lùi sau → bước chân đó lên khi dang tay (người quay thẳng, dồn trọng tâm), lùi về khi trả tay; hông dip lấy đà → vươn +3–4 cm ở đỉnh → hạ ~10 cm khi bùng; cười (v4, user: "giật cười trong giai đoạn đưa tay lên, chứ không phải đưa lên xong mới giật"; "khi cười không nhún, chỉ rung nhẹ ưỡn hơn"): giật vai/ngực/đầu mỗi 4F CÙNG LÚC tay leo lên, hông lên đều không nhún; tới đỉnh chỉ rung nhẹ ±1°. Hướng xoay: ref nhìn chính diện, trái màn hình = PHẢI nhân vật (v1 xoay ngược).
-- **Nhịp cười phản diện (Showcase v5, 2026-11-13, user: "chỉ phập phồng ngực nhẹ ... tìm ref nhịp cười thực tế"):** mỗi "ha" ~0,2 s = 6–7F ở 30fps, một tràng = một hơi thở ra 5–7 "ha", nhịp hơi lệch (6/7F), ngực xẹp dần qua tràng, hít sâu rồi tràng ngắn hơn; chỉ ngực + bả vai + đầu nhích nhẹ (ngực ±0,6 cm / 1,6°), tay giữ FK đi theo ngực, hông không nhún. Bước có lực: dồn trọng tâm sang chân trụ + nhún → nhấc gót → rời mũi → qua giữa → chạm gót → cả bàn + nhún đỡ lực → đẩy lên. Về idle: lún quá idle rồi nảy nhẹ rồi về F0, không nội suy thẳng về F0. Frolvy IK foot `roll`: + = nhấc gót (xoay quanh mũi), − = xoay quanh gót, ~1 cm nâng mắt cá mỗi đơn vị.
-- **Ref là anim game có trên modelviewer.lol** (Pyromancer Showcase v8, 2026-11-13, user đưa link Laugh của Brand): Export .glb (hỏi trước khi tải) → `work/runner6/hero_pyromancer_showcase/glb_anim_read.py` (vị trí + xoay khớp mỗi frame), `glb_stick_sheet.py` (hình que 3 góc), `glb_laugh_table.py` (bảng số) → đọc số thay vì đoán từ video. Bài học: video góc trước làm mình đọc "bước chân phải ra sau / lên" thành "co gối" (v1–v7 sai hướng); số đo khớp cho thấy ngay. Retarget: thân lấy đường cong (hông, xoay vai, ngả lưng, cúi đầu) có hệ số co, tay lấy hướng cánh tay trên / cẳng tay / mặt phẳng bàn tay (index–pinky) rồi giải FK nối tiếp; giữ độ vặn cẳng tay trong khoảng quanh idle; tránh đầu chibi.
-- **Áo choàng overlap kiểu vật lý (Pyromancer Showcase v20, 2026-11-14; v18 lò xo theo góc + v19 Verlet kéo về dáng cứng đều bị trả: "cứng đờ 1 cục", "bị đè mesh"):** mô phỏng chuỗi điểm trong KHUNG NGỰC chỉ với trọng lực + quán tính khung phóng đại ×3 (không kéo về dáng cứng), lấy phần lệch so với cân bằng tĩnh cộng lên dáng treo gốc → mép áo lệch 10–50 cm theo chuyển động. Chống đè: va chạm mặt thân đo từ mesh mỗi frame + kiểm từng đỉnh mesh áo; chỗ lấn gần điểm gắn (khuỷu tay mở ra sau) xử lý bằng xoay quanh trục dọc, không hất ra sau. F đầu / cuối = idle bằng cửa sổ.
-- **Frolvy: xoá key cũ trước khi dựng plan** — dựng pose bằng set_attr rồi set_frame mà kênh còn key thì key cũ đè lên pose (v2 lượt đầu chân phải F25 bị kéo về chỗ cũ).
+Skill / Cast / Showcase. Đã duyệt: chibi pháp sư Showcase v21 (150F); đã xuất: chibi pháp sư Attack v19, Cast v6.
+- Anticipation rõ, khoảnh khắc tung chiêu đọc được từ camera game, khớp timing hiệu ứng.
+- **Tóm tắt hành động bằng 1 câu cho user xác nhận trước khi dựng** (Showcase v1 + v2 bị trả vì giữ pha của ref mà user không cần: "bỏ giai đoạn đẩy xuống: chỉ bước chân phải lên rồi dang rộng 2 tay ưỡn thẳng người và cười rồi về idle"). Ref chỉ là gợi ý diễn xuất.
+  Ref nhìn chính diện: trái màn hình = PHẢI nhân vật.
+- **Nhịp cười phản diện:** mỗi "ha" 6–7F ở 30 fps, một tràng 5–7 "ha" rồi hít sâu, nhịp hơi lệch, ngực xẹp dần; chỉ ngực + bả vai + đầu nhích nhẹ (±0,6 cm / 1,6°), hông không nhún. Giật cười CÙNG LÚC tay leo lên ("chứ không phải đưa lên xong mới giật").
+- **Bước có lực:** dồn trọng tâm sang chân trụ + nhún → nhấc gót → rời mũi → qua giữa → chạm gót → cả bàn + nhún đỡ → đẩy lên. Về idle: lún quá idle rồi nảy nhẹ rồi về F0, không nội suy thẳng.
+- **Ref là anim game trên modelviewer.lol:** xuất .glb (hỏi trước khi tải), đọc vị trí + xoay khớp mỗi frame. Video góc trước làm đọc nhầm "bước chân ra sau" thành "co gối" suốt v1–v7. Retarget: thân lấy đường cong có hệ số co, tay lấy hướng cánh tay / cẳng tay / mặt bàn
+  tay rồi giải FK nối tiếp; tránh đầu chibi.
+- Giơ tay có overlap: `arms_hands.md#raise-overlap`. Áo choàng: `timing_spline.md#secondary-cloth`. Frolvy IK foot `roll`: + nhấc gót, − xoay quanh gót.
 
 ## other
-Jump / Fly / Transition / khác - chưa làm.
-- Ghi theo từng loại cụ thể khi gặp. (Bài học Reload súng trước đây nằm ở file này → `shoot_reload.md#reload-minimal`.)
-- Walk dựng từ action Idle_Front: `CTRL_hand_ik_L` trong action đó lưu theo parent cũ, scene Walk gắn nó vào `CTRL_weapon` nên cổ tay bay ra 25–32 m. Đặt loc=0, quat=(1,0,0,0) ở f1 thì tay về đúng vai. Mỗi lệnh MCP có namespace riêng: nạp lại `walk_pose.py` và pose + `key_pose` trong cùng một lệnh (2026-10-22).
-
-### Anim thao tác máy / idle công nhân (G-LumberCity, phân tích 2026-11-02, director 2 vòng)
-- **Đo prop từ FBX team trước khi viết:** sổ/bút của worker là con của `accessory1`/`accessory` → `root` (không phải cổ tay), team key bám tay → rig mới phải thêm đúng khớp + control constraint vào cổ tay, nướng khi xuất. Tay nào cầm gì đo bằng khoảng cách prop–cổ tay mọi frame.
-- **Nhân vật chibi tay ngắn:** đo vai→điểm chạm (trán, miệng) so với dài tay bằng định lý cos trước khi viết pha; trán dưới vành mũ cần đầu cúi/nghiêng đón tay. Mũ không xương → không xuyên vành.
-- **Camera trên cao:** chuyển động trong mặt phẳng đứng (quạt lên xuống, vòng quay tay quay) chỉ còn một vạch; chọn mặt phẳng ngang hoặc dồn phần đọc vào ngả thân, vai, hông, đầu. Góc đầu ≥ 30–40°, giữ ≥ 20 F.
-- **Tay khoá vào bộ phận máy quay đều** → bàn tay đi đều, cảm giác sức đặt vào thân (thân dẫn trước tay ~2 F), không đổi tốc độ tay. Loop vòng quay: đỉnh ở F1/F31/F61, xuất 61 key phát 60.
-- **Idle biến thể:** hai đầu chép đúng Idle gốc (đủ số key của chu kỳ) để khớp pha thở khi game random qua lại.
-- Model máy chưa nằm trong prefab/scene thì tỉ lệ máy–nhân vật là "chờ dữ liệu", không đoán (worker prefab scale 0,4).
-- **Dựng key trên Frolvy (2026-11-02, Idle Wipe):** nạp anim team lên rig bằng `work/g_lumbercity/rig/apply_team_anim.py` (khớp ≤ 0,001 cm), mỗi key dựng lại từ dáng gốc + delta (`build_keys.py`), tay FK giải 2 đoạn tới điểm đo trên mesh theo khung đầu (`pose_tools.py`). Bẫy Frolvy: set_frame bị kẹp trong playback range (nhập FBX khoảng thời gian `rig/range_fbx.py` để mở), key stepped hiện giá trị key trước ngay tại frame key (xoá key rồi dựng, stepped ở cuối; xem lệch 1 frame), sửa ở frame có key = ghi đè key (đừng thử dáng ở F1).
-- **Đạo cụ theo bối cảnh, hỏi trước:** worker cầm sổ/bút ở anim máy thường, nhưng ở máy Ropeway thì KHÔNG (user 2026-11-02) → tay Relax, bỏ dò né bút. Ghi "cầm gì" vào bảng pha của mọi clip.
-- **Ảnh tự kiểm sạch:** `rig/render_pose.py` (skin LBS từ dump Frolvy + texture, không control) theo cam game (ortho 40° nhìn +Z), front, top; va chạm thật: `rig/skin_clear.py`. Tay chibi lau trán: găng to che mắt ở view front → đặt cổ tay cao sát vành, lệch về thái dương.
-- **Blocking breakdown trên Frolvy (Idle Wipe 2026-11-02, `lumber_idle_wipe/blocking.py`):** slerp local từng control giữa 2 key + lệch nhóm (đầu dẫn khi quay, khuỷu dẫn/bàn tay trễ khi giơ-hạ tay). Slerp vai đi đường ngắn nhất làm tay văng ngang (cổ tay x −40/−48 dù chỉ số đi vòng < 1,4) → đặt đích cổ tay có chủ ý (`ARM_PATH`). Đoạn tay trượt trên đầu: điểm giữa 2 đích phải đẩy ra theo bán kính từ khớp đầu (dây cung cắt vào trong đầu, xuyên 0,67 cm). Giữ dáng tay user đã chọn ở cả breakdown sát key (F91 xoè ngón lại thành "vẫy" — user đã chê ở k4).
-- Kiểm xuyên đúng: mesh skin đủ trọng số + pháp tuyến FBX gốc + mặt gần nhất thật (`rig/skin_clear.py`); định hướng pháp tuyến "ra xa khớp đầu" sai ở mặt dưới vành mũ (báo lún 3 cm giả).
-- (2026-11-14, Pyromancer Attack v13) Áo choàng cho đòn nhanh: mô phỏng chuỗi + hất cứng + làm mượt nhiều lượt cho áo "cứng như tấm gỗ" (các đốt xoay cùng lúc). Lấy áo choàng có sẵn của anim mẫu (Druid cloth1–4) đo góc từng đốt trong khung ngực, lái từng đốt áo của ta theo đó (`work/runner6/hero_pyromancer_attack/cape_ref.py`): sóng đi xuống trễ 1,5–2F mỗi đốt, cong chữ S lúc quật, lắc ngang đốt dưới trễ ~6F, nhịp phụ trước khi yên. Gỡ đè mesh bằng hất ra sau + xoay cả tấm áo, trải ±6F, không làm phẳng sóng.
+Thao tác máy / idle công nhân (game công nhân; Idle Wipe, Clean Output, Ropeway Crank đã xuất 2026-11):
+- **Đo prop từ FBX team trước khi viết:** prop có thể là con của `root`, team key bám tay → rig mới phải thêm đúng khớp + control theo cổ tay, nướng khi xuất. Tay nào cầm gì đo bằng khoảng cách mọi frame. Model máy chưa có trong scene thì tỉ lệ là "chờ dữ liệu", không đoán.
+- **Hỏi "cầm gì" cho từng clip** (worker cầm sổ ở máy thường nhưng ở Ropeway thì KHÔNG), ghi vào bảng pha.
+- **Chibi tay ngắn:** đo vai→điểm chạm (trán, miệng) trước khi viết pha; đầu cúi / nghiêng đón tay. Găng to che mắt ở front → cổ tay cao sát vành mũ, lệch về thái dương.
+- **Camera trên cao:** chuyển động trong mặt phẳng đứng chỉ còn một vạch; chọn mặt phẳng ngang hoặc dồn phần đọc vào ngả thân, vai, hông, đầu (góc đầu ≥ 30–40°, giữ ≥ 20F).
+- **Tay khoá vào bộ phận máy quay đều:** bàn tay đi đều, sức đặt vào thân (dẫn trước tay ~2F).
+- **Idle biến thể:** hai đầu chép đúng Idle gốc để khớp pha thở; giữ thân + đầu như dáng gốc, chỉ diễn phần GDD ghi. Nối về: `timing_spline.md#idle-rejoin`.
+- Kiểm xuyên bằng mesh skin đủ trọng số + pháp tuyến gốc; định hướng "ra xa khớp đầu" báo giả ở mặt dưới vành mũ.
+- **Hoe (cán dài, 2026-11-10):** cầm SÁT ĐUÔI cán, cán chéo để khỏi xuyên bụng; lưỡi lệch phải ≥ 25 cm mới lộ ở cam game nhìn lưng. Loop có va chạm: đặt frame chạm GIỮA clip, F1 = dáng trung tính, giữ tấn = Idle.
+- **Cưỡi thú (game cưỡi thú):** giữ thân + chân theo key cưỡi của team, chỉ lắp / retarget tay và thân trên.

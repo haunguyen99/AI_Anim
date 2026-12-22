@@ -5,196 +5,101 @@ description: Rig nhân vật game trong Frolvy (app rigging giống Maya, điề
 
 # Rig nhân vật game trong Frolvy
 
-Frolvy là app rigging/anim giống Maya, mở trên máy người dùng. Mọi thao tác qua MCP `frolvy`:
-`execute_code` (Python có sẵn `api`, mỗi lần gọi là một bước undo), `get_scene_info`, `find_api`, `get_viewport_screenshot`, `undo`.
-Trả lời người dùng bằng tiếng Việt. Rig dùng cho **game, xuất sang Unity Humanoid**.
+Rig dùng cho **game, xuất sang Unity**. Trả lời bằng tiếng Việt. Skill này giữ **luật và kỹ thuật** của từng bước. Nhân vật **mới từ model trần** thì đi theo trình tự của skill `frolvy_auto_rig`, tra luật ở đây.
 
-Công cụ dựng sẵn (chạy trong Frolvy, Python thuần vì Python của Frolvy không có numpy):
+## Đọc khi
+
+| Việc | File |
+|---|---|
+| Bind, sửa skin, đo móp, skin nổ sau khi mở file | `references/skin_rules.md` |
+| Cỡ control, snug, switch FK/IK, ngón cái, Global, twist, picker | `references/controls_picker.md` |
+| Lệnh `api` chạy lạ, Rebuild lệch, undo, key / layer sai, đổi phiên bản | `references/frolvy_traps.md` |
+| Đặt joint cho thú / chibi; dời joint sau khi người dùng chỉnh | `references/joints.md` |
+| Xuất FBX, Unity Generic (rig Frolvy lái skeleton của team) | `references/unity_export.md` |
+| Mẫu bảng fit đủ ngón (boss giáp nặng) | `references/fit_table_example.md` |
+| Lưới có hợp rig không, retopo | `docs/retopology_cho_rig.md`, bước 1b của `frolvy_auto_rig` |
+
+Các đường dẫn `work/<dự án>/…` trong tài liệu là script của từng dự án, nằm trên máy làm dự án đó và **không có trong git**. Không thấy file thì dùng phần mô tả, đừng tìm lâu.
+
+## Kết nối
+
+- MCP `frolvy`: `execute_code` (Python có sẵn `api`; mỗi lần gọi là một bước undo), `get_scene_info`, `find_api`, `check`, `get_viewport_screenshot`, `undo`, `list_instances` / `use_instance`.
+- Linux (máy haunv: Frolvy ở `/opt/frolvy`): không có MCP thì `python3 -I tools/frolvy_call.py <cổng> <file.py|->`. Cổng đọc ở tiêu đề cửa sổ `[MCP 98xx]`, không đoán 9877. Mở file: `tools/frolvy_open.sh <file.fv>`.
+- Windows: `tools/frolvy_port.py <cổng> <script>`.
+- Python trong Frolvy **không có numpy**.
 
 ```python
-import sys; sys.path.insert(0, r"D:\Project\AI_Anim\.claude\skills\frolvy_rig\scripts")
-import importlib, frolvy_rig_tools as R; importlib.reload(R)
+REPO = r"<repo>"      # đường dẫn repo trên máy đang chạy
+import sys, importlib
+sys.path[:0] = [REPO + "/.claude/skills/frolvy_rig/scripts", REPO + "/.claude/skills/frolvy_auto_rig/scripts"]
+import auto_rig as A; importlib.reload(A)      # nạp luôn A.R = frolvy_rig_tools, A.FC = fit_controls
+R, FC = A.R, A.FC
 ```
-
-Đọc docstring đầu `scripts/frolvy_rig_tools.py` để biết các hàm. Plugin `tools/frolvy_plugins/fit_controls` lo việc đẩy control ra ngoài mesh.
+Các hàm: đọc docstring đầu `scripts/frolvy_rig_tools.py`. Thiếu hàm nào thì xem lịch sử git trước khi viết lại (2026-11-12 một lần gộp đã thay file này bằng bản cũ).
 
 ## Luật người dùng đã chốt (rig game)
 
-- **Chỉ joint base.** Không bật helper set (PRT/HLP/MUS), không twist, không bendy: `api.set_helper_set(False)`, `api.set_bendy_limbs(False)`, `twistJoints = 0`. Người dùng không cần các joint đó cho game.
-- **Root_M là joint hông** (kiểu AdvancedSkeleton): Root nằm ở hông, nhãn `root`, không có joint Pelvis; Spine1, Hip, giáp hông nằm thẳng dưới Root. Mặc định 0.9.22+ của Frolvy (Root ở 0,0,0 + Pelvis) KHÔNG dùng cho rig game. Joint `DEF_Root_M` mang nhãn `root`.
-- **Joint team `root` (đầu cây xương, theo `CTL_Main`) KHÔNG có skin**, hông là `Root_M` (London 2026-11-06: `root` ăn 277/1199 đỉnh → méo thân khi root dời). Trước khi xuất/đẩy rig: `.venv/Scripts/python.exe -I tools/fbx_root_skin.py check <fbx>` phải ra `ok`; lỗi thì `fix in.fbx out.fbx` (cộng weight root vào Root_M).
-- **Skin chỉ bằng joint DEF**, bỏ joint cuối/pivot (End, Heel, FootSide, Finger4), không cho thân ăn joint đạo cụ. Tối đa 4 joint mỗi đỉnh, bỏ weight < 1%.
-- **Mảnh cứng** (giáp, mặt nạ, mắt, vòng tay, đệm gối, đạo cụ) gán 100% vào joint của nó. Giáp hông: chốt cuối của Bastion là **đi theo pelvis** (100% joint HipPad, con của Root, mép trên mảnh trên theo Root), không ăn Hip; trước đó đã thử "theo chân 50%" (50% HipPad + 50% Hip) rồi bỏ. Không constraint control giáp vào joint (sinh vòng lặp).
-- **Không để joint xa ảnh hưởng.** Mỗi vùng chỉ ăn joint của nó và joint kề; tay chân không kéo thân; đầu và mặt nạ chỉ theo Head (cổ theo Neck); cổ áo/giáp thân theo thân.
-- **Control vừa ôm mesh, dễ bấm**, không phải vòng khổng lồ: vòng rộng hơn mesh vài cm, IK chân là hộp ôm giày, control giáp nằm trên mặt tấm giáp. Đặt `fitScale = 6` cho control đã chỉnh tay để Fit Controls không phóng to lại.
-- Chỉnh tay xong thì **lưu** (`api.save_scene(path)`); chỉ hỏi trước khi mở file khác nếu scene đang có thay đổi chưa lưu.
+- **Chỉ joint base** (2026-10-31: "tạo rig cho game nên sẽ không cần các joint đó, chỉ cần joint base"): `api.set_helper_set(False)`, `api.set_bendy_limbs(False)`, `twistJoints = 0`. Chỉ thêm twist khi người dùng yêu cầu (chibi pháp sư).
+- **Root_M là joint hông** ("lấy joint Root_M là joint của hip"): Root ở hông, nhãn `root`, không có Pelvis; Spine1, Hip, giáp hông nằm thẳng dưới Root. Mặc định của Frolvy từ 0.9.22 (Root ở 0,0,0 + Pelvis) không dùng cho rig game.
+- **Joint team `root`** (đầu cây xương, theo `CTL_Main`) **không có skin**. Một rig 2026-11-06: `root` ăn 277/1199 đỉnh, thân méo khi root dời. Trước khi xuất / đẩy rig: `tools/fbx_root_skin.py check <fbx>` phải ra `ok`; lỗi thì `fix in.fbx out.fbx`.
+- **Skin chỉ bằng joint DEF** ("Chỉ bind skin bằng joint DEF"), bỏ End, Heel, FootSide, Finger4; thân không ăn joint đạo cụ. Tối đa 4 joint mỗi đỉnh, bỏ weight < 1%.
+- **Mảnh cứng** (giáp, mặt nạ, mắt, vòng tay, đệm gối, đạo cụ) 100% vào joint của nó. Không constraint control giáp vào joint (sinh vòng lặp).
+- **Không để joint xa ảnh hưởng**: mỗi vùng chỉ ăn joint của nó và joint kề.
+- **Control vừa ôm mesh, dễ bấm**, không phải vòng khổng lồ. Vẽ lại control ngay sau mỗi Build / Rebuild, không đợi nhắc.
+- Người dùng sửa joint / control / pose thì **ý họ thắng**, kể cả khi lệch số đo. Thấy rủi ro thì nói một dòng, không tự đổi lại.
+- Chỉnh xong thì lưu, đọc lại kết quả trả về (`save_scene` có thể trả False). Scene đang có thay đổi chưa lưu thì hỏi trước khi mở file khác.
 
 ## Quy trình
 
-Nhân vật **mới** từ model trần: theo trình tự và công cụ của skill `frolvy_auto_rig` (`scripts/auto_rig.py`: đo theo shell, đặt lại joint con sau khi người dùng sửa, chuỗi joint vải, `build` gộp build + dọn + snug). Các mục dưới là luật cho từng bước.
-
-### 1. Kiểm model (trước khi đặt joint)
-**Trước tiên kiểm lưới có hợp rig / animation không** (bước 1b của `frolvy_auto_rig`, luật `docs/retopology_cho_rig.md`); chưa đạt thì Retopology + bake texture sang UV mới rồi mới đo.
-`R.check_model(api)` rồi `R.sections(api, "Body", 1, [...])` / `sections(api,"Body",0,[...])` để lấy đường tâm chân, thân, tay; cắt qua cạnh mesh chính xác hơn lấy đỉnh trên model ít poly. Báo: cao, đơn vị (mét, Y lên, mặt nhìn +Z, phải là −X), đối xứng, từng mảnh rời và joint nó sẽ gắn vào, tay nào cầm đạo cụ, các mốc xương.
+### 1. Kiểm model
+Kiểm lưới trước (bước 1b của `frolvy_auto_rig`). Đạt rồi mới đo: `R.check_model(api)`, `R.sections(api, "Body", 1, [...])` (cắt theo y) và trục 0 (theo x). Cắt qua cạnh mesh chính xác hơn lấy đỉnh trên model ít poly. `sections` chỉ cắt mảnh lớn nhất; model nhiều mảnh dùng `A.cut` hoặc `main_only=False`.
+Báo: chiều cao, đơn vị (chuẩn là mét, Y lên, mặt +Z, phải = −X), đối xứng, từng mảnh rời và joint nó gắn vào, tay nào cầm đạo cụ.
 
 ### 2. Đặt joint fit
-- Đặt **mới từ số đo của chính model** khi người dùng yêu cầu ("đặt lại từ đầu theo cách bạn vừa check"), không bê bảng cũ.
-- Viết bảng (tên AdvancedSkeleton, nhãn: root, spine, chest, neck, head, clavicle, shoulder, elbow, wrist, finger, thumb, thigh, knee, ankle, toe, heel, foot_inner, foot_outer, prop; "" = joint cuối), chỉ bên giữa + phải; xuất `.fvfit` vào `Documents\Frolvy\fit_skeletons\` và `api.load_fit_skeleton(path)`. Mẫu script: `references/fit_table_example.md`.
-- Ngón tay: quét ngang bàn tay (khe giữa các ngón) để lấy tâm từng ngón; tay nằm trong đạo cụ thì đặt đối xứng theo tay kia.
-- Cổ/đầu: lấy tâm của **mũ/đầu** (lát cắt cao, không lẫn giáp thân), Head ngang cằm, HeadEnd ở đỉnh.
-- Ngón cái: trục X dọc xương, Z = X × (hướng về gốc ngón giữa), `set_joint_orient` rồi đưa kênh xoay về 0 (Frolvy tự bù kênh xoay) và tính lại translate con. Thử: xoay +30° quanh Z, đầu ngón phải lại gần gốc ngón giữa.
-- `api.save_fit_skeleton(path)` sau mỗi lần chỉnh.
-
-**Khi người dùng tự chỉnh joint rồi bảo "chỉnh các xương còn lại":** so với file fit đã lưu (translate cục bộ) để tìm joint họ đổi, **giữ nguyên** joint đó, rồi đưa các joint con trực tiếp về vị trí thế giới cũ (các joint sâu hơn tự về). Joint bị kéo theo phải về đúng mesh (bàn tay, súng, giày…), không để thò ra ngoài.
+- Đặt **mới từ số đo của chính model**, không bê bảng cũ. Viết bảng tên AdvancedSkeleton + nhãn (root, spine, chest, neck, head, clavicle, shoulder, elbow, wrist, finger, thumb, thigh, knee, ankle, toe, heel, foot_inner, foot_outer, prop; `""` = joint cuối), chỉ giữa + phải, ra `.fvfit`, rồi `api.load_fit_skeleton(path)`. Mẫu: `references/fit_table_example.md`, `frolvy_auto_rig/references/make_fit_template.py`.
+- **Đặt joint cho nhân vật thú / chibi**: joint là điểm xoay giải phẫu, không phải tâm hình khối. Số đo từng vùng ở `references/joints.md`.
+- Ngón: quét ngang bàn tay tìm khe giữa các ngón. Tay nằm trong đạo cụ thì đặt đối xứng theo tay kia.
+- Cổ / đầu: lấy tâm của mũ / đầu (lát cắt cao, không lẫn giáp thân); Head ngang cằm, HeadEnd ở đỉnh.
+- **Ngón giữa / trỏ đứng trước ngón cái và đạo cụ trong bảng**: Rig Builder hướng trục joint về con đầu tiên (chi tiết ở `joints.md`).
+- Ngón cái: X dọc xương, Z = X × (hướng về gốc ngón giữa); `set_joint_orient`, đưa kênh xoay về 0, tính lại translate con. Thử: xoay +30° quanh Z, đầu ngón phải lại gần gốc ngón giữa.
+- `api.save_fit_skeleton(path)` sau mỗi lần chỉnh. Người dùng tự chỉnh joint rồi bảo "chỉnh các xương còn lại": `A.fit_diff` rồi `A.restore_children` (bước 3 của `frolvy_auto_rig`).
 
 ### 3. Build / Rebuild
-1. `R.zero_controls(api)` **trước mọi lần build**: Rebuild nướng pose hiện tại vào group offset, rig sẽ nghiêng dù control về 0. Nếu báo có group offset bị xoay → pose đã bị nướng: hoàn tác về trước Rebuild hoặc làm lại.
-2. `api.set_helper_set(False); api.set_bendy_limbs(False); api.build_rig()` hoặc `api.rebuild_rig()` (Rebuild giữ skin + hình control).
-3. `R.after_rebuild(api, one_side=("Weapon","Arrow"), prop_side="_R")` - làm lại mọi thứ Rebuild bỏ/để sai: xóa đạo cụ bị mirror sang bên kia (và node `wire_` chết, **không bao giờ xóa `wire_DEF_Root_M_*`**), nối translate cho control FK, đặt joint DEF đúng fit, dời pivot control về joint, sửa dấu gập ngón cái, gắn lại switch, đặt lại nhãn. Kiểm in ra: `DEF vs fit: []`, `check_rig: []`, `rig moves: True`.
-4. `fit_controls.snug(api)` cho control mới (hoặc build bằng menu *Build Rig + Fit Controls*: build + snug + fit phần còn lại), rồi chỉ chỉnh tay chỗ còn vướng.
-5. Kiểm lại sau Rebuild (Bastion từng sót cả ba): switch còn đúng cha (`R.parent(api, "CTL_ArmSwitch_L_grp")` = `CTL_Wrist_L_follow`…, sai thì `R.reparent_switches(api)`), đạo cụ bị lật sang bên kia đã thật sự bị xóa (`DEF_Weapon_L` không còn), vòng control ngón cái nằm trên ngón cái.
-6. Toggle Fit (`api.toggle_fit()`) để người dùng chỉnh joint; chỉ hiển thị, không đổi rig.
+1. `R.zero_controls(api)` **trước mọi lần build**: Rebuild nướng pose hiện tại vào group offset, rig sẽ nghiêng dù control về 0. Nếu báo group offset bị xoay thì pose đã bị nướng: hoàn tác hoặc làm lại.
+2. Tắt helper + bendy, `api.build_rig()` hoặc `api.rebuild_rig()` (giữ skin + hình control).
+3. `R.after_rebuild(api, one_side=("Weapon","Arrow"), prop_side="_R")`: xoá đạo cụ bị lật sang bên kia, nối translate cho FK, đặt DEF đúng fit, dời pivot, sửa ngón cái, gắn lại switch, đặt nhãn. `one_side` là **tiền tố chuỗi**. Đạo cụ hai tay thì không đưa vào.
+4. `FC.snug(api)` cho control mới, rồi `FC.fit(api, controls=[phần còn lại])` cho switch / pole, `R.match_switches(api)`.
+5. Kiểm: `R.def_vs_fit_both(api)` rỗng ở FK, `check_rig` rỗng, `R.check_rig_moves(api)` True ở **cả bốn tay chân** (mặc định chỉ thử tay trái), switch đúng cha, không còn bản đạo cụ bên kia, cỡ mọi control R/L bằng nhau, pole không lệch.
+
+`A.build(api, one_side=…, save_to=…)` làm gộp bước 1–5 cho lần build đầu.
+Toggle Fit (`api.toggle_fit()`) để người dùng chỉnh joint; chỉ đổi hiển thị.
 
 ### 4. Skin
-**Quy trình chuẩn** (Bastion 2026-10-31, người dùng đã duyệt từng vùng):
-1. Bind: `api.select([mesh]); api.bind_skin(R.influences(api))`; đạo cụ bind riêng vào joint của nó rồi `R.set_rigid`.
-2. Đo các mốc chiều cao của model mới (joint, mép đai trên/dưới, gối, cổ giày, mũi giày), chép `R.BASTION_SKIN` thành cfg mới, sửa số và bảng `rigid` (chỉ số shell → joint; xem `Mesh.shells`).
-3. `R.skin_pass(api, "Body", cfg, head_neck_keep=<chỉ số đỉnh mũ+mặt nạ+cổ thật>, profile=True)`. Hàm này làm theo thứ tự:
-   - chia lại thân (Root/Spine1/Chest) và chân (Hip/Knee/Ankle/Toes) theo chiều cao;
-   - áp luật đai dưới, nách, không Head/Neck ngoài đầu–cổ, không ăn bên kia;
-   - làm cứng shell **cuối cùng**.
-4. Sửa đầu–cổ, bàn tay, vai theo các mục dưới.
-5. Mỗi lần **smooth/hammer** xong: `R.skin_pass(..., profile=False)` để giữ phần smooth nhưng áp lại luật cứng (đai dưới, nách, cổ áo, bên kia, shell). Hàm chạy lại nhiều lần không đổi gì thêm.
-6. Thử bằng **tư thế thật của người dùng**: `R.pose_stretch(api, m, vùng, rest, pose)` (so với tư thế gốc); `edge_stretch` chỉ dùng khi scene chưa có pose. Cạnh rất ngắn (< 1 cm) cho tỉ lệ giãn ảo, nhìn khoảng cách thật.
-7. Lưu weight ra JSON trong scratchpad trước mỗi lần sửa lớn để trả lại khi người dùng không ưng.
-
-**Luật từng vùng** (lý do, để áp cho model khác):
-- Luật chung (chỉ gỡ, không thêm): mỗi đỉnh thuộc đoạn xương gần nhất cùng bên, chỉ ăn xương đó + cha + con kề; tay chân không kéo thân, thân không kéo tay chân.
-- Bàn tay: đỉnh ăn joint xa hơn joint gần nhất > 1,5 cm (không phải cha/con) là sai → hammer vài lần, phần còn lại gỡ hẳn về joint gần nhất.
-- Vùng đầu–cổ: mũ + mặt nạ (kể cả tấm chắn mặt nhô ra trước, góc dưới, mép sau) 100% Head; cổ thật Neck; cổ áo 100% thân (Chest), KHÔNG một vertex cổ áo nào ăn Head hay Neck, kể cả khi mũ/mặt nạ hàn liền cổ áo (chấp nhận dải nối giãn). Kiểm: chọn các vertex có Head rồi chụp viewport; góc trong cổ áo hay lọt vào Head, lọc bằng khoảng cách ngang tới trục đầu (lớn hơn bán kính mũ thì là cổ áo), nhưng thành trong cổ áo nằm sát mũ (Bastion: |x| 0.09–0.12, cao tới đỉnh cổ áo phía sau) lọt qua bộ lọc này, nên đưa ảnh vùng Head cho người dùng chọn tiếp; sau đó `deform_test` xoay Neck/Head: không vertex nào ngoài vùng Head được dời. Đừng hammer/smooth cổ áo với Neck để bớt giãn dải nối: Bastion thử rồi, ngửa cổ mạnh là mảng ngực quanh cổ bị kéo theo, người dùng bắt bỏ. Lưới cổ thật nằm sau mặt nạ (Bastion 34 + 12 đỉnh mặt sau ống cổ) theo Neck, không phải Head.
-- Thân (Root/Spine1/Chest, `skin_torso` + `skin_lower_belt`): giữ phần weight tay/chân/giáp, chia lại phần cột sống theo chiều cao, chuyển mượt giữa các joint (Bastion: Đai dưới gần như Root (< 1,115 m; chốt: Spine1 15% ở mép trên giảm về 0 ở 1,0 m cho đỡ cứng khi cúi; người dùng hai lần: Spine1 làm đai dưới "ăn vào trong"), Root→Spine1 dồn trong đai trên 1,115–1,20; smooth thân xong phải áp lại luật này; Spine1 1,14–1,26; Spine1→Chest 1,26–1,40; Chest trên đó). Bind mặc định để Root 40% ở bụng và Root 89% sát Chest ở sườn → xé ×25 khi xoay thân; sau khi chia lại còn ×1,9.
-- Chân (`skin_legs`): chia lại phần Hip/Knee/Ankle/Toes theo chiều cao (giữ Root ở háng, giáp hông): Hip trên gối +5 cm, Hip→Knee trong ±4 cm quanh gối, Knee cả ống chân, Knee→Ankle 3–9 cm trên cổ chân, Ankle dưới đó, Toes chỉ ở mũi giày trước khớp ngón. **Bỏ qua các mảnh rời (shell) khi chia theo chiều cao**: giáp gối (Bastion shell 11–16) phải cứng 100% Knee, giáp hông theo HipPad/Root; chia theo chiều cao làm giáp gối bị bẻ móp khi gập gối. Mọi lần chia lại/smooth xong: chạy lại bước làm cứng shell. Bind để Hip xuống tới ống chân, Knee xuống bàn chân, Ankle/Toes lên bắp chân → nhấc chân móp gối, xoay bàn chân móp bắp chân. Thử bằng tư thế thật của người dùng (đo so với rest, không dùng `edge_stretch` khi đang có pose vì nó lấy pose hiện tại làm gốc).
-- Ngực cạnh nách (`skin_armpit`): Shoulder không ăn tấm ngực phía trong khớp vai (trần 0→50% từ 29→36 cm tính từ tâm), Scapula mặt trước ngực trần 35%, về 0 về phía xương ức. Smooth vai không có luật này đã làm giáp ngực móp khi hạ tay (Bastion: ×3,1 → ×1,1 sau khi áp).
-- Bả vai: Scapula phải ăn rõ vùng bả vai + đỉnh vai (tới ~75%, ít dần về cột sống và mặt ngực trước), cả mảnh phủ vai (mũ trùm, áo choàng); không chỉ vài % ở mép tay (Hero 2026-11-04, người dùng: xoay Scapula CTRL thì bả vai phải đi theo rõ hơn). Thử: xoay Scapula 20°, đo vùng bả vai dời và vùng khác = 0.
-- Mảnh rời lồng vào nhau (bắp tay trong ống giáp cẳng tay, ống quần trong giày, tay áo trong găng): **chỉ đoạn nằm trong** theo 100% joint của mảnh ngoài, phần ngoài miệng ống giữ weight cũ (chuyển trong một vòng đỉnh); không thì gập khớp lộ miệng ống hở, còn kéo dải dài thì cả chi bị móp (Hero 2026-11-04, khuỷu).
-- Vai: smooth nhẹ (hammer 0.5 × 3) vùng Scapula/Shoulder/Chest, bỏ giáp vai, chép weight bên trái sang bên phải theo cặp đỉnh đối xứng để hai vai giống nhau, rồi áp luật nách.
-- Giáp hông: theo pelvis (HipPad, con của Root), hàng mép trên mảnh trên theo Root như bản lề; mảnh dưới theo joint của nó. Giáp gối cứng theo Knee.
-- Kiểm: `R.skin_report(api,"Body")` (ở tư thế gốc: khi rig đang có pose nó báo "far" giả), `R.deform_test(...)`, `R.pose_stretch(...)`. Chụp viewport ở tư thế người dùng để chắc.
-- **Đo móp chỉ trên phần nhìn thấy** và theo số cạnh co < 0,6–0,7 / giãn > 1,4–1,6 (cạnh > 1,2 cm), không theo một cạnh tệ nhất. Cạnh nằm trong ống giáp / dưới mảnh khác bị che nên không tính: Hero khuỷu, đếm cả cạnh bị che thì cách sai trông tốt hơn (37 vs 43), chỉ đếm phần thấy thì ra đúng (71 vs 12). Người dùng thấy móp mà số đo bảo tốt → số đo đo sai chỗ, ý người dùng thắng.
-- Thử bằng tư thế người dùng đang để (`R.pose_stretch`), bọc mọi phép thử trong `A.keep_pose` (frolvy_auto_rig) để không xoá pose của họ; người dùng có thể đổi pose trong lúc mình chạy thử, đọc lại pose trước khi báo.
-- **Háng: KHÔNG trộn weight chân bên kia để chữa giãn** (Windy 2026-11-04, người dùng: "Check skin hai bên đùi, đang ảnh hưởng lẫn nhau"): chia đối xứng dải ±6 cm làm mặt trong đùi này đi theo đùi kia. Đúng: đỉnh lệch khỏi đường giữa chỉ ăn chân cùng bên; đường giữa + mặt trong đùi sát háng chuyển một phần weight chân sang `Root_M` (khung chậu), giảm dần theo khoảng cách. Kiểm: nhấc/xoay một chân, đùi kia dời ≈ 0.
-- **Soát weight ở MỌI mức > 0, không chỉ ≥ 5 %** (Windy 2026-11-04, người dùng: "Joint ở chân đang ảnh hưởng đến skin bàn tay"): lần đầu lọc ≥ 5 % sót 8 đỉnh ngón cái ăn 1,3–4,4 % joint mũi chân, nhấc chân kéo ngón cái 3,9 cm. Kiểm bằng chuyển động thật: nhấc/xoay từng chi, đo đỉnh của vùng KHÁC dời bao nhiêu (`api.mesh_data(obj, True)` cho vị trí đã biến dạng), phải 0. Skin của team (joint tên team, không phải DEF) thì `skin_report`/`deform_test` không dùng được: tự quét theo cây `root` (`work/endless_kicker/rig/skin_check.md`).
-- SkinTokens (plugin AI skin) đã thử trên Bastion: model dồn 100% vào một xương phụ → không dùng được; bind bằng Frolvy rồi dọn theo luật trên.
-
-- **Global cho FK vai / hông**: thêm thuộc tính `global` (int 0–10) vào joint FIT `Shoulder` / `Hip` rồi Build / Rebuild (`frolvy_auto_rig` `A.set_global`); Rig Builder tự dựng `Global` trên control, group `_global`, constraint và IK Orient (không ảnh hưởng IK). Không làm tay bằng constraint. Khối Spine (Chest) không hỗ trợ; đầu dùng `space`.
-
-- **Cờ joint fit của Rig Builder** (Pyromancer 2026-11-13): `twistJoints` (twist tự động bằng IK Twist), `noMirror` (thay cho side centre khi chuỗi phải không nhân sang trái), `inbetween`, `global`. Đặt bằng `api.add_attr(<fit joint>, "<cờ>", v, 0, 10, "int", "", False)` rồi Build / Rebuild. Rig game mặc định không twist; chỉ thêm khi người dùng yêu cầu.
-
-- **Sau `bind_skin` luôn kiểm mesh thật** (`auto_rig.bind_check`: `mesh_data(o, True)` ở tư thế gốc = mesh gốc). Mở lại file rồi bind ngay có thể ra ma trận bind đơn vị (mesh lệch bằng toạ độ joint) → `rebuild_rig()` trước khi bind (Pyromancer 2026-11-13).
+Tóm tắt; luật từng vùng và số đã duyệt ở `references/skin_rules.md`.
+1. Control = 0, tính lại frame, `api.select([mesh]); api.bind_skin(R.influences(api))`. Đạo cụ bind riêng rồi `R.set_rigid`.
+2. **`A.bind_check(api, meshes)` ngay sau bind**, mesh thật ở tư thế gốc phải lệch 0.
+3. Chia weight: model một thân liền thì `R.skin_pass(...)` với cfg đo lại từ `R.BASTION_SKIN`; model nhiều mảnh rời thì viết luật từng mảnh với `A.write_skin`.
+4. Smooth / hammer xong luôn áp lại luật cứng: `R.skin_pass(..., profile=False)`.
+5. Thử bằng pose thật của người dùng, bọc trong `A.keep_pose`. Đo cả đỉnh của vùng khác: phải dời 0.
+6. `A.save_weights` ra JSON trước mỗi lần sửa lớn và ngay sau khi ghi.
 
 ### 5. Control, switch, picker
-- **Model có tấm hở một lớp** (váy, vạt áo, khăn, mũ trùm; Hero 2026-11-04): `fit_controls.fit` (phép kiểm "trong mesh" chẵn/lẻ theo cột dọc) coi mọi điểm dưới tấm hở là trong → vòng phình 1–2 m. Đã thay bằng `fit_controls.snug(api)` (mặc định trong menu *Build Rig + Fit Controls*; menu *Snug Controls to Mesh* vẽ lại tất cả): cắt mesh bằng mặt phẳng vòng, 16 hướng, giữ lớp ôm sát xương (váy trên đùi), bỏ lớp cách một khoảng hở (vạt trước gối, chân kia), cộng ~1,2% chiều cao. Riêng: cổ chân vòng ngang ôm ống giày; vai/hông trượt dọc xương ra khỏi mũ/đệm; cổ ở chỗ hẹp nhất, đầu giữa Head–HeadEnd; Scapula vòng nhỏ áp trước ngực; đạo cụ/váy/khăn vòng nhỏ áp mặt ngoài; đao vòng nhỏ trước bàn tay; IK chân/tay hộp ôm giày/bàn tay; cặp L/R lấy cỡ nhỏ hơn. Đánh dấu `snug = 1`, `fitScale = 6`: Rebuild giữ hình, `snug()` không vẽ lại (trừ `force=True`). Trên Hero kết quả khớp bản chỉnh tay trong vài cm.
-- Switch FK/IK gắn dưới group **`<FK cuối>_follow`** của Rig Builder (`CTL_Wrist_L_follow`, `CTL_Ankle_L_follow`, `CTL_Chest_M_follow`; group này parent-constraint theo joint DEF): đi theo tay/chân ở **cả IK lẫn FK**, không vòng lặp (Hero 2026-11-04, `R.reparent_switches`). Gắn dưới control FK (cách cũ) thì ở IK switch đứng yên (người dùng: "khi di chuyển ik tay, switch control chưa đi theo"). **Không** tự constraint switch vào DEF: DEF đọc `fkIk` của switch → vòng lặp. Lưu ý `api.constrain()` làm ngược mô tả: node chọn **đầu** bị ràng buộc theo node chọn sau (Hero: tạo `parentConstraint1` lái `DEF_Wrist_L`, tay đứng im); kiểm bằng `get_rig_info` sau mỗi constraint. Cỡ và chỗ switch: **hai bên phải bằng nhau và đối xứng** (Hero 2026-11-04, người dùng: "shape control switch ở tay phải bé quá", "đặt vị trí giống tay trái để dễ nhìn hơn"). Build Rig + `fit()` để switch tay phải 2 cm nằm trong bàn tay, tay trái 5,6 cm nằm trên/ngoài cổ tay 35/22 cm, vì `fit()` chỉ trượt ra một bên. Sửa: switch ~4% chiều cao (Hero 8 cm, `snug` đặt cỡ), rồi `R.match_switches(api)` ở tư thế gốc: lấy bên nằm xa joint hơn chép cỡ + vị trí đối xứng sang bên kia (tay và chân). Không để lọt trong đạo cụ.
-- Constraint control vào joint trong cùng cây control cũng có thể bị coi là vòng lặp → sau mỗi constraint/wire mới gọi `R.check_rig_moves(api)`; nếu rig đứng thì gỡ ngay.
-- Ngón cái khi curl/handPose phải **xoay vào lòng bàn tay** (ngang qua lòng, về phía ngón út), không gập xuống hay lật lên mu: Rig Builder chỉ quay trục Y của ngón cái → dùng `R.thumb_into_palm(api)` (quay trục Z, thêm chút Y ngược; `after_rebuild` đã gọi). Kiểm: nắm tay (handPose 2) thì đầu ngón cái nằm dưới đốt giữa ngón trỏ/giữa. Sau Rebuild còn kiểm **vòng control ngón cái**: Rebuild giữ hình control theo trục cũ, Bastion bị lệch 9–10 cm về phía cổ tay và to gấp đôi → đặt lại vòng vuông góc xương, tâm ở ~45% đốt, bán kính ôm đốt (Bastion 5/4/3,3 cm), rồi `fitScale` = 6 để Fit Controls không đổi.
-- Rig Builder đã có `curl`, `spread`, `handPose` trên switch tay - không thêm control ngón tay riêng trừ khi được yêu cầu.
-- Picker: `add_picker_button(pk, label, x, y, w, h, nodes)` lấy **x, y là TÂM nút** (file `.fvpicker` lưu `"centre"`), không phải góc; truyền góc thì nút lệch nửa cỡ, nút to lệch nhiều (G-LumberCity 2026-11-02). Mẫu đầy đủ: `work/g_lumbercity/rig/make_picker.py`.
-- Picker: `api.create_picker` + `add_picker_button` theo hình chiếu chính diện (phải đỏ, trái xanh, giữa vàng, giáp/đạo cụ xanh lá, switch tím; FK chữ nhật, IK tròn); chân ưu tiên IK (IK Foot/Knee to, FK nhỏ màu nhạt ở cột ngoài); hai bảng bàn tay + nút All. Xóa nút cũng phải sửa nút All (chứa mọi control). `api.export_picker(pk, <thư mục Rig>/<nv>.fvpicker)`.
-- Picker **đơn giản** cho người làm anim (Bastion 2026-11-02, `Rig/Bastion_Simple.fvpicker`, 37 nút): trang riêng, không đè picker đầy đủ; thân chỉ FK (Head, Neck, Chest, Spine, Hip = RootX, Pelvis = Root, Main), chân chỉ IK (IK Foot, Knee = pole, Toes), tay cả FK (Clav, Sh, El, Wr) lẫn IK (IK Hand, Pole) + nút IK/FK; giữ nút nhỏ cho giáp và vũ khí; bỏ ngón (dùng curl/handPose trên switch). Định nghĩa bên phải rồi lật x = W − x − w cho bên trái. Kiểm bằng `select_picker_button` từng nút so với `picker_button_nodes`.
+Tóm tắt; chi tiết ở `references/controls_picker.md`.
+- Sau `snug` luôn đọc cỡ từng `CTL_`. Đạo cụ to, vải hở, model cm đều làm hỏng phép đo.
+- Switch FK/IK nằm dưới `<FK cuối>_follow`, hai bên cùng cỡ và đối xứng.
+- Global cho FK vai / hông: cờ `global` trên joint **fit** rồi Build, không làm tay bằng constraint.
+- Sau mỗi constraint / wire mới: `R.check_rig_moves(api)`. Rig đứng thì gỡ ngay.
+- Rig Builder đã có `curl`, `spread`, `handPose` trên switch tay; không thêm control ngón riêng trừ khi được yêu cầu.
 
-## Bẫy của Frolvy (đã gặp)
+## Sửa anim: có dùng layer không (theo phạm vi)
 
-- **Undo lẫn thao tác của người dùng.** Hoàn tác nhiều bước có thể lùi quá cả việc người dùng làm. Ưu tiên sửa tiến (xóa/nối lại bằng tay); sau undo luôn kiểm lại trạng thái trước khi làm tiếp. Người dùng bấm Ctrl+Z cũng có thể khôi phục thứ vừa xóa → kiểm lại khi họ báo "vẫn còn".
-- **Biến Python dùng chung giữa các lần `execute_code`** (globals giữ lại): đừng tái dùng tên như `region`, `base` cho kiểu khác.
-- `remove_joint` giữ translate cục bộ của con (cả cây nhảy lên) và xóa nhãn joint cha → đặt lại translate con theo vị trí cũ và đặt lại nhãn.
-- `set_joint_orient` tự bù kênh xoay để trục thế giới không đổi → phải đưa xoay về 0.
-- `autoSnap` chép pose của bên kia (IK↔FK) sang control khi chuyển switch → tắt autoSnap khi chuyển trong lúc thử/bind, và đưa control về 0 trước khi bật lại (đã từng làm `CTL_IKAnkle_L` lệch 7 mm, `CTL_PoleLeg_L` lệch 5,6 cm).
-- Tính lại translate gốc của DEF (`sync_rest`) phải làm ở **FK, mọi control = 0**; tính lúc chân đang IK thì khung xương cha bị IK xoay → hằng số sai (hai gối lệch 7–8 mm ở FK). Kiểm bằng `R.def_vs_fit_both(api)`: cả `current` và `fk` phải rỗng, so cả hai bên L và R.
-- **KHÔNG BAO GIỜ `delete_selection()` khi đang ở component mode (face/vertex).** Chỉ số mặt/đỉnh là chung cả scene, nên lệnh xóa nhầm mặt của mesh khác (2026-10-31: Body mất nửa dưới, VK còn 5 mặt), trả `True` và mesh đang chọn không đổi; Ctrl+Z không lấy lại. Frolvy không có lệnh xóa/tạo mặt: tạo mesh mới bằng cách ghi FBX ASCII rồi `api.import_file` (OBJ không nhận). Trước mọi `delete_selection` luôn `set_component_mode("object")` và kiểm `api.selection()`. Khôi phục: nạp lại FBX model gốc, bind, chép weight theo vị trí từ mesh còn lại + bản lưu weight (khóa = id đỉnh toàn cục theo thứ tự VK, Body, VK_Bullet). **Đã sửa ở bản Frolvy sau 0.9.79** (Rigbuilder `a9e3177`, 2026-11-21): `select_components(kind, idx, add, object="Body")` nhận chỉ số RIÊNG của mesh (như `mesh_data`), chỉ số ngoài phạm vi bị từ chối. Bản cũ hơn vẫn phải né như trên.
-- Skin vẫn trỏ tới joint đã xóa sau Rebuild (ví dụ `DEF_Pelvis_M`) → lưu weight trước, map sang joint mới.
-- App Claude chạy trong MSIX: file mình tạo trong `AppData\Local` có thể bị chuyển vào `Packages\Claude_…\LocalCache`, Frolvy không thấy → ghi/chép file đó bằng Python bên trong Frolvy.
-- Unity Humanoid bỏ translate của xương tay/chân/cột sống (chỉ giữ hông); translate trên đạo cụ (mũi tên trượt) thì vẫn xuất được.
-- **Chuỗi đạo cụ một bên nhiều đốt** (khăn, dây): control các đốt sau KHÔNG nằm trong `_grp` của đốt đầu, nên xóa đốt đầu vẫn sót control + `wire_` chết và `add_translate_wires` báo `IndexError`. Truyền **tiền tố chuỗi** cho `one_side` (`one_side=("ScarfA","ScarfB")`): `delete_one_side_props` giờ xóa mọi `CTL_/DEF_<tiền tố>…_L` (Hero 2026-11-04). Đạo cụ hai tay (song đao) thì không đưa vào `one_side`.
-- `api.parent(n)` một đối số là **gỡ cha** (không phải hỏi cha): hỏi cha bằng `api.joint_info()` hoặc `R.parent(api, n)`. `create_joint` sau `select([cha])` có đặt đúng cha.
-- `R.sections` / `Mesh.cut` chỉ cắt mảnh lớn nhất (`main_only`). Model chia nhiều mảnh (Hero RPG_2: thân+đầu là một mảnh, quần, giày, tay, giáp tay đều rời) thì cắt với `main_only=False` hoặc lọc theo chỉ số mảnh, không thì lát chân/tay ra rỗng.
-- **Ràng buộc đọc một node đã bị ràng buộc / joint DEF làm node đó đứng cứng** (2026-11-02): group rìu constrain vào `DEF_Wrist_R` → cổ tay DEF phải thôi chạy; constrain vào joint team `Wrist_R` (đã constrain vào DEF) → `Wrist_R` thôi theo. `check_rig()` vẫn `[]`, `check_rig_moves` mặc định chỉ thử tay TRÁI → luôn thử cả 4 tay chân. Cách làm: đặt group control làm con trực tiếp của joint DEF.
-- **Xuất FBX luôn ghi cả scene** (rig, DEF, fit, group); xoá node trước khi xuất không có tác dụng (node con thành "ma", vẫn bị ghi). `delete_node` trả False, node constraint không chọn được. Lọc sau khi xuất bằng `tools/fbx_ascii_keep.py` (FBX Frolvy là ASCII).
-- Model đo bằng **cm** (FBX của team): Rig Builder vẽ control cỡ mét → chìm trong mesh; nhân bán kính fit ×100.
-- **Fit Controls hỏng trên mesh low-poly hở** (đế giày, cổ áo hở → phép đếm chẵn/lẻ sai): nó phóng vòng tới ×6, chạy lần hai còn nhân dồn. Người dùng 2026-11-02 chê "chưa gọn". Cách làm gọn: đo mặt cắt mesh (cắt cạnh, chỉ lấy đỉnh có skin trội thuộc khớp đó — `vertex_weights` dùng id đỉnh TOÀN CỤC `R.Mesh(...).G`, mesh khác đứng trước thì chỉ số lệch) rồi đặt bán kính = mặt cắt + 2–3 cm (ngón +0,8); vòng chìm trong quần/giày/thân thì dời hình vòng dọc xương tới chỗ chi lộ ra (đùi dưới mép quần, trên giày, mũi giày, bắp tay, trán); IK chân = hộp ôm giày; scapula = đĩa nhỏ trên vai, ngoài vùng đầu; vòng FK phải vuông góc với xương. Chỉ đổi điểm curve, không đổi pivot. Lưu hình bằng `curve_points` ra JSON để dựng lại (mẫu `work/g_lumbercity/rig/ctl_shapes.json`).
-
-- **Frolvy 0.9.36 chỉ cho script AI ghi vào `Documents\Frolvy` và `%TEMP%`** (2026-11-04, Windy): `os.makedirs`/`open(...,"w")`/`save_scene` ra `E:\tvc_source` bị chặn. Làm việc trong `Documents\Frolvy\<dự án>\`, chép sang thư mục team bằng lệnh ngoài Frolvy.
-- **Driven key và node toán (reverse/clamp → `set_node_output`) KHÔNG lái được trọng số constraint** (`parentConstraintN.w0/w1`) dù `driven_keys()` liệt kê và tài liệu nói được (2026-11-04): constraint vẫn trộn theo giá trị gốc. Chỉ `set_attr(...w1, 0)` trực tiếp là có tác dụng (không key được). → Không làm công tắc không gian bằng trọng số: prop theo MỘT control trong tay + control đích world, nướng theo đích khi cần bay tự do (`work/endless_kicker/rig/build_windy_rig.py` `staff_bake_world`).
-- **`api.constraints()` trả MỌI constraint của scene**, không theo vùng chọn; `rename` constraint trả False. Tìm constraint của mình bằng tập trước/sau khi tạo. (Đã từng nhận nhầm `spineWaist_M` của Rig Builder và gắn driven key vào nó.)
-- **Sau `open_scene` (vd cuối `export_clip`) undo trống và `new_scene()`/`open_scene()` trả False nếu scene bị coi là có thay đổi**; lệnh `import_file` ngay sau đó sẽ nhập CHỒNG vào scene rig. Luôn `assert api.new_scene()`; muốn bỏ thay đổi thì `save_scene(<temp>\junk.fv)` rồi `open_scene(file sạch)`.
-- Tay "găng" (chỉ ngón giữa + ngón cái, Windy): fit Middle1–3 + Thumb1–3, Rig Builder dựng được; `fix_thumb_curl` đã sửa để lấy đốt cuối có thật (ThumbFinger3).
-- Tự render mesh đã biến dạng khi viewport Frolvy quá nhỏ: `api.mesh_data(mesh, True)` → JSON trong temp → `work/endless_kicker/rig/render_posed.py`.
-
-## Unity Generic: rig Frolvy lái skeleton của team
-
-Khi Unity nhập FBX dạng **Generic** (`animationType: 2` trong `.meta`), clip chỉ chạy trên đúng skeleton cũ (tên, cây joint kể cả joint phụ `*Part1_*`, `root`, đạo cụ, hướng trục). Đừng xuất joint DEF đổi tên. Làm như G-LumberCity (`work/g_lumbercity/rig/build_worker_rig.py`):
-1. Nhập FBX model có mesh + skin của team; skeleton team giữ nguyên làm skeleton xuất, mesh giữ skin team.
-2. Fit đặt đúng vị trí joint team (chỉ thêm joint cuối / pivot chân), Build Rig, `after_rebuild`.
-3. Mỗi joint team `constrain('parent', True)` vào DEF tương ứng; joint phụ theo DEF cha; `root` theo `CTL_Main`; đạo cụ theo control riêng (group là con joint DEF cổ tay).
-4. Kiểm: mọi joint team giữ offset với DEF khi kéo IK/FK cả hai bên (`follow_test`).
-5. Xuất: lưu scene anim → (scene có anim layer: `frolvy_layers.bake_for_export` trên bản sao trước) → bake joint team → `export_scene` → mở lại scene → `fbx_ascii_keep.py` chỉ giữ cây `root` + mesh. Nhập lại để so tư thế (phải lệch 0).
-
-## Sửa anim: luôn trên anim layer (người dùng 2026-11-04)
-Sửa anim đã có (góp ý, clip đã xuất) thì không key lên Base: mỗi vòng sửa một layer additive `fix_r<N>_<nội dung>` bằng `scripts/frolvy_layers.py` (`start_fix`, `key`/`offset` kèm `hold`, `bake_for_export` trước khi xuất). Lý do và các bước: `.claude/skills/animation/knowledge/details/user_blocking.md#sửa-anim-trên-frolvy`. Lỗi layer của Frolvy 0.9.36: `set_key` trên layer cộng thêm lưu tổng (cộng đôi) và key mọi kênh của node; `flatten_layers` / `bake_keys` / `export_scene` cộng đôi layer cộng thêm (feedback #14–#16). **Đã sửa ở bản sau 0.9.79** (`a9e3177`): key trên layer additive lưu phần cộng thêm (giá trị muốn − các layer dưới), `set_attr` khi layer additive đang active hiện đúng giá trị; flatten giữ nguyên. Bản cũ hơn vẫn cộng đôi.
-- **Rig không có switch FK/IK (Build Rig mặc định, pháp sư chibi 2026-11-03):** tay/chân/cột sống chạy bằng IK handle (`api.ik_handles()`: ikArm_*, ikLeg_*, ikSpine_M); xoay control FK không làm DEF nhúc nhích, `set_ik_blend(h,0)` cũng không đủ. Thử skin: `set_ik_enabled(h, False)` + `set_frame` để cập nhật, xong bật lại. `deform_test` chỉ tắt qua switch nên không dùng được cho rig này.
-- **Skin tự động trên model ít poly** (chibi 1568 đỉnh, cạnh 10–18 cm) để Shoulder/Scapula ăn lên tận đầu, Hip lên bụng và sang chân kia, Root xuống đùi trong → hạ vai méo đầu 5,5 cm, nhấc đùi kéo bụng 9,8 cm. Chia lại theo chiều cao như mục 4, nhưng dải chuyển phải phủ ≥ 2 vòng đỉnh (dải hẹp hơn một cạnh thì nếp gấp dồn một vòng). Riêng gối/khuỷu: chọn dải theo **độ dày quanh khớp khi gập** (khoảng cách nhỏ nhất tới joint / bán kính lúc nghỉ), không theo tỉ lệ cạnh: gối chibi chốt Hip→Knee 0,32–0,36 (gối 0,29): 0,79, dải rộng 0,22–0,44 chỉ 0,54.
-- `mesh_data` chỉ trả mesh gốc; tính skin offline (numpy ngoài Frolvy) từ `world_matrix` ở từng pose + `vertex_weights`, thử nhiều phương án rồi mới `set_skin_weights` một lần. Lưu bản weight cũ trước (`weights_backup_*.json`).
-- Không có lệnh frame vùng chọn: chụp tự kiểm bằng camera tạm (`create_camera` + `set_transform` + `look_through`), xong `look_through('persp')` và xóa camera. Camera xoay Y −90 có lúc ra khung trống; dùng +90 từ phía +X.
-- **Gỡ rig để sửa mesh rồi build lại** (pháp sư 2026-11-03): xóa `CTL_Main_grp` không xóa con (chúng bị đẩy ra gốc) → xóa mọi node không thuộc fit/mesh. Nhưng IK handle (`ikArm_*`, `ikLeg_*`) và constraint `*_follow` vẫn nằm lại, không xóa/đổi tên được qua API, lưu/mở lại file vẫn còn, và Build sau đó KHÔNG tạo được IK tay/chân (chỉ có SpineSwitch). Cách chắc: lưu fit (`save_fit_skeleton`) + weight theo thứ tự đỉnh → `export_scene(fbx,"fbx")` → `new_scene()` → `import_file` (mesh vào tên `Model::body`, đổi lại tên; thứ tự đỉnh giữ nguyên, id toàn cục đổi) → `load_fit_skeleton` → build → chép weight theo chỉ số đỉnh. Unbind ghi transform của object vào đỉnh (gậy giữ chỗ, transform về 0).
-- **Gối gãy gắt khi gập = joint lệch vòng lưới gối trước tiên** (pháp sư 2026-11-03, user: "khớp đầu gối đang bị lệch với curve mesh"): Knee đặt theo tỉ lệ đùi/ống chân (0,29) thấp hơn hai vòng xiên của gối 6,5 cm. Đặt Knee ở tâm vòng gối (0,355) rồi mới chọn dải skin: độ gãy 90° giảm 141° → 64°, dày 0,82. Dải chọn bằng lưới (độ gãy = trung bình 8 cạnh tăng góc nhị diện nhiều nhất ở 60°/90°, độ dày = khoảng cách nhỏ nhất tới joint lúc gập / lúc nghỉ): gối −24/+12 cm, khuỷu ngoài −19/+12 trong −14/+9, cổ tay/cổ chân −14/+9; hông và vai giữ dải cũ. Dải hẹp (4–8 cm) làm nếp gập dồn một vòng → user chê "không mượt".
-- **Hai pole chân lệch nhau sau khi tự kiểm** (Ninja 2026-11-03, user: "sao 2 bên lại bị lệch nhau"): `check_rig_moves` cũ trả autoSnap trước fkIk → chuyển về IK là snap tư thế FK lên pole (lệch 10–24 cm), rồi mình còn lưu nó như "tư thế của người dùng" và áp lại sau Rebuild. Đã sửa thứ tự (fkIk trước, autoSnap sau). Sau mọi lần tự kiểm, in control khác 0; đừng chép "tư thế người dùng" nếu nó chỉ gồm pole/IK do autoSnap đẩy.
-- Gối IK lệch vào trong khi Hip không thẳng hàng với cột chân nhìn trước (Hip x −0,09, gối/cổ chân −0,11..−0,115): IK đặt gối trên đường hông–cổ chân. Đặt Hip theo tâm cột đùi (−0,11). Knee phải nhô trước đường hông–cổ chân (z) vài mm, nếu không IK gập ngược.
-- **Rebuild sau khi dời Root/Ankle không cập nhật nhóm IK** (Ninja 2026-11-03, nâng Root 0,58 → 0,656, Ankle 0,09 → 0,168): ở FK đúng, ở IK thân trên lên +7,6 cm và bàn chân nhấc +7,8 cm. Sửa tay: `PIV_Heel_*_grp` = gót − cổ chân (cục bộ dưới CTL_IKAnkle), `CTL_IKChest_M_grp`/`CTL_IKMid_M_grp` = Chest/Spine1 − Root (y, z). Pole chân trong `spacePoleLeg` không dời bằng set_transform nhóm. Luôn chạy `def_vs_fit_both` và đọc cả phần `current` (IK), không chỉ `fk`.
-- **Mông vỡ khi nhấc/dạng chân** (Ninja 2026-11-03, user: "paint vỡ cái đít rồi"): (1) đỉnh đường giữa (x = 0) bị vòng chép đối xứng bỏ qua nên chỉ ăn Hip_L → khe mông/háng lệch, cạnh đáy háng 1,5 cm xé ×4,9; đỉnh giữa háng đặt Root 50 % + Hip_L 25 % + Hip_R 25 %. (2) Mặt sau (mông) cần dải Root→Hip rộng hơn mặt trước: hoà theo z (mặt trước −7/+20 cm, mông −5/+40 cm quanh Hip). Giãn diện tích mặt mông ×2,73 → ×1,75. Bộ đo cạnh chỉ xét đỉnh "có di chuyển" sẽ bỏ sót đỉnh đứng yên sai, như đỉnh giữa không ăn bên đang thử: đo toàn bộ đỉnh.
-- **`deform_test` từng trả switch sai thứ tự** (Ninja 2026-11-03: chạy xong pole chân lệch 7,6 cm, tay FK xoay 0,2–0,4°). Đã sửa (fkIk trước, autoSnap sau). Sau mọi lần thử vẫn in control khác 0; so với file đã lưu trước khi kết luận là "pose của người dùng".
-- **Đo skin bằng ma trận rig thật:** `fk_rest` → xoay control → `mul34(M34(j), inv_rigid(rest))` cho mọi DEF → ghi JSON → tính LBS + độ gãy (góc nhị diện tăng, trung bình 8 cạnh lớn nhất) offline bằng numpy. Tổng bình phương log độ giãn cạnh đánh giá sai khuỷu/gối (nó thích dồn gập vào cạnh dài) → chọn dải theo độ gãy + độ dày. Ninja: khuỷu/gối hiện tại (gãy 50°/48° ở 90°) tốt hơn mọi dải smoothstep thử, giữ nguyên.
-- Háng Ninja: đỉnh sát đường giữa (|x| 1–2 cm) Hip 0,58–0,70 kề đỉnh giữa Hip 0,25 → gãy khi nhấc/khép đùi; trần Hip 0,45 (dư sang Root): gãy 72→59° (nhấc), 61→43° (khép), 80→66° (xoạc).
-- **Chép pose Studio → Frolvy** (Ninja idle 2026-11-03): key Studio ở `work/store/<nv>_*_pose_lab/keys/<clip>-<ver>-F<n>.json`, `pose[j] = [qx,qy,qz,qw, tx,ty,tz]` local (three.js, m; rig Studio bind mọi khớp góc 0 nên quaternion local = xoay trong trục thế giới). Control FK của Frolvy: Euler theo **Rz·Ry·Rx** (không phải XYZ của three.js); nhóm offset ngón giữa bị xoay nên đo khung A từng control (xoay 90° từng trục, lấy trục quay của DEF) rồi `L = Aᵀ Q A`. Làm: mọi switch FK + autoSnap 0 → đặt xoay → hạ Root tới khi bàn chân thấp nhất chạm đất (chân Frolvy ngắn hơn: Studio hạ 7,2 cm → Frolvy 6,6 cm) → chân: autoSnap 1 rồi fkIk 1 (IK snap đúng 0 mm). Cột sống không có autoSnap, sang IK lệch đầu 14 cm → để FK. Kiểm bằng so ma trận xoay DEF với Studio (lệch ≤ 0,13°), không so hướng xương (vị trí nghỉ hai rig khác). **Model Ninja ở Studio bị lật trái/phải so với Frolvy** (kunai: Studio `Wrist_L` +X, Frolvy `Wrist_R` −X) → soi gương: đổi tên L↔R, quaternion (x,−y,−z,w), dời x → −x.
-- **`FL.key` / `set_key` trên layer additive làm hỏng thuộc tính tuỳ biến `space` của `CTL_IKWrist_*`** (Hero_Blade idle 2026-11-05): `space` 2 → 3, control đổi không gian, tay nhảy 22 cm dù tx/ty/tz chỉ đổi 0,3 cm; `move_key` lên kênh enum này không tuyến tính. Cách chữa: sau khi key, `api.delete_key(node+".space", f)` mọi frame trên layer (layer không có key = đóng góp 0), rồi đọc lại `space` = giá trị Base ở cả hai tay. Kiểm bằng vị trí tay trong khung ngực với layer tắt/bật, không chỉ số kênh. **Đã sửa ở bản sau 0.9.79** (`a9e3177`): dial/enum trên layer additive cũng lưu phần cộng thêm, `space` giữ đúng. Bản cũ hơn vẫn cần xoá key `space` như trên.
-- **Idle tay duỗi gần thẳng (~93% tầm với)** thì khuỷu rất nhạy: cổ tay dời 2,4 cm dọc cánh tay → khuỷu xoay ~15°. Muốn tay "dời nhiều, xoay ít": giữ thành phần dọc cánh tay (vai→cổ tay) gần 0 (hệ số 0,1), nhân phần tiếp tuyến 1,4–2,5, giảm xoay `Weapon`/`IKWrist.ry` về 0,3–0,4 quanh trung bình; làm trong khung ngực rồi đổi sang tx/ty/tz của control bằng ma trận trục đo từ +2 cm mỗi trục.
-- **Sửa fit đã nạp: sửa trực tiếp trên joint, đừng xoá rồi nạp lại** (chibi gậy 2026-11-05): chọn `FitSkeleton` rồi `delete_selection()` chỉ xoá vòng, joint còn nguyên → `load_fit_skeleton` nạp chồng bộ thứ hai. Bỏ phần tử giữa danh sách `.fvfit` làm lệch chỉ số `parent` của các joint sau. Thêm đốt: `rename` + `insert_joint(cha)` (tìm tên mới bằng ls trước/sau) + đặt translate; xong `save_fit_skeleton`.
-- **Ngón cái sau Build bản mới** (chibi gậy 2026-11-05): Rig Builder đã tự lái trục Z (`wire_..._rz_fng`), không còn `_ry_fng` → `thumb_into_palm` để lại `fng_cy_*` treo (check_rig báo "answer goes nowhere"): xoá chúng. Dấu `fng_c_DEF_ThumbFinger*` thử cả ±, chọn dấu làm đầu ngón cái lại gần MiddleFinger1 khi handPose 1/2 (chibi: L âm, R dương). `fix_thumb_curl` báo `_L?/_R?` khi chỉ đo thumbCurl.
-- **Ngón cái nắm bay lên mu tay** (Nova 2026-11-13, chờ user kiểm bằng mắt): rig Nova chỉ có curl trục Z với dấu ngược (đầu ngón y 109 → 120) và không có ry_fng. Sửa `work/runner_hybrid/rig/thumb_fist.py`: đổi dấu rz (trái +, phải −) và thêm trục Y chạy theo curl bằng node `add` `wire_*_ry_fng` (CTL.ry + `fng_cy_*` = multiply(fng_c)), nối vào `wire_*_ry`; hệ số g=0,55 × góc gốc (35/50), ry = 1,5 × rz. Đo: ry dương kéo đầu ngón vào z (ngang qua lòng), rz dương kéo xuống/ngược; chọn hệ số bằng lưới đo `tip()` ở handPose 2 (đầu ngón ≈ (73, 105, 1) trùng đường ngón giữa).
-- **Snug / Fit Controls đo cả mesh vũ khí** (Nova 2026-11-13): súng cầm dọc có đầu nòng ở y=-36 → `Body.lo` thấp → vòng Main, hộp IKAnkle chui xuống sàn, chiều cao H phình (cỡ switch, pad). Chạy `work/runner_hybrid/rig/snug_body_only.py` (`run(api, [controls])` chỉ mesh thân; `lift_above_floor` cắt Toes/IKAnkle lên sàn). Sau mỗi snug: kiểm y thấp nhất của control chân/Main ≥ 0 và đối xứng L/R (`mirror_curve_shape` lấy bên chuẩn).
-- Control trên mesh low-poly: đo mặt cắt bằng **cắt cạnh theo mặt phẳng vòng** (trục có CV = 0), giới hạn bán kính để không ăn chân/tay kia, rồi `set_curve_points` (tỉ lệ trong mặt phẳng + dời dọc xương) và `mirror_curve_shape` bên R → L. `add_attr(c,"fitScale",6.0,0,0,"float","",False)`.
-- **Rig Builder hướng trục joint về con ĐẦU TIÊN** (chibi 2026-11-05): fit có ThumbFinger1 trước MiddleFinger1 → `DEF_Wrist` chĩa X về ngón cái (lệch ~50°). Trong bảng fit luôn đặt ngón giữa/trỏ trước ngón cái và đạo cụ. `api.parent` lại không đổi thứ tự; phải tạo lại chuỗi ngón cái (create_joint dưới Wrist, chép orient/translate/nhãn, xoá chuỗi cũ) rồi Rebuild. Kiểm: X của `DEF_Wrist_R` ≈ (−1,0,0).
-- Control "đều": mọi vòng = khung bao mặt cắt trong mặt phẳng vòng + khoảng hở đều (tay chân 2–2,5 cm, ngón 1 cm, thân 3 cm; IK thân 5,5, Root 8), lọc điểm theo bên (x<0 cho _R). `ring_axis` lấy trục có độ trải nhỏ nhất (không phải |giá trị| nhỏ nhất: vòng đã dời dọc xương sẽ bị nhận sai).
-- **"1 chuỗi" = một chuỗi tổng, không phải mỗi bên một** (chibi áo choàng 2026-11-05, user: "đã bảo là 1 thôi sao vẫn để 2"): joint side "right" bị Rig Builder nhân sang L. Áo choàng/đuôi một chuỗi: đặt ở x = 0, `set_joint_label(n,"centre","prop")` → ra `DEF_Cape*_M`, không nhân đôi.
-- **Dời control FK mà joint đi hướng khác** (chibi 2026-11-05, user: "control đi 1 đằng vũ khí đi 1 đằng"): `add_translate_wires` nối thẳng tN→tN nhưng nhóm offset của control và cha của DEF khác trục (31/41 control). `after_rebuild` giờ gọi `fix_translate_wires` (rest + A·t, A đo ở FK rest). Kiểm: dời control 5 cm theo từng trục ở FK, `inv(ctl)·DEF` không đổi. Control đạo cụ đặt ngoài phần mesh phình (vòng gậy từng lọt trong đầu gậy).
-- **Key sau `set_transform` mất xoay** (Windy idle F0 2026-11-05): `set_transform(c, t, r, s)` trên rig tham chiếu (namespace) rồi `set_key()` → kênh rx/ry/rz bị key = 0 (translate giữ). Đặt xoay bằng `set_attr(c+".rx", …)` từng kênh trước khi key, rồi `set_frame` qua lại và đọc lại để chắc.
-- **Lần gộp kiến thức 2026-11-12 (`11705e3`) đã thay `frolvy_rig_tools.py` bằng bản cũ** (mất `match_switches`, `fix_translate_wires`); khôi phục từ `651edba`. Thiếu hàm nào trong `R` thì so với lịch sử git trước khi viết lại.
-- Chuỗi không muốn Build nhân sang bên kia (vải hai bên khác nhau): đặt side `centre` cho từng chuỗi, tên riêng mỗi bên (Hero Axe `FurR*`, `FurL*`).
-- Đường dẫn script trong máy này: `C:\Users\Admin\Documents\AI_animation\.claude\skills\frolvy_rig\scripts` (không phải ổ D).
-
-- **Key xoay ở frame 0 bị lưu thành 0** (Pyromancer IdleShop 2026-11-13, người dùng: "nhấn S để lưu lại key thì tự nhảy sang pose khác"): lần `set_key` đầu tiên lên một kênh xoay ở frame 0 ghi 0 (kênh dời đúng), các frame sau đúng. Cách làm: key xong cả clip thì `delete_key(path, 0)` mọi kênh rồi đặt lại giá trị + `set_key` ở frame 0; kiểm bằng cách đọc lại từng key so với giá trị định đặt. Đặt giá trị bằng `set_attr` từng kênh, không `set_transform`.
-- **Timeline đang PHÁT trong lúc script ghi key** (Pyromancer IdleShop v4, 2026-11-13): frame tự chạy giữa các lệnh api (frame đầu/cuối lần gọi khác nhau: 112 → 0 → 115), mỗi `set_attr` sinh key ở frame đang phát → 318 kênh có key ở mọi frame lẻ, bản ghi hỏng. API không có lệnh dừng phát: trước khi ghi key, gọi `current_frame()` ở 2 lần `execute_code` liên tiếp; khác nhau = đang phát → nhờ người dùng dừng. Sau khi ghi luôn đếm key ngoài các frame định key (phải 0).
-- **Key thừa khi người dùng kéo timeline lúc script đang ghi** (cùng phiên): mỗi `set_attr` sinh key ở frame đang đứng (key ở 4, 7, 10… và 76 trên mọi control). Ghi cả clip trong MỘT `execute_code` (app bị khoá trong lúc chạy), xoá sạch key cũ trước, sau đó liệt kê key nằm ngoài các frame định key (phải 0).
+- **hero song đao** (người dùng 2026-11-10: "không được tạo thêm anim layer trong quá trình sửa file"): sửa thẳng Base, chỉ thêm key ở frame mới, không đụng key người dùng đã đặt.
+- **Dự án khác**: luật gốc 2026-11-04 là mỗi vòng sửa một layer additive `fix_r<N>_<nội dung>` bằng `scripts/frolvy_layers.py`. Sau quyết định 2026-11-10 thì **hỏi người dùng trước** khi tạo layer.
+- **Không gọi `delete_layer`** trên layer có key khi người dùng đang mở phiên: Frolvy sập, mất phần chưa lưu (2026-11-30).
+- Các bước dùng layer: `.claude/skills/animation/knowledge/details/user_blocking.md`, mục "Sửa anim trên Frolvy". Lỗi layer theo phiên bản: `references/frolvy_traps.md`.
 
 ## Báo kết quả
-Mở đầu bằng việc đã làm được gì. Ghi số đo cụ thể (vị trí, %, số đỉnh), những gì giữ nguyên, những gì chưa kiểm (ví dụ chưa thử pose thật), file đã lưu chưa. Ghi bài học mới vào skill này.
 
-## Lỗi của Frolvy
-Gặp lỗi Frolvy: thêm một dòng vào bảng `work/frolvy_feedback.md`, viết ngắn (Lỗi / Cách thấy / Mong muốn, mỗi ý một câu). Hỏi người dùng rồi mới gửi.
-
-- **Góc Euler tích luỹ (2026-11-14, Pyromancer Showcase v13):** plan dựng bằng script có thể mang góc 7560° (21 vòng) qua các lần unwrap; nhìn vẫn đúng nhưng `api.transform` trả góc đã rút gọn → key chèn thêm (nhịp cười) làm khớp quay vòng 40 cm/F. Trước khi chèn key: đưa cả đường cong về gọn (trừ cùng một bội 360 cho mọi key của kênh đó), và quy giá trị key mới về cùng nhánh với key trước nó.
-
-## Đặt joint cho nhân vật thú / chibi: quy tắc rút ra từ MeoTom (Hậu chỉnh tay 2026-11-19, so số đo)
-Hậu dời 18/33 joint hơn 2 cm (TB 2,5 cm, lớn nhất 8,4 cm) sau khi tôi đặt bằng tâm mặt cắt. **Đặt joint = điểm xoay giải phẫu, không phải tâm hình khối.** Quy tắc, kèm số đo MeoTom (cao 1 m):
-- **Cổ chân**: ở chỗ chân gặp bàn chân, **thấp**, trên gót bàn chân (y 0,065), KHÔNG ở chỗ thắt mặt cắt (tôi đặt 0,115, lệch 5 cm). Đùi và ống chân gần bằng nhau (Hậu 12,2 / 11,5 cm; tôi 10,7 / 7,7).
-- **Gót (Heel)** nằm dưới cổ chân (z gần z cổ chân), không lùi ra sau bàn chân (tôi sai 4,3 cm ra sau, 2,6 cm ra ngoài).
-- **Hướng bàn chân = đường gót → mút ngón nhìn từ trên, xoè ra ngoài ~40°** (Hậu: Heel→ToesEnd 39°). Tôi đo bằng tâm đáy bàn chân + hộp nhỏ nhất được 5–9° vì bàn chân là cục tròn có 3 múi ngón xoè: **không dùng PCA / tâm đáy; nhìn ảnh nhìn từ trên, lấy đường tới mút các múi ngón rồi hỏi/kiểm bằng ảnh.** FootSideInner/Outer vuông góc trục đó.
-- **Hông** gần đường giữa hơn tâm bbox đùi (Hậu x ±0,068; tôi đẩy ra 0,093 theo bbox bị lệch vì mesh bất đối xứng): lấy **tâm đùi trung bình hai bên ở độ cao hông**.
-- **Cột sống chia đều**: Root 0,316 → Spine1 0,409 → Chest 0,500 (cách 9,2 cm), rồi Neck 0,614. Tôi đặt 0,31/0,385/0,50 (cách 7,5 / 11,5 cm) và Neck thấp 2,9 cm.
-- **Tay**: Scapula gần đường giữa (x ±0,016) và Shoulder trong thân (x ±0,091), không ở mép chỗ cánh tay mọc ra (tôi 0,05 / 0,115). Khuỷu, cổ tay, đầu bàn tay đặt theo tâm cánh tay là đúng.
-- **Tai**: gốc tai (Ear1) ở **chân tai sát đỉnh đầu, vào trong** (x ±0,11–0,114; tôi đặt 0,157–0,165 theo tâm mép ngoài, lệch ~5 cm); 2–3 đốt sau đi theo **sống tai**. Mesh bất đối xứng: đặt từng bên (side centre, không mirror).
-- **Hàm**: bản lề giữa đầu ngang miệng (Jaw y 0,70, z 0,11); **JawEnd ở mút môi dưới / cằm phía trước** (y 0,686, z 0,265), không ở đáy cằm (tôi 0,615 / 0,225).
-- **Đỉnh đầu** (HeadEnd) = đỉnh sọ không tính chỏm lông / tai (0,926; tôi 0,965).
-- **Đuôi**: theo đường tâm đuôi, **thêm đốt ở chỗ đuôi cuộn** (Hậu thêm 1 đốt, hạ Tail5/Tail6 3,4 / 8,3 cm); điểm cuối cùng nằm trong mesh đuôi, không cắt ngang chỗ cuộn.
-- **Hướng (orient)**: mọi chuỗi (đuôi, tai, hàm) có trục X chạy dọc xương về joint con, Y gần hướng lên thế giới; tay / chân do Rig Builder tự aim đã dọc xương. **Thân / cổ / đầu giữ trục thế giới** (aim X dọc xương làm Frolvy build sai: control to, joint bàn chân lệch cả chục cm). Cách làm: `make_fit_v11.py` (`work/_inbox/dong-meotom-rig/rig/`) ghi orient tương đối + translate theo khung cha, sau `load_fit_skeleton` đưa kênh xoay các joint về 0 (xem `pipeline.py`). `api.orient_joint` không đủ (chỉ bù kênh xoay, trục thế giới không đổi).
-- **Quy trình**: đặt theo hình mesh từng vùng, rồi **chụp nhìn trước + bên + trên, joint chồng mesh, gửi người duyệt từng bước** trước khi build; số đo tâm mặt cắt chỉ để tham khảo. Người dùng chỉnh joint trong scene thì đọc lại scene (vị trí thế giới), giữ nguyên, chỉ aim lại hướng chuỗi (đuôi/tai/hàm) và dựng lại.
-- **Key lại frame 0 (2026-11-14, Pyromancer Attack v7):** sau khi xoá key ở F0, chuỗi `set_frame(0)` → đặt giá trị → `set_frame(0)` → `set_key` key NHẦM giá trị đọc lại từ đường cong (ngoại suy từ key kế) → cả người F0 lệch idle. Đặt giá trị rồi `set_key` ngay, không gọi set_frame giữa chừng; kiểm cả F0 và F cuối sau khi key.
-- (2026-11-14, Pyromancer Attack v10) Giá trị thử đặt lên control đã có key không bị curve ghi đè khi set_frame qua lại → muốn thử thì undo ngay sau đó; `open_scene` trả False (không mở) khi scene còn thay đổi chưa lưu → undo trước. Áo choàng vải cho đòn nhanh: `work/runner6/hero_pyromancer_attack/cape_sim.py` (`cape_run`, quán tính ×1, giảm chấn 0,93; anim chậm như Showcase dùng ×3 / 0,97).
+Mở đầu bằng việc đã làm được. Ghi số đo cụ thể (vị trí, %, số đỉnh), cái giữ nguyên, cái chưa kiểm, file đã lưu chưa.
+Lỗi của Frolvy: thêm một dòng vào bảng `work/frolvy_feedback.md` (chưa có file thì tạo), ngắn (Lỗi / Cách thấy / Mong muốn, mỗi ý một câu). Hỏi người dùng rồi mới gửi.
+Bài học mới: ghi vào đúng file ở bảng "Đọc khi", mỗi bài một nơi.

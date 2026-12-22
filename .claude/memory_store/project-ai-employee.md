@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-13T08:24:12.433Z
 ---
 
-User (Hậu) 2026-11-13: tạo "AI Animation" chứa kiến thức + skill của repo như một nhân viên: có mail, tài khoản riêng trên WorkAI và HorusChat để trao đổi và nhận việc. Quy trình đầy đủ: `docs/quy_trinh_nhan_viec_horuschat.md` (đọc trước khi sửa quy trình). Liên quan [[feedback-chat-dispatcher]], [[reference-horuschat-mcp]], [[reference-workai]], [[reference-phien-con-skills]], [[feedback-horuschat-thread-reply]], [[project-tung-rateus-idle]].
+User (Hậu) 2026-11-13: tạo "AI Animation" chứa kiến thức + skill của repo như một nhân viên: có mail, tài khoản riêng trên WorkAI và HorusChat để trao đổi và nhận việc. Quy trình đầy đủ: `docs/quy_trinh_nhan_viec_horuschat.md` (đọc trước khi sửa quy trình). Liên quan [[reference-horuschat]], [[reference-workai]], [[reference-sub-sessions]], [[reference-horuschat]].
 
 ## 1. Danh tính và tài khoản
 - Mail `animationa@horusvn.com`; WorkAI user id 534 "AI Animation" (role developer, **chưa thuộc project nào**); HorusChat `@animationa:localhost` (scope đọc/gửi/phòng/người dùng, thấy ~7 phòng gồm ArtAnimVFX, Nhóm Agent Employee, 3D_xamxi).
@@ -34,11 +34,6 @@ User (Hậu) 2026-11-13: tạo "AI Animation" chứa kiến thức + skill của
 ## 4. Công cụ
 `tools/horuschat_cli.py` (wait, rooms, history, who, say, sendfile, download, draft, drafts, send, reject; send cần `--expect`); `tools/jobs.py` (new, ls, get, find, set, log, progress, start, say, access, ask-add, notes; **lệnh con lấy đối số đầu làm id: đừng thử bằng `--help`**); `tools/paseo_cmd.py` (run, ls, logs, send, mode, stop; brief ghi vào `work/_subsessions/paseo/`, prompt chỉ trỏ file vì dấu nháy kép làm hỏng `paseo.cmd`); `tools/frame_burn.py`; `tools/identity.py`; skills `/agent-free` (Paseo, dài, gõ trực tiếp) và `/agent-mini` (Agent tool, ngắn, tự đánh thức); join phòng: `POST /v1/developer/rooms/{id}/join` (lời mời của Hậu thì phiên chính nhận, của người khác hỏi Hậu). Gửi file: multipart POST `/v1/developer/rooms/{id}/messages` (≤10 MiB).
 
-## 5. Việc đã làm
-- Thẻ `tung-rateus-idle` (idle 2D RateUs_anim.psd, 120F): duyệt, zip giao gửi Tùng, đã đóng. Bài học dựng ở [[project-tung-rateus-idle]].
-- Thẻ `tung-backtoschool` (idle + active Spine, mascot Back to School, thử nghiệm, không cần add WorkAI): Hậu duyệt bản active mới nhất 14:27, chờ giao (tách 2 anim idle / active). Phiên làm 2fd4bc6.
-- Chào 3 PM (Mỹ Nga @ngahdm, Vũ @vunq, Phượng @phuongntb) và 4 PM mới (@dungnn @haiht @vinhnt @datnt); trả lời Cường (@cuongdt) về báo cáo Profit (AI không có quyền / thông tin) và tiến độ Animator (phiên `cuong-animator-status`).
-
 ## 6. Bài học và bẫy (đã gặp)
 - Classifier chặn khi làm yếu kiểm soát (thêm lệnh tự gửi, Auto mode mặc định, cài thư viện ngoài): không tìm đường vòng; dừng, giải thích, user nói rõ hoặc thêm quyền rồi mới làm.
 - Gửi nhầm nháp theo số đoán (nháp phiên phụ chen số): luôn `send --expect`, lấy số từ kết quả `draft` của chính mình.
@@ -46,4 +41,4 @@ User (Hậu) 2026-11-13: tạo "AI Animation" chứa kiến thức + skill của
 - Tag: "tag chưa được" lần đầu là do tin 09:56 không tag 4 người được chào, không do dạng tên ngắn.
 - Lệnh thử `jobs.py ask-add tung-rateus-idle --help` đã gửi thật một tin xin add vào thread Tùng.
 - `claude --bg` (subsession.py) không hiện trong app Claude desktop; Agent tool hiện ở chip "subagents" nhưng người dùng không gõ được (nút "Open parent"); Paseo gõ trực tiếp được.
-- Tổng hợp việc team Art Animation (7 bạn: Hương 438, Dương 430, Hoàng 504, Hậu 51, Tùng 402, Sơn 226, Ngọc 435): `workai.py get "api/issues?assignee_id=<id>&per_page=100&page=N" --profile haunv`, lọc issue có `updated_at` trong 7 ngày, gom theo `project_id` (tên dự án: `api/projects`); không có `due_date` thì nói rõ không xếp được việc gấp. Lần 14/11 trả lời Hậu: số liệu thô ở work/_inbox/cuong_status/issues_art_7_20261114.json.
+- Tổng hợp việc team Art Animation (7 bạn: Hương 438, Dương 430, Hoàng 504, Hậu 51, Tùng 402, Sơn 226, Ngọc 435): `workai.py get "api/issues?assignee_id=<id>&per_page=100&page=N" --profile haunv`, lọc issue có `updated_at` trong 7 ngày, gom theo `project_id` (tên dự án: `api/projects`); không có `due_date` thì nói rõ không xếp được việc gấp. Lần 14/11 trả lời Hậu: số liệu thô ở (file trên máy).

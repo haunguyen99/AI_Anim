@@ -33,7 +33,7 @@ Ngày 2026-10-26. Bạn gửi bảng AutoPhysics của Cascadeur và duyệt đ�
 - **Chân đang chống:**
   - lấy theo dải chạm đất; nếu chưa tô dải thì chân chậm hơn 1,5 cm/F và thấp trong 4 cm là đang chống;
   - chân đang chống được đặt lại đúng chỗ bằng IK;
-  - chân "lún" chỉ tính khi thấp hơn mức của chính nó lúc chống. Lưới bàn chân Gaygor vốn nằm thấp hơn 0 khoảng 1,5–2 cm.
+  - chân "lún" chỉ tính khi thấp hơn mức của chính nó lúc chống. Lưới bàn chân boss chùy vốn nằm thấp hơn 0 khoảng 1,5–2 cm.
 - **Vật cầm (chùy):**
   - tay đang cầm = có điểm của chùy nằm trong khối bàn tay + 6 cm, đo trên **pose key**. Đo trên kết quả đã có lò xo thì lò xo đã kéo tay phải lệch 67 cm.
   - một tay cầm: chùy đi theo tay đó, đúng chỗ cầm của frame đó.

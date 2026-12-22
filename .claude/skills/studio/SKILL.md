@@ -1,6 +1,6 @@
 ---
 name: studio
-description: "Mở AI Anim Studio, ứng dụng tổng hợp chạy trên máy (http://127.0.0.1:8780): một viewport chung; General / Rig / Pose chỉ là bố cục (workspace), mọi công cụ dùng được ở mọi workspace. Dùng khi người dùng gõ /studio, nói \"mở Studio\", \"mở app\", \"mở viewport\", hoặc muốn mở một nhân vật / workspace cụ thể (vd \"/studio zom1\", \"/studio pose\")."
+description: "Mở AI Anim Studio, ứng dụng tổng hợp chạy trên máy (http://127.0.0.1:8780): một viewport chung; General / Rig / Pose chỉ là bố cục (workspace), mọi công cụ dùng được ở mọi workspace. Dùng khi người dùng gõ /studio, nói \"mở Studio\", \"mở app\", \"mở viewport\", hoặc muốn mở một nhân vật / workspace cụ thể (vd \"/studio <nhân vật>\", \"/studio pose\")."
 ---
 
 # /studio: mở Studio
@@ -12,7 +12,7 @@ Studio là tool chính: mở `http://127.0.0.1:8780` là vào thẳng viewport v
 1. **Bật server:** `preview_start` với `{name: "home"}` (`.claude/launch.json`, cổng 8780; đã chạy thì dùng lại). Ngoài Claude người dùng bấm đúp `tools/home/start.bat`.
 2. **Chọn trang:**
    - Không có tham số → `http://localhost:8780/` (cảnh trống; bước 3 chỉ kiểm ô Cảnh trống hiện, không đợi mesh).
-   - Có nhân vật → lấy id từ `curl -s http://127.0.0.1:8780/api/chars` (khớp id hoặc tên, không phân biệt hoa thường, khớp một phần được: "zom1" → `zom1_map1`) → `http://localhost:8780/studio/<id>`. Không khớp thì liệt kê các nhân vật đang có.
+   - Có nhân vật → lấy id từ `curl -s http://127.0.0.1:8780/api/chars` (khớp id hoặc tên, không phân biệt hoa thường, khớp một phần được) → `http://localhost:8780/studio/<id>`. Không khớp thì liệt kê các nhân vật đang có.
    - Có workspace (`general`, `rig`, `pose`; người dùng nói "mesh" = `general`) → thêm `?ws=<workspace>`.
    - Có tên anim (id trong `work/clips.json`) → mở nhân vật của anim đó, thêm `&clip=<anim>`.
    `navigate` tới trang đó trong tab preview.

@@ -1,11 +1,11 @@
 # Phiên con cho Claude Code trong VS Code: thiết kế
 
-Trạng thái: **lớp 1 đã làm và thử (2026-11-05)**, lớp 2 chờ quyết định. Kết quả thử và các điều phải xử lý nằm trong `.claude/skills/subsession/SKILL.md`. Người đề xuất: Claude, theo yêu cầu của lead Anim.
+Trạng thái: **lớp 1 đã làm và thử (2026-11-05)**, lớp 2 đã làm bản gọn (2026-11-06): extension "Phiên Claude" ở `tools/vscode_ext/` (đóng gói bằng `build_vsix.py`, không cần Node.js) và trang `/sessions` trong Home; tab Anim và phần thay Artifact chưa làm. Tên đã chốt: `subsession` (bên dưới còn ghi `phien_con`). Kết quả thử và các điều phải xử lý nằm trong `.claude/skills/subsession/SKILL.md`. Người đề xuất: Claude, theo yêu cầu của lead Anim.
 Liên quan: `docs/vscode_pilot.md` (thử nghiệm VS Code), `docs/huong_dan_vscode_claude.md` (hướng dẫn team).
 
 ## 1. Vấn đề
 
-Trong app Claude desktop, một phiên chính (vd phiên trực HorusChat) giao việc cho **phiên con** ("G-DieLoop: bind skin…", "Thử nghiệm VS Code…", "Báo cáo QLDH-1260…"). Phiên con chạy song song và tự báo kết quả về. Phiên chính nhắn thêm việc được, và các phiên hiện dạng cây.
+Trong app Claude desktop, một phiên chính (vd phiên trực HorusChat) giao việc cho **phiên con** ("game bắn ngang: bind skin…", "Thử nghiệm VS Code…", "Báo cáo QLDH-1260…"). Phiên con chạy song song và tự báo kết quả về. Phiên chính nhắn thêm việc được, và các phiên hiện dạng cây.
 
 Extension Claude Code trong VS Code (2.1.318) không có phần này:
 - Chỉ có nhiều tab chat độc lập, gom nhóm bằng tay (`Add Session Tab to Group`).
@@ -40,14 +40,14 @@ Trong một phiên Claude (VS Code, terminal hay app), lệnh chạy nền (`run
 | `tools/subsession/registry.json` (git bỏ qua) | Sổ phiên: id, tên, phiên cha, bản giao việc, thư mục làm việc, trạng thái, thời điểm, đường dẫn báo cáo |
 | `work/_subsessions/<id>/brief.md` | Bản giao việc (phiên con đọc đầu tiên) |
 | `work/_subsessions/<id>/report.md` | Báo cáo cuối của phiên con (2–3 câu kết quả + chi tiết) |
-| `.claude/skills/phien_con/SKILL.md` | Dạy Claude khi nào giao phiên con, cách viết brief, cách nhận báo cáo |
+| `.claude/skills/subsession/SKILL.md` | Dạy Claude khi nào giao phiên con, cách viết brief, cách nhận báo cáo |
 
 ### 3.2 Luồng
 
 ```
 Phiên chính                               Phiên con (claude --bg)
 -----------                               -----------------------
-1. subsession.py start --name zom1-rebind
+1. subsession.py start --name viec-a
      --brief "<việc, file, xong là gì>"
    → ghi brief.md, registry
    → claude --bg "<brief + luật báo cáo>"  ──►  đọc brief.md, làm việc
@@ -79,9 +79,9 @@ Phiên chính                               Phiên con (claude --bg)
 
 - "Giao việc X cho phiên con" → `start` + `wait`.
 - "Các phiên con đang làm gì?" → `tree`.
-- "Phiên zom1 tới đâu rồi?" → `log`.
-- "Bảo phiên zom1 làm thêm Y" → `send`.
-- "Dừng phiên zom1" → `stop`.
+- "Phiên viec-a tới đâu rồi?" → `log`.
+- "Bảo phiên viec-a làm thêm Y" → `send`.
+- "Dừng phiên viec-a" → `stop`.
 - Người dùng muốn nói chuyện trực tiếp: `claude attach <id>` trong terminal VS Code.
 
 ### 3.5 Còn phải thử

@@ -42,7 +42,7 @@ Quy ước: "loop" = edge loop vòng quanh chi / thân. Số loop là cho bản 
 **Vị trí loop so với joint.** Ba kiểu thường dùng:
 - **Loop ngay tại joint** (joint đi xuyên qua loop): quen thuộc ở khuỷu / gối, giữ đúng điểm gập.
 - **Hai loop đối xứng hai bên joint:** mềm hơn, đỡ nhọn đỉnh khuỷu.
-- Joint của rig phải nằm **ở trung tâm mặt cắt** của chi, đúng tâm nếp gập, không lệch ra ngoài mesh. Frolvy: dùng `R.sections` để lấy tâm mặt cắt, rồi đặt joint (skill `frolvy_rig` mục 2).
+- Joint của rig phải nằm **ở trung tâm mặt cắt** của chi, đúng tâm nếp gập, không lệch ra ngoài mesh. **Ngoại lệ: thú / chibi** đặt theo điểm xoay giải phẫu, không theo tâm mặt cắt (người dùng chỉnh thú chibi 2026-11-19: cổ chân thấp hơn chỗ thắt, hông và vai gần đường giữa hơn); số đo ở `.claude/skills/frolvy_rig/references/joints.md`. Frolvy: dùng `R.sections` để lấy tâm mặt cắt, rồi đặt joint (skill `frolvy_rig` mục 2).
 - Sai số vài mm không sao, nhưng joint lệch nhiều khiến phần weight 50/50 rơi vào hàng đỉnh sai, mesh gập méo.
 
 **Số loop tối thiểu quanh khớp.** Hầu hết nguồn: 2–3 loop cho khuỷu / gối (3 nếu muốn tròn trịa), 3–4 cho vai / hông. Bản low-poly chấp nhận 2 nếu nhân vật stylized và camera xa, nhưng bù bằng weight tay cẩn thận và (nếu cần) joint phụ.
@@ -206,5 +206,4 @@ Nguồn: [Game-Ace – game character skinning](https://game-ace.com/blog/game-c
 - **Thú**: chỉ có vài nguồn nhỏ (blog, một bài salivity), chưa có tài liệu chuẩn cho chân sau thú (khớp ngược).
 - **Cách sửa mesh chéo / lồng nhau**: tổng hợp từ kinh nghiệm chung, các nguồn tìm được ít nói trực tiếp.
 - Nhiều nguồn tìm được là blog / SEO (Tripo3D, Meshy, v.v.), không phải tài liệu hãng. Đáng tin hơn: Unity docs, Reallusion wiki, Polycount, bài của rigger / artist. Nên đối chiếu thêm với ghi chú của rigger nội bộ trước khi biến thành luật cứng.
-- Chưa chạy thử trên model thật của dự án (Frolvy / Studio). Nên thử checklist trên 1–2 nhân vật đã rig (ví dụ Hero RPG2, Bastion) để chỉnh số cho đúng với phong cách của team.
-- `MAP.md` chưa có dòng cho file này (theo yêu cầu không sửa file khác); nếu giữ, nên thêm một dòng vào bảng docs.
+- Chưa chạy thử trên model thật của dự án (Frolvy / Studio). Nên thử checklist trên 1–2 nhân vật đã rig (ví dụ hero song đao, boss giáp nặng) để chỉnh số cho đúng với phong cách của team.

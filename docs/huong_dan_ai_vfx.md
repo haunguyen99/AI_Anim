@@ -1,5 +1,7 @@
 # AI VFX: tài liệu dựng Agent làm VFX game (bản nháp, 2026-11-18)
 
+> **Trạng thái (2026-12-22):** kế hoạch cũ, đã làm theo hướng khác. VFX nay dùng ba skill `vfx-maker`, `vfx-shader`, `vfx-code`, luật ở `.claude/rules/vfx-art-lead.md`, tài liệu ở `Docs/VFX/`. Chưa có `.claude/skills/vfx/`, agent `vfx-director` và `tools/vfx/` nêu bên dưới.
+
 Mục tiêu: một Agent chuyên VFX (hiệu ứng game trong Unity), làm việc giống AI Animation: nhận order, làm bản đầu dùng được, có người chấm độc lập, tự ghi bài học sau mỗi việc.
 
 **Hiện trạng thật:** chưa có công cụ, skill hay kho kiến thức VFX. Mission VFX trên WorkAI (id 638, "GĐ2: AI VFX Workflow") ghi "chưa bắt đầu". Đã có sẵn: ComfyUI (sinh ảnh game, tách nền), Codex sinh ảnh, danh sách VFX của G-LumberCity (`work/g_lumbercity/gdd/anim_vfx.md`). Tài liệu này là kế hoạch để dựng phần còn thiếu, đi theo từng giai đoạn, giai đoạn nào cũng có cổng duyệt.
@@ -15,7 +17,7 @@ Mục tiêu: một Agent chuyên VFX (hiệu ứng game trong Unity), làm việ
 | Đo hiệu năng cơ bản (số hạt, overdraw, kích thước texture) | Nhận lệnh từ người khác ngoài người được giao |
 | Xuất gói giao: prefab + texture + video preview + ghi chú dùng | |
 
-## 2. Các loại VFX trong dự án (lấy từ GDD G-LumberCity)
+## 2. Các loại VFX trong dự án (lấy từ GDD một game)
 
 | Nhóm | Ví dụ | Cách làm dự kiến | Độ khó |
 |---|---|---|---|
@@ -99,7 +101,7 @@ Giữ ngày và lời người dùng. Bài mới thay bài cũ tại chỗ.
 | Dự án Unity nào dùng làm nơi thử? | Một project riêng "VFX test" copy từ dự án game, không chạm project chính |
 | Render pipeline (Built-in / URP) và nền tảng đích | Chốt một chuẩn, ghi vào `CORE.md` |
 | Ngưỡng hiệu năng | Số hạt tối đa mỗi hiệu ứng, kích thước texture tối đa |
-| Ca đầu tiên | VFX_Cutting (G-LumberCity) |
+| Ca đầu tiên | VFX_Cutting |
 | Ai duyệt cuối | Hậu, hoặc lead VFX |
 
 ## 8. Lộ trình thử nghiệm (khớp mission 638)
@@ -109,7 +111,7 @@ Giữ ngày và lời người dùng. Bài mới thay bài cũ tại chỗ.
 | 1. Khảo sát | Liệt kê loại VFX team đang làm, giờ/tuần, việc tốn giờ nhất | Bảng khảo sát |
 | 2. Thử nhanh texture | Sinh 1 flipbook khói + 1 flipbook tia lửa bằng ComfyUI / Codex | Sprite sheet đã tách nền, người dùng nhận xét |
 | 3. Thử nhanh Unity | Dựng 1 Particle System bằng code, quay video | Prefab + video |
-| 4. Order thật | VFX_Cutting theo GDD G-LumberCity | Bản giao + số giờ so với làm tay |
+| 4. Order thật | VFX_Cutting theo GDD một game | Bản giao + số giờ so với làm tay |
 | 5. Kết luận | Dùng được / cần điều chỉnh / chưa phù hợp | Báo cáo kèm ảnh, video, file |
 
 Time-box: mỗi giai đoạn tối đa 1 tuần, không cam kết kết quả (đúng như mission ghi). Báo cáo tuần ghi số giờ AI làm và số giờ người sửa.

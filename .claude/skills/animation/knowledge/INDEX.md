@@ -1,128 +1,146 @@
 # INDEX - mục lục kiến thức chi tiết
-Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` khi task đụng tới (Grep `^## <mục>` trong file đó).
+Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` khi task đụng tới (Grep `^## <mục>` trong file đó; tiêu đề mục bắt đầu bằng đúng tên anchor).
 
 ## Cập nhật sau mỗi task (không đợi nhắc)
-- Bài học mới → thêm vào đúng mục trong `details/` (chủ đề nếu dùng cho mọi loại; file loại anim nếu riêng loại đó); ghi ngày,
-  câu gốc của user, số đo; bài học mới thay bài cũ thì sửa tại chỗ và ghi "cập nhật <ngày>".
-- Thêm/sửa một dòng ở `CORE.md` CHỈ khi luật áp dụng cho mọi clip; giữ CORE.md < ~6 KB. Mục mới → thêm 1 dòng vào bảng dưới.
-- Gọi tên nguyên lý bị vi phạm cho mỗi feedback và thêm ví dụ vào `principles.md`.
+- Bài mới → thêm vào đúng mục trong `details/` (chủ đề nếu dùng cho mọi loại; file loại anim nếu riêng loại đó): câu gốc của user, ngày, số đo, nguyên tắc. Bài mới thay bài cũ thì sửa tại chỗ. **Một bài một nơi**, nơi khác chỉ trỏ tới.
+- Không ghi nhật ký phiên / trạng thái clip vào `details/` (đã có `work/clips.json`, git), **không ghi tên dự án / nhân vật**: gọi theo loại ("boss cầm chùy nặng", "chibi cầm trượng"); không để bài phụ thuộc vào script trong `work/` (phần lớn không có trong git).
+- `CORE.md` chỉ thêm khi luật áp dụng cho mọi clip; giữ < ~8 KB. Mục mới → thêm 1 dòng vào bảng dưới.
+- Gọi tên nguyên lý bị vi phạm cho mỗi feedback (`principles.md`).
 
-## Trạng thái theo loại anim
-| Loại | File | Trạng thái |
+## Theo loại anim
+| Loại | File | Mức kiến thức |
 |---|---|---|
-| Idle | `idle.md` | Gaygor Idle 133F (duyệt), Idle_Front 60F (duyệt v14), SDR Idle 1 pose (v19), Ninja Idle F1 (user chỉnh, `#ninja-guard-pose`) |
-| Attack | `attack.md` | Gaygor Attack 68F (làm cũ) tạm dừng; **Gaygor Attack 50 Blocking (quy trình B) polish v3 duyệt, xuất FBX 2026-10-23**; SDR Attack chốt polish v5 (xuất) |
-| Shoot / Reload | `shoot_reload.md` | SDR map06 đang làm (Reload spline v3) |
-| Walk/Run, Hit, Death, Skill, Jump/khác | `other_types.md` | chưa làm - khung trống + mẫu file; **thao tác máy / idle công nhân** (G-LumberCity, phân tích 2026-11-02) ở `#other` |
+| Idle | `idle.md` | Đủ công thức đã duyệt: thở, 1 pose, lơ lửng, chibi thế thủ |
+| Attack | `attack.md` | Đã duyệt: chùy nặng, ném dao, song đao, phép, đòn trong walk |
+| Shoot / Reload | `shoot_reload.md` | Đã duyệt: nỏ, súng lục, súng trống đạn, súng dài, súng hoả mai |
+| Walk / Run | `other_types.md#locomotion` | Có bài, chưa có clip mẫu duyệt trọn; tay: `/mirror_arm`, `/mirror_arm_run_walk` |
+| Hit | `other_types.md#hit` | Đã duyệt |
+| Death | `other_types.md#death`, `physics.md` | Có quy trình ragdoll, bản polish chưa được duyệt |
+| Skill / Cast / Showcase | `other_types.md#skill` | Showcase đã duyệt; Cast còn ít bài |
+| Thao tác máy / công nhân | `other_types.md#other` | Đã duyệt |
+| Pet bay | `pet.md` | Đã duyệt |
+| Jump, chuyển trạng thái | – | Chưa làm: dùng `other_types.md#template` |
 
-## Mục lục
+## Quy trình
 | Mục | Đọc khi … |
 |---|---|
-| **text_brief.md** | chỉ có yêu cầu bằng lời (không ref, không blocking): quy trình C, intake, bản thiết kế + bảng timing, pose 10%, phần còn thiếu (pose_build, đọc key Pose Lab, FBX nguồn) |
-| **gdd_stage0.md** | có GDD (xlsx / Google Sheet) hoặc cần ảnh key pose khi không có ref: giai đoạn 0 (đọc GDD → danh sách anim → câu hỏi → phân tích có nguồn → ảnh key pose bằng Codex trên render model thật → trang duyệt), mẫu prompt, đo tỉ lệ vũ khí, lỗi Codex hay gặp |
-| **user_blocking.md** `#dùng-anim-thư-viện-mixamo-làm-bản-nền-2026-11-10` | lấy anim Mixamo/thư viện làm bản nền, retarget sang xương team (`tools/retarget/`) |
-| **user_blocking.md** | quy trình B: AI rig trên Frolvy (MCP) → user key → FBX sang Studio; hoặc team đưa FBX blocking (không ref): cổng duyệt, script mẫu, luật (RotationOrder, mũi chân, cung nhấc chân, QA fold_backs) |
-| **review_process.md** `#home-app` | Home (quản lý dự án/anim), clip tạo từ Home, trạng thái hiện trên Home |
-| **arms_hands.md** | |
-| `#no-overbend` | tay/chân bị chê xoắn, bẻ quá; đặt tay lên prop; sau khi rig (joint_limits) |
-| `#twist-split` | chia xoắn vai/cổ tay; khiên/giáp trên cẳng tay |
-| `#fk-arm-plane` | dựng tay FK theo mặt phẳng khuỷu; bản lề khuỷu lệch trục, roll vô nghĩa |
-| `#palm-dir` | cầm dao/prop có lưỡi; lòng bàn tay quay sai hướng |
-| `#wrist-sweep-prop-dir` | góp ý về hướng prop bằng nét vẽ |
-| `#free-arm` | tay không cầm gì: IK theo nhịp, nắm đấm buông bị ngửa |
-| `#reach` | tay không với tới điểm cầm; tay qua đầu khuỷu khép; `solve_grip` trả None |
-| `#shoulder-compression` | vai lõm, "vai bị xoắn", chọn pole; ngưỡng căng da theo mesh |
-| `#elbow-pole` | "đẩy khuỷu ra", chỉnh độ cao/hướng khuỷu |
-| `#pole-spec` | dựng rig IK, đặt pole khuỷu/gối; trước khi render mọi version (pole_audit) |
-| `#spline-ik-arms` | spline tay đã giải IK từng key; "tay xoay loạn xạ" |
-| `#prop-hand-side-fk` | tay thao tác prop ở phía xa camera; chọn FK/IK; đọc tay vs prop ở góc top |
-| `#thick-bar-grip` | nắm thanh/tay quay dày; "bị nắm nhiều quá", ngón xuyên prop; rig tay trái lật trục |
-| **qa_anatomy.md** `#joint-coupling` | dựng / sửa bất kỳ key nào; khớp dùng lẻ loi (vai đứng yên khi giơ tay, chỉ xoay đầu không xoay cổ); thêm / chỉnh luật liên động |
-| **props_weapons.md** | |
-| `#heavy-prop-lever` | prop nặng cầm một đầu (chùy, búa) |
-| `#long-prop-flick` | đầu prop dài bị giật/vẩy |
-| `#oversized-prop` | prop quá khổ so với tay (súng 1,24 m) |
-| `#grip-big-shaft` | nắm cán to / áp lòng tay lên prop dày; tay chìm trong cán; nắm đấm rời prop |
-| `#solve-grip-notes` | dùng `solve_grip`/`regrip` (phi, P0_STRAIN) |
-| `#prop-measure` | đặt/đo vị trí, hướng, độ cao prop từ ref; note khoanh prop |
-| `#prop-penetration` | prop xuyên thân/đầu/áo; tránh xuyên mà tay căng |
-| `#grip-drum` | cầm trống/băng đạn tròn |
-| `#flat-prop-orient` | prop dẹt (trống, khiên, dao) cắm vào áo hoặc quay cạnh về camera |
-| `#gun-aim` | súng/tay ngắm; hướng aim ở góc top |
-| `#thrown-prop` | prop bay/ném: constraint, curve, bia, điểm thả |
-| `#long-staff-mid-grip` | trượng/giáo dài cầm giữa cán: đuôi xuyên thân, chạm đất, xoay quanh tay, prop rời tay rồi nắm lại |
-| **torso_head.md** | |
-| `#spine-chain` | cột sống gãy khúc, lưng ưỡn ngược, dời Chest |
-| `#partial-fix-hip` | sửa hông/một phần mà giữ nguyên thân trên |
-| `#world-axis-roll` | xoay theo trục world sau khi người đổi hướng; vai bị bẻ xuống |
-| `#twist-reading` | đọc độ xoắn thân từ ref |
-| `#body-height` | quyết định độ gập thân theo đỉnh đầu |
-| `#square-body` | thân lăn/xoắn khi ref đứng vuông (sym_fix) |
-| `#open-to-camera` | game side-scroll; ngực quay về camera; lấy đà đọc từ camera |
-| `#lean-from-hip` | "đổ người về trước" |
-| `#head` | khoá hướng nhìn, đầu mở ra cam, đầu ngửa/chúi |
-| `#turn-chain` | quay người / quay đầu; bị chê "robot", chỉ ngực xoay |
-| **legs_feet.md** | |
-| `#steps-contacts` | có bước chân / tấn đứng |
-| `#weight-shift` | một chân nhấc, dồn trọng lượng |
-| `#foot-detach` | bàn chân đứt khỏi ống chân, "dưới đất", dời hông để chân với |
-| `#knee-dir` | hướng gối, pole gối, chân sau duỗi căng |
-| `#hip-height` | đo độ cao/góc xoay hông |
-| `#floor` | sai số sàn cộng dồn giữa các key |
-| **timing_spline.md** | |
-| `#shared-curve` | chuyển động chu kỳ (thở, nhún) |
-| `#easing` | "khựng", "đập đáy", slow in/out |
-| `#overlap` | overlap/follow-through; resample trễ; frame hiển thị khác key |
-| `#lag-measure` | đo độ trễ từng bộ phận |
-| `#breakdowns` | spline từ blocking: breakdown slerp |
-| `#spacing` | "nhảy", "về quá nhanh", đo cm/F |
-| `#split-timing` | giãn một phần/một chuỗi xương mà giữ phần khác |
-| `#secondary-cloth` | vải, tóc, đuôi, vạt khố |
-| `#loop` | clip loop, nối seam |
-| `#end-on-idle` | đuôi clip non-loop cho game |
-| **review_process.md** | |
-| `#reviewer-prefs` | trước khi trả lời/gửi bản cho user |
-| `#director` | trước mỗi cổng duyệt: gọi subagent animation-director, đọc director_log |
-| **director_standards.md** | trước khi director chấm; sau MỖI lần user duyệt/trả (so với director, ghi calibration) |
+| `text_brief.md` | quy trình C, chỉ có yêu cầu bằng lời: `#các-bước` cổng duyệt; `#luật-thiết-kế`; `#bài-kỹ-thuật` dựng pose bằng script, đọc key Pose Lab |
+| `gdd_stage0.md` | có GDD hoặc cần ảnh key pose: `#các-bước` `#phân-tích-sát` đọc GDD, phân tích có nguồn; `#concept-gốc` trước mọi lần tạo ảnh; `#trình-tự-g4` lệnh + mẫu prompt; `#ảnh-key-pose` Codex vẽ sai; `#đồng-nhất-chuỗi-ảnh` sinh / kiểm chuỗi, director mốc key-pose; `#anim-mới-từ-studio` yêu cầu `anim_req`; `#lệch-thiết-kế` ảnh đẹp mà lệch thiết kế, góc trên |
+| `user_blocking.md#bản-2026-10-31` | AI rig trên Frolvy → user key → FBX sang Studio |
+| `user_blocking.md#các-bước` | đã có FBX blocking: phân tích → sửa lỗi → breakdown → trọng lượng → polish → FBX |
+| `user_blocking.md#sửa-anim-trên-frolvy` | sửa anim đã có trong Frolvy: layer hay Base, bẫy layer cộng |
+| `user_blocking.md#frolvy-bẫy-key` | key bằng script trong Frolvy: `set_key` / `get_attr` / tangent / Euler |
+| `user_blocking.md#thêm-breakdown-frolvy` | thêm in-between, dời key, hold lấy đà, overshoot sau đòn |
+| `user_blocking.md#cổ-tay-bị-xoắn` | control xoay một vòng giữa hai key |
+| `user_blocking.md#physics-vải` | khăn / váy / giáp theo thân, vải ăn vào chân (làm mới: skill `/clothphysics`) |
+| `user_blocking.md#chép-anim-frolvy` | chép anim giữa hai file / cửa sổ Frolvy |
+| `user_blocking.md#dùng-anim-thư-viện` | lấy Mixamo làm bản nền, retarget sang rig team |
+
+## Làm việc với người duyệt
+| Mục (`review_process.md`) | Đọc khi … |
+|---|---|
+| `#reviewer-prefs` | trước khi trả lời / gửi bản cho user |
+| `#keep-user-keys` | trước khi polish, thêm breakdown, sửa file user đã key, đụng anim đã chốt |
+| `#director` | trước mỗi cổng duyệt |
 | `#naming-principles` | ghi feedback vào knowledge |
-| `#self-measure` | trước khi gửi review; sau mỗi lần sửa |
-| `#eye-vs-iou` | so ref vs anim; IoU cao mà vẫn bị chê |
+| `#self-measure` | trước khi gửi; sau mỗi lần sửa |
+| `#eye-vs-iou` | so ref với anim; IoU cao mà vẫn bị chê |
 | `#coarse-to-fine` | bắt đầu blocking; bị chê "chia bộ phận ra làm từng phần" |
-| `#per-view-pass` | được yêu cầu sửa từng view |
-| `#self-review-sheet` | "tự view lại bằng mắt" |
-| `#circled-notes` | note chỉ khoanh, không chữ; note trong đoạn hold |
-| `#p0-lock` | trước khi block clip đầu tiên của nhân vật; định đổi P0 |
+| `#per-view-pass` `#self-review-sheet` | sửa từng view; "tự view lại bằng mắt" |
+| `#circled-notes` | note chỉ khoanh; note trong đoạn hold |
 | `#still-options` | một hướng sửa thất bại; cần user chọn phương án |
-| `#no-ref-clips` | clip không ref / theo concept / ref điện ảnh |
-| `#approve-export` | user nói "oki rồi" |
-| `#pose-lab-3d` | user muốn sửa pose trực tiếp trên trang 3D; xuất model / áp điều chỉnh 3D về Blender |
-| **qa_anatomy.md** | |
-| `#pre-send-checklist` | trước mỗi lần gửi review |
-| `#anatomy-check` | chạy anatomy pass; đọc ngưỡng da |
-| **export.md** | |
-| `#reparent-prop` | intake (prop treo joint nào); đổi cha joint prop sau khi bake |
-| `#export-clip` | xuất FBX, tên take, kiểm đọc lại |
-| `#anim-only` | dev chỉ cần joint + anim |
-| `#variants` | prop ném: bản bay / bản theo tay |
-| **principles.md** | |
-| A. Từng nguyên lý | gọi tên nguyên lý cho feedback; thêm ví dụ |
-| B. Quy trình ↔ nguyên lý | chọn nguyên lý trọng tâm cho bước pipeline |
-| C. Theo đối tượng | hông, cột sống, tay, đạo cụ, vải… nguyên lý + cách làm |
-| **idle.md** | |
-| `#goals` `#breath-recipe` `#params` | làm idle thở / idle mới (công thức Idle_Front v14) |
-| `#feedback` `#errors` `#qa-checklist` `#tools` | sửa feedback idle; QA idle |
-| `#sdr-one-pose` | idle 1 pose theo concept; tấn đứng, đổ người, xoắn eo |
-| `#ninja-guard-pose` | thế thủ chibi cầm vũ khí ngắn; user tự chỉnh pose AI; khăn rời lún vào lưng |
-| **attack.md** | |
-| `#status` `#goals` `#recipe` `#params` | làm attack; Gaygor Attack |
-| `#feedback` `#errors` | tra feedback/lỗi Attack đã gặp (con trỏ tới mục chủ đề) |
-| `#qa-checklist` `#tools` | QA pose blocking Attack; script Attack |
-| `#sdr-attack` | ném dao SDR: nhịp recover, 2 tay lệch pha, điểm thả |
-| **shoot_reload.md** | |
-| `#trigger-hand` | reload: tay cầm cò |
-| `#reload-minimal` | reload/động tác từ ref điện ảnh cho game |
-| **other_types.md** | |
-| `#template` | bắt đầu loại anim mới |
-| `#locomotion` `#hit` `#death` `#skill` `#other` | đặc trưng các loại chưa làm |
-| **asset_split.md** | |
-| `#asset-split` | tách asset 2D: chọn vùng, tách layer, gen lấp chỗ khuyết, xuất PSD |
+| `#no-ref-clips` `#ref-cut` | clip không ref / ref điện ảnh; nhận video ref |
+| `#p0-lock` | trước khi block clip đầu của nhân vật; định đổi P0 |
+| `#approve-export` | user nói "oki rồi" / "chốt" |
+| `#pose-lab-3d` | nạp FBX, key, khớp ref, sửa pose trên Pose Lab / Studio; clip 24 fps |
+| `#playblast-encode` | quay playblast, encode WebM, video tua bị lỗi |
+| `#home-app` | Home, trạng thái clip hiện trên Home |
+
+`director_standards.md`: trước khi director chấm (`#blockers`, `#severity`); sau MỖI lần user duyệt / trả (`#calibration`).
+
+## Theo bộ phận
+| Mục | Đọc khi … |
+|---|---|
+| **arms_hands.md** `#no-overbend` | tay bị chê xoắn, bẻ quá; đặt tay lên prop |
+| `#twist-split` | chia xoắn vai / cẳng tay / cổ tay; đổi hướng bàn tay lớn; khiên trên cẳng tay |
+| `#fk-arm-plane` | dựng tay FK theo mặt phẳng khuỷu |
+| `#ik-flip` | giải IK / FK tay bằng script; khớp lật 180°, tay giật giữa các key |
+| `#palm-dir` `#wrist-sweep-prop-dir` | cầm dao / prop có lưỡi; góp ý hướng prop bằng nét vẽ |
+| `#free-arm` `#raise-overlap` | tay không cầm gì, tay có khiên; giơ tay |
+| `#reach` | tay không với tới; tay qua đầu khuỷu khép |
+| `#shoulder-compression` | vai lõm, "vai bị xoắn"; ngưỡng căng da |
+| `#elbow-pole` `#pole-spec` | "đẩy khuỷu ra", khuỷu chìm vào thân; dựng IK, đặt pole |
+| `#joint-limits-in-solver` | đo góc tay, giới hạn khớp trong bộ giải |
+| `#spline-ik-arms` `#prop-hand-side-fk` | spline tay đã giải IK; tay thao tác prop ở phía xa camera, chọn FK / IK |
+| `#thick-bar-grip` `#two-hand-gun` | nắm thanh dày, ngón xuyên prop; ngắm súng 2 tay |
+| `#mirror-arm` | cần hai tay giống nhau / vung ngược nhau |
+| **torso_head.md** `#spine-chain` | cột sống gãy khúc, lưng ưỡn ngược |
+| `#partial-fix-hip` | sửa hông mà giữ nguyên thân trên |
+| `#world-axis-roll` | người đổi hướng, vai bị bẻ xuống |
+| `#twist-reading` `#body-height` `#square-body` | đọc xoắn thân, độ gập, thân lăn từ ref |
+| `#open-to-camera` | game side-scroll; lấy đà đọc từ camera |
+| `#lean-from-hip` `#turn-chain` | đổ người; quay người, bị chê "robot" |
+| `#head` `#look-beat` | hướng nhìn, đầu ngửa / chúi; cú nhìn phụ trong loop |
+| **legs_feet.md** `#steps-contacts` `#weight-shift` | có bước chân; một chân nhấc |
+| `#foot-detach` `#floor` | chân đứt khỏi ống chân; chân lún / hở sàn |
+| `#knee-dir` `#ik-twist-180` | gối vặn, đùi giật; váy / đùi bị xé |
+| `#hip-height` | nhịp hông so bước chân; gối khựng khi nhún |
+| `#foot-lock` | khoá chân, "chân bị rung" |
+| **props_weapons.md** `#heavy-prop-lever` `#long-prop-flick` | prop nặng cầm một đầu; đầu prop dài bị giật |
+| `#oversized-prop` `#grip-big-shaft` `#grip-drum` | prop quá khổ; cán to, tay chìm trong cán; trống / băng đạn |
+| `#prop-measure` `#prop-penetration` | đo prop từ ref; prop xuyên thân |
+| `#flat-prop-orient` `#gun-aim` | prop dẹt; súng ngắm |
+| `#thrown-prop` `#studio-props` | prop bay / ném; vật thể phụ trong Studio |
+| `#prop-rescale-keep-grip` | phóng to prop đã có anim |
+| `#long-staff-mid-grip` `#axe-grip` | trượng cầm giữa cán; rìu, lưỡi bị ngược |
+| **qa_anatomy.md** `#pre-send-checklist` | trước mỗi lần gửi review |
+| `#anatomy-check` `#elbow-skin` | anatomy pass, ngưỡng da; skin khuỷu xấu |
+| `#joint-coupling` | dựng / sửa bất kỳ key nào; chỉnh luật liên động |
+
+## Theo chuyển động
+| Mục | Đọc khi … |
+|---|---|
+| **timing_spline.md** `#shared-curve` `#easing` | chuyển động chu kỳ; "khựng", "đập đáy" |
+| `#polish-basics` `#polish-bake` | bắt đầu polish; nướng từng frame, QA pops / fold_backs |
+| `#overlap` `#lag-measure` | overlap, đo độ trễ |
+| `#breakdowns` | thêm pose chuyển tiếp vào blocking |
+| `#spacing` `#split-timing` | "nhảy", "về quá nhanh"; giãn một phần |
+| `#heavy-prop-weight` | bị chê nhẹ, thiếu trọng lượng |
+| `#jitter` `#prop-path-smoothing` | đầu / prop rung, giật |
+| `#inertia-layer` `#prop-overlap-weight` | tay / prop cứng, thiếu quán tính |
+| `#secondary-cloth` `#overlap-prop-flap` | vải, tóc, bím, áo choàng; sổ / quạt phẩy |
+| `#loop` `#all-keyed-loop` | clip loop, nối seam; loop ngắn đã key mọi frame |
+| `#idle-rejoin` `#end-on-idle` | nối về idle đang thở; đuôi clip non-loop |
+| **physics.md** `#springs` `#body-collision` `#balance` | lớp Vật lý Pose Lab, cờ va chạm / mất thăng bằng |
+| `#falls` `#impacts` | chấm cú ngã, lực tác động |
+| `#ragdoll-goal` `#ragdoll-in-clip` | ngã / chết bằng ragdoll |
+| `#ragdoll-xpbd` `#active-ragdoll` | sửa engine ragdoll |
+| **principles.md** | A gọi tên nguyên lý; B nguyên lý theo bước; C theo đối tượng |
+
+## Theo loại anim
+| Mục | Đọc khi … |
+|---|---|
+| **idle.md** `#goals` `#breath-recipe` `#params` | làm idle thở |
+| `#feedback` `#errors` `#qa-checklist` | sửa feedback idle; QA |
+| `#one-pose-aim` `#guard-pose` `#hover-lag` | idle 1 pose, tấn đứng; thế thủ chibi; tay trễ theo thân, idle lơ lửng trong Frolvy |
+| **attack.md** `#goals` `#recipe` `#feedback` `#qa-checklist` | làm attack |
+| `#heavy-pose-notes` `#throw-attack` `#walk-attack` `#frolvy-attack` | đòn chùy nặng; ném dao; đòn trong walk; attack trong Frolvy |
+| **shoot_reload.md** `#crossbow` | nỏ / súng vác vai, giật, reload nỏ |
+| `#trigger-hand` `#reload-minimal` `#reload-barrel-locked` | tay cầm cò; reload gọn; nòng không đổi hướng |
+| `#reload-revolver-side-cam` | reload súng ngắn, tay chibi ngắn |
+| `#shared-p0` `#stepped-to-spline` | Shoot và Reload chung P0; spline tay thay đạn |
+| `#gun-bone-scale` `#new-gun-fbx` | xương súng scale 0,01; đổi súng |
+| **other_types.md** `#template` `#locomotion` `#hit` `#death` `#skill` `#other` | loại mới; walk / run; hit; chết; skill, showcase; thao tác máy, idle công nhân |
+| **pet.md** `#anim` `#rig` `#đổi-mesh` | Pet game thủ thành |
+
+## Xuất và công cụ khác
+| Mục | Đọc khi … |
+|---|---|
+| **export.md** `#chung` | trước mọi lần xuất |
+| `#anim-only` `#root-motion-mismatch` | file anim + .meta Unity, Humanoid; lỗi avatar mis-match |
+| `#frolvy-unity` `#pet-chốt` | FBX Frolvy vỡ mesh / mất súng trong Unity; chốt Pet |
+| `#team-fbx-curve-swap` `#pose-lab-fbx` | ghi vào FBX của team; "File is corrupted"; xuất từ Pose Lab |
+| `#variants` `#loop-and-hold` `#reparent-prop` | prop ném; clip loop / 1 pose; đổi cha prop |
+| `#maya-ghi-ngược` | phải trả anim vào file .ma của team |
+| `#rebind` `#rig-tĩnh` | thay mesh vào rig có sẵn; rig từ model tĩnh |
+| **asset_split.md** `#luồng-làm` `#nguyên-lý` `#phân-vùng` `#bù-khuất` `#xoá-nền` `#giao-diện` `#sửa-code` `#chưa-làm` | tách asset 2D, bù phần khuất, xuất PSD; sửa tool |

@@ -1,20 +1,12 @@
 ---
 name: project-goal
-description: "E:\\AI Animation project goal and chosen approach — Claude eye-keys user's 3D character from synced multi-view reference videos of that same character, in headless Blender"
+description: "Định hướng repo: Agent Animator tự tích luỹ kinh nghiệm và đề xuất skill (Hậu 2026-12-22)"
 metadata:
-  node_type: memory
   type: project
-  originSessionId: 7d2b80c9-f2b6-4906-8dd7-0a234b58ddaf
-  modified: 2026-10-19T02:26:40.962Z
 ---
 
-Goal: AI looks at reference and keys the user's 3D model to reproduce the motion. User communicates in Vietnamese.
+Hậu chốt 2026-12-22: repo này là một **Agent Animator**. Trong lúc làm, agent tự lưu kinh nghiệm và đề xuất tạo skill cần thiết.
 
-Direction as of 2026-10-19 (changed same day):
-- MediaPipe dropped (moved to legacy/mediapipe). User: "đi theo hướng tự key".
-- Refs = synchronized multi-view videos (standard fixed views front/back/left/right), AI-generated or hand-drawn, showing the SAME character as the 3D model.
-- Claude keys by eye (user's explicit choice over an optimizer): keys.json poses (aim/rot in character space x=right,y=forward,z=up) → headless Blender → overlay renders per view → Claude compares and fixes.
-- User's rigs are custom; sample Assets/Boss_Gaygor uses AdvancedSkeleton naming (Root_M, Hip_L, Shoulder_L = upper arm, Scapula_L = clavicle, separate root "Weapon" bone).
-
-**Why:** User's answers to setup questions.
-**How to apply:** Reply in Vietnamese; don't reintroduce pose-estimation models unless asked; keep Claude-in-the-loop eye keying; FBX→Unity round-trip still unverified.
+**Why:** người dùng là animator lead, muốn dạy qua việc thật (duyệt, chê, sửa) thay vì viết tài liệu.
+**How to apply:** luật ghi bài học ở `CLAUDE.md` mục "Tích luỹ kinh nghiệm". Kiến thức nằm ở skill; memory chỉ giữ sở thích người dùng và chỗ tra cứu; không lưu dự án hay tên nhân vật (2026-12-22). Xem [[feedback-learning-loop]], [[feedback-communication]].
+Hướng cũ đã bỏ: ước pose bằng MediaPipe (2026-10-19), dựng trên Blender / Cascadeur ([[project-tools-in-use]]).

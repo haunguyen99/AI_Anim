@@ -6,7 +6,7 @@ active(f) = nền idle (hoà idle(f) -> idle(f - L) trong cửa sổ BLEND để
             hai đầu hoà về giá trị idle
           + key tay của người dùng (USER_KEYS): ghi y nguyên, không mô phỏng đè, physics các phần gắn trên chạy theo.
 
-Cấu hình (module, mẫu `.claude/skills/skillactive/examples/cuusakura_active_cfg.py`):
+Cấu hình (module, mẫu `.claude/skills/skillactive/examples/ride_active_cfg.py`):
   IDLE        module cấu hình idle (cùng nhân vật)
   ANIM        tên anim (mặc định "active");  L = số frame;  K_SCALE = L / L gốc của các mốc (giãn mốc)
   ACT_ROT     {xương: f(frame) -> độ} lớp hành động xoay

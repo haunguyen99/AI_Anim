@@ -3,7 +3,7 @@
 Trang sửa mesh cơ bản, đứng **trước Rig Lab** trong chuỗi Mesh → Rig → Pose → Review. Mục đích: sửa nhanh những lỗi mesh làm rig hay skin hỏng (khối rời, điểm trùng, mesh lệch tâm, sai tỉ lệ) mà không phải mở Blender/Maya. Không có extrude, bevel, loop cut, UV, retopo.
 
 - **Mở:** tab **Mesh** trong vỏ ứng dụng (Home → anim → Mesh), hoặc `http://127.0.0.1:8780/lab/mesh/<nhân vật>`.
-- **Build:** `python work/mesh_lab/build_mesh.py <gaygor|id trong work/rig_lab/chars>` → `work/mesh_lab/pages/<id>/index.html` (nhúng mesh gốc cm từ `ref_gaygor/ref_mesh.json` hoặc `chars/<id>/mesh_cm.json`). Template: `work/mesh_lab/template.html` (dấu `/*DATA*/null`).
+- **Build:** `python work/mesh_lab/build_mesh.py <id trong work/rig_lab/chars>` → `work/mesh_lab/pages/<id>/index.html` (nhúng mesh gốc cm từ `ref_<id>/ref_mesh.json` hoặc `chars/<id>/mesh_cm.json`). Template: `work/mesh_lab/template.html` (dấu `/*DATA*/null`).
 
 ## Thao tác
 
@@ -28,9 +28,9 @@ Trang sửa mesh cơ bản, đứng **trước Rig Lab** trong chuỗi Mesh → 
 
 - Tự lưu 1,5 giây sau mỗi thay đổi vào `mesh/edit` của kho (`docs/storage.md`, file `work/store/<ns>/mesh/edit.json`); mở lại thì nạp bản đã sửa. **Về bản gốc** bỏ mọi sửa.
 - **Xuất OBJ** (cm, +Y lên) và **Xuất cho Rig** (`<tên>_mesh_cm.json`, cùng định dạng Rig Lab đọc: `[{name, verts, tris}]`). Nút Lưu trữ ở góc trên xuất / mở cả kho dạng `.json`.
+- Rig Lab tự đọc bản đã sửa (`docs/data_flow.md`); **Xuất cho Rig** chỉ cần khi dùng ngoài Home.
 - Sửa mesh làm số điểm đổi, nên skin khách (`weights`) của mesh gốc không đi theo bản xuất.
 
 ## Chưa làm
 
-- Rig Lab tự đọc bản đã sửa (xem `docs/data_flow.md`); Xuất cho Rig chỉ cần khi dùng ngoài Home.
 - Chọn điểm xuyên mesh (X-ray), loop/ring select, extrude, bevel, UV.

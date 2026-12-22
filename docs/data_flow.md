@@ -15,9 +15,9 @@ Bước 4 của kế hoạch gộp: dữ liệu đi từ Lab này sang Lab sau m
 
 ## Rig có sẵn (xương + skin khách)
 
-Mesh đã có rig từ trước (FBX của game) thì **không cần rig lại**: Rig Lab chỉ dùng xương và skin khách để đối chiếu (đường vàng, "Skin khách"), nhưng có hai nút để dùng thẳng — hiện khi trang có dữ liệu khách (hiện có Gaygor; nhân vật build từ mesh trần như Zom1 thì không có):
+Mesh đã có rig từ trước (FBX của game) thì **không cần rig lại**: Rig Lab chỉ dùng xương và skin khách để đối chiếu (đường vàng, "Skin khách"), nhưng có hai nút để dùng thẳng — hiện khi trang có dữ liệu khách (hiện có boss chùy; nhân vật build từ mesh trần như <nhân vật> thì không có):
 
-- Bước 2: **Dùng xương khách** đặt mọi khớp trùng tên theo vị trí xương khách (Gaygor: 58 khớp).
+- Bước 2: **Dùng xương khách** đặt mọi khớp trùng tên theo vị trí xương khách (boss chùy: 58 khớp).
 - Bước 4: **Dùng skin khách** lấy trọng số khách làm skin (tối đa 4 xương mỗi đỉnh, chuẩn hoá lại), khỏi tính skin; tự kiểm chạy ngay. Đỉnh khách không có trọng số thì gán `Root_M`.
 
 Bản vá: `work/rig_lab/patch_adoptrig.py`.

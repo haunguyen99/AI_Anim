@@ -5,7 +5,7 @@ description: Bật Agent trợ lý cá nhân của Hậu (phiên Paseo "tro-ly" 
 
 # /assistant_on: bật trợ lý cá nhân
 
-Công cụ: `.venv/Scripts/python.exe -I tools/assistant.py` (Linux: `python3 -I`). Giới thiệu và cách tạo lần đầu: skill `/assistant`. Trả lời tiếng Việt, ngắn. Người dùng đã ra lệnh thì làm luôn, không hỏi lại.
+Công cụ: `.venv/Scripts/python.exe -I tools/tro_ly.py` (Linux: `python3 -I`). Giới thiệu và cách tạo lần đầu: skill `/assistant`. Trả lời tiếng Việt, ngắn. Người dùng đã ra lệnh thì làm luôn, không hỏi lại.
 
 ## Làm
 1. `tro_ly.py on` (một lệnh làm đủ: kiểm khóa haunv, xóa cờ tắt, bật 2 bộ canh nền haunv nếu chưa chạy, tạo phiên Paseo `tro-ly` hoặc đánh thức phiên cũ, nhắn "Trợ lý đã bật" vào You).

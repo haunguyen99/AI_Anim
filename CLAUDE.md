@@ -26,9 +26,19 @@
 ## Chạy ngoài app Claude desktop (Paseo, VS Code, terminal)
 - Không có công cụ riêng của app (danh sách việc, wrap_up, Artifact, trình duyệt trong app, start_session…). Dùng MCP `harness` của repo thay: `plan` / `wrap_up` (hiện ở Home `/harness/`), `publish_page` thay Artifact, `studio` / `studio_snap`, `session` (phiên con Paseo). Hook đầu phiên tự nạp bảng thay thế. Chi tiết: `docs/harness.md`.
 
+## Tích luỹ kinh nghiệm (người dùng, 2026-12-22: repo này là một Agent Animator)
+- Cuối mỗi việc có bài học (bị trả, được duyệt, gặp bẫy, đo được số mới): tự ghi một lần, không đợi nhắc. Mỗi bài **một nơi**, bài mới sửa thẳng vào bài cũ, không ghi nối nhật ký:
+  - cách diễn, pose, timing, xuất FBX → `.claude/skills/animation/knowledge/details/` (luật cho mọi clip mới vào `CORE.md`; mục mới thêm dòng ở `INDEX.md`);
+  - rig, skin, bẫy Frolvy → `frolvy_rig/references/`; vải → `clothphysics`; Spine → `spine2d/references/`, ca idle / active → `CASES.md` của skill đó;
+  - sở thích người dùng, chỗ tra cứu → memory: **sửa file có sẵn** của chủ đề, chỉ tạo file khi có chủ đề mới; trạng thái clip → chỉ `work/clips.json`.
+- **Chỉ giữ kiến thức, không lưu dự án hay tên nhân vật** (người dùng, 2026-12-22) trong skill, memory, MAP, docs: gọi theo loại ("boss cầm chùy nặng", "chibi cầm trượng", "game nhìn từ trên xuống"), không ghi đường dẫn / nhánh / link của dự án. Luật chỉ đúng cho một dự án thì viết thành câu phải hỏi lúc nhận việc.
+- Ghi: triệu chứng hoặc câu gốc của người dùng → nguyên nhân → cách sửa + số đo, kèm ngày và phạm vi (loại nhân vật / máy / phiên bản). Chưa kiểm thì ghi "chưa kiểm". Lịch sử từng version để git giữ.
+- `SKILL.md` ≤ ~20 KB, dài hơn thì tách `references/`. Ghi xong chạy `.venv/Scripts/python.exe -I tools/knowledge_check.py`, hết lỗi mới thôi.
+- **Đề xuất skill / tool:** quy trình nhiều bước đã làm tay ở từ 2 việc khác nhau thì nêu trong báo cáo: tên, làm gì, bằng chứng là loại việc nào, bớt được gì. Người dùng đồng ý mới tạo. Trước đó tìm skill gần nhất để mở rộng thay vì thêm mới.
+
 ## Bộ nhớ Claude (giữ qua đổi tài khoản / máy)
 - Bản sao bộ nhớ ở `.claude/memory_store/` (trong git). Nếu `MEMORY.md` trong bộ nhớ phiên đang trống hoặc thiếu, chạy `.venv/Scripts/python.exe -I tools/claude_memory.py restore` rồi đọc `.claude/memory_store/MEMORY.md`.
-- Sau khi ghi / sửa memory: chạy `tools/claude_memory.py backup` để bản sao luôn mới.
+- Sau khi ghi / sửa memory: chạy `tools/claude_memory.py backup` để bản sao luôn mới. Xoá memory thì xoá ở cả hai nơi (lệnh này không xoá).
 
 ## VS Code + Claude Code (máy mới / người mới)
 - Team dùng được Claude trong VS Code (extension `anthropic.claude-code`), song song với app Claude desktop. Cài và cấu hình theo `docs/vscode_pilot.md` mục 7: `tools/setup_vscode.ps1 -Install` cài VS Code + extension; `-Endpoint lan` (IP LAN `http://192.168.10.29:40741`, trong công ty) hoặc `-Endpoint public` (`https://llmpro.horusjsc.com`, ở ngoài).

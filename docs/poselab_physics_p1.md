@@ -4,7 +4,7 @@
 
 ## 1. Mục tiêu
 
-Biến các bước polish làm tay bằng script cho Gaygor Hit (polish_v3 đến v7) thành công cụ trên Pose Lab. Animator chọn phần cần mềm, chọn độ nặng, xem ngay, rồi xuất FBX hoặc bake thành key.
+Biến các bước polish làm tay bằng script cho boss chùy Hit (polish_v3 đến v7) thành công cụ trên Pose Lab. Animator chọn phần cần mềm, chọn độ nặng, xem ngay, rồi xuất FBX hoặc bake thành key.
 
 **Trong giai đoạn 1:**
 - Lò xo cho từng khớp: vai, khuỷu, cổ tay, đầu, vạt khố.
@@ -27,7 +27,7 @@ key → spline → khóa chân → chặn sàn → chùy bám vai/tay → [LỚP
 
 ## 3. Các thành phần
 
-| Loại | Cách hoạt động | Ví dụ Gaygor |
+| Loại | Cách hoạt động | Ví dụ boss chùy |
 |---|---|---|
 | **Khớp mềm** | Xương giữ hướng của nó trong thế giới và đuổi theo pose của key bằng lò xo, nên tự trễ, vượt rồi lắng | Vai phải, bả vai, cổ tay, đầu, DressFront/Back |
 | **Khớp bản lề** | Như khớp mềm nhưng chỉ gập theo trục bản lề | Khuỷu tay, đầu gối nếu cần |
@@ -80,8 +80,8 @@ Thêm thẻ **Vật lý** trong bảng bên phải:
 ## 7. Lưu và chia sẻ
 
 - Thông số lưu cùng thiết lập anim của version (db `anims`, trường `phys`). AI đọc được để làm tiếp hoặc chạy lại bằng Python.
-- Mức có sẵn theo nhân vật lưu trong `work/<nv>/phys_presets.json`, để clip sau của Gaygor dùng lại.
-- Một bản Python dùng cùng công thức (tách từ `work/boss_gaygor/gaygor_hit/polish_v7.py`) để kiểm chéo: cùng thông số phải ra cùng kết quả, sai lệch dưới 0,1°.
+- Mức có sẵn theo nhân vật lưu trong `work/<nv>/phys_presets.json`, để clip sau của boss chùy dùng lại.
+- Một bản Python dùng cùng công thức để kiểm chéo: cùng thông số phải ra cùng kết quả, sai lệch dưới 0,1°.
 
 ## 8. Nghiệm thu
 
@@ -99,7 +99,7 @@ Thêm thẻ **Vật lý** trong bảng bên phải:
 
 1. **Mặc định khi mở clip:** lớp vật lý sống (sửa key là phụ kiện tự theo) hay phải bake? Đề xuất: sống.
 2. **Dải trọng số theo frame:** có cần ngay trong giai đoạn 1 không? Đề xuất: có, vì frame trúng đòn và frame gameplay cần giữ đúng pose.
-3. **Chuỗi nhiều đốt** (tóc, đuôi, dây): Gaygor chưa cần. Để giai đoạn sau hay làm luôn?
+3. **Chuỗi nhiều đốt** (tóc, đuôi, dây): boss chùy chưa cần. Để giai đoạn sau hay làm luôn?
 
 ## 10. Ước lượng
 
@@ -127,7 +127,7 @@ Thêm thẻ **Vật lý** trong bảng bên phải:
   - **Bake:** nút đổi thành "Hoàn tác bake". Ctrl+Z không dùng được, vì đổi frame là xóa lịch sử hoàn tác.
   - **Đồ thị:** chỉ báo dừng-rồi-chạy khi không đổi chiều, và chỉ báo chỗ do vật lý thêm vào.
 - **Nghiệm thu:**
-  - **Hit**, dựng lại từ polish_v2 bằng "Mức của nhân vật" (Gaygor), chùy giống v7:
+  - **Hit**, dựng lại từ polish_v2 bằng "Mức của nhân vật" (boss chùy), chùy giống v7:
     - trễ 14° lúc trúng đòn, 21° ở F9;
     - vượt 11° ở F15, dội 4° ở F24;
     - nằm yên từ F28.

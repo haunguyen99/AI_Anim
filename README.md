@@ -47,7 +47,7 @@ Trong Claude Code, gõ:
 
 | Lệnh | Làm gì |
 |---|---|
-| `/studio` | Mở **Studio** (http://127.0.0.1:8780): viewport chung, workspace General / Rig / Pose. Thêm tên nhân vật / workspace / anim để mở thẳng, vd `/studio zom1 rig`. |
+| `/studio` | Mở **Studio** (http://127.0.0.1:8780): viewport chung, workspace General / Rig / Pose. Thêm tên nhân vật / workspace / anim để mở thẳng, vd `/studio <nhân vật> rig`. |
 | `/project` | Mở **Home** (trang quản lý chạy trên máy, http://127.0.0.1:8780): dự án theo game → anim → nút **Tiếp tục** mở đúng trang Lab. Có thể mở Home không cần Claude bằng cách bấm đúp `tools\home\start.bat`. |
 | `/new_clip` | Tạo anim mới và đăng ký vào sổ `work/clips.json`. Claude hỏi một lần những gì còn thiếu (nhân vật, số frame, ref…) rồi chọn quy trình. |
 | `/rig` | Rig Lab: dựng khớp và skin cho nhân vật mới. |
@@ -55,7 +55,7 @@ Trong Claude Code, gõ:
 | `/push` | Đẩy mã nguồn (skill, tool, quy trình, tài liệu, mã các Lab) lên GitHub `main` bằng `tools/push_source.py`; không đẩy dữ liệu, không force. |
 | `/check_fb` | Sau khi bạn ghi note trên Review Lab hoặc Pose Lab và bấm gửi, gõ `/check_fb` (có thể kèm tên clip) để Claude sửa **mọi** note của đợt đó trong một version mới. |
 
-Có thể nói chuyện tự nhiên bằng tiếng Việt, ví dụ "làm anim Gaygor bị đánh 32 frame".
+Có thể nói chuyện tự nhiên bằng tiếng Việt, ví dụ "làm anim boss chùy bị đánh 32 frame".
 
 ### Ba quy trình
 
@@ -93,7 +93,7 @@ Cài trên máy bạn:
 1. Cài [uv](https://docs.astral.sh/uv/) (phải có `uv` trong PATH) và Spine (mặc định `C:\Program Files\Spine\Spine.com`, phiên bản 4.2.43; Spine ở chỗ khác thì đặt biến môi trường `SPINE_EXE`, `SPINE_VERSION`).
 2. Repo đã có sẵn `.mcp.json` khai báo server `spine` (chạy từ thư mục gốc dự án, không ghi cứng đường dẫn). Mở dự án trong Claude Code, duyệt server `spine` khi được hỏi, mở lại session nếu cần. Máy bạn đã có `.mcp.json` riêng (Blender, Cascadeur…) thì gộp mục `spine` vào đó thay vì ghi đè.
 
-Project Spine nằm ở `work/<game>/spine/<anim>/`, ví dụ `work/pirate_goldrush/spine/HandTut/` (dựng bằng `build_handtut.py`). Phần này không có trong repo GitHub.
+Project Spine nằm ở `work/<game>/spine/<anim>/`. Phần này không có trong repo GitHub.
 
 ## Cấu trúc
 
@@ -113,7 +113,7 @@ Project Spine nằm ở `work/<game>/spine/<anim>/`, ví dụ `work/pirate_goldr
 
 - Model nhân vật đã xuất cho Pose Lab (`work/pose_lab/models/`), ảnh ref (`work/pose_lab/refs/`), trang đã dựng (`pages/`).
 - Video ref, playblast (`work/review_page/clips/`), FBX đã xuất, file `.blend` / `.casc`.
-- Mesh gốc của nhân vật (vd `work/rig_lab/ref_gaygor/`): thiếu thì Mesh Lab và Rig Lab của nhân vật đó không dựng lại được (`work/mesh_lab/build_mesh.py <nhân vật>`, `work/rig_lab/build_char.py <id>`). Trang Pose / Review của anim cũ cũng cần model và video gốc; Home vẫn liệt kê anim từ `work/clips.json` và mở link claude.ai nếu chưa có trang trên máy.
+- Mesh gốc của nhân vật (vd `work/rig_lab/ref_<nhân vật>/`): thiếu thì Mesh Lab và Rig Lab của nhân vật đó không dựng lại được (`work/mesh_lab/build_mesh.py <nhân vật>`, `work/rig_lab/build_char.py <id>`). Trang Pose / Review của anim cũ cũng cần model và video gốc; Home vẫn liệt kê anim từ `work/clips.json` và mở link claude.ai nếu chưa có trang trên máy.
 - `work/store/`: dữ liệu làm việc của riêng mỗi máy. Muốn chuyển một nhân vật sang máy khác: trong Studio **Tệp → Lưu cảnh…** (Ctrl+Shift+S) ra một file `.aas` (mesh, rig, skin, ghi chú, các phiên bản Pose), máy kia **Tệp → Mở cảnh…** (Ctrl+Shift+O). Chỉ một kho thì vẫn dùng nút Lưu trữ (xuất / mở `.json`).
 - `.mcp.json` có sẵn trong repo chỉ khai báo server Spine; muốn thêm server khác thì gộp vào file đó trên máy bạn.
 

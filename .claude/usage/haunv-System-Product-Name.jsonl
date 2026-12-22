@@ -1,0 +1,226 @@
+{"t": "2026-12-22T16:13:19+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ai_effort_high"}
+{"t": "2026-12-22T16:13:19+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:13:19+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/server"}
+{"t": "2026-12-22T16:13:29+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ensure_master"}
+{"t": "2026-12-22T16:13:29+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "harness/mcp_server"}
+{"t": "2026-12-22T16:13:48+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:13:48+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/server"}
+{"t": "2026-12-22T16:13:48+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live/ensure_server"}
+{"t": "2026-12-22T16:13:53+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "clip_registry"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frame_burn"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live/ensure_server"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live/server"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_recent"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_replay"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/anim_cut_range"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/export_spine"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/live_video"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/render_spine"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/trial"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd"}
+{"t": "2026-12-22T16:17:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_replay"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_batch"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_generic"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_ref_apply"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_cloth_sim"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_port"}
+{"t": "2026-12-22T16:17:56+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_shot"}
+{"t": "2026-12-22T16:18:02+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/render_spine"}
+{"t": "2026-12-22T16:18:14+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd"}
+{"t": "2026-12-22T16:18:23+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_ascii_keep"}
+{"t": "2026-12-22T16:18:23+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "joint_rules"}
+{"t": "2026-12-22T16:18:23+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "pet_chot"}
+{"t": "2026-12-22T16:18:23+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "pet_fbx_finalize"}
+{"t": "2026-12-22T16:18:23+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "rigpose"}
+{"t": "2026-12-22T16:18:24+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/spine_live"}
+{"t": "2026-12-22T16:18:24+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd history"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "fit_controls"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "loop_seam"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "mirror_limb"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_ascii_keep"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_root_skin"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "retopo/ai_retopo"}
+{"t": "2026-12-22T16:20:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "studio_cmd"}
+{"t": "2026-12-22T16:21:40+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/spine_edit"}
+{"t": "2026-12-22T16:21:40+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/spine_live"}
+{"t": "2026-12-22T16:21:40+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/render_spine"}
+{"t": "2026-12-22T16:22:09+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_root_skin check"}
+{"t": "2026-12-22T16:22:09+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:22:09+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_port"}
+{"t": "2026-12-22T16:24:12+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "fit_controls"}
+{"t": "2026-12-22T16:24:12+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_ascii_keep"}
+{"t": "2026-12-22T16:24:12+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_root_skin"}
+{"t": "2026-12-22T16:24:38+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "clip_registry"}
+{"t": "2026-12-22T16:24:38+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/server"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/spine_bridge"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/spine_live"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/anim_cut_range"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/anim_kit"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/anim_params"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/export_spine"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/key_reduce"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/live_video"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/new_spine_anim"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/render_spine"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/rig_demo"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/trial"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/trial new"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live/ensure_server"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live/server"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd"}
+{"t": "2026-12-22T16:25:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_replay"}
+{"t": "2026-12-22T16:25:07+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "jobs"}
+{"t": "2026-12-22T16:25:07+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "report/render_versions"}
+{"t": "2026-12-22T16:25:07+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/live_video"}
+{"t": "2026-12-22T16:25:17+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "fit_controls"}
+{"t": "2026-12-22T16:25:17+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "retopo/ai_retopo"}
+{"t": "2026-12-22T16:25:17+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "retopo/ai_retopo run"}
+{"t": "2026-12-22T16:25:25+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_job"}
+{"t": "2026-12-22T16:25:29+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "horuschat_cli"}
+{"t": "2026-12-22T16:25:29+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "horuschat_watch"}
+{"t": "2026-12-22T16:25:29+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "identity"}
+{"t": "2026-12-22T16:25:29+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "paseo_cmd"}
+{"t": "2026-12-22T16:25:29+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "workai/workai"}
+{"t": "2026-12-22T16:25:29+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "workai_watch"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/export_spine"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live/ensure_server"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd history"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd measure"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd notes"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd show"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_cmd snap"}
+{"t": "2026-12-22T16:26:15+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine_live_recent"}
+{"t": "2026-12-22T16:26:43+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/render_spine"}
+{"t": "2026-12-22T16:26:46+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "horuschat_cli"}
+{"t": "2026-12-22T16:26:46+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "horuschat_watch"}
+{"t": "2026-12-22T16:26:46+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "workai_watch"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_batch"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_eval"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_fit"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_fit collect"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_generic"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_job"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_ref_analyze"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_ref_apply"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_ref_run"}
+{"t": "2026-12-22T16:26:54+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_cloth_sim"}
+{"t": "2026-12-22T16:27:26+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "mirror_limb"}
+{"t": "2026-12-22T16:27:26+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:28:05+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/rig_data"}
+{"t": "2026-12-22T16:28:05+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "notes_watch"}
+{"t": "2026-12-22T16:28:05+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "rigpose"}
+{"t": "2026-12-22T16:28:05+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "studio_cmd"}
+{"t": "2026-12-22T16:28:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "fit_controls"}
+{"t": "2026-12-22T16:28:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "mirror_limb"}
+{"t": "2026-12-22T16:29:24+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "push_source"}
+{"t": "2026-12-22T16:30:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_reparent"}
+{"t": "2026-12-22T16:30:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_reparent in"}
+{"t": "2026-12-22T16:30:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "poselab_model"}
+{"t": "2026-12-22T16:30:06+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "rigpose"}
+{"t": "2026-12-22T16:30:34+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "motion_trail"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation on"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation status"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_cmd"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "frolvy_port"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs logs"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs ls"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs send"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs start"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "paseo_cmd"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "paseo_cmd send"}
+{"t": "2026-12-22T16:31:28+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "push_source"}
+{"t": "2026-12-22T16:31:59+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation"}
+{"t": "2026-12-22T16:31:59+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation on"}
+{"t": "2026-12-22T16:31:59+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_cmd"}
+{"t": "2026-12-22T16:31:59+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_memory backup"}
+{"t": "2026-12-22T16:31:59+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "identity"}
+{"t": "2026-12-22T16:31:59+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs"}
+{"t": "2026-12-22T16:32:21+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation status"}
+{"t": "2026-12-22T16:32:21+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs"}
+{"t": "2026-12-22T16:32:21+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "push_source"}
+{"t": "2026-12-22T16:33:12+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "joint_rules"}
+{"t": "2026-12-22T16:33:12+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "poselab_model"}
+{"t": "2026-12-22T16:34:57+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_merge"}
+{"t": "2026-12-22T16:37:57+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation status"}
+{"t": "2026-12-22T16:37:57+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "identity"}
+{"t": "2026-12-22T16:38:43+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "bap/bap"}
+{"t": "2026-12-22T16:38:43+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "syncsketch/ss"}
+{"t": "2026-12-22T16:40:33+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "pet_playblast"}
+{"t": "2026-12-22T16:41:21+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "tro_ly"}
+{"t": "2026-12-22T16:44:28+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ai_animation"}
+{"t": "2026-12-22T16:44:28+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ai_effort_high"}
+{"t": "2026-12-22T16:44:28+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "claude_cmd"}
+{"t": "2026-12-22T16:44:28+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "paseo_cmd"}
+{"t": "2026-12-22T16:44:28+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "tro_ly"}
+{"t": "2026-12-22T16:44:28+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "tro_ly room"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "hero_textures"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "claude_memory"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "codex_img"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_ascii_keep raw"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "fbx_root_skin"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "frolvy_port"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "horuschat_cli"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "horuschat_watch"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_check"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_merge"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ninja_slide_images"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "notes_watch"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "paseo_cmd"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "pet_chot"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "pet_frolvy_tidy"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "poselab_model"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "push_source"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "rigpose"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "sdr_paths"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/export_spine"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/trial"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "studio_cmd"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "workai/workai"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "workai_pet_sync"}
+{"t": "2026-12-22T16:44:52+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "workai_watch"}
+{"t": "2026-12-22T16:46:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "plugin", "name": "loop_seam"}
+{"t": "2026-12-22T16:46:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "assistant"}
+{"t": "2026-12-22T16:46:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "claude_memory"}
+{"t": "2026-12-22T16:46:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "claude_memory backup"}
+{"t": "2026-12-22T16:46:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_check"}
+{"t": "2026-12-22T16:46:16+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "tro_ly"}
+{"t": "2026-12-22T16:50:55+07:00", "host": "haunv-System-Product-Name", "session": "8dd3a61b-3c83-4038-b127-511484df6be0", "kind": "tool", "name": "claude_cmd inbox"}
+{"t": "2026-12-22T16:50:55+07:00", "host": "haunv-System-Product-Name", "session": "8dd3a61b-3c83-4038-b127-511484df6be0", "kind": "tool", "name": "jobs ls"}
+{"t": "2026-12-22T16:51:48+07:00", "host": "haunv-System-Product-Name", "session": "8dd3a61b-3c83-4038-b127-511484df6be0", "kind": "tool", "name": "claude_cmd inbox"}
+{"t": "2026-12-22T16:51:48+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_check"}
+{"t": "2026-12-22T16:51:48+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ninja_slide_images"}
+{"t": "2026-12-22T16:51:50+07:00", "host": "haunv-System-Product-Name", "session": "8dd3a61b-3c83-4038-b127-511484df6be0", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:51:54+07:00", "host": "haunv-System-Product-Name", "session": "8dd3a61b-3c83-4038-b127-511484df6be0", "kind": "tool", "name": "claude_cmd inbox"}
+{"t": "2026-12-22T16:51:54+07:00", "host": "haunv-System-Product-Name", "session": "8dd3a61b-3c83-4038-b127-511484df6be0", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:52:04+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "claude_memory backup"}
+{"t": "2026-12-22T16:52:04+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "cloth_ref_apply"}
+{"t": "2026-12-22T16:52:04+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_check"}
+{"t": "2026-12-22T16:52:04+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "spine/idle_engine"}
+{"t": "2026-12-22T16:52:11+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_check"}
+{"t": "2026-12-22T16:52:12+07:00", "host": "haunv-System-Product-Name", "session": "df882819-b6aa-4203-b483-b3552d15d138", "kind": "tool", "name": "claude_cmd inbox"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "ai_animation status"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_cmd logs"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_cmd ls"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_cmd run"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "claude_cmd send"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "frolvy_call"}
+{"t": "2026-12-22T16:52:22+07:00", "host": "haunv-System-Product-Name", "session": "21a81f37-3761-4bbd-9006-4082ab0a9a56", "kind": "tool", "name": "jobs"}
+{"t": "2026-12-22T16:52:53+07:00", "host": "haunv-System-Product-Name", "session": "f5a17fd0-4495-4c0d-b2a4-b2f8433efeb8", "kind": "tool", "name": "jobs ls"}
+{"t": "2026-12-22T16:52:53+07:00", "host": "haunv-System-Product-Name", "session": "f5a17fd0-4495-4c0d-b2a4-b2f8433efeb8", "kind": "tool", "name": "claude_cmd inbox"}
+{"t": "2026-12-22T16:52:59+07:00", "host": "haunv-System-Product-Name", "session": "f5a17fd0-4495-4c0d-b2a4-b2f8433efeb8", "kind": "tool", "name": "claude_cmd ls"}
+{"t": "2026-12-22T16:53:03+07:00", "host": "haunv-System-Product-Name", "session": "f5a17fd0-4495-4c0d-b2a4-b2f8433efeb8", "kind": "tool", "name": "ai_animation status"}
+{"t": "2026-12-22T16:53:03+07:00", "host": "haunv-System-Product-Name", "session": "f5a17fd0-4495-4c0d-b2a4-b2f8433efeb8", "kind": "tool", "name": "identity"}
+{"t": "2026-12-22T16:53:11+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "ai_animation"}
+{"t": "2026-12-22T16:53:11+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_merge"}
+{"t": "2026-12-22T16:53:11+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "push_source"}
+{"t": "2026-12-22T16:53:33+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "clip_registry list"}
+{"t": "2026-12-22T16:53:33+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "home/server"}
+{"t": "2026-12-22T16:53:33+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_check"}
+{"t": "2026-12-22T16:53:33+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_merge"}
+{"t": "2026-12-22T16:54:19+07:00", "host": "haunv-System-Product-Name", "session": "4a7055cb-f277-4111-ac23-69976d42205a", "kind": "tool", "name": "knowledge_merge"}

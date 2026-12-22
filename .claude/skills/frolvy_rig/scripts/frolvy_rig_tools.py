@@ -1,7 +1,7 @@
 """Helpers for rigging game characters in Frolvy, run INSIDE Frolvy through the MCP
 execute_code tool (the `api` object is Frolvy's). Pure Python: Frolvy's Python has no numpy.
 
-    import sys; sys.path.insert(0, r"D:\\Project\\AI_Anim\\.claude\\skills\\frolvy_rig\\scripts")
+    import sys; sys.path.insert(0, "<repo>/.claude/skills/frolvy_rig/scripts")
     import importlib, frolvy_rig_tools as R; importlib.reload(R)
     R.check_model(api)                      # step 1: read the model
     R.zero_controls(api)                    # before ANY Build / Rebuild Rig

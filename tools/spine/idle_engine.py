@@ -1,6 +1,6 @@
 """Bộ máy dựng anim idle (loop) Spine 4.2 từ một file cấu hình nhân vật. Skill /skillidle.
 
-Cấu hình (module Python, xem mẫu `.claude/skills/skillidle/examples/cuusakura_idle_cfg.py`) khai báo:
+Cấu hình (module Python, xem mẫu `.claude/skills/skillidle/examples/ride_idle_cfg.py`) khai báo:
   PATH        đường dẫn skeleton JSON (rig đã xong)
   ANIM        tên anim (mặc định "idle")
   END         số frame một vòng loop (vd 90 / 96)

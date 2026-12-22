@@ -80,7 +80,7 @@ def already_merged(o, b, t):
 
 def clips_merge(o, b, t):
     """work/clips.json (sổ clip) gộp theo MỤC, không theo dòng: `characters` (theo tên), `clips` và `projects` (theo id).
-    Mục chỉ một bên có → giữ (hợp hai bên); cả hai sửa khác nhau → giữ bản máy này, trừ khi bên kia là bản gốc."""
+    Mục chỉ một bên có → giữ (hợp hai bên), trừ mục có ở bản gốc mà máy này đã xoá: giữ xoá; cả hai sửa khác nhau → giữ bản máy này, trừ khi bên kia là bản gốc."""
     import json
     O, B, T = (json.loads(norm(x).decode("utf-8")) for x in (o, b, t))
     kept = []
@@ -94,6 +94,8 @@ def clips_merge(o, b, t):
 
     ch = dict(O.get("characters", {}))
     for k, tv in T.get("characters", {}).items():
+        if k not in ch and k in B.get("characters", {}):
+            continue                             # máy này đã xoá
         ch[k] = tv if k not in ch else pick(k, ch[k], B.get("characters", {}).get(k), tv)
     O["characters"] = ch
     for key in ("clips", "projects"):
@@ -102,7 +104,7 @@ def clips_merge(o, b, t):
         for x in tl:
             if x["id"] in idx:
                 ol[idx[x["id"]]] = pick(f"{key}:{x['id']}", ol[idx[x["id"]]], bm.get(x["id"]), x)
-            else:
+            elif x["id"] not in bm:              # có ở gốc mà máy này không còn = đã xoá
                 ol.append(x)
         O[key] = ol
     s = json.dumps(O, indent=1, ensure_ascii=False) + "\n"

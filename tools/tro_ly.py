@@ -3,20 +3,20 @@
 Trợ lý là một phiên Paseo tên `tro-ly`, chạy bằng danh tính `haunv` (tài khoản của chủ), đọc brief tools/subsession/briefs/tro_ly_ca_nhan.md.
 Mọi lệnh ở đây luôn dùng danh tính haunv (không phụ thuộc tools/.profile).
 
-  python -I tools/assistant.py on [--no-daemons] [--quiet]   # bật: xoá cờ tắt, bật bộ canh nền haunv, tạo / đánh thức phiên trợ lý, báo vào You
-  python -I tools/assistant.py off [--daemons] [--quiet]     # tắt: đặt cờ tắt, dừng phiên trợ lý (--daemons: dừng luôn 2 bộ canh nền haunv)
-  python -I tools/assistant.py status                        # đang bật / tắt, phiên, bộ canh, phòng You, thiếu khoá nào
-  python -I tools/assistant.py ensure                        # giữ sống (timer gọi mỗi 2 phút): tôn trọng cờ tắt, phiên idle thì nhắn tiếp tục, không nhắn You
+  python -I tools/tro_ly.py on [--no-daemons] [--quiet]   # bật: xoá cờ tắt, bật bộ canh nền haunv, tạo / đánh thức phiên trợ lý, báo vào You
+  python -I tools/tro_ly.py off [--daemons] [--quiet]     # tắt: đặt cờ tắt, dừng phiên trợ lý (--daemons: dừng luôn 2 bộ canh nền haunv)
+  python -I tools/tro_ly.py status                        # đang bật / tắt, phiên, bộ canh, phòng You, thiếu khoá nào
+  python -I tools/tro_ly.py ensure                        # giữ sống (timer gọi mỗi 2 phút): tôn trọng cờ tắt, phiên idle thì nhắn tiếp tục, không nhắn You
 
-  python -I tools/assistant.py room [--set <room_id>]        # phòng You (tự tìm + kiểm chỉ có một mình chủ; --set để chỉ tay)
-  python -I tools/assistant.py wait [--timeout 60]           # chờ tin MỚI của chủ trong You, in mỗi tin một dòng JSON (tin có 🤖 đầu dòng là của trợ lý, bỏ qua)
-  python -I tools/assistant.py say --text "..." [--thread <event_id>]   # trợ lý nhắn chủ trong You (tự thêm 🤖 đầu tin, tối đa 12 tin / 10 phút)
-  python -I tools/assistant.py history [--limit 20]          # đọc lại You
+  python -I tools/tro_ly.py room [--set <room_id>]        # phòng You (tự tìm + kiểm chỉ có một mình chủ; --set để chỉ tay)
+  python -I tools/tro_ly.py wait [--timeout 60]           # chờ tin MỚI của chủ trong You, in mỗi tin một dòng JSON (tin có 🤖 đầu dòng là của trợ lý, bỏ qua)
+  python -I tools/tro_ly.py say --text "..." [--thread <event_id>]   # trợ lý nhắn chủ trong You (tự thêm 🤖 đầu tin, tối đa 12 tin / 10 phút)
+  python -I tools/tro_ly.py history [--limit 20]          # đọc lại You
 
-  python -I tools/assistant.py todo add "<việc>" [--due YYYY-MM-DD] [--src "<nguồn: chat / workai / chủ>"] [--ref "<event_id / mission / thẻ jobs>"]
-  python -I tools/assistant.py todo ls [--all]               # việc đang mở (xếp theo hạn)
-  python -I tools/assistant.py todo done|drop <id>
-  python -I tools/assistant.py todo note <id> "<ghi chú>"
+  python -I tools/tro_ly.py todo add "<việc>" [--due YYYY-MM-DD] [--src "<nguồn: chat / workai / chủ>"] [--ref "<event_id / mission / thẻ jobs>"]
+  python -I tools/tro_ly.py todo ls [--all]               # việc đang mở (xếp theo hạn)
+  python -I tools/tro_ly.py todo done|drop <id>
+  python -I tools/tro_ly.py todo note <id> "<ghi chú>"
 
 Cờ tắt: work/store/_sys/watch/tro_ly_off (có file = tắt; ensure / systemd cũng tôn trọng). Mốc + phòng: tro_ly.json cùng thư mục. Sổ việc: work/assistant/todo.json.
 """

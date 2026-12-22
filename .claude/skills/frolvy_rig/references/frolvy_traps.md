@@ -1,0 +1,65 @@
+# Bẫy của Frolvy
+
+Phiên bản ghi kèm là bản **gặp** bẫy; bản mới có thể đã sửa, thử nhanh trước khi né. Máy haunv: `dpkg -l frolvy` (0.9.99 ngày 2026-12-22). Tiêu đề cửa sổ có bản ghi "Fovy" (0.9.78).
+
+## Đã sửa ở bản sau 0.9.79 (Rigbuilder `a9e3177`, 2026-11-21)
+
+Bản cũ hơn vẫn phải né:
+- **`delete_selection()` ở component mode** xoá nhầm mặt của mesh khác vì chỉ số mặt / đỉnh là chung cả scene (2026-10-31: Body mất nửa dưới, Ctrl+Z không lấy lại). Bản mới: `select_components(kind, idx, add, object="Body")` nhận chỉ số riêng của mesh. Ở mọi bản: trước `delete_selection` đặt `set_component_mode("object")` và kiểm `api.selection()`. Khôi phục: nạp lại FBX gốc, bind, chép weight theo vị trí.
+- **Layer additive cộng đôi** (0.9.36): `set_key` lưu tổng thay vì phần cộng thêm và key mọi kênh. Bản mới lưu đúng phần cộng thêm. Bản cũ còn cộng đôi ở `flatten_layers`, `bake_keys`, `export_scene` (ghi chú bản sửa chỉ nói "flatten giữ nguyên", chưa đo lại): vẫn dùng `frolvy_layers.bake_for_export` trên bản sao.
+- **Layer additive làm hỏng `space` của `CTL_IKWrist_*`** (hero song đao 2026-11-05: `space` 2 → 3, tay nhảy 22 cm). Cách né: `delete_key(node + ".space", f)` mọi frame trên layer, đọc lại `space` hai tay.
+
+## Layer (chưa có ghi nhận đã sửa)
+
+- Layer additive ghép xoay chứ không cộng từng kênh Euler: thay đổi lớn ở vai lệch sang kênh khác 8–13°. Cách né: `user_blocking.md#sửa-anim-trên-frolvy` (skill animation).
+- `delete_layer` trên layer có key làm Frolvy sập (2026-11-30). `merge_layer_down` từ chối layer additive.
+- `set_active_layer` nhận **số** (0 = Base).
+
+## Key và frame
+
+- **Trước khi ghi key: timeline có đang phát không?** API không có lệnh dừng. Gọi `current_frame()` ở hai lần `execute_code` liên tiếp; khác nhau thì nhờ người dùng dừng. chibi pháp sư v4: 318 kênh có key ở mọi frame lẻ.
+- **Ghi cả clip trong MỘT `execute_code`** (app bị khoá lúc chạy). Mỗi `set_attr` khi Auto key bật sinh key ở frame đang đứng. Xong thì đếm key ngoài các frame định key (phải 0).
+- **Frame 0 ghi sai**: `set_key` đầu tiên lên kênh xoay ở F0 ghi 0 (IdleShop 2026-11-13). Key xong cả clip thì đặt lại giá trị F0 rồi `set_key` **ngay**, không gọi `set_frame(0)` giữa chừng (nó đọc lại đường cong, F0 lệch cả người, Attack v7 2026-11-14). Kiểm cả F0 và frame cuối.
+- `set_transform(c, t, r, s)` trên rig tham chiếu rồi `set_key()`: rx / ry / rz bị key = 0 (chibi trượng). Đặt xoay bằng `set_attr` từng kênh.
+- **Xoá hết key của một kênh làm kênh "chết"** (xoay không ăn, key sau ghi 0): key 0 mọi frame trước rồi ghi giá trị.
+- Giá trị thử trên control đã có key không bị curve ghi đè khi `set_frame` qua lại: thử xong `undo` ngay.
+- **Góc Euler tích luỹ** (chibi pháp sư Showcase v13: 7560°): `api.transform` trả góc đã rút gọn nên key chèn thêm làm khớp quay vòng. Đưa cả đường cong về gọn (trừ cùng một bội 360) và quy key mới về cùng nhánh với key trước.
+- **Idle tay duỗi ~93% tầm với**: cổ tay dời 2,4 cm dọc cánh tay → khuỷu xoay ~15°. Muốn "dời nhiều, xoay ít": trong khung ngực, thành phần dọc cánh tay × 0,1, tiếp tuyến × 1,4–2,5, xoay `Weapon` / `IKWrist.ry` còn 0,3–0,4 quanh trung bình.
+
+## IK/FK và switch
+
+- `autoSnap` chép pose bên kia khi đổi `fkIk`. **Thứ tự trả lại luôn là: autoSnap tắt → fkIk → control → autoSnap.** Sai thứ tự làm mất pose IK, pole lệch 7,6–24 cm (Hero, chibi kunai). `keep_pose`, `deform_test`, `check_rig_moves` đã sửa. Sau mọi lần tự kiểm vẫn in control khác 0, và đừng coi pole lệch do autoSnap là "pose của người dùng".
+- Rig không có switch (pháp sư chibi 2026-11-03): chi chạy bằng IK handle (`api.ik_handles()`), xoay FK không ăn, `set_ik_blend(h, 0)` không đủ → `set_ik_enabled(h, False)` + `set_frame`, xong bật lại.
+- Tính lại translate gốc của DEF (`R.sync_rest`) chỉ ở FK, mọi control = 0; tính lúc chân IK thì gối lệch 7–8 mm.
+- **Đừng gọi `api.go_to_bind_pose()`**: đẩy joint cuối (HeadEnd, Heel, ToesEnd, FootSide) lệch cả mét. Lỡ gọi thì `R.sync_rest(api)`.
+
+## Rebuild
+
+- Rebuild **không cập nhật nhóm IK** khi Root / Ankle / Knee đã dời. FK đúng nhưng IK lệch: chibi kunai thân +7,6 cm, bàn chân +7,8 cm; chibi pháp sư cổ chân 6,7 cm. Sửa tay `PIV_Heel_*_grp` = gót − cổ chân, `CTL_IKChest_M_grp` / `CTL_IKMid_M_grp` = Chest / Spine1 − Root. Nhanh hơn: mở lại bản trước Build đầu, sửa fit, Build mới. Luôn đọc cả phần `current` (IK) của `def_vs_fit_both`; lệch 2 mm ở gối IK thì để nguyên.
+- **Không bao giờ xoá `wire_DEF_Root_M_*`** (của Rig Builder).
+- Chuỗi đạo cụ một bên: control đốt sau không nằm trong `_grp` đốt đầu, xoá đốt đầu vẫn sót và `add_translate_wires` báo `IndexError` → truyền tiền tố chuỗi. `one_side=()` từng xoá toàn bộ bên trái, đã chặn trong code; bị rồi thì `api.rebuild_rig()`.
+- **Gỡ rig để sửa mesh rồi build lại trong cùng scene là hỏng** (pháp sư): IK handle và constraint `*_follow` nằm lại, không xoá được, Build sau không tạo IK. Cách chắc: `save_fit_skeleton` + weight theo thứ tự đỉnh → `export_scene` → `new_scene()` → `import_file` (tên thành `Model::body`, đổi lại; thứ tự đỉnh giữ, id toàn cục đổi) → `load_fit_skeleton` → build → chép weight. Unbind ghi transform của object vào đỉnh.
+
+## Undo, scene, file
+
+- **Undo lẫn thao tác của người dùng.** Ưu tiên sửa tiến; sau undo luôn kiểm lại trạng thái. Người dùng Ctrl+Z có thể khôi phục thứ vừa xoá.
+- `open_scene` / `new_scene` trả **False** khi scene có thay đổi chưa lưu; `import_file` ngay sau đó sẽ nhập **chồng** vào rig. Luôn `assert`. Chỉ khi thay đổi là của mình: lưu ra file tạm rồi mở file sạch.
+- `save_scene(path)` trả False khi đường dẫn đã có file, hoặc khi người dùng đã "Save As" sang file khác giữa chừng. Lưu tên mới, đọc giá trị trả về.
+- Script trong Frolvy chỉ ghi được vào vài thư mục: Windows `Documents\Frolvy` và `%TEMP%` (0.9.36), Linux `/tmp` và `~/.frolvy`. Chép sang thư mục team bằng lệnh ngoài Frolvy. App Claude trên Windows (MSIX): file ghi vào `AppData\Local` có thể bị chuyển chỗ, Frolvy không thấy.
+- Cổng không có cửa sổ thì cầu nối có thể âm thầm nối sang cửa sổ khác: kiểm scene trước khi sửa.
+- Biến Python dùng chung giữa các lần `execute_code`: đừng tái dùng tên như `region`, `base` cho kiểu khác.
+
+## API dễ hiểu nhầm
+
+- `api.parent(n)` một đối số là **gỡ cha**. Hỏi cha bằng `api.joint_info()` hoặc `R.parent(api, n)`.
+- `api.constraints()` trả mọi constraint của scene; `rename` constraint trả False. Tìm constraint của mình bằng tập trước / sau khi tạo. `delete_node` có thể trả False.
+- `api.mesh_data(o)` là mesh gốc, `api.mesh_data(o, True)` là mesh đã biến dạng. `vertex_weights` dùng id đỉnh **toàn cục** (`R.Mesh(...).G`), không phải chỉ số trong mesh.
+- `world_matrix` là 16 số theo cột: vị trí ở [12:15].
+- Chỉ xoá node do mình tạo và nhớ tên: `Hero_Rig_V2:camera1` là camera của người dùng, đã bị xoá nhầm.
+- OBJ không nhập được; Frolvy không có lệnh tạo mặt (tạo mesh bằng FBX ASCII rồi `import_file`).
+
+## Nhìn và chụp
+
+- Không có lệnh frame vùng chọn: `create_camera` + `set_transform` + `look_through`, xong `look_through("persp")` và xoá camera **do mình tạo**. Camera xoay Y −90 có lúc ra khung trống; dùng +90 từ phía +X.
+- Viewport quá nhỏ: đóng bớt panel, hoặc xuất `mesh_data(mesh, True)` ra JSON rồi render ngoài.
+- Frolvy **lật V của texture**: PNG / TGA phải lật dọc mới đúng trong Frolvy; Unity dùng ảnh gốc.

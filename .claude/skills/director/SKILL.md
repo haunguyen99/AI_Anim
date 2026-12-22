@@ -1,6 +1,6 @@
 ---
 name: director
-description: Gọi agent Animation Director chấm một anim hoặc một rig ngay khi cần, ngoài các mốc tự động. Dùng khi người dùng gõ /director (vd "/director sdr01_shoot", "/director gaygor_walk blocking", "/director zom2_map3 skin"), hoặc nói "gọi director", "nhờ director check", "director xem giúp", "check lại anim này", "chấm bản này". Gom đầu vào (brief, ref, version, ảnh render, số đo), gọi subagent animation-director, báo kết quả, rồi hỏi có sửa không.
+description: Gọi agent Animation Director chấm một anim hoặc một rig ngay khi cần, ngoài các mốc tự động. Dùng khi người dùng gõ /director (vd "/director <clip>", "/director <clip> blocking", "/director <nhân vật> skin"), hoặc nói "gọi director", "nhờ director check", "director xem giúp", "check lại anim này", "chấm bản này". Gom đầu vào (brief, ref, version, ảnh render, số đo), gọi subagent animation-director, báo kết quả, rồi hỏi có sửa không.
 ---
 
 # /director: gọi Animation Director chấm khi cần
@@ -9,8 +9,8 @@ Agent: `.claude/agents/animation-director.md` (chỉ xem, không sửa). Các m�
 
 ## Cách gõ
 `/director [clip hoặc nhân vật] [mốc] [ghi chú]`
-- Clip: id trong `work/clips.json` (khớp một phần được, "walk" → `gaygor_walk`). Nhân vật (id Studio / Rig) = chấm rig.
-- Mốc: `analysis` | `p0` | `blocking` | `spline` | `polish` | `pre-export` | `rig-joints` | `rig-skin` | `rig-test`. Người dùng nói "skin" = `rig-skin`, "khớp" = `rig-joints`, "thử khớp / gập" = `rig-test`.
+- Clip: id trong `work/clips.json` (khớp một phần được, "walk" → `<nhân vật>_walk`). Nhân vật (id Studio / Rig) = chấm rig.
+- Mốc: `analysis` | `key-pose` | `p0` | `blocking` | `spline` | `polish` | `pre-export` | `rig-joints` | `rig-skin` | `rig-test`. Người dùng nói "skin" = `rig-skin`, "khớp" = `rig-joints`, "thử khớp / gập" = `rig-test`.
 - Không có tham số: lấy cái đang mở trong Studio (`studio_cmd.py clients` → `state` + `anim info`). Không có Studio thì hỏi một câu: chấm clip nào.
 - Ghi chú (tuỳ chọn): người dùng muốn director chú ý gì ("xem tay trái F10–F15", "so với b8").
 
@@ -30,4 +30,4 @@ Agent: `.claude/agents/animation-director.md` (chỉ xem, không sửa). Các m�
 ## Quy tắc
 - Không sửa anim / rig trong skill này; sửa chỉ khi người dùng đồng ý, theo skill `animation` / `/rig` / `/check_fb`, rồi gọi lại director.
 - Không chụp màn hình trình duyệt để báo cáo. `snap` viewport và ảnh render là đầu vào cho director, được phép.
-- Chấm nhiều clip một lần ("/director tất cả clip Lumber"): một agent cho mỗi clip, chạy song song, báo gộp một bảng.
+- Chấm nhiều clip một lần ("/director tất cả clip công nhân"): một agent cho mỗi clip, chạy song song, báo gộp một bảng.

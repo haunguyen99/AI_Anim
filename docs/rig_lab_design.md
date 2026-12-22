@@ -1,5 +1,7 @@
 # Rig Lab: thiết kế tool rigging (bản nháp chờ duyệt, 2026-10-23)
 
+> **Trạng thái (2026-12-22):** thiết kế gốc, giữ để tham khảo. Rig Lab đã làm và đã gộp vào Studio (`docs/studio_design.md` mục 8, 12; cách dùng: skill `/rig`). Team không còn rig bằng Blender như mục 1 mô tả; nhân vật mới rig trong Studio hoặc Frolvy.
+
 ## 1. Vị trí trong quy trình
 
 Hiện bước rigging nằm ở pipeline_v2 bước 3, chạy bằng Blender (`inspect_rig.py`, `build_ctrl_rig.py`, `joint_limits.py`, `pole_audit.py`) và chỉ làm được khi khách đã đưa rig FBX có sẵn. Rig Lab thay bước này bằng một trang web, cùng kiểu Pose Lab, và thêm phần mới: **từ mesh trần tạo xương và skin**. Theo quyết định 2026-10-23 ("bỏ hẳn Blender"), Rig Lab không gọi Blender, kể cả headless.
@@ -40,7 +42,7 @@ Pose Lab hiện đọc glTF xuất từ Blender (`models/*.json`) và ghi FBX b�
 - IK chân (hông–gối–cổ chân), IK tay (vai–khuỷu–cổ tay); có chế độ FK/IK.
 - **Pole luôn gắn cha** (gối → bàn chân, khuỷu → ngực hoặc tay), kèm hướng mặc định, theo luật "Pole not free".
 - Control chân/bàn chân (gót, mũi) cho bám sàn, control hông, ngực, đầu; follow space cho tay cầm prop.
-- Prop: chọn khớp cha (hỏi khi intake, như bài học SDR: súng nằm ở `Wrist_R`).
+- Prop: chọn khớp cha (hỏi khi intake, như bài học game bắn ngang: súng nằm ở `Wrist_R`).
 - Giới hạn khớp theo template, sửa từng trục.
 
 **6. QA tự động.** Chạy trên rig trước khi xuất: xương zero-length hoặc đảo chiều, trục gập lệch mặt phẳng, đối xứng L/R (sai lệch vị trí/roll), đỉnh chưa gán xương hoặc tổng trọng số khác 1, đỉnh dính quá 4 xương, pole nằm ngoài cung gập, giới hạn khớp thiếu, tên xương sai quy ước, độ biến dạng ở bộ pose căng. Có báo cáo PASS/FAIL từng mục, giống `qa_report.py`.
@@ -58,23 +60,23 @@ Pose Lab hiện đọc glTF xuất từ Blender (`models/*.json`) và ghi FBX b�
 
 | Mốc | Làm gì | Thử trên |
 |---|---|---|
-| M1 | Nạp mesh, đặt khớp biped có đối xứng, sinh skeleton + xuất rig.json | mesh Gaygor (so với rig khách) |
-| M2 | Skin tự động + heatmap + thử khớp | mesh SDR map06 (so với skin khách) |
+| M1 | Nạp mesh, đặt khớp biped có đối xứng, sinh skeleton + xuất rig.json | mesh boss chùy (so với rig khách) |
+| M2 | Skin tự động + heatmap + thử khớp | mesh lính súng trống đạn (so với skin khách) |
 | M3 | Cọ vẽ trọng số, bộ pose căng, tô vùng lỗi | cùng mesh |
-| M4 | Control rig: IK, pole, giới hạn khớp, prop, QA tự động | Gaygor Walk (nạp thẳng vào Pose Lab) |
+| M4 | Control rig: IK, pole, giới hạn khớp, prop, QA tự động | boss chùy Walk (nạp thẳng vào Pose Lab) |
 | M5 | Xuất FBX skin đầy đủ, kiểm nạp lại; template quadruped/spider8 | Queen Spider (chưa có rig) |
 
-Cách kiểm chất lượng: dùng chính rig khách làm đáp án (Gaygor, SDR). Tool dựng lại rig từ mesh trần rồi so vị trí khớp và biến dạng với rig khách, không dùng điểm số này để quyết định, vẫn xem bằng mắt.
+Cách kiểm chất lượng: dùng chính rig khách làm đáp án (boss chùy, game bắn ngang). Tool dựng lại rig từ mesh trần rồi so vị trí khớp và biến dạng với rig khách, không dùng điểm số này để quyết định, vẫn xem bằng mắt.
 
 ## 6. Rủi ro
 
-- Auto-skin trên nhân vật cách điệu (Gaygor: tay dài, bụng to) thường cần chỉnh tay; ngân sách thời gian chủ yếu ở M3.
+- Auto-skin trên nhân vật cách điệu (boss chùy: tay dài, bụng to) thường cần chỉnh tay; ngân sách thời gian chủ yếu ở M3.
 - Writer FBX chưa chắc ghi được skin cluster mà Unity nhận; kiểm sớm ở M1 bằng một FBX tối thiểu.
 - Quadruped/nhện 8 chân: template khác hẳn, để M5.
 - Mesh có nhiều phần rời (giáp, vũ khí) làm sai voxel hóa; cần bước đánh dấu island.
 
 ## 7. Cần bạn quyết
 
-1. Thứ tự ưu tiên: bắt đầu M1 trên Gaygor hay trên Queen Spider (cần ngay, nhưng khó nhất)?
+1. Thứ tự ưu tiên: bắt đầu M1 trên boss chùy hay trên Queen Spider (cần ngay, nhưng khó nhất)?
 2. Quy ước tên xương và trục: giữ y nguyên rig khách (`Hip_M`, `Shoulder_R`, trục X dọc xương) cho mọi nhân vật mới, đúng không?
 3. Mức tự động mong muốn: tự động hết rồi sửa, hay từng bước đều có cổng duyệt như các bước animation?

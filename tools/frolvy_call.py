@@ -5,7 +5,8 @@ port = sys.argv[1]; src = sys.argv[2]
 tool = "execute_code"; out = None
 if "--tool" in sys.argv: tool = sys.argv[sys.argv.index("--tool") + 1]
 if "--out" in sys.argv: out = sys.argv[sys.argv.index("--out") + 1]
-exe = sorted(glob.glob("/tmp/.mount_Frolvy*/usr/bin/Frolvy-mcp"))[0]
+exe = next(iter(sorted(glob.glob("/tmp/.mount_Frolvy*/usr/bin/Frolvy-mcp")) + glob.glob("/opt/frolvy/Frolvy-mcp")), None)   # AppImage, rồi bản cài gói
+if not exe: raise SystemExit("Không thấy Frolvy-mcp (Frolvy chưa mở hoặc chưa cài)")
 args = {}
 if "--args" in sys.argv: args = json.loads(sys.argv[sys.argv.index("--args") + 1])
 elif tool == "execute_code":

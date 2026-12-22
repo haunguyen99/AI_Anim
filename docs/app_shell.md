@@ -10,4 +10,4 @@ Bước 2 của kế hoạch gộp: Home (`tools/home`, http://127.0.0.1:8780/ho
 - **Rig của nhân vật:** thư mục `work/rig_lab/pages/<tên>` trùng tên nhân vật (không phân biệt hoa thường, hoặc bắt đầu bằng tên đó); đặt khóa `rig_page` trong `characters` của `work/clips.json` để chỉ định.
 - **Sau khi sửa master Lab:** build lại trang (`tools/clip_registry.py build`, `work/rig_lab/build_char.py <id>`, `work/rig_lab/build_page.py`) để vỏ thấy bản mới. Vỏ không tự build.
 
-Chưa làm: trang Mesh (bước 3), nối dữ liệu Mesh → Rig → Pose → Review (bước 4), mở nhiều Lab cạnh nhau.
+Đã làm sau bản này: trang Mesh (`docs/mesh_lab.md`), nối dữ liệu Mesh → Rig → Pose → Review (`docs/data_flow.md`). Chưa làm: mở nhiều Lab cạnh nhau.

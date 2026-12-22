@@ -18,7 +18,7 @@ Các giai đoạn trước: lò xo (`poselab_physics_p1.md`), va chạm thân (`
 
 **Ngoài bản này:** ngón tay, mặt, vải mô phỏng đầy đủ, tự nhấc chùy đang chống sàn.
 
-## 2. Mốc của Gaygor (đo 2026-10-25)
+## 2. Mốc của boss chùy (đo 2026-10-25)
 
 Khối lượng lấy từ thể tích lõi thân (giai đoạn 2), khối lượng riêng 1000 kg/m³:
 - **Tổng ~1140 kg.** Chùy cộng 15 %, tổng ~1310 kg.
@@ -28,9 +28,9 @@ Khối lượng lấy từ thể tích lõi thân (giai đoạn 2), khối lư�
 
 Tổng khối lượng là một thanh chỉnh được. Phản ứng chỉ phụ thuộc tỉ lệ giữa các khúc và tỉ lệ lực trên tổng khối lượng.
 
-**Lực thật rất nhỏ so với Gaygor:**
+**Lực thật rất nhỏ so với boss chùy:**
 
-| Tác động | Động lượng thật | Gaygor nhận (cả người) |
+| Tác động | Động lượng thật | boss chùy nhận (cả người) |
 |---|---|---|
 | Đạn súng ngắn | ~3 N·s | 0,002 m/s (không thấy) |
 | Cú đấm người | ~20 N·s | 0,015 m/s |
@@ -65,8 +65,8 @@ Cùng một mức, đánh vào đầu thì đầu quay mạnh, ít dời ngườ
 - **Tự bước** (công tắc trong bảng tác động, mặc định bật):
   1. Cú đẩy đưa điểm bắt (giai đoạn 3) ra ngoài chân quá 5 cm thì phải bước.
   2. Chọn chân đang ít đỡ người hơn, về phía bị đẩy, không bắt chéo qua chân kia.
-  3. Chỗ đặt chân: điểm bắt + một khoảng nhỏ, giới hạn độ dài bước của Gaygor (đo từ Walk và Hit).
-  4. Thời gian bước theo con lắc của Gaygor (trọng tâm ~1 m): 8–12 frame; bị đẩy mạnh thì nhanh và dài hơn.
+  3. Chỗ đặt chân: điểm bắt + một khoảng nhỏ, giới hạn độ dài bước của boss chùy (đo từ Walk và Hit).
+  4. Thời gian bước theo con lắc của boss chùy (trọng tâm ~1 m): 8–12 frame; bị đẩy mạnh thì nhanh và dài hơn.
   5. Chân nhấc theo cung (cao 5–8 cm), đặt xuống, khóa sàn; vùng đỡ cập nhật.
   6. Điểm bắt vẫn ra ngoài thì bước thêm, tối đa 3 bước. Vẫn không giữ được thì báo **"ngã"** (bước 2 dùng ragdoll từ đó).
   7. Bước ghi thành key chân và dải chạm sàn thật, sửa tay được. Chùy đang chống sàn tính như một điểm đỡ.
@@ -80,7 +80,7 @@ Cùng một mức, đánh vào đầu thì đầu quay mạnh, ít dời ngườ
   - Giải theo kiểu ràng buộc vị trí (XPBD): bền, không nổ số, dễ thêm giới hạn.
   - 20 bước con mỗi frame.
 - **Giới hạn khớp:** mỗi khớp có góc gập, góc dang, góc xoắn tối đa.
-  - Lấy từ góc lớn nhất Gaygor từng có trong các clip đã duyệt (Idle, Idle_Front, Walk, Attack, Hit), cộng biên 20 %, rồi chỉnh theo giải phẫu khỉ đột.
+  - Lấy từ góc lớn nhất boss chùy từng có trong các clip đã duyệt (Idle, Idle_Front, Walk, Attack, Hit), cộng biên 20 %, rồi chỉnh theo giải phẫu khỉ đột.
   - Bảng giới hạn hiện trên trang để bạn kiểm bằng mắt (vẽ nón giới hạn ở khớp đang chọn).
 - **Va chạm:** khúc với sàn (nảy 15 %, ma sát), khúc với khúc không kề nhau, chùy với thân và sàn. Dùng lại lõi và điểm bề mặt giai đoạn 2.
 - **Đường "Sức" (dải mới, 0–100 %):** độ cứng kéo mỗi khớp về pose của anim.
@@ -131,7 +131,7 @@ Cùng một mức, đánh vào đầu thì đầu quay mạnh, ít dời ngườ
 - Python và trang cho cùng kết quả.
 - Clip đã duyệt không đổi khi không có tác động nào.
 
-**Thử trên clip thật:** sau khi xong cả 3 bước, làm **Gaygor Die** theo quy trình C (clip riêng, các cổng duyệt riêng). Ghi số vòng duyệt và thời gian từng bước để so với Hit.
+**Thử trên clip thật:** sau khi xong cả 3 bước, làm **boss chùy Die** theo quy trình C (clip riêng, các cổng duyệt riêng). Ghi số vòng duyệt và thời gian từng bước để so với Hit.
 
 ## 9. Ước lượng
 
@@ -148,7 +148,7 @@ Mỗi bước xong là đăng lên trang để bạn thử, rồi mới sang bư
 
 ## 10. Đã quyết (2026-10-25)
 
-1. **Mức lực theo kết quả nhìn thấy** (tốc độ đẩy trọng tâm, có ghi số tương đương ngoài đời), hay theo lực thật? Đề xuất: **theo kết quả nhìn thấy**, vì lực thật gần như không làm Gaygor nhúc nhích.
+1. **Mức lực theo kết quả nhìn thấy** (tốc độ đẩy trọng tâm, có ghi số tương đương ngoài đời), hay theo lực thật? Đề xuất: **theo kết quả nhìn thấy**, vì lực thật gần như không làm boss chùy nhúc nhích.
 2. **Bước chân khi bị đẩy:** đã chọn **tự bước**, có công tắc, mặc định bật (tắt thì chỉ gợi ý).
 3. **Chùy khi ragdoll:** đề xuất **mặc định giữ trong tay**, có nút buông chùy từ một frame.
 4. **Giới hạn khớp:** đề xuất **đo từ các clip đã duyệt + 20 %**, chỉnh theo giải phẫu, bạn kiểm bằng mắt trên trang trước khi dùng cho bước 2.
@@ -274,7 +274,7 @@ Có trên trang Pose Lab của Hit, Attack 50 và Walk: bảng Vật lý, mục 
   - Khóa cứng mọi khớp, đánh ngực Hit F3 từ trước.
   - Kết quả: Vừa ×1,5: 15 / 14,8 frame (đạt). Vừa: 11 / 12 (lệch 1). Nhẹ: 11 / 13,3 (không đạt).
   - Nguyên nhân: gót chân trượt 5–7 cm và nhấc lên, trong khi đường tham chiếu giả định gót đứng yên làm trục.
-  - Bán kính quán tính thật của Gaygor là 0,61 m (chùy trên lưng), không phải 0,3 m như gói ngã/chết đang dùng.
+  - Bán kính quán tính thật của boss chùy là 0,61 m (chùy trên lưng), không phải 0,3 m như gói ngã/chết đang dùng.
 - **Thời gian tính:** 0,2–0,45 s cho 90 frame (Hit, Attack).
 - **Python:** `tools/physics_sim.py --ragdoll` chạy cùng bộ giải trên trạng thái ban đầu và đầu vào từng frame do trang ghi lại (`window.__ragRec`).
   - Trùng tuyệt đối mọi frame, kể cả lúc va chạm (0,00000 cm, 0,00000°).
@@ -325,16 +325,16 @@ Có trên trang Hit, Attack 50, Walk, cùng mục **Ragdoll** của bước 2.
 - Tự bước khi ragdoll còn sức. Tự bước hiện chỉ có ở bước 1 (lớp cộng lên anim).
 - Lực giữ thăng bằng tác động lên hông như một lực tổng (giới hạn theo μg), chưa phân ra mô-men ở từng cổ chân.
 
-## 14. Sửa sau khi dùng thật (Gaygor Die, 2026-10-25)
+## 14. Sửa sau khi dùng thật (boss chùy Die, 2026-10-25)
 
 - **Điểm chạm sàn của ragdoll:** dùng **mọi điểm bề mặt** của từng khúc (60–290 điểm), thay cho 22 điểm lấy đều.
-  - Với 22 điểm lấy đều, Gaygor nằm ngửa bị lún 7–10 cm giữa các điểm (giáp, hông).
+  - Với 22 điểm lấy đều, boss chùy nằm ngửa bị lún 7–10 cm giữa các điểm (giáp, hông).
   - Lấy 40 hay 80 điểm theo kiểu "xa nhau nhất" vẫn còn lún 3–4 cm.
   - Dùng mọi điểm: lún 0 cm, chùy 0 cm. Thời gian tính khoảng 0,67 s cho 52 frame.
 
 ## 15. Ma sát sàn tính theo xung (2026-10-26, Die b50)
 
-- **Lỗi:** ma sát cũ được tính như một thay đổi vận tốc, rồi chia cho khối lượng hiệu dụng của điểm chạm. Ở xa trọng tâm, ma sát yếu đi 3–5 lần, nên Gaygor nằm ngửa vẫn trượt tới 2 m.
+- **Lỗi:** ma sát cũ được tính như một thay đổi vận tốc, rồi chia cho khối lượng hiệu dụng của điểm chạm. Ở xa trọng tâm, ma sát yếu đi 3–5 lần, nên boss chùy nằm ngửa vẫn trượt tới 2 m.
 - **Sửa:** tách làm hai bước.
   - Pháp tuyến: nảy 15 %, không bật lên.
   - Ma sát trượt: một xung dọc hướng trượt, không vượt quá μ_d × xung pháp tuyến (fn·h). Xung chỉ đủ để dừng vận tốc trượt, không đảo chiều.
@@ -442,7 +442,7 @@ Bật ở bảng Ragdoll: **Về đích: bật** (đích = key cuối) và **Tì
 
 ## 18. "+ Tác động" bấm trúng người mà không thêm được (2026-10-26, user "Sao tôi không thêm được tác động nhỉ")
 
-- **Nguyên nhân:** điểm bề mặt thưa (ngực Gaygor có 182 điểm, trên màn hình cách nhau hơn 28 px). Bấm chỉ được nhận khi cách một điểm dưới 14 px, nên bấm giữa ngực (cách điểm gần nhất 14,5 px) bị báo "không trúng".
+- **Nguyên nhân:** điểm bề mặt thưa (ngực boss chùy có 182 điểm, trên màn hình cách nhau hơn 28 px). Bấm chỉ được nhận khi cách một điểm dưới 14 px, nên bấm giữa ngực (cách điểm gần nhất 14,5 px) bị báo "không trúng".
 - **Sửa (`impPickAt`):** lấy điểm gần chỗ bấm nhất trong vòng 45 px. Trong các điểm gần ngang nhau (thêm tối đa 12 px), chọn điểm gần camera nhất.
 - **Kiểm (bấm chuột thật trên trang):**
   - bấm ngực ở góc phải thì đặt vào cánh tay phải, vì tay khiên che trước ngực;

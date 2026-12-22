@@ -1,19 +1,16 @@
-# Các báo cáo phiên đã làm
+# Mốc so sánh theo loại việc
 
-| Ngày phiên | Dự án | Báo cáo / slide | Ghi chú |
+Chỉ giữ số để so hiệu quả, không ghi tên dự án, nhân vật hay link. Thêm dòng khi có loại việc mới hoặc số khác hẳn.
+
+| Loại việc | AI gen | Người | Điều rút ra |
 |---|---|---|---|
-| 31/10 | Cừu cầm ô `work/test/spine/SheepUmbrella/` | https://claude.ai/artifact/W9D1JAsfQwgSpDbd86ThtZ (video `review/`) | ~2 g 05, AI gen 65,8′, 0 key tay; active 6 lượt |
-| 02/11 | Cừu Sakura `work/test/spine/CuuSakura/` | https://claude.ai/artifact/HgG4x79B3x41dbM1TnxWT6 | ~2 g 26, AI gen 59′, ~95 thao tác tay; người key nhịp chính |
-| 02–03/11 | Cừu đi học `work/test/spine/MascotBackToSchool/` | https://claude.ai/artifact/EDbL3uDfdQq5RZtonN8JAB (`_review/BAO_CAO.md`) | ~1 g 39, AI gen 50′; nhanh nhất nhờ skill |
-| 30/10 | Hộp quà `work/test/spine/GiftBox/` | trong slide gộp (slide 19–22) | asset không tách: 6 vòng sửa mesh, dừng trước anim |
-| 03/11 | Slide gộp 3 cừu + Hộp quà | https://claude.ai/artifact/82UDQXqceiZ41Pxc2ZrBrb | 23 slide, 38 video; mẫu slide ở `templates/slides/` |
-| 02–03/11 | G-LumberCity 3D (rig Worker + Idle Wipe, Clean Output, Ropeway Crank) `work/g_lumbercity/_review/` | https://claude.ai/artifact/VRwnySDgzodPvswDX4ZKV2 · slide https://claude.ai/artifact/VYE5ChpnU2nMnFAwiCHgUG (nguồn `_review/slides/`) | đầu tiên cho 3D + nhiều phiên fork song song: AI gen 3 g 59′ (4 phiên có log), 3 g 18′ gen trong 2 g 24′ song song; phiên Idle Wipe mất log → dựng lại từ git; 0 key tay, yếu ở ý đồ diễn + director sót 2 lỗi |
-| 28/10–04/11 | Ninja 3D (Idle + Attack Studio, Skill 1 Frolvy) `work/infinite_defense/_review/` | `BAO_CAO.md`, `BAO_CAO.html`, `SLIDE.html` (file cục bộ, chưa đăng artifact) | 210 lượt, AI gen 15 g 50′, người 8 g 06′; điểm yếu lặp: đổi pose đã duyệt; chưa có video Attack / Skill 1 |
-| 05–11/11 | Windy 3D (Idle + Attack + Skill 1, Frolvy) `work/endless_kicker/_review/` | `BAO_CAO.md`, `BAO_CAO.html`, `SLIDE.html` (file cục bộ, chưa đăng artifact: phiên không có công cụ Artifact) | 186 lượt, AI gen 8 g 37′, người 9 g 01′ (5 phiên); 6 video playblast camera game (`v/`); điểm yếu lớn: overlap vải ~3 g 29′ cả Attack + Skill 1, tự ý đổi phần người không bảo |
-| 04–13/11 | Hero RPG2 3D Frolvy (rig + Idle, Attack 1, Attack 2, Deadly Strike, vải / giáp) `work/rpg2_hero/_review/` | https://claude.ai/artifact/XmaRqTmKiEUVeBcD6kCEJD · slide https://claude.ai/artifact/MJdjdBbqr91iJ6ReoHM8La (nguồn `_review/slides/`) | 7 phiên, 327 lượt, AI gen 8 g 40′, người 15 g 40′; 73 lượt chê, 62 lần "chưa xem bằng mắt"; người key pose chính đòn đánh; gộp giai đoạn bằng `_review/aggregate.py` (cắt fork theo giờ, sửa lượt dính sự kiện nhánh) |
-| 16–17/11 | WorkAI + Pet 25 Chrono Ouroboros v2 / Pet 16 (Frolvy 3D, máy Linux) `work/infinite_defense/_review_workai_1117/` | https://claude.ai/artifact/Ey4RJC3CxXFoVru8gP8i4t (`BAO_CAO.md`) | 4 phiên, 51 lượt, AI gen 102.7′, người 97.6′; Pet 25 v2 riêng 82.3′ gen; người tự sửa pose idle 1 lần; không có log Pet 11–23 (máy Windows 11–14/11); Frolvy không có sổ phiên bản → dùng ảnh viewport /tmp thay video |
-| 11–17/11 | Pet 11–25 (12 pet Infinite Defense, Frolvy) `work/infinite_defense/_review_pets_11_25/` | https://claude.ai/artifact/Nzf779QaE4LiVFEC8hsiBX (`BAO_CAO.md`) | chỉ mốc lịch (WorkAI + file làm việc + CHOT.txt): 5 ngày làm, ước lượng WorkAI 20,7 g; log Pet 11–23 ở máy Windows chưa chép nên chưa tách AI gen / người; 4 pet chốt hàng loạt 13/11 15:38 (giờ chốt không thật) |
-| 16–17/11 | Thời gian làm thực các phiên Pet (chỉ AI làm + người làm ≤15′, bỏ chờ / nghỉ / qua đêm) `work/infinite_defense/_review_thoi_gian_thuc/` | https://claude.ai/artifact/MCvjiu2KPSCvYcBjVhJhzb (`BAO_CAO.md`) | 4 phiên có log: tổng thực 200.3′ (AI 102.7′, người 97.6′); Pet 25 v2 135′; Pet 11–23 không có log (máy Windows) |
-| 17/11 | Thời gian làm thực Pet mới, chỉ việc Pet (bỏ chép file / git / chuyển ổ / báo cáo) `work/infinite_defense/_review_pet_new/` | file cục bộ `BAO_CAO.md`, `report.html` | 31 lượt, AI 78.5′, người 76.1′, tổng thực 154.6′ (Pet 25 v2 120.6′, Pet 16 30.2′, điều phối WorkAI 3.9′); Pet 11–23 không có log |
-| 18/11 | Cập nhật 6 Pet sang model mới (Mecha Pup, Pebble Turtle, Tiny Chick, Night Bat, Wind Chameleon, Tengu Swift) `work/infinite_defense/_review_pet_new/` | file cục bộ `BAO_CAO_MESH_MOI.md`, `BAO_CAO_MESH_MOI.html` (nhúng 24 video playblast) | AI làm 97,0′ (phiên chính 11,0′ + 6 phiên con 86,0′), 1 g 53′ đồng hồ; 18 FBX chép Unity; điểm yếu: làm quá lệnh khi tạo phiên con, chưa kiểm Unity / playblast; người 94,7′ (phiên chính 44,7′ đo từ log + 6 phiên con 50′ bạn khai), tổng 191,7′ |
-| 16–18/11 | Runner_Hybrid hero Nova (rig + IdleShop, IdleGame, Attack, Cast, Showcase, Frolvy, 4 phiên song song) `work/runner_hybrid/_review/` | `BAO_CAO.md`, `BAO_CAO.html` (có 6 video: 5 clip + ref; file cục bộ, chưa slide, chưa đăng artifact) | 133 lượt (123 người gõ), AI gen 3 g 45′, người 5 g 54′; điểm yếu: hiểu sai "trễ / offset / ngược chiều" (13 lượt riêng cho xoay tay phải), làm mượt xong lại chững; người tự key lại chân trái 4 key |
+| Spine 2D idle + active, làm từ đầu | 59–66′ (tổng ~2 g 05–2 g 26) | 0 tới ~95 thao tác key tay | Người key nhịp chính thì ít vòng mơ hồ hơn |
+| Spine 2D idle + active, đã có skill | 50′ (tổng ~1 g 39) | | Nhanh nhất nhờ dùng lại preset |
+| Spine 2D, asset không tách sẵn | | | 6 vòng sửa mesh, dừng trước anim: đòi asset tách sẵn trước |
+| 3 clip thao tác máy 3D + rig, phiên song song | 3 g 59′ | 0 key tay | 3 g 18′ gen gói trong 2 g 24′ nhờ chạy song song; yếu ở ý đồ diễn |
+| Hero 3D idle + attack + skill, 210 lượt | 15 g 50′ | 8 g 06′ | Lỗi lặp: đổi pose đã duyệt |
+| Hero 3D idle + attack + skill, 186 lượt | 8 g 37′ | 9 g 01′ | Riêng overlap vải mất ~3 g 29′ |
+| Hero 3D rig + 4 clip + vải / giáp, 327 lượt | 8 g 40′ | 15 g 40′ | 73 lượt chê, 62 lần báo "chưa xem bằng mắt" |
+| Hero 3D rig + 5 clip, 4 phiên song song, 133 lượt | 3 g 45′ | 5 g 54′ | 13 lượt chỉ vì hiểu sai "trễ / offset / ngược chiều" |
+| Một pet 3D rig + idle + attack | 82′ | | Tổng thực 121–135′ |
+| Đổi mesh 6 pet đã có anim, 6 phiên con | 97′ | 95′ | Phiên con làm quá lệnh; chưa kiểm Unity |

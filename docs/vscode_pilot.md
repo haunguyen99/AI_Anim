@@ -19,7 +19,7 @@ Ngày: 2026-11-05. Góp ý gốc: anh Nguyễn Đức Tùng (dev). Người làm
 
 Mở repo: `code "E:\AI Animation"` → bấm biểu tượng Claude (thanh bên trái hoặc góc trên phải) → đăng nhập theo cách đang dùng (key `llmpro` đã có trong `~/.claude/settings.json` thì không phải nhập lại).
 
-**Lần đầu mở repo:** Claude hỏi duyệt 6 MCP server của dự án (spine, maya, frolvy, rocketchat, horuschat, comfyui). Duyệt một lần là xong (`claude mcp list` đang báo "Pending approval" vì chưa duyệt ở CLI).
+**Lần đầu mở repo** (lúc thử 2026-11-05; `.mcp.json` của repo nay chỉ khai `spine` và `harness`; frolvy, maya, horuschat, comfyui phải khai riêng trên từng máy)**:** Claude hỏi duyệt 6 MCP server của dự án (spine, maya, frolvy, rocketchat, horuschat, comfyui). Duyệt một lần là xong (`claude mcp list` đang báo "Pending approval" vì chưa duyệt ở CLI).
 
 ## 3. Chạy thử
 
@@ -105,7 +105,7 @@ Nhanh hơn khoảng 0,2–0,4 s mỗi lần gọi (~15–20 %). Một lượt c�
    - Script cũng đặt **mức suy nghĩ mặc định = high** cho Claude Code và Paseo (`tools/ai_effort_high.py`, chạy riêng được; `--check` chỉ báo). Mức "medium" làm Claude nghĩ ngắn, việc rig / pose / tool dễ hời hợt. Việc khó chọn tay "Extra high"; mỗi việc lớn mở một phiên mới (phiên dài làm chất lượng loãng).
 4. **Bộ nhớ dự án (máy mới):** `.venv/Scripts/python.exe -I tools/claude_memory.py restore`.
 5. **Mở:** `code "E:\AI Animation"`. VS Code gợi ý cài extension Claude Code (theo `.vscode/extensions.json`). Bấm biểu tượng Claude (✱) ở thanh bên hoặc góc trên phải.
-6. **Lần đầu:** gõ `/` → MCP → bật các server dự án. Phải thấy `Connected` cho frolvy, maya, spine, horuschat, comfyui; rocketchat là chat cũ, tắt cũng được.
+6. **Lần đầu:** gõ `/` → MCP → bật các server dự án. Phải thấy `Connected` cho spine, harness và các server đã khai trên máy (`.mcp.json` của repo nay chỉ khai `spine` và `harness`; frolvy, maya, horuschat, comfyui phải khai riêng trên từng máy).
 7. **Làm việc:** gõ yêu cầu bằng tiếng Việt như trong app desktop. `@` hoặc `+` để gắn file hay ảnh (thả ảnh thì giữ `Shift`); `/` cho skill (`/director`, `/new_clip`, `/check_fb`…). Nút model (`claude-opus[1m] Medium`) đổi mức suy nghĩ. Nút `Auto` / `Manual` / `Plan` đổi chế độ quyền. Claude đọc `CLAUDE.md` và `MAP.md` tự động.
 8. **Chạy server:** `Ctrl+Shift+P` → `Tasks: Run Task` → `Home + Studio server (8780)` (thay cho preview trong app desktop; các Lab và sao lưu bộ nhớ cũng ở đây).
 9. **Xem kết quả:** ảnh, video mở bằng cách bấm file trong cây thư mục. Thay đổi xem ở Source Control (biểu tượng nhánh). Trang Studio / Home: `Ctrl+Shift+P` → `Simple Browser: Show` → `http://127.0.0.1:8780/`.

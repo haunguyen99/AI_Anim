@@ -17,7 +17,7 @@ smooth() fixes both, LAYER BY LAYER (api.layers(): Base first, then override / a
   - infinity is set to cycle; solo and the active layer are put back;
   - seam_report() then checks the combined result in world space (acceleration at the seam / interior, speed spike).
 
-Run it automatically at the end of every edit round on a looping clip (rule: memory frolvy-loop-seam-smooth):
+Run it automatically at the end of every edit round on a looping clip (rule: animation/knowledge/details/timing_spline.md#loop):
     exec(open(r'D:\\Project\\AI_Anim\\tools\\frolvy_plugins\\loop_seam\\loop_seam.py', encoding='utf-8').read())
     smooth(api)            # prints one line per problem, 'seam OK' when clean; returns a report dict
 Plugins menu: Smooth Loop Seam (same call).
