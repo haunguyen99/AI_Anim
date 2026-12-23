@@ -124,7 +124,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | `#feedback` `#errors` `#qa-checklist` | sửa feedback idle; QA |
 | `#one-pose-aim` `#guard-pose` `#hover-lag` | idle 1 pose, tấn đứng; thế thủ chibi; tay trễ theo thân, idle lơ lửng trong Frolvy |
 | **attack.md** `#goals` `#recipe` `#feedback` `#qa-checklist` | làm attack |
-| `#heavy-pose-notes` `#throw-attack` `#walk-attack` `#frolvy-attack` | đòn chùy nặng; ném dao; đòn trong walk; attack trong Frolvy |
+| `#heavy-pose-notes` `#throw-attack` `#walk-attack` `#frolvy-attack` `#one-hand-greatsword` | đòn chùy nặng; ném dao; đòn trong walk; attack trong Frolvy; đại kiếm một tay, AI tự dựng attack từ design (ca không đạt) |
 | **shoot_reload.md** `#crossbow` | nỏ / súng vác vai, giật, reload nỏ |
 | `#trigger-hand` `#reload-minimal` `#reload-barrel-locked` | tay cầm cò; reload gọn; nòng không đổi hướng |
 | `#reload-revolver-side-cam` | reload súng ngắn, tay chibi ngắn |

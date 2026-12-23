@@ -41,6 +41,8 @@ Nhiều clip dính (nhân vật nỏ Shoot b2, user: "sao lỗi này gặp nhi�
 ## free-arm
 - Tay tự do dùng IK để khuỷu gập theo nhịp (tay nhấc hơn vai → khuỷu đẩy ra sau ~15°); khuỷu luôn gập > 40°, duỗi thẳng trông chết ("ở F26 tay duỗi thẳng quá").
 - Nắm đấm, khuỷu hướng ra ngoài, gập vừa phải đẹp hơn khớp ref máy móc ("khuỷu co vào thêm chút là đẹp").
+- **Tay "bị thương, luôn buông thõng, lắc theo quán tính"** (hero cầm đại kiếm một tay, 2026-12-22/23): người dùng chê bản tay buông cố định là "như bị liệt", rồi chốt "design muốn tay trái luôn buông thõng và lắc theo quán tính". Buông ≠ đứng yên: tay không dùng lực nhưng mọi chuyển động của thân phải truyền vào nó (trễ, văng ly tâm khi xoay, quật xuống + nảy khi dừng gấp, lắc tắt dần).
+  Idle duyệt ở khuỷu 34–43° + trễ vai 3F / khuỷu 6F / cổ tay 9F (13–20° + không key riêng = "liệt"). Trong đòn: chạy con lắc hai đốt theo chuyển động thân (cách làm chưa được người dùng duyệt). Gặp câu design kiểu này thì xác nhận hướng bằng 1 clip trước khi làm cả bộ: đổi hướng giữa chừng mất trọn một bản 4 đòn.
 - **Nắm đấm buông bị ngửa** ("bàn tay đang bị ngửa ra quá"): cẳng tay úp (lòng bàn tay quay sau-trong), cổ tay gập 15–25° về phía lòng bàn tay. Kiểm bằng pháp tuyến lòng bàn tay của mesh.
 - **Chi nặng có giáp / khiên đi THEO THÂN**, không vung "giữ thăng bằng" (boss chùy Hit b75, "bàn tay bên có khiên đang dao động hơi mạnh, không thực tế"): chuyển động riêng trong không gian ngực ≤ ~10 cm, một chiều. Ngực lùi mà giữ tay bằng IK thì khuỷu duỗi 178° → xoay
   cả tay ở vai. Quá cứng thì thêm lớp quán tính: `timing_spline.md#inertia-layer`.

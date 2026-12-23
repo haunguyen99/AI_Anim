@@ -1,6 +1,7 @@
 # QA & anatomy pass (mọi loại anim)
 
 ## pre-send-checklist
+- Xuyên lưới đo trên **lưới da**, không đo khoảng cách tới xương (2026-12-22: hở 17 cm tới xương mà ngón vẫn cắm đùi 5 cm). Đo đủ: vũ khí với đầu, giáp, sàn; tay với đùi.
 **Kiểm bắt buộc trước khi gửi:**
 - `tools/joint_rules.py audit` mọi key: không lỗi mới so P0 (`#joint-coupling`). Ảnh cận từng tay / chân ở 2 góc; độ căng da vai / khuỷu / cổ tay không vượt P0 đã duyệt; khiên / giáp theo xoắn cánh tay trên; khuỷu / gối không gập ngược, không duỗi quá thẳng; khuỷu ngoài thân.
 - Quét MỌI frame, không chỉ key: xoắn / lật (`arms_hands.md#ik-flip`), pops, fold_backs, jitter (`timing_spline.md#polish-bake`, `#jitter`).

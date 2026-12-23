@@ -53,3 +53,11 @@ chibi rìu Walk_Atk (2026-11-10): user xin thêm đòn vào walk, giữ số fra
 ## frolvy-attack
 hero song đao Attack_02, chibi súng trường Attack, chibi pháp sư Attack (11/2026), làm trong Frolvy: giữ đà, overshoot, thêm key → `user_blocking.md#thêm-breakdown-frolvy`; tay lật → `arms_hands.md#ik-flip`; áo choàng → `timing_spline.md#secondary-cloth`.
 - chibi súng trường Attack: súng 133 cm, tay 42 cm → tay trái phải là khối cứng với súng + key vai; thân trễ theo chuỗi hông → Spine → ngực → cổ → đầu, vai / tay / khuỷu trễ 1–1,7F.
+
+## one-hand-greatsword — Đại kiếm một tay, chỉ có design + video ref (KHÔNG đạt)
+Hero người que đầu to, kiếm 2,2 m, 6 clip, AI tự dựng blocking từ design. Hậu 2026-12-22 → 23, sau ~10 vòng: "Thôi dừng lại đi mày chưa làm được task phức tạp này rồi". Đọc để không đi lại đường này; cách sửa ở cuối chưa được duyệt.
+- **Các câu bị trả, theo thứ tự:** "cánh tay trái như đang bị liệt" → "tự review lại blocking… để dạng step by step" → "các pose chưa rõ ý tưởng, body mechanic chưa ổn" → "chả có lực gì" → "xem lại line action và chuyển động của vũ khí".
+- **Sai thứ tự (gốc):** dựng cả 4–6 clip rồi mới hỏi; 4 vòng sửa tay phụ và xuyên lưới trong khi thân chưa có lực. Lần sau: MỘT đòn, chốt line of action + đường mũi vũ khí bằng ảnh, rồi mới dựng clip thứ hai. Bị trả 2 lần cùng một ý thì mời người dùng key blocking (quy trình B), đừng tự dựng tiếp.
+- **Dựng pose bằng số (góc từng khớp + bộ giải tay) cho ra pose đúng khớp mà không có lực:** lưng giữ một độ cong suốt clip, vũ khí đi vòng bên hông. Số đo sạch không nói gì về lực.
+- **Soi trước khi gửi:** vẽ chồng line of action (chân trụ → hông → ngực → đầu) và đường mũi vũ khí, mỗi frame một chấm, ở góc ngang + 3/4. Phải thấy: gập → cung ngược → duỗi một đường lúc trúng → cung thuận; mũi kiếm một vòng cung liền, chấm thưa dần tới lúc trúng.
+- **Bản cuối (chưa duyệt):** kiếm xoay 16–32°/F khi nhấc, khựng ~5° ở đỉnh, rồi 37 / 65 / 106° tới lúc trúng; chân trước chạm đất trước khi quật 1F; mũi chân sau ghim đất qua lúc trúng.

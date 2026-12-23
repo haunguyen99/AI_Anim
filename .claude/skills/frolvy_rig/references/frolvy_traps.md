@@ -26,6 +26,10 @@ Bản cũ hơn vẫn phải né:
 - **Góc Euler tích luỹ** (chibi pháp sư Showcase v13: 7560°): `api.transform` trả góc đã rút gọn nên key chèn thêm làm khớp quay vòng. Đưa cả đường cong về gọn (trừ cùng một bội 360) và quy key mới về cùng nhánh với key trước.
 - **Idle tay duỗi ~93% tầm với**: cổ tay dời 2,4 cm dọc cánh tay → khuỷu xoay ~15°. Muốn "dời nhiều, xoay ít": trong khung ngực, thành phần dọc cánh tay × 0,1, tiếp tuyến × 1,4–2,5, xoay `Weapon` / `IKWrist.ry` còn 0,3–0,4 quanh trung bình.
 
+- **0.9.99 (2026-12-22), key bằng script:** `set_curve_keys(path, [])` làm kênh về 0 và không nhận `set_attr` nữa, kể cả scale (nhân vật co về 0) → để lại 1 key. Đặt tay ở frame khác 0 bằng script, xương ghi ra lệch tới 130° theo góc xoay của thân → đọc pose từng frame, dựng hết ở F0, trả lại curve gốc, ghi, rồi **đọc lại hướng xương từng key** (lệch > 5° là hỏng).
+- `joint_info()['world']` là vị trí bind; vị trí thật: `world_matrix(joint)[12:15]`.
+- Cửa sổ sập thì lệnh tới cổng đó chạy sang cửa sổ khác: kiểm tên file cạnh `[MCP cổng]` trước **mỗi** lệnh.
+
 ## IK/FK và switch
 
 - `autoSnap` chép pose bên kia khi đổi `fkIk`. **Thứ tự trả lại luôn là: autoSnap tắt → fkIk → control → autoSnap.** Sai thứ tự làm mất pose IK, pole lệch 7,6–24 cm (Hero, chibi kunai). `keep_pose`, `deform_test`, `check_rig_moves` đã sửa. Sau mọi lần tự kiểm vẫn in control khác 0, và đừng coi pole lệch do autoSnap là "pose của người dùng".
