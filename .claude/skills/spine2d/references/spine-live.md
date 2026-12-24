@@ -96,3 +96,10 @@ Mục: [Lệnh](#lệnh) · [Ghi chú và Gen](#ghi-chú-và-gen-của-người-
 - Kéo thả phải thử bằng **chuột thật**: `dispatchEvent` giả qua bài thử mà người dùng vẫn không kéo được (2026-11-04).
 - Kiểm lớp vẽ: `gl.readPixels` trong `queueMicrotask` ngay sau lượt vẽ.
 - `pkill -f <chuỗi>` có thể giết cả lệnh Bash chứa chuỗi đó. `awk` / `printf` theo locale dùng dấu phẩy thập phân: đặt `LC_ALL=C`.
+
+## Không có trang mở
+
+`pose` / `measure` / `snap` / `live_video.py` cần một trang Spine Live đang mở. Không có trình duyệt nào mở (phiên terminal, 2026-12-23, Linux): bật server bằng `tools/spine_live/ensure_server.py`, rồi mở Chrome ẩn, chờ ~9 giây, kiểm bằng `spine_live_cmd.py status`:
+`google-chrome --headless=new --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1500,1000 --user-data-dir=<thư mục tạm> "http://127.0.0.1:8781/spine?json=<json>" &`
+Xong thì tắt theo đúng `--user-data-dir` đó, để server chạy cho người dùng xem.
+- `--box` viết cách ra (`--box -330,250,300,900`), dạng có dấu `=` bị bỏ qua. Nhiều phiên cùng lúc: mỗi phiên một cổng `SPINE_PORT=<cổng>` cho server, lệnh và rig_demo.

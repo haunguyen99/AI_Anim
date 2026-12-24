@@ -10,7 +10,7 @@ Bài dùng cho mọi loại nằm ở file chủ đề (`arms_hands`, `props_wea
 ## recipe
 1. Phân tích: số đo silhouette mỗi frame + ảnh 5 góc lớn từng pose then chốt; ghi [đo] / [mắt]; kiểm kê xương phụ. Người dùng duyệt trước khi đụng rig.
 2. Key pose khó trước (xoắn + hai tay, prop sau lưng, qua đầu, nằm sấp), mỗi pose: chân + hông → prop (đo trục) → thân / đầu → tay → nhìn cận.
-3. Phần còn lại: blocking stepped toàn clip → duyệt → breakdown → trọng lượng → polish (`user_blocking.md#các-bước`).
+3. Phần còn lại: blocking stepped toàn clip → **soi lực (`#force-check`)** → director → duyệt → breakdown → trọng lượng → polish (`user_blocking.md#các-bước`).
 
 ## feedback
 | Câu gốc | Nguyên tắc |
@@ -26,6 +26,16 @@ Bài dùng cho mọi loại nằm ở file chủ đề (`arms_hands`, `props_wea
 | "Vũ khí đang chưa thể hiện được độ nặng" (Attack 50) | → `timing_spline.md#heavy-prop-weight` |
 | "2 tay rìu bị ngược…", "cẳng và cổ tay đều bị xoáy quá đà" (chibi rìu) | → `props_weapons.md#axe-grip` |
 
+## force-check
+**Bắt buộc với mọi đòn đánh, trước khi gửi key pose 3D hoặc blocking** (Hậu đồng ý 2026-12-23, sau hai bộ đòn kiếm to bị trả "chưa có lực", "chả có lực gì" dù số đo sạch và director đã duyệt). Chưa có hình này thì chưa gọi director, chưa gửi người dùng.
+1. **Vẽ hai đường chồng lên ảnh, ở 3 góc: ngang, trên, chính diện.** Camera game khác ba góc này thì thêm góc đó.
+   - Line of action ở từng key chính: chân trụ → hông → ngực → đầu.
+   - Đường đi của mũi vũ khí, mỗi frame một chấm, ghi số frame ở các key chính. Đòn tay không: lấy nắm đấm hoặc bàn chân ra đòn. Blocking đang stepped thì chuyển thử sang spline trên bản sao để có chấm từng frame (chưa kiểm). Trong Frolvy có sẵn `tools/frolvy_plugins/motion_trail/`; xoá đường vẽ trước khi lưu / xuất.
+2. **Phải thấy:** gập lấy đà → cung ngược → duỗi thành một đường lúc trúng → cung thuận. Chân và hông đi trước, vũ khí tới sau.
+3. **Đường mũi vũ khí:** một cung liền, không gãy; chấm thưa dần tới lúc trúng; lưỡi dẫn theo tiếp tuyến cung. Nhát chém nhìn chính diện gần như một đường thẳng.
+4. **Chấm theo thứ tự:** lấy đà → lực → trọng lượng vũ khí → rồi mới tới lỗi kỹ thuật (xuyên lưới, góc khớp). Chưa đạt ba ý đầu thì sửa hông và thân trước, đừng sửa tay.
+5. Gửi director và người dùng kèm hình này. Bộ nhiều đòn: soi đạt đòn thứ nhất rồi mới dựng đòn kế.
+
 ## qa-checklist
 Riêng mỗi pose Attack (chung: `qa_anatomy.md#pre-send-checklist`):
 - REF | ANIM 5 góc để riêng; đỉnh đầu; bàn chân theo dải tiếp đất; độ rộng từng hàng / cột so ref.
@@ -38,6 +48,8 @@ Các pose khó của đòn chùy boss chùy (chùy ~250 cm, chân dài 67 cm):
 - Chùy sau lưng: dồn hông về chân trụ ~26 cm khi chân kia nhấc, thân ngả sau 30°.
 - Chùy qua đầu: dời bả vai / vai lên-trước 30–35 cm thì tay mới tới đuôi cán.
 - Nằm sấp: hông không lùi xa được vì chân ngắn. Dậy: chùy nhấc ngang khỏi đất, không còn nằm sấp.
+- **Chém bằng kiếm to một tay, blocking bị trả** (hero người que, kiếm 221 cm, 2026-12-23; user: "chưa có lực, chưa có sự chuẩn bị, chưa thể hiện được trọng lượng của kiếm", "Hãy để ý line action của kiếm"): bản bị trả có 9F từ đứng yên tới đỉnh, kiếm chỉ giơ lên. Bản sửa, chờ user duyệt: nhún 11 cm → vung kiếm hết ra sau lưng, dồn chân sau, nhấc chân trước → hông bung + giậm chân mà kiếm còn ở sau 1–2F → quất trong 2F → mũi cắm đất → lún thêm. Trúng dời từ F13 sang F16.
+- Kiểm hướng kiếm và lực: `#force-check`.
 
 ## throw-attack
 game bắn ngang Attack (ném dao, thân trên, không ref), chốt polish v5 (2026-10-21): 26F, ném F6, dao cắm F12, Idle F20–F26.
@@ -59,5 +71,5 @@ Hero người que đầu to, kiếm 2,2 m, 6 clip, AI tự dựng blocking từ 
 - **Các câu bị trả, theo thứ tự:** "cánh tay trái như đang bị liệt" → "tự review lại blocking… để dạng step by step" → "các pose chưa rõ ý tưởng, body mechanic chưa ổn" → "chả có lực gì" → "xem lại line action và chuyển động của vũ khí".
 - **Sai thứ tự (gốc):** dựng cả 4–6 clip rồi mới hỏi; 4 vòng sửa tay phụ và xuyên lưới trong khi thân chưa có lực. Lần sau: MỘT đòn, chốt line of action + đường mũi vũ khí bằng ảnh, rồi mới dựng clip thứ hai. Bị trả 2 lần cùng một ý thì mời người dùng key blocking (quy trình B), đừng tự dựng tiếp.
 - **Dựng pose bằng số (góc từng khớp + bộ giải tay) cho ra pose đúng khớp mà không có lực:** lưng giữ một độ cong suốt clip, vũ khí đi vòng bên hông. Số đo sạch không nói gì về lực.
-- **Soi trước khi gửi:** vẽ chồng line of action (chân trụ → hông → ngực → đầu) và đường mũi vũ khí, mỗi frame một chấm, ở góc ngang + 3/4. Phải thấy: gập → cung ngược → duỗi một đường lúc trúng → cung thuận; mũi kiếm một vòng cung liền, chấm thưa dần tới lúc trúng.
+- **Soi trước khi gửi:** nay là bước bắt buộc, `#force-check`.
 - **Bản cuối (chưa duyệt):** kiếm xoay 16–32°/F khi nhấc, khựng ~5° ở đỉnh, rồi 37 / 65 / 106° tới lúc trúng; chân trước chạm đất trước khi quật 1F; mũi chân sau ghim đất qua lúc trúng.

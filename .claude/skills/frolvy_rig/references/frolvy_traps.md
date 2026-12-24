@@ -25,6 +25,8 @@ Bản cũ hơn vẫn phải né:
 - Giá trị thử trên control đã có key không bị curve ghi đè khi `set_frame` qua lại: thử xong `undo` ngay.
 - **Góc Euler tích luỹ** (chibi pháp sư Showcase v13: 7560°): `api.transform` trả góc đã rút gọn nên key chèn thêm làm khớp quay vòng. Đưa cả đường cong về gọn (trừ cùng một bội 360) và quy key mới về cùng nhánh với key trước.
 - **Idle tay duỗi ~93% tầm với**: cổ tay dời 2,4 cm dọc cánh tay → khuỷu xoay ~15°. Muốn "dời nhiều, xoay ít": trong khung ngực, thành phần dọc cánh tay × 0,1, tiếp tuyến × 1,4–2,5, xoay `Weapon` / `IKWrist.ry` còn 0,3–0,4 quanh trung bình.
+- **`set_attr` xoay ghi sang góc tương đương** (0.9.99, 2026-12-23): đang ở |ry| > 90 mà đặt `ry = v` thì ghi 180 − v; đặt 0 có thể thành 360, và giá trị dư còn giữ khi `open_scene` file khác. Bộ giới hạn đọc giá trị thô nên bị kẹt. Đọc lại sau mỗi lần đặt, sai thì đặt 180 − v, dư vòng thì lùi từng 120°; trước khi lưu file rig thì mở Frolvy mới và kiểm control = 0.
+- **Cửa sổ Frolvy mở từ lệnh của Claude tắt khi hết lượt** (Linux, 2 lần 2026-12-23): mở bằng `systemd-run --user --unit=<tên> --setenv=DISPLAY=$DISPLAY --setenv=XAUTHORITY=$XAUTHORITY frolvy <file>`.
 
 - **0.9.99 (2026-12-22), key bằng script:** `set_curve_keys(path, [])` làm kênh về 0 và không nhận `set_attr` nữa, kể cả scale (nhân vật co về 0) → để lại 1 key. Đặt tay ở frame khác 0 bằng script, xương ghi ra lệch tới 130° theo góc xoay của thân → đọc pose từng frame, dựng hết ở F0, trả lại curve gốc, ghi, rồi **đọc lại hướng xương từng key** (lệch > 5° là hỏng).
 - `joint_info()['world']` là vị trí bind; vị trí thật: `world_matrix(joint)[12:15]`.
@@ -36,6 +38,9 @@ Bản cũ hơn vẫn phải né:
 - Rig không có switch (pháp sư chibi 2026-11-03): chi chạy bằng IK handle (`api.ik_handles()`), xoay FK không ăn, `set_ik_blend(h, 0)` không đủ → `set_ik_enabled(h, False)` + `set_frame`, xong bật lại.
 - Tính lại translate gốc của DEF (`R.sync_rest`) chỉ ở FK, mọi control = 0; tính lúc chân IK thì gối lệch 7–8 mm.
 - **Đừng gọi `api.go_to_bind_pose()`**: đẩy joint cuối (HeadEnd, Heel, ToesEnd, FootSide) lệch cả mét. Lỡ gọi thì `R.sync_rest(api)`.
+- **IK tay không xoay bắp tay theo pole** (0.9.99, 2026-12-23, hero người que): pole dưới / trên / ngoài thì khuỷu gập lệch bản lề, đo tới 82° sai trục, cổ tay phải gánh xoắn 134°. Cách né: dựng tay bằng FK, khuỷu chỉ nhận `ry`; dò hướng khuỷu với điều kiện vai xoắn ≤ ~65°, cổ tay gập ≤ 25° và xoắn ≤ 45°. Đo cả ba khớp: hết xoắn ở cổ tay thường là dồn sang vai (từng 156°).
+- **Chen liên kết / giới hạn mà không Rebuild** (2026-12-23): mỗi kênh `DEF_x.r?` đọc node `wire_DEF_x_r?`; `api.connect(wire, 0, node)` để chen `add` (góc liên kết) + `clamp` (hằng 0 = sàn, 1 = trần). Tỉ lệ đã đo ổn: cổ 40 / đầu 60; Spine1 / Chest chia đôi; bả vai tối đa ~14°, phải trừ lại ở khớp vai để hướng tay không đổi. Khuỷu, gối: `lock_channels` hai trục không phải bản lề.
+- **Rig lưng IK: xoay RootX 40° mà hông chỉ xoay 20°** do node `wire_spine_twist_hip_M` trừ ngược; đặt hệ số về 0 là hông theo đủ (2026-12-23).
 
 ## Rebuild
 

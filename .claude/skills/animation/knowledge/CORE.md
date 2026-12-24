@@ -6,6 +6,7 @@
 - Viết mô tả từng pha / bộ phận (cả vải, tóc, phụ kiện), user duyệt trước khi dựng, kể cả không ref; bản tối giản đọc được ở cam game → review_process.md#no-ref-clips
 - Ref video cắt đúng đoạn cần làm, ghi nguồn + mốc giờ (người dùng 2026-11-26) → review_process.md#ref-cut
 - Intake hỏi: prop treo joint nào, cầm gì trong tay, camera game, loop, số frame → export.md#reparent-prop
+- AI tự dựng pose (có ref hay không): phân tích chốt → ảnh pose chính vẽ từ model đã tắt phụ kiện → GIF mỗi anim → duyệt → mới dựng 3D → gdd_stage0.md#body-base
 - Ảnh key pose: luôn gửi concept gốc, sinh theo chuỗi như flipbook 2D → gdd_stage0.md#concept-gốc, #đồng-nhất-chuỗi-ảnh
 
 ## Quyền của user trên anim
@@ -43,13 +44,14 @@
 - Ease sine, pha về dài hơn, không key sát đáy → timing_spline.md#easing
 - Đo cm/F tay / prop; ~70 cm cần ≥ 5F → timing_spline.md#spacing
 - Spline tay IK: kiểm roll từng key, slerp đường ngắn → arms_hands.md#spline-ik-arms
-- Vải / phụ kiện có xương đều phải có anim: con lắc, trục ở điểm đính, đốt trễ dần → timing_spline.md#secondary-cloth
+- Vải / phụ kiện có xương đều phải có anim, làm sau cùng khi thân đã chốt: con lắc, trục ở điểm đính, đốt trễ dần → timing_spline.md#secondary-cloth
 - Loop: F cuối = F1, phát f1..f(N-1), bắt đầu ở đáy; Frolvy idle/run/walk chạy `loop_seam.smooth(api)` sau mỗi lượt sửa → timing_spline.md#loop
 - Clip game non-loop kết thúc bằng Idle đứng yên → timing_spline.md#end-on-idle
 
 ## Review & QA
 - Mắt trước: REF | ANIM để riêng, có shading, từng view; gọi tên lỗi rồi mới đo → review_process.md#eye-vs-iou
 - Tự đo trước khi gửi, báo số + tác dụng phụ → review_process.md#self-measure, qa_anatomy.md#pre-send-checklist
+- Đòn đánh: vẽ line of action + đường mũi vũ khí ở 3 góc trước khi gửi key pose / blocking; soi lấy đà và lực trước lỗi kỹ thuật → attack.md#force-check
 - Trước mỗi cổng duyệt gọi `animation-director`; lỗi mức A sửa trước khi gửi (≤ 2 vòng) → review_process.md#director
 - Note khoanh ở hold = thêm key; note 1 frame trong hold = sửa cả đoạn → review_process.md#circled-notes
 - Một hướng sửa hỏng 2 lần → 2–3 ảnh tĩnh cho user chọn hoặc mời user tự chỉnh → review_process.md#still-options

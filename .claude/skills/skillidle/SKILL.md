@@ -23,12 +23,13 @@ Mọi số mặc định dưới đây là số **người dùng đã duyệt**,
 ## 2. Rig phải sẵn (bài học đã trả giá)
 - Mặt nghiêng: `head` dọc đường giữa mặt; mắt / mày / miệng / mũi **rotation local 0 theo head** (trục X = dọc mặt) → bóp mắt / mở miệng bằng scaleX không bị xéo.
 - **Miệng**: gốc xương ở mép trên miệng (ngay dưới mũi) → scaleX = mở miệng xuống. **Mũi là con của miệng, `inherit: noScale`** (dời + xoay theo đầu, không ăn scale). Không dùng `onlyTranslation`: mũi sẽ không xoay theo đầu.
-- Slot mắt có thêm ảnh mắt nhắm (`eyeClose_L/R`).
+- Slot mắt có thêm ảnh mắt nhắm (`eyeClose_L/R`). Mắt nhiều layer (lòng trắng + tròng + mi): ảnh nhắm đặt ở slot mi, `EYES` khai thêm lòng trắng và tròng với ảnh nhắm = `None` để tắt cùng lúc.
+- Chân đứng: IK hai chân, đích ở cổ chân dưới `root`, giày gắn vào đích. Concept hay vẽ chân gần duỗi thẳng (còn chùng 2–3 px): hông chỉ được nhún xuống, nhún 3–4 px gối đã dịch ~9 px.
 - Tóc mái: chỉ scale (người dùng: "tóc chỉ scale nhẹ chứ không rotate").
 - Vây / phụ kiện gắn thân: 1 xương, mesh gốc 100% xương thân gần nhất. Khăn: xương 1 kéo cả 2 dây, xương 2 chỉ dây dài. Chuông: cả nơ 100% xương thân.
 
 ## 3. Dựng (5 phút)
-1. Chép `examples/ride_idle_cfg.py` thành `<thư mục anim>/idle_cfg.py`. Đổi `FOLDER` / `PATH`, đổi tên xương theo bảng **vai trò** ở đầu file mẫu, xoá vai trò không có.
+1. Chép mẫu gần nhất: `examples/ride_idle_cfg.py` (cưỡi vật) hoặc `examples/stand_guard_idle_cfg.py` (đứng thủ thế, cầm vũ khí, áo choàng, IK chân) thành `<thư mục anim>/idle_cfg.py`. Đổi `FOLDER` / `PATH`, đổi tên xương theo bảng **vai trò** ở đầu file mẫu, xoá vai trò không có.
 2. Đặt số theo **bảng preset** (mục 4). Mọi số người dùng hay sửa khai báo `P.num(...)` → thanh trượt "Tham số anim" trên Spine Live.
 3. Chạy: `.venv/Scripts/python.exe -I <thư mục anim>/idle_cfg.py` (ghi anim `idle`, giữ anim khác, có Hoàn tác trên Spine Live).
 
@@ -56,9 +57,22 @@ Bộ máy (`tools/spine/idle_engine.py` + `tools/spine/anim_kit.py`), đã kiể
 | Khăn / ruy băng (physics) | 0,9–1,0 Hz, giảm chấn 0,22–0,30, gió 170–320 | cả hai |
 | Vây (physics) | 1,2 Hz, 0,30, nước 500 (±4–5°) | cừu váy |
 | **Đứng thở** | góc thân / đầu **< 0,5°**; spine dời 0,5 px + scale dọc 0,5 % / ngang 1 %; chest trễ 3F, dời 1,5 px + scale 1 % / 1,2 %; cổ và vai `noScale` | người đứng |
+| **Đứng thủ thế** (toàn thân, chibi, cao ~1250 px) | hông nhún xuống tối đa 3,2 px (IK ghim chân), spine / chest / cổ dời thêm 1,6 / 2,6 / 1,6 px trễ 2 / 4 / 7F, chest scale 1,2 / 1,6 %, đầu ±1°; tay cầm kiếm 0,6 / 0,8 / 0,7° (kiếm nghiêng tổng ~5°; 7° là nhiều so với kiểu thở), tay khiên 0,9 / 1,1 / 0,8° ngược pha | người cầm kiếm + khiên |
+| Áo choàng 3 dải × 3 đốt (physics) | 0,72 Hz, 0,42, gió 95 / 60 / 75, pha 0 / −0,35 / −0,7; đốt cuối ±8–9° | người cầm kiếm + khiên |
+| Bím tóc 4 đốt / lọn tóc 2 đốt / dải vải, váy (physics) | 0,95 Hz·0,42·gió 42 / 1,0·0,38·26–36 / 0,9·0,42·30–45 | người cầm kiếm + khiên |
 | Râu / tóc khi đứng (physics) | 0,7 Hz, 0,45, gió 55 (râu) / 120 (tóc, ±3°) | người đứng |
 | Mỉm cười | mép miệng +2,5 px (lên + ra ngoài) + nhịp 1 px | người đứng |
 | Bóng bay + dây (physics) | chuỗi 3 xương, 0,68–0,95 Hz, pha gió khác nhau, **amp 18** (≤ 20; 30–200 làm bóng văng ±40–70°) | treo bóng bay |
+
+**Chạy thử, chưa ai duyệt** (2026-12-23; dùng làm điểm bắt đầu, đừng coi là chuẩn):
+
+| Loại | Số |
+|---|---|
+| Thú bốn chân, 96F | thân nhún ≤ 4,4 px, bụng scale 2 / 5 %; cổ 1,1°, đầu 1,5° ngược cổ; tai giật 13° một lần (`N_KEYS=32`); đuôi 0,62 Hz·0,42·62 |
+| Người tỷ lệ thật, 100F | hông 0; spine / chest / cổ 3 / 3,8 / 2 px (người cao 2850 px); đầu ±0,54°; tay ≤ 1,2°; vạt áo 0,7·0,42·25 |
+| Lơ lửng, 90F | nhấp nhô 14 px, ngang 5 px lệch 1/4 nhịp, nghiêng 1,2°; khói 0,62–0,68·0,40·75–80; vật bay 15–18 px lệch pha; sáng alpha 0,80 ± 0,18 |
+| Quái to, 108F | hông 3,6 px, ngực 1,4 %, bụng 2 / 3,6 % trễ 3F, vũ khí ±0,75°. Xem lại thấy quá nhẹ: tăng bụng và vai |
+| Bay vỗ cánh, 72F (2 nhịp) | cánh ±20 / ±10°, pha `u + 0,28·sin u`; thân ±14 px lệch 1/4 nhịp với cánh; đuôi sóng truyền 1,6 + 0,75·i độ, trễ 4F / đốt; gia tốc đầu cánh 25 px/f² là bình thường |
 
 Góp ý thường gặp → sửa gì:
 - "cứng / như máy" → chuyển phần mềm sang `CHAINS` physics, đốt sau trễ hơn đốt trước.
@@ -70,6 +84,8 @@ Góp ý thường gặp → sửa gì:
 
 ## 5. Tự kiểm trước khi báo (2 phút)
 - `spine_live_cmd.py measure <json> --anim idle --rot <xương chính>`: loop F0 = F cuối **0 px**; gia tốc lớn nhất ≲ 15 px/f² (trừ chớp mắt); góc nằm trong preset.
+- `tools/spine/mesh_check.py <json> --anim idle`: 0 lật, 0 đè.
+- Không có trang nào đang mở: xem `spine2d/references/spine-live.md#không-có-trang-mở`.
 - `spine_live_cmd.py snap <json> --anim idle --frames 0,24,48,72 --out <anim>/_live/idle_check.png`: xem ảnh, không rách mesh. Xem xong thì xoá ảnh.
 - `spine_live_cmd.py show <json> --anim idle --say "..."` để người dùng xem ngay.
 - Import `.spine` mới (bản cũ dời `_vN/`); cập nhật dòng của anim trong `MAP.md`.

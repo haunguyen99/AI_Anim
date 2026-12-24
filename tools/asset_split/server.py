@@ -5,7 +5,7 @@ Chạy:  .venv/bin/python -I tools/asset_split/server.py   rồi mở http://127
 Cổng: ASSET_PORT (mặc định 8782). Dữ liệu: work/asset_split/<tên doc>/ (doc.json, layers/*.png, gen_mask.png, export/)
 
 API:
-  GET  /api/asset/info                  {codex: bool, docs: n}
+  GET  /api/asset/info                  {codex: bool (có công cụ tạo ảnh), gen: gpt-image|codex|fake|null, docs: n}
   GET  /api/asset/docs                  danh sách doc đã lưu
   POST /api/asset/save   {name, w, h, layers:[{id,name,x,y,vis,opacity,png}], gen(png|null), view?}
   GET  /api/asset/load?doc=             {doc.json + layers[].png (dataURL) + gen}
@@ -58,11 +58,7 @@ def doc_dir(name):
 
 
 def codex_ok():
-    try:
-        engine.find_codex()
-        return True
-    except SystemExit:
-        return False
+    return engine.gen_backend() is not None
 
 
 def save_doc(b):
@@ -176,8 +172,8 @@ def gen_job(job, b):
         prep["img"].save(inp)
         n = max(1, min(3, int(b.get("n") or 1)))
         for i in range(n):
-            job["msg"] = "Đang gen %d/%d (khoảng 60–90 giây mỗi ảnh)" % (i + 1, n)
-            out = engine.run_codex(prompt, inp, os.path.join(gd, "out_%s_%d.png" % (stamp, i + 1)))
+            job["msg"] = "Đang gen %d/%d (khoảng 1 phút mỗi ảnh)" % (i + 1, n)
+            out = engine.run_gen(prompt, inp, os.path.join(gd, "out_%s_%d.png" % (stamp, i + 1)), prep["key"])
             png, x, y, w, h = engine.gen_finish(prep, out)
             job["results"].append(dict(png=png, x=x, y=y, w=w, h=h))
         job["status"] = "done"
@@ -190,7 +186,7 @@ def gen_job(job, b):
 
 
 def complete_job(job, b):
-    """Bù phần khuất THEO TỪNG PHẦN (không gen layer gốc). Mỗi phần một lần Codex; kết quả đến dần: {part, png, x, y, w, h, cov, added, warn}
+    """Bù phần khuất THEO TỪNG PHẦN (không gen layer gốc). Mỗi phần một lần gen; kết quả đến dần: {part, png, x, y, w, h, cov, added, warn}
     hoặc {part, skip: lý do}."""
     try:
         d = doc_dir(b.get("name") or "doc")
@@ -203,7 +199,7 @@ def complete_job(job, b):
         job["total"] = len(parts)
         for i, pt in enumerate(parts):
             name = pt.get("name") or ("Phần %d" % (i + 1))
-            job["msg"] = "Bù phần khuất %d/%d: %s (khoảng 60–90 giây mỗi phần)" % (i + 1, len(parts), name)
+            job["msg"] = "Bù phần khuất %d/%d: %s (khoảng 1 phút mỗi phần)" % (i + 1, len(parts), name)
             try:
                 V = (mask_of(pt["vis"]) > 127) & (rgba[..., 3] > 8)
                 occ = (mask_of(pt["occ"]) > 127) if pt.get("occ") else np.zeros((H, W), bool)
@@ -241,12 +237,12 @@ def complete_job(job, b):
                             pr = engine.build_object_prompt(name, pt.get("occ_names") or [], note, prep["key"], bool(hid is not None and hid.any()))
                         else:
                             pr = engine.build_complete_prompt(name, pt.get("occ_names") or [], note, prep["key"], prep["shape"], strict)
-                        out = engine.run_codex(pr + extra, [pin, pref], os.path.join(gd, "cp_%s_%d_out%d.png" % (stamp, i + 1, attempt + 1)))
+                        out = engine.run_gen(pr + extra, [pin, pref], os.path.join(gd, "cp_%s_%d_out%d.png" % (stamp, i + 1, attempt + 1)), prep["key"])
                     except RuntimeError as e:
                         err = e
-                        job["msg"] = "Phần %d/%d (%s): Codex lỗi, thử lại (%d/3)…" % (i + 1, len(parts), name, attempt + 2)
+                        job["msg"] = "Phần %d/%d (%s): tạo ảnh lỗi, thử lại (%d/3)…" % (i + 1, len(parts), name, attempt + 2)
                         continue
-                    r2 = engine.object_finish(prep, out) if objm else engine.complete_finish(prep, out)
+                    r2 = (engine.object_whole(prep, out, occ) or engine.object_finish(prep, out)) if objm else engine.complete_finish(prep, out)
                     if res is None or (r2[5]["cov"] >= 0.85 and r2[5]["fill"] > res[5]["fill"]) or res[5]["cov"] < 0.85 and r2[5]["cov"] > res[5]["cov"]:
                         res = r2
                     if r2[5]["cov"] < 0.85:
@@ -259,7 +255,7 @@ def complete_job(job, b):
                         continue
                     break
                 if res is None:
-                    raise err or RuntimeError("Codex không trả ảnh")
+                    raise err or RuntimeError("Không nhận được ảnh")
                 if res[5]["cov"] >= 0.7 and res[5]["fill"] < 0.3:   # vẫn không bù: vá tạm bằng kéo dài màu mép, báo rõ
                     res = engine.complete_fallback(prep, int(np.clip(0.05 * prep["side"], 8, 40)))
                 png, x, y, w, h, st = res
@@ -329,7 +325,7 @@ class H(BaseHTTPRequestHandler):
                 if os.path.splitext(full)[1] in (".js", ".css", ".html"):
                     return self.send_file(full)
             if p == "/api/asset/info":
-                return self.send_json({"codex": codex_ok(), "sam": engine.sam_available(), "docs": len(list_docs())})
+                return self.send_json({"codex": codex_ok(), "gen": engine.gen_backend(), "sam": engine.sam_available(), "docs": len(list_docs())})
             if p == "/api/asset/docs":
                 return self.send_json({"docs": list_docs()})
             if p == "/api/asset/load":

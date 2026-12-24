@@ -56,6 +56,12 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | Đường dẫn | Nội dung |
 |---|---|
 | `.claude/skills/spine2d/` | Quy trình rig + anim Spine. `references/`: `psd-asset.md`, `rig-mesh-weight.md`, `skin-constraint-json.md`, `anim-timing.md`, `spine-live.md`, `cases.md` |
+| `.claude/skills/tachlayer/` (Spine) + `tools/asset_split/partkit.py` | Tách concept phẳng thành layer rig được: `guide` khớp + khối chi, sheet gửi model, căn theo nét gốc, `review` xem lại (viền, cùng tỉ lệ, bẻ thử) |
+| `tools/asset_split/part_table.py` | Kiểm bảng phân tích chi tiết (là gì, gắn vào đâu, trên / dưới, phần khuất) và đối chiếu với bộ layer |
+| `tools/asset_split/part_check.py` | Soi từng chi tiết sau khi ghép: so concept + xoay thử xem đủ cho rig / anim chưa |
+| `tools/asset_split/order_check.py` | Dò lớp Spine / PSD xếp sai thứ tự so với concept; `--suggest` thử đổi từng cặp |
+| `tools/spine/rig_kit.py` | Dựng skeleton từ thư mục layer + bảng khai báo xương / lưới / weight / IK; mẫu `.claude/skills/spine2d/examples/stand_rig_cfg.py` |
+| `tools/spine/mesh_check.py` | Soát lật / đè lưới Spine mọi frame hoặc theo tư thế bẻ thử, có tính IK |
 | `.claude/skills/skillidle/`, `.claude/skills/skillactive/` (Spine) | Dựng idle loop / active nối idle; `CASES.md` kho case đã duyệt, `examples/` cấu hình mẫu |
 | `.claude/skills/exportspine/` + `tools/spine/export_spine.py` | Xuất bản giao theo setting Export của người dùng; `--dry` xem trước, `--rename cũ:mới` |
 | `.claude/skills/spinelive/` + `tools/spine_live_recent.py` | Mở Spine Live với file sửa gần nhất; `--list N` |
@@ -164,7 +170,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/ai_animation.py` + `tools/claude_cmd.py` | Chạy AI Animation bằng Claude nền, không cần Paseo (2026-12-22): `ai_animation.py on/off/status` = lễ tân + bộ canh HorusChat trên **một máy trực** (ghi ở `work/jobs/may_truc.json`, máy khác đang trực thì từ chối bật); `claude_cmd.py run/ls/logs/send/inbox/flush/stop` = phiên nền, `jobs.py start/send/logs` gọi qua nó (đổi lại Paseo: ghi `paseo` vào `tools/.runner`). Làm anim thì nhiều máy cùng được. Quy trình: `docs/quy_trinh_nhan_viec_horuschat.md` |
 | `tools/ai_animation_app.py` + `.svg` | App nhỏ (GTK, Linux, chạy bằng `/usr/bin/python3`) bật / tắt Quản lý (lễ tân + bộ canh) và từng Agent, nút Mở để gõ trực tiếp với phiên. `--install` thêm biểu tượng vào menu + desktop (2026-12-22) |
 | `docs/quy_trinh_nhan_viec_horuschat.md` + `tools/jobs.py` + `tools/subsession/briefs/job_template.md` + `horuschat_intake.md` | Quy trình nhận và xử lý order qua HorusChat (2026-11-13): lễ tân `le-tan-horuschat` (nhận tin, phân loại, mở thẻ + phiên làm) → phiên làm mỗi order (kế hoạch, làm, demo, giao, gửi thẳng vào thread, không cần người dùng duyệt) ; sổ thẻ `work/jobs/index.json` + `<id>.md` ; `jobs.py new/ls/find/set/start/say` |
-| `tools/subsession/briefs/` | Brief mẫu: `horuschat_intake.md` lễ tân, `job_template.md` phiên làm, `tro_ly_ca_nhan.md` trợ lý |
+| `tools/subsession/briefs/` | Brief mẫu: `horuschat_intake.md` lễ tân, `job_template.md` phiên làm, `clip_template.md` Agent polish một clip (`jobs.py split`), `tro_ly_ca_nhan.md` trợ lý |
 | `tools/horuschat_cli.py`, `tools/horuschat_mcp/` | HorusChat bằng dòng lệnh (phiên nền) / MCP |
 | `tools/horuschat_watch.py`, `horuschat_daemon.py`, `horuschat_daemon_install.ps1` | Canh HorusChat: trong phiên / chạy ngầm từ lúc mở máy (chỉ đọc) |
 | `tools/workai/workai.py`, `tools/workai_watch.py`, `workai_daemon.py`, `workai_daemon_install.ps1` | WorkAI: client API, canh trong phiên, canh ngầm. Mission team Anim: 636 (3D), 637 (2D), 638 (VFX) |

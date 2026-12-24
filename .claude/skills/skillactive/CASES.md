@@ -2,6 +2,45 @@
 
 Đọc mục gần nhất trước khi làm; thêm mục mới sau mỗi lần duyệt (mẫu ở cuối). Cột quan trọng nhất: **người dùng tự key gì**. Đó là phần công thức chưa đạt; lần sau đặt pose cho phần đó trước.
 
+## Pháp sư lơ lửng niệm phép (không chân, vật bay quanh người, lớp phát sáng)
+- **Yêu cầu**: ý tưởng của AI, người dùng duyệt trước: "co người, ngọc tối đi → vươn gậy, ba rune bay vòng → ngọc bùng sáng, khói và tay áo thổi bung → trôi về".
+- **Lượt 1** (74F): duyệt ngay. Người dùng tự key: không.
+- **Số chốt**: ctrl −40 px F15 → +78 px F32 → 0 F74; thân −5° → +4°, đầu −11° F17 → +9° F32; tay gậy +13 → −24°, tay kia −15 → +27°; quầng ngọc alpha −0,55 F16 → +0,3 F32, ngọc scale −22 % → +50 % F33.
+- **Vật bay một vòng quanh người**: góc pha 0 → 360° (F9–64), x = khoảng cách × cos, y dẹt 0,30 × sin, scale ±20 %; nửa vòng sau đổi `drawOrder` cho vật ra sau lưng. Kết thúc đúng 360° nên trùng idle.
+- **Cấu hình chốt**: `examples/float_cast_cfg.py`. Còn 6 tam giác lưới lật nhỏ ở dải vải, tay áo: người dùng không chê.
+
+## Rồng con bay phun lửa (vỗ cánh liên tục)
+- **Yêu cầu**: ý tưởng của AI, người dùng duyệt trước: "hít vào, cổ rụt → vươn cổ phun, người giật lùi, cánh đập mạnh → ho ra khói, chớp mắt".
+- **Lượt 1** (72F = đúng một vòng idle, nên nhịp vỗ cánh chạy liền, không phải hoà): duyệt ngay. Người dùng tự key: không.
+- **Số chốt**: hít F0–18 (cổ −8° mỗi đốt, đầu +15°), phun F23–43 (cổ +9°, đầu −15°, rung 1,6° chu kỳ 4F, thân lùi 58 px), ho F49–53, chớp mắt F55.
+- **Lửa**: 4 ảnh (nhỏ → vừa → bung → khói) từ 1 sheet, 11 slot `fx*` con của root, bắn từ vị trí miệng thật của từng frame, cách nhau 1,8F, sống 15F, đi 470 px, scale 0,34 → 1,25, mờ dần từ 62 % đời.
+- **Đầu há miệng**: 1 ảnh gen từ đúng layer đầu ("the very same head with ONE change only"), khớp 0,99, đổi attachment F20 / F46.
+- **Cấu hình chốt**: `examples/fly_fire_cfg.py`.
+
+## Thú bốn chân gầm đe doạ (đứng tại chỗ, IK bốn chân)
+- **Yêu cầu**: ý tưởng của AI, người dùng duyệt trước: "hạ ngực, cụp tai → vươn cổ há miệng gầm, bờm rung, đuôi dựng → lắc đầu, về thế".
+- **Lượt 1**: "lúc gầm phần bờm ở cổ giật hơi mạnh" → v2 giảm độ cứng, tăng giảm chấn.
+- **Lượt 2**: "bờm dưới vẫn lỗi" → phóng to mới thấy mảng bờm phình thành cục F30–40; v3 bỏ physics riêng của bờm dưới, cả mảng theo một tín hiệu trễ từ cổ (`SKILL.md` mục 4) → "oki rồi".
+- **Số chốt** (62F): thu người F14 (thân lùi 24, hạ 24 px; cổ −10°, đầu +15°) → gầm F18–43 (thân tới 27 px, cổ +14°, đầu −17°, rung đầu 1° chu kỳ 5F) → lắc đầu F44–52; đổi ảnh đầu há miệng F18 / F43; tai cụp −34°.
+- **Cấu hình chốt**: `examples/quad_roar_cfg.py`. Người dùng tự key: không.
+- **Lần sau**: trước khi gửi, phóng to từng mảng lông ở frame đỉnh; nhìn toàn thân không thấy lỗi này.
+
+## Người đứng quay 3/4 đỡ đòn bằng khiên (chibi, kiếm + khiên)
+- **Yêu cầu**: người dùng đổi từ chém sang "hành động đỡ đòn", không mô tả thêm.
+- **Lượt 1**: "chân phải có vẻ gập sai hướng" → gối gập về phía mặt nhìn (`SKILL.md` mục 4). **Lượt 2**: "cánh tay phải giật hơi mạnh" → tay kiếm một nhịp hạ, một nhịp về. **Lượt 3**: duyệt.
+- **Số chốt** (56F): khiên che người F9, trúng đòn F14 (hông 14 → −44 px, hạ 46 px, hai chân trượt 24 px, nhắm mắt F14–20, tia loé 5F bám theo khiên), ghìm F18–29 rung tắt dần chu kỳ 5F, hất khiên F33, bước chân về F37–50.
+- **Tay khiên** giải IK bằng mã theo đường cổ tay, khuất sau khiên nên khớp không lộ.
+- **Cấu hình chốt**: `examples/stand_block_cfg.py`. Người dùng tự key: không.
+- **Lần sau**: kiểm hướng gối và số lần đổi chiều của tay phụ trước khi gửi.
+
+## Quái to nhìn thẳng, bước lên và gầm (hai tay cầm một cán)
+- **Yêu cầu**: ý tưởng đầu là dậm chân tại chỗ rồi gầm. Người dùng: "nhấc chân lên cần nâng cả hông, lúc gầm tay phải rung mạnh quá, lúc gầm cần nghiêng người về trước" → sửa, "khá ổn", rồi đổi: "cho nhân vật bước chân lên phía trước, hạ thấp trọng tâm và gầm, sau đó trở về idle".
+- **Bước lên, lượt 1** (80F, chạm đất xong 10F mới gầm): "gầm đúng lúc chân chạm đất". **Lượt 2** (70F): "đã xong rồi".
+- **Số chốt**: nhấc chân F6–13 (hông nghiêng 8°, ưỡn ngực hít vào), F17 chạm đất = mở miệng = đầu chồm (một frame), lún sâu nhất F19 (−84 px), gầm F17–41, lùi chân F44–55.
+- **Nhìn thẳng, "lên trước" là**: bàn chân xuống thấp 52 px + to 13 %, cả thân to 5,5 % quanh hông, đầu hạ 44 px + to 15–19 %; chân co ngắn bằng `scaleX` đùi (−7 % / −22 %) thay vì gập gối gắt.
+- **Cấu hình chốt**: `examples/heavy_step_roar_cfg.py`. Người dùng tự key: không.
+- **Lần sau**: tiếng gầm / đòn trùng đúng frame chạm đất, hít vào lúc nhấc chân.
+
 ## Nhân vật cưỡi vật sống (cá)
 - **Yêu cầu**: "làm Active (chuyển từ frame đầu cuối idle): Cá giãy nhảy lên như hình (ctrl tổng cá bay lên, cong người như giãy, cừu cũng hớn hở overlapped (như dáng cưỡi bò tót nhảy)" + ảnh ref.
 - **v1** (6,3 phút gen): key mốc + sóng giãy nhiều nhịp + physics.

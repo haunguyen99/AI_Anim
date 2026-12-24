@@ -18,4 +18,4 @@ App rig + anim giống Maya, làm việc qua MCP `frolvy` (cổng 9877; bản th
 - Cầu nối cắt lệnh ở ~180 giây, code vẫn chạy tiếp trong app.
 - Sau khi Frolvy cập nhật phải nối lại MCP.
 
-**Báo lỗi cho Frolvy** (2026-10-31, rút gọn 2026-11-04 "ghi feedback đơn giản hơn"): mỗi lỗi ba dòng Bug / Cách thấy / Mong muốn, một dòng trong `work/frolvy_feedback.md`. Hỏi trước khi gửi (Help → Send Feedback… hoặc hello@frolvy.com, tiếng Anh).
+**Báo lỗi cho Frolvy** (2026-10-31, rút gọn 2026-11-04 "ghi feedback đơn giản hơn"): mỗi lỗi ba dòng Bug / Cách thấy / Mong muốn, một dòng trong `work/frolvy_feedback.md`. Hỏi trước khi gửi (Help → Send Feedback… hoặc hello@frolvy.com, tiếng Anh). Gửi bằng lệnh được: `api.send_feedback('bug'|'idea'|'other', nội dung, False)`, trả về rỗng = đã gửi (đã dùng 2026-12-23, bản 0.9.99); chạy từ cửa sổ riêng, không nêu tên dự án.

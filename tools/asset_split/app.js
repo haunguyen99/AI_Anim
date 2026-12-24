@@ -1025,7 +1025,7 @@ $('#gclr').onclick = () => { if (S.gen) { setGen(null); push('Xoá vùng gen'); 
 
 /* ---------------- khởi động ---------------- */
 buildMenus(); buildTools(); setTool('move'); info(); genUI();
-fetch('/api/asset/info').then(r => r.json()).then(j => { const e = $('#codexst'); e.textContent = j.codex ? 'GPT (Codex): sẵn sàng' : 'GPT (Codex): chưa thấy'; e.className = j.codex ? 'ok' : 'bad'; }).catch(() => {});
+fetch('/api/asset/info').then(r => r.json()).then(j => { const e = $('#codexst'); e.textContent = j.codex ? `Tạo ảnh (${j.gen}): sẵn sàng` : 'Tạo ảnh: chưa có công cụ'; e.className = j.codex ? 'ok' : 'bad'; }).catch(() => {});
 window.AS = { runSegment, segFresh, regForceStroke, runQA, moveReg, regHidStroke, removeBg, createBlank, docList, deleteDoc, closeDoc, toggleDocs, renderHist, saveAs, uniqueName, splitGen, genUI, regFromStroke, regOf, S, mk, cx, clone, openImage, autoRegion, wand, lift, cutToLayer, mergeSel, setTool, saveDoc, exportPsd, loadDoc, undo, redo, selOp, genAdd, applyPatch, grabcutOf, render, push, panels, fit };
 const m = location.search.match(/[?&]doc=([^&]+)/); if (m) loadDoc(decodeURIComponent(m[1])).catch(e => toast('Không mở được: ' + e.message));
 else if (!/[?&]selftest/.test(location.search)) {   // vào trang: tự mở lại phiên làm việc gần nhất (như Spine Live)

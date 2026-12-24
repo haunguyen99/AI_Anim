@@ -1,0 +1,337 @@
+{
+ "concept": "src/concept.png",
+ "cut": "src/cut.png",
+ "joints": {
+  "neck": [
+   652,
+   430
+  ],
+  "chest": [
+   672,
+   530
+  ],
+  "pelvis": [
+   676,
+   735
+  ],
+  "shR": [
+   570,
+   480
+  ],
+  "elR": [
+   503,
+   582
+  ],
+  "wrR": [
+   350,
+   580
+  ],
+  "haR": [
+   297,
+   562
+  ],
+  "shL": [
+   766,
+   486
+  ],
+  "elL": [
+   812,
+   592
+  ],
+  "wrL": [
+   884,
+   634
+  ],
+  "haL": [
+   922,
+   646
+  ],
+  "hipR": [
+   628,
+   768
+  ],
+  "knR": [
+   506,
+   926
+  ],
+  "anR": [
+   424,
+   1092
+  ],
+  "hipL": [
+   732,
+   770
+  ],
+  "knL": [
+   790,
+   932
+  ],
+  "anL": [
+   802,
+   1098
+  ]
+ },
+ "radii": {
+  "shR": 38,
+  "elR": 33,
+  "wrR": 25,
+  "haR": 46,
+  "shL": 36,
+  "elL": 33,
+  "wrL": 25,
+  "haL": 42,
+  "hipR": 50,
+  "knR": 39,
+  "anR": 27,
+  "hipL": 48,
+  "knL": 38,
+  "anL": 27,
+  "neck": 27
+ },
+ "limbs": [
+  [
+   "neck",
+   "neck"
+  ],
+  [
+   "hipR",
+   "knR"
+  ],
+  [
+   "knR",
+   "anR"
+  ],
+  [
+   "hipL",
+   "knL"
+  ],
+  [
+   "knL",
+   "anL"
+  ],
+  [
+   "shL",
+   "elL"
+  ],
+  [
+   "elL",
+   "wrL"
+  ],
+  [
+   "wrL",
+   "haL"
+  ],
+  [
+   "shR",
+   "elR"
+  ],
+  [
+   "elR",
+   "wrR"
+  ],
+  [
+   "wrR",
+   "haR"
+  ]
+ ],
+ "pivots": {
+  "root": [
+   [
+    690,
+    700
+   ],
+   null
+  ],
+  "torso": [
+   [
+    676,
+    690
+   ],
+   "root"
+  ],
+  "head": [
+   [
+    650,
+    415
+   ],
+   "torso"
+  ],
+  "braid": [
+   [
+    500,
+    400
+   ],
+   "head"
+  ],
+  "side": [
+   [
+    765,
+    290
+   ],
+   "head"
+  ],
+  "uarm": [
+   "shR",
+   "torso"
+  ],
+  "farm": [
+   "elR",
+   "uarm"
+  ],
+  "hand": [
+   "wrR",
+   "farm"
+  ],
+  "aLu": [
+   "shL",
+   "torso"
+  ],
+  "aLf": [
+   "elL",
+   "aLu"
+  ],
+  "cape": [
+   [
+    660,
+    440
+   ],
+   "torso"
+  ],
+  "thR": [
+   "hipR",
+   "root"
+  ],
+  "shR": [
+   "knR",
+   "thR"
+  ],
+  "btR": [
+   "anR",
+   "shR"
+  ],
+  "thL": [
+   "hipL",
+   "root"
+  ],
+  "shL": [
+   "knL",
+   "thL"
+  ],
+  "btL": [
+   "anL",
+   "shL"
+  ],
+  "skirt": [
+   [
+    690,
+    730
+   ],
+   "root"
+  ]
+ },
+ "bind": {
+  "cape": "cape",
+  "hair_back": "head",
+  "head": "head",
+  "hair_front": "head",
+  "mouth_open": "head",
+  "brow_R": "head",
+  "brow_L": "head",
+  "eye_white_R": "head",
+  "eye_white_L": "head",
+  "iris_R": "head",
+  "iris_L": "head",
+  "lash_R": "head",
+  "lash_L": "head",
+  "eye_closed_R": "head",
+  "eye_closed_L": "head",
+  "braid": "braid",
+  "hair_side_L": "side",
+  "skirt_back": "skirt",
+  "arm_L_upper": "aLu",
+  "arm_L_fore": "aLf",
+  "shin_R": "shR",
+  "shin_L": "shL",
+  "boot_R": "btR",
+  "boot_L": "btL",
+  "boot_R_back": "btR",
+  "boot_L_back": "btL",
+  "thigh_R": "thR",
+  "thigh_L": "thL",
+  "skirt_front": "skirt",
+  "torso": "torso",
+  "torso_back": "torso",
+  "cape_collar": "torso",
+  "upper_arm_R": "uarm",
+  "pauldron_R": "torso",
+  "button": "torso",
+  "sword": "hand",
+  "hand_R_palm": "hand",
+  "hand_R_fingers": "hand",
+  "grip_shadow": "hand",
+  "forearm_R": "farm",
+  "shield": "aLf"
+ },
+ "face": [
+  "eye_",
+  "iris_",
+  "lash_",
+  "brow_",
+  "mouth"
+ ],
+ "poses": [
+  {
+   "torso": -6,
+   "head": 8,
+   "braid": -14,
+   "side": -10,
+   "uarm": 45,
+   "farm": 30,
+   "aLu": 25,
+   "aLf": 25,
+   "cape": 5,
+   "thR": 22,
+   "shR": -25,
+   "btR": 12,
+   "thL": -10,
+   "shL": 14,
+   "btL": -10,
+   "skirt": 3
+  },
+  {
+   "torso": 5,
+   "head": -10,
+   "braid": 14,
+   "side": 10,
+   "uarm": -40,
+   "farm": -35,
+   "hand": -10,
+   "aLu": -20,
+   "aLf": -25,
+   "cape": -5,
+   "thR": -12,
+   "shR": 20,
+   "btR": -12,
+   "thL": 22,
+   "shL": -25,
+   "btL": 12,
+   "skirt": -3
+  }
+ ],
+ "hide": {
+  "1": [
+   "eye_white_R",
+   "eye_white_L",
+   "iris_R",
+   "iris_L",
+   "lash_R",
+   "lash_L"
+  ]
+ },
+ "show": {
+  "1": [
+   "eye_closed_R",
+   "eye_closed_L"
+  ]
+ }
+}

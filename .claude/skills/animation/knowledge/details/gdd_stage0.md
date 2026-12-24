@@ -2,7 +2,7 @@
 
 Người dùng yêu cầu ngày 2026-10-28 ("phát triển tính năng ở giai đoạn đầu, lúc đọc GDD và viết tài liệu phân tích"; vướng nhất:
 "phân tích chưa sát"). Chạy trước quy trình C (`text_brief.md`). Ảnh key pose thay cho "không có ref".
-Vị trí cố định (người dùng 2026-10-30): ảnh key pose (G4/G4b) luôn đi **sau** khi duyệt phân tích/thiết kế và **trước** pose 3D đầu tiên; trong nhánh C là bước C2b. Đầu vào gồm cả concept thật của nhân vật (ảnh concept trong GDD hoặc người dùng gửi), không chỉ render model. Nhánh A (có video) không cần; nhánh B tuỳ chọn.
+Vị trí cố định (người dùng 2026-10-30): ảnh key pose (G4/G4b) luôn đi **sau** khi duyệt phân tích/thiết kế và **trước** pose 3D đầu tiên; trong nhánh C là bước C2b. Đầu vào gồm cả concept thật của nhân vật (ảnh concept trong GDD hoặc người dùng gửi), không chỉ render model. Từ 2026-12-23 nhánh A (có video) cũng làm bước này (`#body-base`); nhánh B tuỳ chọn.
 **Pha = key pose (người dùng 2026-10-30):** bảng pha của mỗi anim trong bản phân tích có thêm cột **Key pose**: mặc định một pha một key ở frame đỉnh của pha (`k<n>_<tên>`); pha trùng pose pha khác ghi lại đúng key đó (vd Lắng = `k1_ready`); pha chỉ nhích nhỏ, không đổi dáng (vài cm / vài độ) ghi `—` (chuyển tiếp, AI dựng ở blocking). Duyệt phân tích xong, chép bảng vào `keys/keypose.json` "clips": {"<id anim>": {"frames", "fps", "phases": [{"f", "name", "desc", "key"|null}]}}. Studio panel Key Pose đọc bảng này: pha thiếu ảnh có nút Tạo ảnh (theo mô tả pha), đủ ảnh thì **▶ Chạy ảnh** phát ảnh các pha đúng frame của anim = bản demo blocking đầu tiên (không xuất video).
 Workspace **Image Key** (Studio, trước Pose, 2026-10-30): ảnh phủ viewport theo timeline của anim, góp ý bằng ✎ vẽ khoanh trên ảnh → AI sửa ảnh (`keypose_gen.py --markup`, xem `/check_fb`).
 **Nhiều góc (2026-10-30):** ảnh `<key>__<góc>_rN` (right/left/front/back/top/q34, không hậu tố = góc chính); góc dùng cho nhân vật ở keypose.json "views" {main, use} do người dùng chọn (⚙ Góc). Góc phụ dựng từ ảnh góc chính đã ★ (`keypose_gen.py`, yêu cầu có `view`), kèm render model ở góc đó làm khung (model_ref/char_<side_r|side_l|front|back|top|q34>.png; thiếu thì render bằng `tools/render_fbx_tex.py --views …`). Mọi góc là camera **trực giao** như cam Maya (người dùng 2026-10-30), kể cả 3/4; không dùng ảnh phối cảnh làm khung.
@@ -26,6 +26,17 @@ Duyệt trong Studio (2026-10-30): panel **Key Pose** của anim (workspace Pose
 - **Tìm mâu thuẫn trong chính GDD:** phần mô tả có "đặt tên mới lên rãnh" nhưng các bước Reload không có; Fire Rate lv6 chậm hơn lv5. Đưa thành câu hỏi kèm phương án đề xuất, không tự chọn.
 - **Rig không có ngón trỏ** (găng) thì động tác "bóp cò" phải đổi thành siết găng. Ghi rõ là [suy luận].
 
+## body-base — Chụp model đã tắt phụ kiện, vẽ pose chính, ghép GIF (Hậu 2026-12-23)
+Hậu: "sau khi chốt bản phân tích, AI sẽ dựa vào model 3D để làm concept tham khảo vẽ pose cần thiết… ghép lại thành [GIF] để người dùng duyệt… phụ kiện, quần áo, áo choàng… sẽ che mất body base của nhân vật, nên trước khi chụp làm concept hãy tắt bớt các mesh phụ kiện đi". Lý do: bộ đòn kiếm to có phân tích đúng ý nhưng pose dựng từ chữ bị trả nhiều vòng. Cả luồng chưa chạy thử trọn vẹn.
+1. **Chọn pose chính** từ bảng pha đã chốt: pose đầu, lấy đà sâu nhất, lúc trúng, lúc lún / quá đà, pose nối về. Pha nhích nhỏ không cần ảnh.
+2. **Tắt phụ kiện, làm trên bản sao:** liệt kê mesh, tắt món che vai, hông, lưng, tay, chân (áo choàng, khăn, váy, vạt áo, giáp rời, đồ treo). **Giữ** body, đầu, tóc chính và vũ khí / prop của đòn. Tắt xong mà lộ lỗ (dưới giáp không có thân) thì bật lại món đó. Mesh gộp chung không tách được thì báo người dùng.
+3. **Chụp T-pose từ file Rig làm mẫu** (Hậu 2026-12-23, sửa lại khi AI định lấy pose Idle), không lấy pose Idle: thấy đủ tay chân, tỉ lệ rõ, AI không bị kéo theo dáng có sẵn. Góc chính 3/4 cộng chính diện, ngang; vũ khí đúng tỉ lệ. Idle đã duyệt chỉ dùng làm khung đầu / cuối của GIF. Trong Frolvy: ẩn mesh rồi chụp viewport; phụ kiện dính chung một mesh với thân thì tách theo mảnh rời của lưới (thân thường là mảnh lớn nhất), dựng ảnh từ `api.mesh_data(..., posed=True)`. Từ FBX: `tools/render_fbx_tex.py … --skip <mesh phụ kiện>`.
+4. **Ghi món đã tắt** vào `keys/keypose.json` "hidden": ["cape", "scarf"] (tiếng Anh). `keypose_gen.py` tự thêm câu cấm vẽ lại; không ghi thì AI vẽ lại áo choàng theo concept. Gọi tay thì lấy chữ từ `keypose.concept_text(nums, hidden)`. Concept gốc vẫn gửi kèm để giữ mặt, tỉ lệ, vũ khí.
+5. **Vẽ pose** ở một góc chính (`"views": {"main": "q34"}`), theo chuỗi (`#đồng-nhất-chuỗi-ảnh`). Không nhờ AI vẽ thêm góc ngang / trên để lấy chiều sâu, vì các góc hay lệch nhau: chiều sâu lấy từ model sau khi dựng pose thô. Máy không có Codex thì dùng skill `/gpt-image`, đặt tên ảnh `keys/<key>_rN.png`.
+6. **Ghép GIF mỗi anim:** `tools/keypose_chain.py gif <job> <anim>` → `review/<anim>_keypose.gif`: một lượt chậm để xem dáng, hai lượt đúng nhịp, có tên pose và số frame. Thiếu ảnh thì lệnh dừng và báo thiếu pose nào.
+7. **Director mốc `key-pose`, rồi người dùng duyệt GIF.** Đòn đánh xem lấy đà và lực trước. Sửa pose nào thì vẽ lại pose đó và ghép lại GIF.
+8. **Dựng 3D theo ảnh đã duyệt:** ảnh là đích về dáng; góc khớp, tầm với, chiều dài vũ khí lấy theo rig. Rig không làm được dáng trong ảnh thì báo ngay kèm ảnh so sánh. Bật lại phụ kiện để soi chạm trước khi gửi pose 3D.
+
 ## concept-gốc — Concept gốc bắt buộc trong mọi lần tạo ảnh (người dùng 2026-10-31)
 Người dùng: "khi tạo ảnh mới nhất định phải gửi theo concept gốc theo prompt để AI tham khảo, để đảm bảo không tạo ra đối tượng khác
 với mong muốn". Áp cho **mọi** lần gọi Codex: key mới, sửa, góc phụ, sửa theo nét khoanh, Tạo ảnh trong Studio.
@@ -34,7 +45,7 @@ với mong muốn". Áp cho **mọi** lần gọi Codex: key mới, sửa, góc 
   người khác, áo, phụ kiện, giáp hay đồ vật không có trong concept.
 - **Concept và render model chia vai:** concept quyết định nhân vật **là ai** (mặt, tóc, tỉ lệ, các món trang phục, loại đạo cụ).
   Render model quyết định **hình khối và màu 3D** đúng game (luật "Ref tốt nhất là render model thật" vẫn giữ, vũ khí lấy theo model).
-  Chỗ hai bên khác chi tiết thì theo model, nhưng **không thêm thứ mà cả hai đều không có**.
+  Chỗ hai bên khác chi tiết thì theo model, nhưng **không thêm thứ mà cả hai đều không có**. Món đã tắt theo `#body-base` thì không vẽ lại dù concept có.
 - Concept đặt **sau** các ref model, để giữ số "image 1/2/3" của prompt cũ. Ảnh gốc và ảnh khoanh vẫn là ảnh cuối.
 - Nơi đặt: file `concept*.png|jpg|webp` trong thư mục job (hoặc `model_ref/`, `keys/`), hoặc `keys/keypose.json` "concept": [...].
   File webp được đổi sang png.

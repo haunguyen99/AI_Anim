@@ -183,7 +183,7 @@
     const gl = G.ctx.gl, cam = G.r.camera;
     for (let i = 0; i < frames.length; i++) {
       const sk = P.at(frames[i]);
-      gl.viewport(0, 0, cw, ch); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.viewport(0, 0, cw, ch); const bgc = /^#[0-9a-f]{6}$/i.test(a.bg || "") ? a.bg : "#1c3a5c"; gl.clearColor(...[1, 3, 5].map(i => parseInt(bgc.slice(i, i + 2), 16) / 255), 1); gl.clear(gl.COLOR_BUFFER_BIT);   // nền đặc: lớp additive / mép mờ mới ra đúng
       cam.setViewport(cw, ch - LB); cam.zoom = zoom; cam.position.x = (x0 + x1) / 2; cam.position.y = (y0 + y1) / 2 - (LB / 2) * zoom; cam.update();
       G.r.begin(); G.r.drawSkeleton(sk, false); if (a.bones) G.r.drawSkeletonDebug(sk, false); G.r.end();
       const cx = (i % cols) * cw, cy = Math.floor(i / cols) * ch;

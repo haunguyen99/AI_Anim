@@ -29,6 +29,8 @@ User: "Ở quy trình B AI sẽ Rig trên phần mềm Frolvy để cho người
 | 6 | **Spline + polish, nướng từng frame**, QA → `timing_spline.md#polish-bake`; playblast → Review Lab. | `polish_vN` | **Duyệt polish** |
 | 7 | **Xuất FBX** vào chính file của team → `export.md#team-fbx-curve-swap`. | FBX | — |
 
+Vải và phụ kiện làm giữa bước 6 và 7, khi polish thân đã chốt; nhiều clip và đưa bản chốt lên SyncSketch: `docs/pipeline_v2.md` mục 2D.
+
 Sau mỗi cổng: ghi kết quả + câu của user, cập nhật `clips.json` (note có chữ "chờ" khi đợi) và MAP. Thời gian máy (68F): dựng / sửa key < 1 phút; QA ~20 giây; playblast 3 góc ~3 phút; FBX < 30 giây.
 
 **Luật rút ra:**

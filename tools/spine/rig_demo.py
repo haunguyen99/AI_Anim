@@ -54,7 +54,7 @@ if __name__ == "__main__":
     K.write_anim(a.json, a.name, anim, "Claude gen %s (demo rig)" % a.name, skel=sk)
     rel = os.path.relpath(os.path.abspath(a.json), ROOT).replace(os.sep, "/")
     try:
-        urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8781/api/spine/anim", json.dumps({"json": rel, "op": "meta", "name": a.name, "loop": True}).encode(),
+        urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:%s/api/spine/anim" % os.environ.get("SPINE_PORT", "8781"), json.dumps({"json": rel, "op": "meta", "name": a.name, "loop": True}).encode(),
                                {"Content-Type": "application/json"}), timeout=3).read()
     except Exception:
         pass

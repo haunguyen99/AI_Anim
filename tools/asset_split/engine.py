@@ -2,7 +2,8 @@
 
 - region():   Auto Region, chọn vùng màu liền kề, bị chặn bởi cạnh (như Object Selection của Photoshop, bản OpenCV)
 - grabcut():  tinh chỉnh vùng chọn thô (lasso / brush) bám đúng mép vật
-- gen_*():    gen lại phần khuyết qua Codex CLI (gói ChatGPT): cắt ô vuông quanh vùng, tô magenta vùng cần gen,
+- run_gen():  gọi model ảnh: skill gpt-image (mặc định, chạy song song được) hoặc Codex CLI (dự phòng); ép bằng ASSET_GEN=gpt-image|codex
+- gen_*():    gen lại phần khuyết qua run_gen(): cắt ô vuông quanh vùng, tô magenta vùng cần gen,
               ghép kết quả CHỈ trong vùng đó (ngoài vùng giữ nguyên pixel gốc)
 - export_psd(): PSD nhiều layer (psd-tools) + PNG từng layer đã cắt sát + layers.json (toạ độ)
 """
@@ -215,6 +216,59 @@ def build_prompt(user, key, has_mag=True):
     return s
 
 
+GPT_IMAGE = os.path.expanduser(os.environ.get("ASSET_GPT_IMAGE") or "~/.claude/skills/gpt-image/gpt_image.py")
+
+
+def gen_backend():
+    """'fake' | 'gpt-image' | 'codex' | None. Mặc định gpt-image nếu máy có skill, không thì Codex."""
+    if os.environ.get("ASSET_FAKE_CODEX"):
+        return "fake"
+    want = os.environ.get("ASSET_GEN")
+    if want != "codex" and os.path.isfile(GPT_IMAGE):
+        return "gpt-image"
+    if want == "gpt-image":
+        return None
+    try:
+        find_codex()
+        return "codex"
+    except (SystemExit, ImportError):
+        return None
+
+
+def flat_on_key(im, key):
+    """Model hay trả nền trong suốt dù prompt xin nền key: đặt lên nền key, không thì rác màu dưới alpha 0 bị tính là vật."""
+    im = im.convert("RGBA")
+    if key is None:
+        return im.convert("RGB")
+    bg = Image.new("RGBA", im.size, tuple(int(v) for v in key) + (255,))
+    bg.alpha_composite(im)
+    return bg.convert("RGB")
+
+
+def run_gen(prompt, in_png, out_png, key=None, timeout=600, size="1024x1024", raw=False):
+    """Một lượt tạo ảnh bằng backend đang có. in_png: một đường dẫn hoặc danh sách (ảnh 1, ảnh 2…). Trả ảnh RGB trên nền key;
+    raw=True trả nguyên ảnh model (RGBA nếu có alpha) cho partkit.unkey: phần trùng màu key không bị ăn.
+    size: 1024x1024 (thật ra nhận 1254x1254), 1536x1024, 1024x1536; xin lớn hơn vẫn chỉ được các cỡ này."""
+    b = gen_backend()
+    if b is None:
+        raise RuntimeError("Máy này chưa có công cụ tạo ảnh (skill gpt-image hoặc Codex)")
+    if b != "gpt-image":
+        return run_codex(prompt, in_png, out_png)
+    if os.path.exists(out_png):   # script không ghi đè
+        os.remove(out_png)
+    ins = [in_png] if isinstance(in_png, str) else list(in_png)
+    cmd = [sys.executable, GPT_IMAGE, "--prompt", prompt, "--size", size, "--out", os.path.abspath(out_png)]
+    for f in ins:
+        cmd += ["--image", os.path.abspath(f)]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("gpt-image không trả lời sau %d giây" % timeout)
+    if p.returncode or not os.path.exists(out_png):
+        raise RuntimeError("gpt-image lỗi: " + (p.stderr or p.stdout).strip()[-300:])
+    return Image.open(out_png) if raw else flat_on_key(Image.open(out_png), key)
+
+
 def find_codex():
     import codex_img
     return codex_img.find_codex()
@@ -326,6 +380,10 @@ def export_psd(doc_dir, name, w, h, layers):
         im.save(os.path.join(pngs, fn))
         meta.append(dict(name=L["name"], file=fn, x=x, y=y, w=im.width, h=im.height, visible=pl.visible,
                          opacity=float(L.get("opacity", 1))))
+        if L.get("blend", "normal") != "normal":   # "additive": rig_kit đọc lại thành blend của slot
+            from psd_tools.constants import BlendMode
+            meta[-1]["blend"] = L["blend"]
+            pl.blend_mode = {"additive": BlendMode.LINEAR_DODGE, "multiply": BlendMode.MULTIPLY, "screen": BlendMode.SCREEN}[L["blend"]]
         if pl.visible:
             tmp = Image.new("RGBA", (w, h), (0, 0, 0, 0))
             tmp.paste(im, (x, y))
@@ -399,9 +457,21 @@ def matte(rgba, tol=30):
     return alpha, fg, float((alpha < 0.05).mean())
 
 
-def remove_bg(rgba):
-    """RGBA uint8 → (RGBA uint8 đã xoá nền, tỉ lệ nền bị xoá)."""
+def remove_bg(rgba, holes=None):
+    """RGBA uint8 → (RGBA uint8 đã xoá nền, tỉ lệ nền bị xoá). Khói / quầng sáng mờ bị cắt cụt: đừng dùng kết quả làm mẫu cho phần đó.
+    holes: None = chỉ xoá nền nối viền ảnh; mask bool (có thể toàn False) = xoá CẢ mảng nền kín (kẽ tóc, giữa dây cung và cung, giữa hai chân)
+    trừ chỗ mask True (mắt, răng, vật màu giống nền)."""
     alpha, fg, removed = matte(rgba)
+    if holes is not None:
+        c = rgba[..., :3].astype(np.float32)
+        d = np.min([np.sqrt(((c - b) ** 2).sum(2)) for b in bg_colors(rgba[..., :3])], 0)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(((d < 14) & (alpha > .5)).astype(np.uint8), connectivity=4)
+        hit = np.bincount(lab[holes], minlength=n) > 0
+        kill = (st[:, cv2.CC_STAT_AREA] >= 25) & ~hit
+        kill[0] = False
+        m = cv2.dilate(kill[lab].astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        alpha = np.where(m, np.where(kill[lab], 0, np.clip((d - 10) / 60, 0, 1)), alpha)
+        removed = float((alpha < .05).mean())
     out = np.concatenate([np.clip(fg, 0, 255), (alpha * 255)[..., None]], 2).astype(np.uint8)
     return out, removed
 
@@ -1026,6 +1096,47 @@ def build_object_prompt(name, occ_names, note, key, shape=False):
     if note and note.strip():
         s += "Artist note about this object: " + note.strip() + ". "
     return s
+
+
+def object_whole(prep, out_img, occ=None):
+    """Dùng NGUYÊN bản model vẽ (không ghép pixel gốc: ghép thì lộ đường vá khi bẻ khớp), khớp màu LAB theo phần nhìn thấy.
+    occ (bool cỡ doc) = các phần ở trước, lấy bản SAU trim_seam (không thì dải vừa bào bị cắt thành vết nứt): phần vẽ lòi ra ngoài (phần nhìn thấy + occ) bị cắt để tư thế gốc không đổi bóng.
+    Trả None nếu không đủ khớp (phủ < 95 %), khi đó dùng object_finish."""
+    side, Vc, crop = prep["side"], prep["Vc"], prep["crop"]
+    a = np.asarray(flat_on_key(out_img, prep["key"]).resize((side, side), Image.LANCZOS)).astype(np.float32)
+    kf = np.array(prep["key"], np.float32)
+    al = np.clip((np.sqrt(((a - kf) ** 2).sum(2)) - 40) / 110, 0, 1)
+    nv = int(Vc.sum())
+    thin = nv < 0.12 * max(int((Vc | prep["Hcc"]).sum()), 1)   # gần như khuất hết: phủ không nói lên gì, vẫn dùng nguyên bản
+    cov = float((al[Vc] > 0.5).mean()) if nv else 0.0
+    if cov < (0.85 if thin else 0.95):
+        return None
+    rgb = np.clip((a - (1 - al[..., None]) * kf) / np.maximum(al[..., None], 0.05), 0, 255)
+    src = crop[..., :3].astype(np.float32)
+    V = (cv2.erode(Vc.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0) & (al > 0.95)
+    if V.sum() > 5000 and not thin:   # ít pixel mẫu quá thì khớp màu làm nhuộm sai cả phần
+        A = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+        S = cv2.cvtColor(crop[..., :3].copy(), cv2.COLOR_RGB2LAB).astype(np.float32)
+        for c in range(3):
+            A[..., c] = (A[..., c] - A[..., c][V].mean()) * np.clip(S[..., c][V].std() / max(A[..., c][V].std(), 1), 0.8, 1.25) + S[..., c][V].mean()
+        r2 = cv2.cvtColor(np.clip(A, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+        if np.abs(r2 - src)[V].mean() < np.abs(rgb - src)[V].mean():
+            rgb = r2
+    if occ is not None:
+        x0, y0 = prep["x0"], prep["y0"]
+        sx0, sy0, sx1, sy1 = prep["bounds"]
+        ok = np.zeros((side, side), np.uint8)
+        ok[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = occ[sy0:sy1, sx0:sx1]
+        ok = cv2.dilate(ok | Vc.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+        al = al * np.clip(cv2.GaussianBlur(ok.astype(np.float32), (0, 0), 0.8), 0, 1)
+    al[al < 0.06] = 0
+    n, lab, st, _ = cv2.connectedComponentsWithStats((al > 0).astype(np.uint8), connectivity=8)
+    if n > 2:   # bỏ đốm rời nhỏ
+        small = st[:, cv2.CC_STAT_AREA] < 0.03 * st[1:, cv2.CC_STAT_AREA].max()
+        al[small[lab]] = 0
+    res = np.concatenate([rgb, (al * 255)[..., None]], 2).clip(0, 255).astype(np.uint8)
+    added = int(((al > 0.5) & ~Vc).sum())
+    return _pack_result(res, prep, dict(cov=round(cov, 3), added=added, fill=round(added / max(int(prep["Hcc"].sum()), 1), 3), whole=True))
 
 
 def object_finish(prep, out_img):

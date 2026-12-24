@@ -32,7 +32,7 @@ Người dùng đánh giá nhịp diễn theo cảm nhận. Công thức (sóng,
 - Bản đầu để biên độ khoảng **60%** mức dự định, rồi tăng theo góp ý. Cả hai case đều bị chê "giật / quá" ở bản đầu.
 
 ## 2. Dựng (5–10 phút)
-1. Chép `examples/ride_active_cfg.py` thành `<thư mục anim>/active_cfg.py`, trỏ `IDLE` vào `idle_cfg.py` của nhân vật, đổi tên xương theo vai trò.
+1. Chép mẫu gần nhất: `examples/ride_active_cfg.py` (cưỡi vật), `quad_roar_cfg.py` (thú bốn chân gầm), `heavy_step_roar_cfg.py` (quái to nhìn thẳng, bước lên gầm), `stand_block_cfg.py` (người đứng đỡ đòn bằng khiên), `float_cast_cfg.py` (lơ lửng, niệm phép, vật bay vòng) hoặc `fly_fire_cfg.py` (bay, hiệu ứng bắn ra từ miệng); trừ mẫu đầu, các mẫu dùng `_act.py` (đổi thứ tự lớp, ghép kênh slot). Đặt thành `<thư mục anim>/active_cfg.py`, trỏ `IDLE` vào `idle_cfg.py` của nhân vật, đổi tên xương theo vai trò.
 2. Các khối cấu hình (bộ máy `tools/spine/active_engine.py` lo phần nối):
    - **Đường bay ctrl**: chỉ key `FISH_Y` / `FISH_X` (đổi tên theo nhân vật). Góc ngóc / chúi và gia tốc **suy từ đường bay** bằng `K.path_drive(...)`, nên xoay luôn khớp dời. Lỗi "dời và xoay không fit, giật" xảy ra khi key xoay riêng.
    - **Thân / đuôi vật cưỡi**: một tín hiệu chạy dọc thân, đốt sau trễ 1–5F và biên độ tăng (`lag`). Tín hiệu = cú quẫy (`FLICK`, **một lần**) − quán tính gia tốc (chạm đáy thì đuôi văng xuống) + quán tính góc ctrl.
@@ -75,6 +75,12 @@ cừu cầm ô (90F, vật bay kéo nhân vật): ô vọt ~70 px chếch phải
 | "trục xoay hold / dừng ở mốc" | mốc nối spline liên tục, không smoothstep từng đoạn |
 | "tay che mặt" | giảm biên độ giơ tay ở pha có đầu ngửa |
 | "chuyển active -> idle khựng / giật, cần giảm tốc từ từ" (4 lượt) | xem mục 4b: ctrl hạ theo đường giảm dần (ease out dài), bỏ key đảo chiều ở cuối, giảm chấn cao cho chân / tay / balo, rồi chạy `smooth_tail.py` |
+| "bờm ở cổ giật hơi mạnh", rồi "bờm dưới vẫn lỗi" (thú gầm, 2026-12-23) | một mảng lông có HAI chuỗi physics cạnh nhau: lúc gầm văng ngược chiều (+18° / −16°), xé lưới thành cục phồng. Chỉnh độ cứng / giảm chấn chỉ bớt giật, KHÔNG hết lỗi. Bỏ các chuỗi đó khỏi `CHAINS` của active, cho mọi xương theo MỘT tín hiệu trễ lấy từ cổ + ngực (làm mượt 9F, trễ 1 → 5F, bù −0,3, kéo lê 0,3–0,4): giãn lưới còn 0,73–1,37 như idle. Đo giãn bằng `mesh_check` chưa đủ, phải phóng to vùng lông từng 3F |
+| "nhấc chân lên cần nâng cả hông" (quái to dậm chân, 2026-12-23) | xoay xương hông 7–8° nâng bên chân nhấc + hông lên 22 px, thân bù ngược −3 / −2°; không chỉ nhấc bàn chân bằng IK |
+| "lúc gầm tay phải rung mạnh quá" | tay IK gần duỗi thẳng khuếch đại rung của vật cầm: búa rung 1,6 px → khuỷu 13,5 px/f. Không đặt rung lên vật cầm hay vai, chỉ rung đầu + bụng (còn 1,8 px/f) |
+| "lúc gầm cần nghiêng người về trước" (nhân vật nhìn thẳng) | ngực hạ 26 px, đầu hạ thêm 44 px + phóng 17 %, ngực scale 0,97 / 1,045. Ba dòng này đã duyệt |
+| "chân phải gập sai hướng" (nhân vật quay 3/4 khuỵu người, 2026-12-23) | concept vẽ chân gần thẳng, gối hơi lệch ra sau nên IK gập tiếp về phía đó: hông hạ 40 px → gối văng ra sau 117 px. Cả hai gối phải gập về phía mặt nhìn. Sửa: khai độ lệch gối muốn có theo frame, đi qua 0 (chân thẳng) rồi đảo `bendPositive` bằng kênh `ik`; `scaleX` đùi = (khoảng cách hông–cổ chân + độ chùng) / tổng chiều dài, độ chùng ∝ bình phương độ lệch. Đoạn đảo phải key từng frame (giảm key làm gối nhảy 34 px). Mẫu `examples/stand_block_cfg.py`. Nhân vật nhìn thẳng thì gối mở hai bên là đúng. Đã duyệt |
+| "cánh tay phải giật hơi mạnh" (tay cầm kiếm lúc đỡ đòn, 2026-12-23) | tay phụ có quá nhiều mốc (hạ, bật, hạ, vung) lại ăn thêm cú giật của ngực. Đặt góc bắp / cẳng / bàn tay theo THẾ GIỚI, trừ 80 % phần thân xoay; chỉ một nhịp hạ, giữ, một nhịp về; đốt sau trễ 1F. Tốc độ mũi kiếm 200 → 78 px/f, đổi chiều 4 → 2 lần. Đã duyệt |
 | "lắc cuối mạnh quá" | bỏ cú nảy lại sau đỉnh, gió chỉ MỘT thùy (lên rồi về, không âm dư), giảm biên độ chuỗi bóng / dây ở cuối |
 | "thân dưới đứt rời thân trên" | mesh quần: xương chân mất weight dần khi lên gần hông (`fade` trong `mesh()`), bỏ khớp bẻ body1 / body2 trong chain physics |
 | "bay nhẹ" mà người xem không thấy bay | đo theo chiều cao nhân vật: 90 px trên 1275 px = không thấy; dùng ≥ 10% chiều cao (150 px) và có hạ lấy đà trước |

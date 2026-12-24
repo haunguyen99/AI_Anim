@@ -14,9 +14,9 @@ Trả lời bằng tiếng Việt. Ref là **ref diễn xuất**, không phải 
 
 ## Ba quy trình: chọn theo nguồn vào
 Đăng ký clip và nối các trang bằng `/new_clip`; rig bằng `/rig` (Studio) hoặc `/frolvy_rig`, `/frolvy_auto_rig` (Frolvy); đọc note review bằng `/check_fb`.
-- **A, từ video ref:** cắt ref → phân tích → P0 → blocking → spline → polish. `docs/pipeline_v2.md`.
+- **A, từ video ref:** cắt ref → phân tích → ảnh pose chính + GIF → P0 → blocking → spline → polish. `docs/pipeline_v2.md`.
 - **B, người dùng tự key blocking:** AI rig trên Frolvy → duyệt rig → người dùng key → "key xong" → FBX sang Studio → khớp file → phân tích → sửa lỗi → pose chuyển tiếp → trọng lượng → polish → FBX. Team đưa sẵn FBX blocking thì vào thẳng bước khớp file. `knowledge/details/user_blocking.md`.
-- **C, chỉ có yêu cầu bằng lời:** intake gộp → bản thiết kế + bảng timing → ảnh key pose → pose kể chuyện 10 % → blocking 25–50 % → đi tiếp nhánh B từ bước 3. `knowledge/details/text_brief.md`.
+- **C, chỉ có yêu cầu bằng lời:** intake gộp → bản thiết kế + bảng timing → ảnh pose chính + GIF → pose kể chuyện 10 % → blocking 25–50 % → đi tiếp nhánh B từ bước 3. `knowledge/details/text_brief.md`.
 - **Giai đoạn 0, có GDD** (chạy trước A/B/C): danh sách anim + câu hỏi → phân tích có nhãn nguồn → ảnh key pose trên render model thật. `knowledge/details/gdd_stage0.md`. Rig team có prop / tóc mà Studio bỏ xương: dựng bằng `tools/rigpose.py`, đưa vào Pose Lab bằng `tools/poselab_model.py`.
 - **Làm trọn trong Frolvy** (game công nhân, hero song đao, chibi pháp sư, chibi súng trường, Pet): vẫn theo A / B / C và các cổng duyệt, đọc thêm các mục Frolvy trong `user_blocking.md`.
 
@@ -24,6 +24,12 @@ Mọi quy trình có **cổng duyệt**: không sang bước sau khi người d�
 
 **Director trước mỗi cổng duyệt:** gọi subagent `animation-director` với clip id, mốc, version, đường dẫn brief / analysis, ref, ảnh sheet, số đo QA, scratchpad. **Cần sửa / Chặn** → sửa lỗi mức A rồi gọi lại (tối đa 2 vòng, vẫn chưa qua thì gửi người dùng kèm phần chưa duyệt). **Duyệt** → gửi người dùng kèm 1–2 dòng tóm tắt.
 Người dùng duyệt cuối; ý người dùng thắng ý director. Mỗi khi người dùng duyệt / trả một bản: cập nhật `knowledge/details/director_standards.md` theo mục "Cách học", làm luôn không đợi nhắc.
+
+**Áp dụng cho cả ba quy trình** (Hậu chốt 2026-12-22 và 2026-12-23; chi tiết: `docs/pipeline_v2.md` mục 2D):
+- **Ảnh pose chính + GIF trước khi dựng 3D** (A và C, không cần ở B): phân tích chốt xong → tắt phụ kiện che người, chụp model → vẽ các pose chính → ghép GIF mỗi anim → người dùng duyệt → mới dựng pose. `knowledge/details/gdd_stage0.md#body-base`.
+- **Nhiều clip:** một Agent blocking tất cả clip → người dùng chốt → hỏi có chia polish không → đủ clip mới ghép, kiểm thế nối, gọi director.
+- **Vải và phụ kiện làm sau cùng**, khi thân đã chốt, không đổi key thân (`/clothphysics`).
+- **Chốt bước nào thì đưa video bước đó lên SyncSketch**, đúng file người dùng đã xem và chốt. Mới duyệt một phần thì chưa đưa lên.
 
 ## Chuỗi trang (trong Home)
 Mesh Lab → Rig Lab (khớp, skin; dùng luôn xương / skin khách nếu mesh đã rig) → Pose Lab (pose, key, spline, vật lý, xuất FBX) → 🎞 playblast nhiều camera sang Review Lab → note theo frame, `/check_fb`. Studio gộp các trang này. Dữ liệu ở `work/store/` (`docs/storage.md`): **một phiên chỉ một trang đang sửa**, đừng sửa tay file trong đó khi trang đang mở.

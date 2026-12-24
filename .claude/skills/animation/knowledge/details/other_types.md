@@ -42,6 +42,7 @@ Skill / Cast / Showcase. Đã duyệt: chibi pháp sư Showcase v21 (150F); đã
 - **Ref là anim game trên modelviewer.lol:** xuất .glb (hỏi trước khi tải), đọc vị trí + xoay khớp mỗi frame. Video góc trước làm đọc nhầm "bước chân ra sau" thành "co gối" suốt v1–v7. Retarget: thân lấy đường cong có hệ số co, tay lấy hướng cánh tay / cẳng tay / mặt bàn
   tay rồi giải FK nối tiếp; tránh đầu chibi.
 - Giơ tay có overlap: `arms_hands.md#raise-overlap`. Áo choàng: `timing_spline.md#secondary-cloth`. Frolvy IK foot `roll`: + nhấc gót, − xoay quanh gót.
+- **Đoạn giữ thế tụ khí:** chỉ rung tay cầm vũ khí, thân đứng yên (hero cầm kiếm giơ trời, 2026-12-23; thân nhún 9 cm mỗi nhịp bị chê "mạnh quá", giảm còn 2,5 cm vẫn bị trả: "chỉ cần tay cầm kiếm rung là được, không cần cả người phải giật").
 
 ## other
 Thao tác máy / idle công nhân (game công nhân; Idle Wipe, Clean Output, Ropeway Crank đã xuất 2026-11):

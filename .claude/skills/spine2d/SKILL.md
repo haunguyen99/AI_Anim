@@ -18,6 +18,7 @@ Spine editor không có API điều khiển từ ngoài. Mọi việc đi qua **
 | Dựng active một lần, mix | skill `skillactive` |
 | Xuất bản giao JSON + atlas + PNG | skill `exportspine` |
 | Báo cáo phiên làm việc | skill `skillreport` |
+| Tách concept phẳng thành layer | skill `tachlayer` |
 | Tách PSD, mask, màu, cập nhật PSD mới | [references/psd-asset.md](references/psd-asset.md) |
 | Đặt xương, lưới, weight, mắt / miệng, tay, vải | [references/rig-mesh-weight.md](references/rig-mesh-weight.md) |
 | Nhiều skin, skin bone, constraint, IK, clipping, draw order, bẫy JSON 4.2 | [references/skin-constraint-json.md](references/skin-constraint-json.md) |
@@ -67,6 +68,8 @@ Lệnh viết theo `.venv/Scripts/python.exe -I`. Trên Linux, `bash tools/setup
 | Tạo thư mục anim mới + brief + script mẫu + dòng sổ | `tools/spine/new_spine_anim.py <dự án> <Nhân vật> <Anim>` |
 | Đẩy bước lên trang, đo, chụp, đọc ghi chú | `tools/spine_live_cmd.py` (`show`, `say`, `status`, `gen-start`, `measure`, `pose`, `snap`, `notes`, `note-done`, `wait`, `history`) |
 | Xem lại quá trình dựng từng bước | `tools/spine_live_replay.py <json> --anim <a> [--delay 3] [--ui <tên>] [--only rig\|anim]` |
+| Dựng rig từ thư mục layer + bảng khai báo | `tools/spine/rig_kit.py` (mẫu `examples/stand_rig_cfg.py`) |
+| Soát lật / đè lưới mọi frame | `tools/spine/mesh_check.py <json> --anim A` hoặc `--pose xương=góc,…` |
 | Demo rig | `tools/spine/rig_demo.py <json>` |
 | Bản thử | `tools/spine/trial.py` (`new`, `add`, `done`, `list`, `sweep`) |
 | Hàm dựng anim (sóng, physics, spline, chớp mắt, mix, `user_edits`) | `tools/spine/anim_kit.py`; bộ máy `idle_engine.py`, `active_engine.py` |

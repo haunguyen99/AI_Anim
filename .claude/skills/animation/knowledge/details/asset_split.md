@@ -1,6 +1,6 @@
 # Asset Split (tách asset 2D kiểu Photoshop)
 
-Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc: cắt vật ra khỏi ảnh thành layer đủ hình, bù phần bị che bằng GPT (Codex), xuất PSD cho Spine / Photoshop. Tài liệu này mô tả trạng thái cuối ngày 2026-11-25; các bản thử trước đã bị thay.
+Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc: cắt vật ra khỏi ảnh thành layer đủ hình, bù phần bị che bằng model ảnh (`engine.run_gen`: skill `gpt-image` mặc định, Codex dự phòng, ép bằng `ASSET_GEN=gpt-image|codex`), xuất PSD cho Spine / Photoshop. Phần tạo ảnh đổi sang `gpt-image` ngày 2026-12-23.
 
 ## luồng-làm — Luồng làm
 1. Mở / kéo thả / dán ảnh (hoặc Doc trống, Doc mới từ clipboard Ctrl+Shift+V). Ctrl+V khi đã có doc = thêm layer.
@@ -22,8 +22,19 @@ Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc:
 | Tay phải | Vùng bù, không ghi chú | 89–96 % | 0, nhưng toàn vải trắng |
 | Vai phải (khuất 93 %) | Vùng bù | 91 % | ~0 |
 
-- **"Vẽ cả vật"** (mặc định, `mode: object`): gửi phần nhìn thấy trên nền key + ảnh gốc có viền, bảo vẽ lại vật hoàn chỉnh; pixel nhìn thấy giữ 100 %. **CHƯA kiểm với GPT thật** (Codex hết hạn mức 2026-11-25): khi reset thì chạy như `validation/real_test_psd.py` với `object_prepare / build_object_prompt / object_finish`; kém hơn
-  thì đổi mặc định ở `#gcm`. Cách kia: "Lấp vùng khuất (magenta)", số trong bảng trên là của cách này.
+- **"Vẽ cả vật"** (mặc định, `mode: object`): gửi phần nhìn thấy trên nền key + ảnh gốc có viền, bảo vẽ lại vật hoàn chỉnh. Đã kiểm với `gpt-image` 2026-12-23 (chibi mặc giáp, 1226×1283): 12/12 ảnh dùng được ngay lượt đầu, 30–72 giây / ảnh, chạy song song 4 được. Trong trang mới chạy với model giả, chưa bấm Gen thật từ trang. Bốn phần khó nhất:
+
+| Phần | Phủ đúng phần nhìn thấy | Lệch màu sau khớp màu (0–255) |
+|---|---|---|
+| Đầu trọc dưới tóc | 99 % | 5 |
+| Áo choàng (thân che gần hết) | 99,8 % | 8,5 |
+| Bím tóc bị cẳng tay cắt đôi | 97 % | 12 |
+| Tay sau khiên (gần như khuất hết, phải tô Vùng bù) | không đo được, thấy quá ít | không khớp màu |
+
+- **Ghép pixel gốc với phần model vẽ thì lộ đường vá** (nếp vải, lọn tóc không nối nhau) khi bẻ khớp. Phủ ≥ 95 % thì dùng NGUYÊN bản model vẽ, khớp màu LAB theo phần nhìn thấy; đổi lại tư thế gốc lệch concept nhẹ (TB ~4/255). Phần nhìn thấy < 5000 px thì KHÔNG khớp màu (tay giáp bạc bị nhuộm xanh). Tool tự làm: `engine.object_whole`, không đạt mới lùi về `object_finish` (ghép). `occ` truyền vào phải là bản SAU `trim_seam`, không thì phần vẽ bị nứt theo mép cũ.
+- Model hay trả ảnh nền trong suốt dù prompt xin nền key: `run_gen` tự đặt lên nền key, không thì rác màu ở vùng trong suốt bị tính là vật.
+- `gpt-image` có lúc treo tới hết giờ (4 lượt liền 2026-12-23, cả khi chạy đơn): thử một ảnh nhỏ `--quality low` xem dịch vụ sống không, rồi chạy lại từng lượt với `medium`.
+- **Tách cả nhân vật để rig Spine thì theo skill `/tachlayer`** (dựng cơ thể bên dưới, vẽ lại mọi phần, tách trước / sau); trang này hợp với vật ít phần hoặc sửa tay.
 
 ## phân-vùng — Luật phân vùng (`engine.segment_regions`)
 - Vòng hở: khép thích ứng 0→80 px (≤ 0,3 × cạnh lớn); không khép được + nét trải rộng = bao lồi; nét dày = tô.
@@ -34,11 +45,11 @@ Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc:
 ## bù-khuất — Bù phần khuất
 - Vùng khuất = (các phần ở TRƯỚC ∩ dải quanh phần nhìn thấy: 0,12 × cạnh lớn, 12–100 px, cộng bao lồi) ∪ Vùng bù − phần nhìn thấy. Phần < 300 px hoặc không có gì che thì bỏ qua. Có Vùng bù thì vùng gen = đúng nét tô.
 - Prompt magenta: "mọi pixel magenta phải thành phần này, không để nền" (cho phép để nền thì model để nền hết). `fill` < 0,3 → thử lại tối đa 3 lần với prompt chặt hơn → vá tạm bằng inpaint + cảnh báo, không im lặng. Codex từ chối an toàn ngẫu nhiên: thử lại.
-- Một phần ≈ 75–140 s. **Không chạy Codex song song** (khoá `codex_img.lock` chung với `tools/codex_img.py`). "image generator reached its usage limit" = hết hạn mức ảnh gói ChatGPT, chờ reset.
+- Một phần ≈ 75–140 s. (Codex; `gpt-image` ~1 phút.) **Không chạy Codex song song** (khoá `codex_img.lock` chung với `tools/codex_img.py`). "image generator reached its usage limit" = hết hạn mức ảnh gói ChatGPT, chờ reset.
 - **Tự kiểm anim** (`engine.qa_report`): ghép các phần so ảnh gốc + dời từng phần ±8 px đếm pixel khớp lộ khuyết; ⚠ khi > 8 % vòng khớp và > 60 px.
 
 ## xoá-nền — Xoá nền
-- Màu nền = k-means trên viền ảnh (chỉ giữ cụm ≥ 25 % cụm lớn nhất, nếu không ăn nhầm chân nhân vật bị khung cắt); chỉ xoá vùng NỐI với viền; dải mép ±2 px tính alpha rồi gỡ màu nền. Không thấy nền (< 1 %) hoặc xoá > 97 % thì bỏ qua và báo.
+- Màu nền = k-means trên viền ảnh (chỉ giữ cụm ≥ 25 % cụm lớn nhất, nếu không ăn nhầm chân nhân vật bị khung cắt); chỉ xoá vùng NỐI với viền; dải mép ±2 px tính alpha rồi gỡ màu nền. Lỗ nền kín (kẽ tóc, khoảng giữa hai chân) và bóng đất KHÔNG tự xoá: phải xoá thêm tay. Không thấy nền (< 1 %) hoặc xoá > 97 % thì bỏ qua và báo.
 
 ## giao-diện — Lưu, phiên, History
 - User 2026-11-25: "file xổ ra, auto save kiểu Spine Live, lưu các phiên làm việc, xoá ngay cạnh". Tự lưu 15 giây khi có thay đổi; nút tên doc ▾ xổ danh sách phiên giống Spine Live; ✕ chuyển vào `work/asset_split/_trash/`. Cột Phiên bản đã thử rồi BỎ (user không cần). History 100 bước, chỉ trong phiên trang.
@@ -50,4 +61,4 @@ Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc:
 - `pkill -f` với chuỗi có trong dòng lệnh giết luôn shell: tắt server thử bằng `kill $(ss -ltnp | grep :<cổng> …)`.
 
 ## chưa-làm — Chưa làm
-Mắt / ngươi / mí / mắt nhắm, ghép nhiều phần một lượt gen, phóng 2× trước gen, xuất pivot Spine, backend ảnh qua API khi Codex hết hạn mức.
+Tách mắt / ngươi / mí / mắt nhắm ngay trong trang (đã làm được bằng script riêng), ghép nhiều phần một lượt gen, tự xoá lỗ nền kín, phóng 2× trước gen, xuất pivot Spine, nút chọn model ảnh trên trang.

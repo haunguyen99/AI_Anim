@@ -1,6 +1,15 @@
 # Rig, lưới, weight
 
-Mục: [Xương](#xương) · [Mắt, mày, miệng](#mắt-mày-miệng) · [Lưới](#lưới) · [Weight](#weight) · [Tay hai mảng](#tay-hai-mảng) · [Vải, dây, tóc](#vải-dây-tóc) · [Vật cầm, vật cứng](#vật-cầm-vật-cứng) · [Kiểm rig](#kiểm-rig)
+Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương) · [Mắt, mày, miệng](#mắt-mày-miệng) · [Lưới](#lưới) · [Weight](#weight) · [Tay hai mảng](#tay-hai-mảng) · [Vải, dây, tóc](#vải-dây-tóc) · [Vật cầm, vật cứng](#vật-cầm-vật-cứng) · [Kiểm rig](#kiểm-rig)
+
+## Dựng nhanh từ thư mục layer
+
+`tools/spine/rig_kit.py` + mẫu [examples/stand_rig_cfg.py](../examples/stand_rig_cfg.py): khai bảng xương theo toạ độ concept, layer nào cứng, layer nào có lưới + hàm weight; bộ máy tự cắt ảnh, dựng lưới bám viền, tính IK `bendPositive`, giữ anim đang có. Đã kiểm dựng lại giống hệt rig được duyệt 2026-12-23. In "px ngoài lưới" phải ~0.
+- Chọn hàm weight: `chain` dọc một chuỗi · `chains` vải nhiều dải · `fan` cánh nhiều nan · `field` cổ + đuôi chung gốc, chuỗi cong mạnh · `path` chân thú liền ảnh · `geo` đuôi / tóc cong chữ S.
+- Sau khi rig và sau khi dựng anim: `tools/spine/mesh_check.py <json> --anim <a>` (mọi frame) và `--pose arm_R1=45,…`: 0 lật. Đã so với runtime: lệch < 1 px, có tính IK 2 xương và noScale.
+- IK bị runtime bỏ qua khi xương trong IK có `inherit` khác normal; `measure` in góc local nên vẫn báo 0°, xem bằng `pose`.
+- Áo choàng rộng: 3 dải × 3 đốt, trộn dải theo nghịch đảo khoảng cách mũ 3 (`Rig.chains`), gốc thuộc chest: 128 đỉnh, bay ±9° không rách.
+- Tóc trước một lưới: khoanh vùng từng lọn đuôi, trong vùng weight dọc lọn và tắt dần ở 24–46 px ngang, ngoài vùng 100 % đầu.
 
 ## Xương
 

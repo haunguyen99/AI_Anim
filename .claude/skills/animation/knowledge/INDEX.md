@@ -25,7 +25,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | Mục | Đọc khi … |
 |---|---|
 | `text_brief.md` | quy trình C, chỉ có yêu cầu bằng lời: `#các-bước` cổng duyệt; `#luật-thiết-kế`; `#bài-kỹ-thuật` dựng pose bằng script, đọc key Pose Lab |
-| `gdd_stage0.md` | có GDD hoặc cần ảnh key pose: `#các-bước` `#phân-tích-sát` đọc GDD, phân tích có nguồn; `#concept-gốc` trước mọi lần tạo ảnh; `#trình-tự-g4` lệnh + mẫu prompt; `#ảnh-key-pose` Codex vẽ sai; `#đồng-nhất-chuỗi-ảnh` sinh / kiểm chuỗi, director mốc key-pose; `#anim-mới-từ-studio` yêu cầu `anim_req`; `#lệch-thiết-kế` ảnh đẹp mà lệch thiết kế, góc trên |
+| `gdd_stage0.md` | có GDD hoặc cần ảnh key pose: `#các-bước` `#phân-tích-sát` đọc GDD, phân tích có nguồn; `#body-base` ảnh pose chính + GIF sau khi chốt phân tích, tắt phụ kiện trước khi chụp; `#concept-gốc` trước mọi lần tạo ảnh; `#trình-tự-g4` lệnh + mẫu prompt; `#ảnh-key-pose` Codex vẽ sai; `#đồng-nhất-chuỗi-ảnh` sinh / kiểm chuỗi, director mốc key-pose; `#anim-mới-từ-studio` yêu cầu `anim_req`; `#lệch-thiết-kế` ảnh đẹp mà lệch thiết kế, góc trên |
 | `user_blocking.md#bản-2026-10-31` | AI rig trên Frolvy → user key → FBX sang Studio |
 | `user_blocking.md#các-bước` | đã có FBX blocking: phân tích → sửa lỗi → breakdown → trọng lượng → polish → FBX |
 | `user_blocking.md#sửa-anim-trên-frolvy` | sửa anim đã có trong Frolvy: layer hay Base, bẫy layer cộng |
@@ -124,6 +124,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | `#feedback` `#errors` `#qa-checklist` | sửa feedback idle; QA |
 | `#one-pose-aim` `#guard-pose` `#hover-lag` | idle 1 pose, tấn đứng; thế thủ chibi; tay trễ theo thân, idle lơ lửng trong Frolvy |
 | **attack.md** `#goals` `#recipe` `#feedback` `#qa-checklist` | làm attack |
+| `#force-check` | **mọi đòn đánh, trước khi gửi key pose / blocking**: vẽ line of action + đường mũi vũ khí ở 3 góc |
 | `#heavy-pose-notes` `#throw-attack` `#walk-attack` `#frolvy-attack` `#one-hand-greatsword` | đòn chùy nặng; ném dao; đòn trong walk; attack trong Frolvy; đại kiếm một tay, AI tự dựng attack từ design (ca không đạt) |
 | **shoot_reload.md** `#crossbow` | nỏ / súng vác vai, giật, reload nỏ |
 | `#trigger-hand` `#reload-minimal` `#reload-barrel-locked` | tay cầm cò; reload gọn; nòng không đổi hướng |

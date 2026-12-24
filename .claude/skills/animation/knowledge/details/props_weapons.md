@@ -28,6 +28,7 @@
 - **Tránh xuyên đừng đánh đổi bằng tay căng** (review Reload b7 F30: "đưa súng ra xa quá khiến tay bị căng"). Khi tìm vị trí
   prop, ràng buộc cả hai thứ cùng lúc: số đỉnh xuyên ≈ 0 và khuỷu ≥ ~50°. Muốn tạo khe hở thì mở khuỷu ra ngoài (pole) và xoay
   thân; khi cầm vật tròn đi ngang qua cánh tay thì đổi điểm cầm (xách mép trên), đừng đẩy prop ra xa.
+- **Vác kiếm to trên vai, chắn tay đâm bắp tay** (hero người que, chắn tay 44 cm, 2026-12-23): đổi thế tay không hết; lăn kiếm quanh chuôi cho chắn tay nằm gần ngang (lưỡi dẹt trên vai) thì hở 2 → 7,5 cm. Đo mọi đỉnh kiếm tới trục bắp tay, không chỉ tới đầu / thân.
 
 ## grip-drum
 - **Cầm trống/băng đạn tròn: áp lòng tay vào cạnh, khuỷu ra ngoài** (review Reload b20 F11: "Chỉnh lại vị trí tay cầm vào băng

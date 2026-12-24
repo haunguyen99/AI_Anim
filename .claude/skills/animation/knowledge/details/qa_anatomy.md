@@ -8,6 +8,7 @@
 - Prop xuyên thân = 0 ở mọi key có prop (`props_weapons.md#prop-penetration`).
 - Dữ liệu: scale = 1 (trừ xương prop team đặt sẵn), không quaternion 0, không curve rỗng.
 - Chân trụ trượt 0, đế ≥ sàn; loop F cuối = F đầu; tự đo nhịp / tốc độ: `review_process.md#self-measure`.
+- **Kiểm cả frame giữa hai key ngay ở blocking** (2026-12-23): nội suy góc khớp rồi đo kiếm–đầu, kiếm–thân, đầu–đất. Bắt được thứ nhìn từng pose không thấy: lộn người quay ngược (296° về 0° thay vì tới 360°), chắn tay quệt đầu khi vòng sau gáy, clip không về đúng pose đầu vì góc tương đương (rig có bả vai tự theo đọc số thô).
 
 ## anatomy-check
 - "check lại Anatomy toàn thân của từng key chính đã key": sau mỗi đợt key đo hình học so P0 trên mọi key: độ dài đùi / ống chân / cẳng tay (khớp còn liền), gập gối / khuỷu, hướng gối so mũi chân, xoắn / gập thân–đầu–cổ tay, căng da, xuyên mesh, dưới đất; rồi nhìn cận chỗ bị đánh dấu.

@@ -56,6 +56,21 @@ Mỗi mục: một loại đã duyệt. Đọc mục gần nhất trước khi l
 - **Cấu hình chốt**: 90F; thở: spine dời 0,5 px + scale 0,5 % / 1 %, chest trễ 3F dời 1,5 px + scale 1 % / 1,2 % (cổ / vai noScale); góc thân < 0,5°; râu / tóc Chain 0,7 Hz / 0,45, gió râu 55, tóc 120; tay phải +3 / −5 / +2° + nhịp 0,3 / 0,5 / 0,7°; miệng mép +2,5 px + nhịp 1 px; chớp F60.
 - **Người dùng tự key**: vị trí con ngươi (2 lần, nướng vào setup `PUPIL_USER`); weight cẳng tay phải, bắp + cẳng tay trái (Spine Live, `KEEP`).
 
+## Người đứng thủ thế, kiếm + khiên, áo choàng (toàn thân, chibi)
+- **Rig** từ concept phẳng (`/tachlayer` → `tools/spine/rig_kit.py`): 55 xương, 44 slot, 8 lưới (áo choàng, bím tóc, tóc trước, lọn mai, váy trước / sau, dải vải, eo), còn lại là ảnh cứng; IK hai chân; tay, cổ, áo choàng `noScale` dưới chest; lòng tay / kiếm / bóng / ngón cùng xương bàn tay, kiếm là xương con.
+- **Yêu cầu**: "làm thử anim Idle", không có mô tả thêm.
+- **Lượt 1**: 90F, theo dòng "Đứng thở" nhưng biên độ lớn hơn cho nhân vật nhỏ. Tự giảm tay kiếm từ ~7° xuống ~5° trước khi gửi. Người dùng: "Oki đấy!" → duyệt ngay lượt đầu.
+- **Số chốt**: bảng preset, dòng "Đứng thủ thế" và áo choàng / bím tóc; chớp mắt F60, mày hạ 3 px, miệng +10 %.
+- **Cấu hình chốt**: `.claude/skills/skillidle/examples/stand_guard_idle_cfg.py`.
+- **Đo**: F0 = F90 lệch 0 px; gia tốc lớn nhất 0,64 px/f² (trừ chớp mắt).
+- **Người dùng tự key**: không.
+
+## Người cưỡi thú bốn chân, nhiều lớp vải, cờ (toàn thân)
+- **Rig**: 111 layer, 166 xương, 38 lưới; người là con của yên, bốn chân thú IK.
+- **Lượt 1** (96F): "oki rồi". Chỉ vá hình: khe hở giữa cằm và cổ áo (thêm layer `neck` sau thân áo), bờm cằm sáng hơn; không đổi key.
+- **Số chốt**: thú cao nhất F0, hông người F6, đầu người F8; cờ, đuôi, áo choàng dùng sóng truyền, không `Chain`.
+- **Người dùng tự key**: không.
+
 ---
 Mẫu mục mới:
 ```

@@ -11,6 +11,7 @@ Cấu hình (module Python, xem mẫu `.claude/skills/skillidle/examples/ride_id
   SCALE       {xương: f(t) -> (sx, sy)} (miệng, tóc mái...)
   CHAINS      [anim_kit.Chain]: physics tuần hoàn (khăn, vây...)
   BLINK       dict(frame=, eyes=[(slot, ảnh nhắm, ảnh mở, xương)], brows=[...], dx=-6) hoặc None
+  SLOT_RGBA   {slot: f(t) -> (r, g, b, a) 0..1}: nhịp sáng của lớp glow
   N_KEYS      số key đều mỗi vòng cho kênh sóng (mặc định 12)
 Chạy: build_idle(cfg) -> ghi anim vào PATH (giữ anim khác, có Hoàn tác trên Spine Live).
 """
@@ -73,6 +74,14 @@ def build_idle(cfg, write=True):
     if bl:
         bb, ss = K.blink(bl["frame"], bl["eyes"], bl.get("brows", ()), bl.get("dx", -6.0), bl.get("squash", 0.6))
         bones.update(bb); slots.update(ss)
+    for sl, fn in getattr(cfg, "SLOT_RGBA", {}).items():   # nhịp sáng: slot -> f(t) = (r, g, b, a) 0..1
+        ks = []
+        for i in range(nk + 1):
+            f = round(i * END / nk)
+            k = {"time": K.ktime(f / K.FPS)} if f else {}
+            k["color"] = "".join("%02x" % max(0, min(255, round(v * 255))) for v in fn((f / K.FPS) % T))
+            ks.append(k)
+        slots.setdefault(sl, {})["rgba"] = ks
     anim = {"bones": bones, "slots": slots}
     if write:
         K.write_anim(cfg.PATH, getattr(cfg, "ANIM", "idle"), anim, skel=skel)

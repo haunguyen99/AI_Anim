@@ -30,6 +30,7 @@ Nhiều clip dính (nhân vật nỏ Shoot b2, user: "sao lỗi này gặp nhi�
 - **Giải FK từng key bị nhảy nhánh** ("tay bị giật quá"): giải nối tiếp từ vai / khuỷu của key trước, chỉ bám cổ tay (bám khuỷu của IK vẫn nhảy), kéo nhẹ về giá trị key trước, nhắm thẳng đích của đường cong. Hai tay cùng độ với (96 %). Tốc độ cổ tay
   mỗi frame phải đều.
 - Rig mirror: hệ trục khớp tay trái có thể là âm của tay phải; đo từng bên, đừng chép số.
+- **Giải tay cầm kiếm theo cả chuỗi pose, không từng pose** (hero người que, kiếm 221 cm, 2026-12-23): chọn riêng từng pose thì pose nào cũng đẹp nhưng kiếm tự xoay 135–176° trong tay giữa hai key. Cách hết: liệt kê ứng viên cho mỗi key, chọn chuỗi rẻ nhất (phạt đổi cách nắm > 13°/F, bắp tay xoay > 26°/F), khóa một cách nắm suốt đòn, chỉ đổi dần lúc rời vai và lúc về vai. Phạt thêm đuôi chuôi cách cẳng tay < 6 cm.
 
 ## palm-dir
 - **Kiểm hướng lòng bàn tay** ở mọi pose cầm đạo cụ, không chỉ hướng lưỡi (game bắn ngang Idle v10: "mặt này là lòng bàn tay, phải hướng vào trong"). Chọn hướng lòng bàn tay trước (dao ném: lòng tay vào thái dương), sấp / ngửa chia đôi cẳng tay + cổ tay (155° = 78

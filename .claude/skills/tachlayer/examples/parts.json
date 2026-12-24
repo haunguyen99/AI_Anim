@@ -1,0 +1,709 @@
+{
+"parts": {
+"cape": {
+"la": "áo choàng sau lưng",
+"gan_vao": "cape_collar",
+"tren": [],
+"duoi": [
+"cape_collar",
+"torso",
+"hair_back"
+],
+"khuat": "cả phần giữa sau thân: vẽ liền từ cổ tới gấu, nếp chạy tiếp",
+"cu_dong": "phất, uốn bằng lưới",
+"goc": 5,
+"tam": [
+660,
+440
+]
+},
+"hair_back": {
+"la": "khối tóc sau đầu",
+"gan_vao": "head",
+"tren": [
+"cape"
+],
+"duoi": [
+"head",
+"braid"
+],
+"khuat": "phần sau đầu: khối trơn, không lặp lọn của tóc trước",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"braid": {
+"la": "bím tóc bên phải",
+"gan_vao": "hair_back",
+"tren": [
+"hair_back",
+"cape"
+],
+"duoi": [
+"head",
+"pauldron_R"
+],
+"khuat": "gốc bím sau đầu: đầu bo tròn, tối dần vào gáy",
+"cu_dong": "đung đưa, uốn 3–4 đốt bằng lưới",
+"goc": 14,
+"tam": [
+500,
+400
+]
+},
+"skirt_back": {
+"la": "mặt trong váy phía sau",
+"gan_vao": "waist",
+"tren": [
+"cape"
+],
+"duoi": [
+"thigh_R",
+"thigh_L",
+"skirt_front"
+],
+"khuat": "cả dải trên sau đùi: vải tối, trơn",
+"cu_dong": "đi theo waist",
+"goc": 0
+},
+"arm_L_upper": {
+"la": "bắp tay trái trong áo",
+"gan_vao": "torso",
+"tren": [
+"cape"
+],
+"duoi": [
+"torso",
+"arm_L_fore",
+"shield"
+],
+"khuat": "đầu vai dưới giáp, khuỷu dưới khiên: ống vải trơn, đầu tròn",
+"cu_dong": "xoay quanh vai",
+"goc": 25,
+"tam": [
+766,
+486
+]
+},
+"arm_L_fore": {
+"la": "cẳng tay trái giữ khiên",
+"gan_vao": "arm_L_upper",
+"tren": [
+"arm_L_upper"
+],
+"duoi": [
+"shield"
+],
+"khuat": "gần hết sau khiên: dài / dày bằng tay phải",
+"cu_dong": "gập khuỷu, kéo theo khiên",
+"goc": 25,
+"tam": [
+812,
+592
+]
+},
+"boot_R_back": {
+"la": "miệng giày phải, vành sau + lòng giày",
+"gan_vao": "boot_R",
+"tren": [],
+"duoi": [
+"shin_R",
+"boot_R"
+],
+"khuat": "lòng giày tối phẳng",
+"cu_dong": "đi theo boot_R",
+"goc": 0
+},
+"boot_L_back": {
+"la": "miệng giày trái, vành sau + lòng giày",
+"gan_vao": "boot_L",
+"tren": [],
+"duoi": [
+"shin_L",
+"boot_L"
+],
+"khuat": "lòng giày tối phẳng",
+"cu_dong": "đi theo boot_L",
+"goc": 0
+},
+"shin_R": {
+"la": "ống chân phải, quần + giáp",
+"gan_vao": "thigh_R",
+"tren": [
+"boot_R_back"
+],
+"duoi": [
+"boot_R",
+"thigh_R"
+],
+"khuat": "cổ chân chui vào giày, rộng gần đều, không vót nhọn",
+"cu_dong": "gập gối",
+"goc": 25,
+"tam": [
+506,
+926
+]
+},
+"shin_L": {
+"la": "ống chân trái, quần + giáp",
+"gan_vao": "thigh_L",
+"tren": [
+"boot_L_back"
+],
+"duoi": [
+"boot_L",
+"thigh_L"
+],
+"khuat": "cổ chân chui vào giày, rộng gần đều, không vót nhọn",
+"cu_dong": "gập gối",
+"goc": 25,
+"tam": [
+790,
+932
+]
+},
+"boot_R": {
+"la": "thân giày phải",
+"gan_vao": "shin_R",
+"tren": [
+"shin_R",
+"boot_R_back"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "xoay cổ chân",
+"goc": 12,
+"tam": [
+424,
+1092
+]
+},
+"boot_L": {
+"la": "thân giày trái",
+"gan_vao": "shin_L",
+"tren": [
+"shin_L",
+"boot_L_back"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "xoay cổ chân",
+"goc": 12,
+"tam": [
+802,
+1098
+]
+},
+"waist": {
+"la": "bụng + hông mặc quần áo trơn",
+"gan_vao": "torso",
+"tren": [
+"skirt_back"
+],
+"duoi": [
+"thigh_R",
+"thigh_L",
+"skirt_front",
+"torso",
+"belt"
+],
+"khuat": "gần hết: nối thân với hai đùi",
+"cu_dong": "đi theo torso",
+"goc": 0
+},
+"thigh_R": {
+"la": "đùi phải + giáp gối",
+"gan_vao": "waist",
+"tren": [
+"waist",
+"skirt_back",
+"shin_R"
+],
+"duoi": [
+"skirt_front"
+],
+"khuat": "đầu hông dưới váy: tròn, quần trơn",
+"cu_dong": "xoay quanh hông",
+"goc": 22,
+"tam": [
+628,
+768
+]
+},
+"thigh_L": {
+"la": "đùi trái + giáp gối",
+"gan_vao": "waist",
+"tren": [
+"waist",
+"skirt_back",
+"shin_L"
+],
+"duoi": [
+"skirt_front"
+],
+"khuat": "đầu hông dưới váy: tròn, quần trơn",
+"cu_dong": "xoay quanh hông",
+"goc": 22,
+"tam": [
+732,
+770
+]
+},
+"skirt_front": {
+"la": "váy giáp phía trước",
+"gan_vao": "belt",
+"tren": [
+"thigh_R",
+"thigh_L",
+"waist"
+],
+"duoi": [
+"tabard",
+"belt",
+"tasset"
+],
+"khuat": "mép trên dưới đai và sau vạt vải giữa",
+"cu_dong": "lắc theo hông, lưới",
+"goc": 3,
+"tam": [
+690,
+730
+]
+},
+"tabard": {
+"la": "vạt vải giữa có huy hiệu",
+"gan_vao": "belt",
+"tren": [
+"skirt_front"
+],
+"duoi": [
+"belt"
+],
+"khuat": "mép trên chui dưới đai",
+"cu_dong": "đi theo belt",
+"goc": 0
+},
+"torso_back": {
+"la": "lòng lỗ nách + nửa vành ngoài giáp ngực",
+"gan_vao": "torso",
+"tren": [
+"cape"
+],
+"duoi": [
+"upper_arm_R",
+"torso"
+],
+"khuat": "lòng tối sau vai",
+"cu_dong": "đi theo torso",
+"goc": 0
+},
+"upper_arm_R": {
+"la": "bắp tay phải trong áo",
+"gan_vao": "torso",
+"tren": [
+"torso_back"
+],
+"duoi": [
+"torso",
+"pauldron_R",
+"forearm_R"
+],
+"khuat": "đầu vai dưới giáp vai: tròn đầy, vải trơn",
+"cu_dong": "xoay quanh vai khi đánh",
+"goc": 45,
+"tam": [
+570,
+480
+]
+},
+"torso": {
+"la": "giáp ngực ôm thân",
+"gan_vao": "waist",
+"tren": [
+"waist",
+"torso_back",
+"upper_arm_R",
+"arm_L_upper",
+"cape"
+],
+"duoi": [
+"belt",
+"cape_collar",
+"pauldron_R",
+"head"
+],
+"khuat": "phần cổ dưới cằm, vành dưới sau đai",
+"cu_dong": "nghiêng thân",
+"goc": 6,
+"tam": [
+676,
+690
+]
+},
+"belt": {
+"la": "đai da, chỉ phần trước bụng",
+"gan_vao": "torso",
+"tren": [
+"torso",
+"waist",
+"skirt_front",
+"tabard"
+],
+"duoi": [
+"tasset",
+"pouch"
+],
+"khuat": "không",
+"cu_dong": "đi theo torso",
+"goc": 0
+},
+"tasset": {
+"la": "phiến giáp hông treo đai",
+"gan_vao": "belt",
+"tren": [
+"belt",
+"skirt_front"
+],
+"duoi": [
+"pouch"
+],
+"khuat": "không",
+"cu_dong": "đi theo belt",
+"goc": 0
+},
+"pouch": {
+"la": "túi da đeo đai",
+"gan_vao": "belt",
+"tren": [
+"belt",
+"tasset"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo belt",
+"goc": 0
+},
+"cape_collar": {
+"la": "vòng vải áo choàng quanh cổ",
+"gan_vao": "torso",
+"tren": [
+"torso",
+"cape"
+],
+"duoi": [
+"pauldron_R",
+"button",
+"head"
+],
+"khuat": "đoạn sau gáy dưới đầu",
+"cu_dong": "đi theo torso",
+"goc": 0
+},
+"pauldron_R": {
+"la": "giáp vai phải",
+"gan_vao": "torso",
+"tren": [
+"upper_arm_R",
+"cape_collar",
+"torso",
+"braid"
+],
+"duoi": [
+"button"
+],
+"khuat": "không",
+"cu_dong": "đi theo torso",
+"goc": 0
+},
+"button": {
+"la": "khuy cài áo choàng",
+"gan_vao": "cape_collar",
+"tren": [
+"cape_collar",
+"pauldron_R"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo cape_collar",
+"goc": 0
+},
+"hand_R_palm": {
+"la": "lòng bàn tay phải + gốc ngón cái",
+"gan_vao": "forearm_R",
+"tren": [],
+"duoi": [
+"sword",
+"hand_R_fingers",
+"forearm_R"
+],
+"khuat": "lòng tay sau chuôi: hơi khum, không ngón; cổ tay chui vào giáp",
+"cu_dong": "xoay cổ tay, kéo theo kiếm",
+"goc": 15,
+"tam": [
+350,
+580
+]
+},
+"sword": {
+"la": "kiếm",
+"gan_vao": "hand_R_palm",
+"tren": [
+"hand_R_palm"
+],
+"duoi": [
+"hand_R_fingers",
+"grip_shadow"
+],
+"khuat": "đoạn chuôi trong nắm tay: chạy liền",
+"cu_dong": "đi theo hand_R_palm",
+"goc": 0
+},
+"grip_shadow": {
+"la": "bóng ngón trên chuôi",
+"gan_vao": "hand_R_fingers",
+"tren": [
+"sword"
+],
+"duoi": [
+"hand_R_fingers"
+],
+"khuat": "không",
+"cu_dong": "đi theo hand_R_fingers",
+"goc": 0
+},
+"hand_R_fingers": {
+"la": "bốn ngón + đầu ngón cái ôm chuôi",
+"gan_vao": "hand_R_palm",
+"tren": [
+"sword",
+"hand_R_palm",
+"grip_shadow"
+],
+"duoi": [
+"forearm_R"
+],
+"khuat": "không",
+"cu_dong": "đi theo hand_R_palm",
+"goc": 0
+},
+"forearm_R": {
+"la": "cẳng tay phải + giáp",
+"gan_vao": "upper_arm_R",
+"tren": [
+"upper_arm_R",
+"hand_R_palm",
+"hand_R_fingers"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "gập khuỷu",
+"goc": 45,
+"tam": [
+503,
+582
+]
+},
+"hair_side_L": {
+"la": "lọn mai trái",
+"gan_vao": "head",
+"tren": [
+"torso"
+],
+"duoi": [
+"head",
+"hair_front"
+],
+"khuat": "gốc rộng dưới tóc trước",
+"cu_dong": "đung đưa",
+"goc": 10,
+"tam": [
+765,
+290
+]
+},
+"head": {
+"la": "đầu trọc + mặt + tai",
+"gan_vao": "torso",
+"tren": [
+"hair_back",
+"braid",
+"hair_side_L",
+"cape_collar",
+"torso"
+],
+"duoi": [
+"hair_front",
+"mouth_open"
+],
+"khuat": "trán và đỉnh đầu dưới tóc: da trơn",
+"cu_dong": "nghiêng đầu",
+"goc": 10,
+"tam": [
+652,
+430
+]
+},
+"mouth_open": {
+"la": "miệng",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"hair_front": {
+"la": "tóc mái + đỉnh đầu",
+"gan_vao": "head",
+"tren": [
+"head",
+"hair_side_L",
+"hair_back"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"shield": {
+"la": "khiên",
+"gan_vao": "arm_L_fore",
+"tren": [
+"arm_L_fore",
+"arm_L_upper",
+"torso"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo arm_L_fore",
+"goc": 0
+},
+"eye_white_R": {
+"la": "lòng trắng mắt phải",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [
+"iris_R",
+"lash_R"
+],
+"khuat": "phần sau tròng: trắng đủ hình",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"iris_R": {
+"la": "tròng mắt phải",
+"gan_vao": "eye_white_R",
+"tren": [
+"eye_white_R"
+],
+"duoi": [
+"lash_R"
+],
+"khuat": "mép trên dưới mi: tròng tròn đủ",
+"cu_dong": "đi theo eye_white_R",
+"goc": 0
+},
+"lash_R": {
+"la": "mi trên phải",
+"gan_vao": "head",
+"tren": [
+"iris_R",
+"eye_white_R"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"eye_closed_R": {
+"la": "mắt phải nhắm, ẩn sẵn",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"brow_R": {
+"la": "lông mày phải",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [
+"hair_front"
+],
+"khuat": "đoạn dưới tóc mái: vẽ hết",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"eye_white_L": {
+"la": "lòng trắng mắt trái",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [
+"iris_L",
+"lash_L"
+],
+"khuat": "phần sau tròng: trắng đủ hình",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"iris_L": {
+"la": "tròng mắt trái",
+"gan_vao": "eye_white_L",
+"tren": [
+"eye_white_L"
+],
+"duoi": [
+"lash_L"
+],
+"khuat": "mép trên dưới mi: tròng tròn đủ",
+"cu_dong": "đi theo eye_white_L",
+"goc": 0
+},
+"lash_L": {
+"la": "mi trên trái",
+"gan_vao": "head",
+"tren": [
+"iris_L",
+"eye_white_L"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"eye_closed_L": {
+"la": "mắt trái nhắm, ẩn sẵn",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [],
+"khuat": "không",
+"cu_dong": "đi theo head",
+"goc": 0
+},
+"brow_L": {
+"la": "lông mày trái",
+"gan_vao": "head",
+"tren": [
+"head"
+],
+"duoi": [
+"hair_front"
+],
+"khuat": "đoạn dưới tóc mái: vẽ hết",
+"cu_dong": "đi theo head",
+"goc": 0
+}
+}
+}
