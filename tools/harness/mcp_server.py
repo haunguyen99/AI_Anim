@@ -51,6 +51,7 @@ SUBSTITUTES = [
     ("Danh sách việc + ô bước tiếp theo (mcp__ccd_turn__update_plan / wrap_up)", "harness plan / harness wrap_up (Home /harness/)"),
     ("Artifact (trang review trên claude.ai)", "harness publish_page (trang local trên Home), hoặc Review Lab qua studio 'anim playblast'"),
     ("Trình duyệt trong app (mcp__Claude_Browser__*)", "Paseo: công cụ browser_* của Paseo; nơi khác: harness studio / studio_snap cho Studio"),
+    ("Đọc trang web ngoài mà WebFetch bị chặn (vd Behance)", ".venv/Scripts/python.exe -I tools/web_view.py <url> --out <scratchpad> [--window], rồi Read page.txt + shot_*.png"),
     ("Chụp màn hình / computer-use", "harness studio_snap (viewport Studio), ảnh render đọc bằng Read"),
     ("Tạo / chia phiên (mcp__ccd_session__start_session)", "harness session run|ls|logs|send|stop (Paseo), hoặc công cụ Agent cho việc ngắn"),
     ("visualize / show_widget (sơ đồ, bảng trong chat)", "viết HTML rồi harness publish_page"),

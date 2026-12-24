@@ -17,6 +17,7 @@ Khi Claude chạy bằng key API (Paseo, VS Code, terminal) thì vẫn là Claud
 | Danh sách việc + ô bước tiếp theo (`update_plan`, `wrap_up`) | `harness plan`, `harness wrap_up` (in khối tóm tắt cuối câu trả lời) |
 | Artifact | `harness publish_page` → `http://127.0.0.1:8780/harness/<tên>/`; anim thì Review Lab (`studio` → `anim playblast`) |
 | Trình duyệt trong app | Paseo: công cụ `browser_*` của Paseo; Studio: `harness studio` / `studio_snap` |
+| Đọc trang web ngoài bị WebFetch chặn (vd Behance) hoặc nội dung nằm trong ảnh | `.venv/Scripts/python.exe -I tools/web_view.py <url> --out <scratchpad>`, rồi Read `page.txt` + `shot_*.png`; báo lỗi thì thêm `--window` (Behance cần) |
 | Chụp màn hình, computer-use | `harness studio_snap` (viewport Studio), ảnh render đọc bằng Read |
 | `start_session` (chia phiên) | `harness session` (Paseo: run / ls / logs / send / mode / stop); việc ngắn: công cụ Agent |
 | visualize (sơ đồ trong chat) | Viết HTML rồi `publish_page` |
