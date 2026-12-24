@@ -169,8 +169,8 @@ def cmd_say(args):
     ds = jload(DRAFTS, [])
     recent = [d for d in ds if d.get("status") == "sent" and d.get("kind") == "chat"
               and time.time() - time.mktime(time.strptime(d["sent_at"], "%Y-%m-%d %H:%M:%S")) < 600]
-    if len(recent) >= 6:
-        sys.exit("Từ chối: đã tự trả lời 6 tin trong 10 phút, chờ bớt hoặc để người dùng xem.")
+    if len(recent) >= 20:  # Hậu nâng từ 6 lên 20 (2026-12-24): khách nhắn dồn thì lễ tân vẫn đáp được
+        sys.exit("Từ chối: đã tự trả lời 20 tin trong 10 phút, chờ bớt hoặc để người dùng xem.")
     room, text = opt(args, "--room"), opt(args, "--text")
     thread, why = opt(args, "--thread"), opt(args, "--why", "")
     mentions = [m.strip() for m in (opt(args, "--mention", "") or "").split(",") if m.strip()]

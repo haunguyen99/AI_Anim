@@ -105,6 +105,7 @@ def cmd_status():
     print("Khoá     :", "đủ" if not missing() else "thiếu " + ", ".join(missing()))
     print("Bộ canh  :", "đang chạy" if daemon_pid() else "tắt")
     print("Lễ tân   :", session_status())
+    print("Trang xem:", "đang mở" if live_up(True) else "tắt (job_live.py up)")
     if os.path.isdir("/proc") and in_app():
         print("CẢNH BÁO : còn dính vào app đang mở phiên, app đóng là tắt theo:", ", ".join(in_app()))
 
@@ -128,7 +129,10 @@ def cmd_json():
         ms = "thiếu canh"
     rows = []
     for n, v in reg.items():
-        j = jobs.get(n) or {}
+        j = jobs.get(n)
+        if not j:  # Agent làm riêng một clip của việc (jobs.py split): tên + trạng thái theo việc mẹ
+            up, clip = next(((c, k) for i, c in jobs.items() for k in c.get("clips", {}) if n == f"{i}-{k}"), ({}, ""))
+            j = {"title": f"{clip} · {up['title']}", "status": up["status"]} if up else {}
         s = state(v)
         if n == NAME or (j.get("status") in ("dong", "huy") and s != "chạy"):  # việc đã đóng thì ẩn
             continue
@@ -136,6 +140,19 @@ def cmd_json():
                      "progress": j.get("progress"), "pct": j.get("pct")})
     print(json.dumps({"host": HOST, "duty": duty().get("may"), "missing": missing(), "manager": ms,
                       "manager_id": m["cid"][:8] if m else None, "agents": rows}, ensure_ascii=False))
+
+
+def live_up(only_check=False):
+    """Trang xem trực tiếp (tools/job_live.py): lỗi gì cũng không chặn việc bật lễ tân."""
+    try:
+        import job_live
+        if only_check:
+            c = job_live.jload(job_live.CONF, {}) or {}
+            socket.create_connection(("127.0.0.1", c.get("port", job_live.PORT)), timeout=.5).close()
+            return True
+        return job_live.up()
+    except (OSError, SystemExit, ImportError):
+        return False
 
 
 def cmd_on(take):
@@ -152,6 +169,8 @@ def cmd_on(take):
         time.sleep(5)
         if not daemon_pid():
             sys.exit("Bộ canh HorusChat không chạy được (thường do key bị từ chối): xem work/store/_sys/watch/horuschat_daemon_ai.log")
+    if not live_up():
+        print("CẢNH BÁO : trang xem trực tiếp cho người order không bật được (work/store/live/_server.log).")
     s = session_status()
     if s == "chạy":
         print("Lễ tân đang chạy sẵn.")

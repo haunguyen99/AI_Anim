@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI đang làm</title>
+<style>
+:root{--bg:#22262b;--panel:#2b3036;--deep:#191c20;--line:#3b424a;--ink:#eceff1;--mute:#9ba6af;
+--think:#7d8b99;--read:#5f9fb8;--cut:#e0a63c;--draw:#e5737f;--build:#8bbf62;--look:#f2f0e6;--review:#b18be0;--head:#ff8a3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap}
+h1{font-size:clamp(18px,2.6vw,24px);margin:0;text-wrap:balance}
+ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;font-size:14px;color:var(--mute)}
+ol .done{color:var(--build)}ol .now{color:var(--head);font-weight:600}
+.stage{position:relative;height:min(58vh,620px);margin-top:14px;background:var(--deep);border-radius:8px 8px 0 0;overflow:hidden}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:scale(1.02)}}
+.scan{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(transparent,rgb(255 138 61/.28));border-bottom:2px solid var(--head);animation:scan 2.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes scan{from{transform:translateY(-60%)}to{transform:translateY(400%)}}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:24px;text-align:center}
+.tag{position:absolute;left:10px;top:10px;background:rgb(25 28 32/.86);border-radius:5px;padding:4px 10px;font-size:14px;max-width:calc(100% - 20px)}
+.tag.ask{background:var(--head);color:#22160c}
+.live{position:relative;display:flex;align-items:center;gap:14px;background:var(--panel);padding:12px 16px;border-top:3px solid var(--c,var(--mute))}
+.orb{width:34px;height:34px;flex:none;color:var(--c,var(--mute))}
+.orb svg{width:100%;height:100%;display:block;overflow:visible}
+.live b{font-size:clamp(17px,2.4vw,21px);display:block;line-height:1.3}
+.live small{color:var(--mute);font-size:14px}
+.live time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-variant-numeric:tabular-nums;color:var(--c,var(--mute))}
+.run{position:absolute;left:0;right:0;top:-3px;height:3px;overflow:hidden}.run::before{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.75;animation:run 1.8s linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(440%)}}
+.live.standby .run::before{width:45%;opacity:.55;animation-duration:4.5s}
+.live.standby{--c:var(--read);animation:glow 3.6s ease-in-out infinite alternate}@keyframes glow{from{background:var(--panel)}to{background:#31424b}}
+.live.over .run::before{display:none}
+.m-rest .hand{animation:spin 8s linear infinite;transform-origin:16px 16px}.m-rest .hour{animation:spin 48s linear infinite;transform-origin:16px 16px}@keyframes spin{to{transform:rotate(360deg)}}
+.m-rest .ring{animation:ring 2.8s ease-out infinite;transform-origin:16px 16px}@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.55);opacity:0}}
+.over .orb *{animation:none!important}
+.stage.breathe .pic{animation:in .35s ease-out,breathe 14s ease-in-out .4s infinite alternate}@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+.dots i{font-style:normal;animation:th 1.5s infinite}.dots i:nth-child(2){animation-delay:.25s}.dots i:nth-child(3){animation-delay:.5s}
+.m-draw .brush{animation:br 1.1s ease-in-out infinite alternate;transform-origin:26px 6px}@keyframes br{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.m-look .eye{animation:ey 1.8s ease-in-out infinite alternate}@keyframes ey{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.m-build .bone{animation:bo 1.2s ease-in-out infinite alternate;transform-origin:6px 26px}@keyframes bo{from{transform:rotate(-16deg)}to{transform:rotate(12deg)}}
+.m-think circle{animation:th 1.2s infinite}.m-think circle:nth-child(2){animation-delay:.2s}.m-think circle:nth-child(3){animation-delay:.4s}@keyframes th{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.m-cut .blade{animation:cu .6s ease-in-out infinite alternate;transform-origin:16px 17px}@keyframes cu{from{transform:rotate(-10deg)}to{transform:rotate(8deg)}}
+.m-read .ln{animation:th 1.5s infinite}.m-read .ln:nth-of-type(3){animation-delay:.3s}
+.m-review .eye{animation:ey 1.4s ease-in-out infinite alternate}
+.sheet{background:var(--panel);border-radius:0 0 8px 8px;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.ctl{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.ctl span{color:var(--mute);font-size:14px;margin-left:auto}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--mute)}button.on{background:var(--head);border-color:var(--head);color:#22160c;font-weight:600}
+:focus-visible{outline:2px solid var(--head);outline-offset:2px}
+.tl{position:relative}
+canvas{display:block;width:100%;height:190px;cursor:ew-resize;touch-action:pan-y}
+#seek{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#seek:focus-visible+i{position:absolute;inset:0;outline:2px solid var(--head)}
+.say{margin:14px 2px 0;color:var(--mute)}.say b{color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:560px){.stage{height:44vh}canvas{height:168px}main{padding:12px 10px 30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title">Đang mở…</h1><ol id="steps" aria-label="Các bước"></ol></header>
+<div class="stage" id="stage"><div class="empty" id="empty">Đang đọc lại những gì AI đã làm…</div><div class="scan" id="scan" hidden></div><div class="tag" id="tag" hidden></div></div>
+<div class="live" id="live"><div class="run" aria-hidden="true"></div><div class="orb" id="orb" aria-hidden="true"></div><div role="status"><b><span id="what"></span><span class="dots" id="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></b><small id="sub"></small></div><time id="clock"></time></div>
+<div class="sheet">
+  <div class="ctl"><button id="follow" class="on">Trực tiếp</button><button id="play">Tua lại từ đầu</button><span id="sum"></span></div>
+  <div class="tl"><canvas id="cv" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="1000" aria-label="Kéo để xem lại AI đã làm gì"><i></i></div>
+</div>
+<p class="say"><b>Lời nhắn từ AI:</b> <span id="note"></span></p>
+</main>
+<script>
+const $=i=>document.getElementById(i),root=location.pathname.replace(/\/$/,''),css=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim()
+const LANE=[['think','Nghĩ'],['read','Đọc'],['cut','Tách, ghép'],['draw','Vẽ'],['build','Dựng'],['look','Soi hình'],['review','Director']]
+const S='fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+const ICON={think:'<circle cx="6" cy="16" r="3.4" fill="currentColor"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/><circle cx="26" cy="16" r="3.4" fill="currentColor"/>',
+read:`<rect x="6" y="3" width="20" height="26" rx="2" ${S}/><path class="ln" d="M11 11h10" ${S}/><path class="ln" d="M11 17h10" ${S}/><path class="ln" d="M11 23h6" ${S}/>`,
+cut:`<g class="blade"><circle cx="8" cy="25" r="4" ${S}/><path d="M11 22 25 5" ${S}/></g><circle cx="24" cy="25" r="4" ${S}/><path d="M21 22 7 5" ${S}/>`,
+draw:`<g class="brush"><path d="M27 4 14 18l3 3L30 8z" ${S}/><path d="M13 19c-5 0-4 6-9 8 6 2 12 0 12-5z" fill="currentColor"/></g>`,
+build:`<circle cx="6" cy="26" r="3.6" ${S}/><g class="bone"><path d="m8 23 4-8 14-9-9 14z" ${S}/><circle cx="27" cy="5" r="3" fill="currentColor"/></g>`,
+look:`<path d="M2 16S7 7 16 7s14 9 14 9-5 9-14 9S2 16 2 16z" ${S}/><circle class="eye" cx="16" cy="16" r="4.2" fill="currentColor"/>`,
+rest:`<circle class="ring" cx="16" cy="16" r="11" ${S}/><circle cx="16" cy="16" r="11" ${S}/><path class="hand" d="M16 16V8.5" ${S}/><path class="hour" d="M16 16h4.5" ${S}/>`}
+ICON.review=ICON.look;ICON.wait=ICON.rest
+let D=null,skew=0,follow=true,cur=0,shown=null,raf=0,lost=0,map=[],span=1,sig=''
+const now=()=>Date.now()/1000+skew,end=a=>a.b??now()
+const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')}
+// rút ngắn những quãng không làm gì (chờ duyệt, nghỉ) để thanh thời gian chỉ còn phần đang làm
+function remap(){
+  const iv=[...D.acts.filter(a=>a.k!=='wait').map(a=>[a.a,end(a)]),...D.items.map(i=>[i.at,i.at+1])].sort((p,q)=>p[0]-q[0]);map=[];let v=0
+  for(const[p,q]of iv){const l=map[map.length-1];if(l&&p<=l.b+60){if(q>l.b){v+=q-l.b;l.b=q}}else{if(l)v+=10;map.push({a:p,b:q,v});v+=q-p}}
+  span=Math.max(v,30)
+}
+const toV=t=>{let r=0;for(const m of map){if(t<m.a)break;r=m.v+Math.min(t,m.b)-m.a}return r}
+const toT=v=>{let r=map[0]?.a??0;for(const m of map){if(v<m.v)break;r=Math.min(m.a+v-m.v,m.b)}return r}
+function pics(){return[...D.acts.filter(a=>a.f).map(a=>({at:a.a,f:a.f,text:a.t})),...D.items.map(i=>({at:i.at,f:i.f,v:i.v,text:i.text,demo:i.demo,mile:true}))].sort((p,q)=>p.at-q.at)}
+function put(p){
+  if(!p){return}$('empty').hidden=true
+  if(shown!==p.f){shown=p.f;const old=[...$('stage').querySelectorAll('.pic')],e=document.createElement(p.v?'video':'img')
+    e.className='pic';if(p.v){e.muted=e.loop=e.autoplay=e.playsInline=true;e.ariaLabel=p.text}else e.alt=p.text||'Hình AI đang xem';e.src=root+'/f/'+p.f
+    old.length?old[old.length-1].after(e):$('stage').prepend(e);const c=()=>old.forEach(o=>o.remove());e.addEventListener(p.v?'loadeddata':'load',c,{once:true});e.addEventListener('error',()=>e.remove(),{once:true})}
+  $('tag').hidden=false;$('tag').className='tag'+(p.demo?' ask':'');$('tag').textContent=p.demo?'Bản này cần bạn góp ý trong thread':p.mile?p.text:'Hình AI đang tự kiểm, chưa phải bản giao'
+}
+let mode=''
+function say(k,t,sub,clock){if(mode!==k){mode=k;$('orb').innerHTML='<svg viewBox="0 0 32 32">'+(ICON[k]||ICON.rest)+'</svg>';$('orb').className='orb m-'+k;k==='rest'||k==='wait'?$('live').style.removeProperty('--c'):$('live').style.setProperty('--c',css(k))}
+  if($('what').textContent!==t)$('what').textContent=t;$('sub').textContent=sub;$('clock').textContent=clock}
+function at(t){
+  const P=pics();let p=null;for(const q of P){if(q.at<=t+.5)p=q;else break}put(p||P[0])
+  let a=null;for(const q of D.acts)if(q.a<=t&&end(q)>=t-.5&&q.k!=='wait')a=q
+  if(follow){const l=D.live,on=l.k!=='rest'&&l.k!=='wait';look(!on,l.end);say(l.k,on?'AI đang '+low(l.t):l.t,lost>2?'Mất kết nối, đang thử lại…':on?'Đang diễn ra':l.end?'':'AI vẫn trực ở đây, có việc là làm tiếp. Thao tác gần nhất '+gan(now()-l.a),on?mmss(now()-l.a):'');$('scan').hidden=!(l.k==='look'||l.k==='review')}
+  else{look(false,true);say(a?a.k:'rest',a?a.t:'Chờ',"Xem lại lúc "+new Date((t-skew)*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}),mmss(toV(t)));$('scan').hidden=!a||(a.k!=='look'&&a.k!=='review')}
+}
+const gan=s=>s<60?'vừa xong':s<3600?Math.round(s/60)+' phút trước':s<86400?Math.round(s/3600)+' giờ trước':Math.round(s/86400)+' ngày trước'
+function look(rest,over){$('live').classList.toggle('standby',rest&&!over);$('live').classList.toggle('over',!!over);$('stage').classList.toggle('breathe',rest&&!over);$('dots').hidden=!!over}
+const low=s=>s.startsWith('Director')?s.replace('Director đang chấm','nhờ Director chấm').replace('Director soi hình','nhờ Director soi hình'):s[0].toLowerCase()+s.slice(1)
+function paint(){
+  const c=$('cv'),r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;if(c.width!==W*r||c.height!==H*r){c.width=W*r;c.height=H*r}
+  const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,H);const L=W<560?70:96,R=W-10,h=(H-18)/LANE.length,x=t=>L+toV(t)/span*(R-L)
+  g.font='13px system-ui,sans-serif';g.textBaseline='middle'
+  LANE.forEach(([k,n],i)=>{g.fillStyle=i%2?css('panel'):css('deep');g.fillRect(L,i*h,R-L,h);g.fillStyle=css(k);g.fillText(n,0,i*h+h/2)})
+  for(const a of D.acts){const i=LANE.findIndex(l=>l[0]===a.k);if(i<0)continue;const p=x(a.a),q=x(end(a));g.fillStyle=css(a.k)
+    if(a.f){const y=i*h+h/2,s=5;g.beginPath();g.moveTo(p,y-s);g.lineTo(p+s,y);g.lineTo(p,y+s);g.lineTo(p-s,y);g.fill()}
+    else{g.globalAlpha=a.b==null?.65+.35*Math.sin(Date.now()/260):1;g.fillRect(p,i*h+4,Math.max(2,q-p),h-8);g.globalAlpha=1}}
+  g.fillStyle=css('head');for(const i of D.items){const p=x(i.at);g.beginPath();g.moveTo(p-5,H-14);g.lineTo(p+5,H-14);g.lineTo(p,H-5);g.fill()}
+  const p=x(follow?now():cur);g.fillRect(p-1,0,2,H-14);if(follow&&!D.live.end){const z=(Date.now()/1600)%1;g.globalAlpha=1-z;g.beginPath();g.arc(p,5,3+z*8,0,7);g.fill();g.globalAlpha=1;g.beginPath();g.arc(p,5,3.5,0,7);g.fill()}
+  $('seek').value=Math.round((follow?1:toV(cur)/span)*1000)
+}
+function tick(){if(D){if(follow)remap();at(follow?now():cur);paint()}}
+function loop(){tick();raf=setTimeout(loop,document.hidden?2000:playing?40:80)}
+let playing=0
+function halt(){playing=0;$('play').textContent='Tua lại từ đầu'}
+function go(f){follow=f;$('follow').classList.toggle('on',f);if(f)halt()}
+$('follow').onclick=()=>{go(true);tick()}
+$('play').onclick=()=>{if(playing)return halt();remap();go(false);playing=1;$('play').textContent='Dừng';let v=0,l=performance.now();const sp=span/30
+  const step=n=>{if(!playing)return;v+=(n-l)/1000*sp;l=n;if(v>=span){halt();return go(true)}cur=toT(v);requestAnimationFrame(step)};requestAnimationFrame(step)}
+function seek(v){if(!D)return;halt();if(v>=.995)return go(true);if(follow)remap();go(false);cur=toT(v*span);tick()}
+const cx=e=>{const b=$('cv').getBoundingClientRect(),L=b.width<560?70:96;seek(Math.min(1,Math.max(0,(e.clientX-b.left-L)/(b.width-L-10))))}
+$('cv').onpointerdown=e=>{$('cv').setPointerCapture(e.pointerId);cx(e)};$('cv').onpointermove=e=>{if(e.buttons)cx(e)};$('seek').oninput=e=>seek(e.target.value/1000)
+async function pull(){
+  try{const r=await fetch(root+'/data',{cache:'no-store'});if(r.status===404){$('what').textContent='Trang này đã đóng';clearTimeout(raf);return}
+    const n=await r.json();n.acts??=[];n.live??={k:'rest',t:'Chưa thấy AI hoạt động',a:n.at};const first=!D;D=n;skew=n.now-Date.now()/1000;lost=0
+    $('title').textContent=n.title;document.title=(n.live.k==='rest'?'':'● ')+n.title;$('note').textContent=n.note
+    $('steps').replaceChildren(...n.steps.map((t,k)=>{const l=document.createElement('li'),e=n.state==='dong';l.textContent=(e||k<n.step?'✓ ':'')+t;l.className=e||k<n.step?'done':k===n.step?'now':'';return l}))
+    remap();const looks=n.acts.filter(a=>a.f).length;$('sum').textContent=n.acts.filter(a=>a.k!=='think'&&a.k!=='wait').length+' thao tác, '+looks+' lần tự soi hình, làm trong '+mmss(map.reduce((s,m)=>s+m.b-m.a,0))
+    if(!n.acts.length&&!n.items.length)$('empty').textContent='Chưa có hình. Hình đầu tiên sẽ tự hiện ở đây.'
+    if(first)loop()}catch(e){lost++}
+  setTimeout(pull,document.hidden?20000:2500)
+}
+pull()
+</script>
+</body>
+</html>

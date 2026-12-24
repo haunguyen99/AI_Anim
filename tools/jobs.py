@@ -9,18 +9,24 @@ Mỗi order một thẻ trong work/jobs/index.json (+ nhật ký work/jobs/<id>.
   python -I tools/jobs.py set <id> <trạng thái> [--session <id phiên>] [--note "..."]
   python -I tools/jobs.py log <id> "<ghi chú>"
   python -I tools/jobs.py progress <id> "<đang làm gì, xong gì, còn gì>" [--pct 0-100] [--eta "<dự kiến>"]   # cập nhật tiến độ (hiện ở ls, ghi vào nhật ký thẻ)
-  python -I tools/jobs.py start <id>                   # dựng brief từ mẫu + tạo phiên làm (Claude nền; Paseo nếu tools/.runner ghi "paseo"), ghi phiên + máy vào thẻ
+  python -I tools/jobs.py start <id> [--kind spine|3d|rig]   # (mở luôn trang xem trực tiếp) dựng brief từ mẫu + tạo phiên làm (Claude nền; Paseo nếu tools/.runner ghi "paseo"), ghi phiên + máy vào thẻ
+  python -I tools/jobs.py split <id> <clip> --fv <file .fv blocking đã chốt> [--note "..."] [--dry-run]
+                                                       # sau khi blocking ĐÃ CHỐT: chép file thành bản riêng + mở Agent spline / polish cho clip đó (tối đa MAX_SPLIT cùng lúc)
   python -I tools/jobs.py send <id> "<tin>"             # chuyển tin vào phiên làm của việc
   python -I tools/jobs.py logs <id> [--tail 30]          # nhật ký phiên làm của việc
   python -I tools/jobs.py access [--project <tên>]      # dự án WorkAI mà tài khoản AI đang thuộc (có --project: báo CÓ / CHƯA)
   python -I tools/jobs.py ask-add <id>                  # AI chưa thuộc dự án của order: nhắn người order / PM trong thread xin add (chỉ hỏi một lần)
   python -I tools/jobs.py say <id> --text "..." [--file <đường dẫn>] [--tag-hau] [--no-burn] [--sync]   # file video (mp4/mov/webm) tự được ghi số frame lên hình (tools/frame_burn.py) trước khi gửi; --no-burn để gửi nguyên bản   # --sync: tải video lên review SyncSketch của việc (mỗi việc một review, bản mới = phiên bản mới) và đưa link vào tin
+  python -I tools/jobs.py invite <id> [--again]           # gửi link trang xem trực tiếp cho người order vào đúng thread (mỗi việc một lần; --again khi họ hỏi lại)
+  python -I tools/jobs.py live <id> open|snap|note|url|off ...      # trang xem trực tiếp cho người order (tools/job_live.py); đã mở trang thì `say --file` tự thêm hình vào đó
   python -I tools/jobs.py notify-hau <id> --text "..."   # nhắn Hậu trong chat riêng khi cần duyệt / góp ý (bắt buộc ở mỗi cổng duyệt)
+  python -I tools/jobs.py chot <id> <bước> --file <video> [--file ...] [--project <dự án SyncSketch> --review <Hero_Tên>] [--dry-run]
+                                                       # Hậu vừa CHỐT một bước: tải đúng video đã chốt lên SyncSketch (dự án = game, review = nhân vật; ghi vào thẻ, lần sau khỏi nhập), nhắn Hậu link
   python -I tools/jobs.py notes <id>                    # đọc ghi chú / bình luận trên SyncSketch của việc   # gửi vào ĐÚNG thread của order (tag người order; --tag-hau tag thêm Hậu)
 
 `say` chỉ gửi được vào thread / phòng ghi trong thẻ (phiên làm việc không gửi lung tung được). Danh tính HorusChat theo tools/identity.py.
 """
-import json, os, socket, subprocess, sys, time
+import json, os, re, shutil, socket, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -30,6 +36,7 @@ INDEX = os.path.join(JOBS, "index.json")
 PY = os.path.join(ROOT, ".venv", "Scripts", "python.exe") if os.name == "nt" else sys.executable
 STATUSES = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao", "dong", "huy")
 OPEN = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao")
+MAX_SPLIT = 2  # số Agent clip chạy cùng lúc của một việc; mới dự kiến 2, nâng khi đã thử nhiều cửa sổ Frolvy ổn (2026-12-22)
 HAU = "@haunv:localhost"
 HAU_DM = "!ix3d4pF50OCLntvV:localhost"  # chat riêng Hậu - AI
 
@@ -205,14 +212,73 @@ def main():
         run = runner()
         rc, txt = session_cmd(run, ["run", jid, "@" + bp])
         print(txt)
-        import re
         m = re.search(r"Đã tạo phiên .* id ([0-9a-f]{7,8})", txt)
         if rc == 0 and m:
             c["session"], c["runner"], c["machine"] = m.group(1), run, socket.gethostname()
             save(d)
             log(jid, f"Mở phiên {run} {m.group(1)} trên máy {c['machine']}")
+            # trang xem trực tiếp (Hậu 2026-12-24): mọi order đều có; lỗi ở đây không chặn việc
+            t = f"{c['title']} {c.get('file') or ''}".lower()
+            kind = opt(a, "--kind") or ("spine" if re.search(r"spine|2d|psd|tách|layer|lớp", t) else "rig" if re.search(r"\brig\b|skin|joint", t) else "3d")
+            jl = [PY, "-I", os.path.join(ROOT, "tools", "job_live.py")]
+            for x in (["up"], ["open", jid, "--title", c["title"], "--kind", kind], ["ai", jid]):
+                lp = subprocess.run(jl + x, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+                if lp.returncode:
+                    print("Trang xem trực tiếp chưa mở được:", (lp.stderr or lp.stdout).strip()[:200])
+                    break
+            else:
+                print(f"Đã mở trang xem trực tiếp. Gửi link cho người order: jobs.py invite {jid}")
         else:
             sys.exit(1)
+    elif cmd == "split":
+        dry = "--dry-run" in a
+        a = [x for x in a if x != "--dry-run"]
+        fv, note = opt(a, "--fv"), opt(a, "--note", "(không có)")
+        if len(a) != 2 or not fv:
+            sys.exit('split <id> <clip> --fv <file .fv đã chốt blocking> [--note "..."] [--dry-run]')
+        jid, clip = a[0], re.sub(r"[^a-z0-9-]+", "-", a[1].lower()).strip("-")
+        c = need(d, jid)
+        if runner() != "claude" or (c.get("runner") or "paseo") != "claude":
+            sys.exit("Chia Agent theo clip chỉ dùng khi việc chạy bằng Claude nền.")
+        own_session(c, jid)
+        src = os.path.abspath(os.path.join(ROOT, fv))
+        box = os.path.join(ROOT, "work", "_inbox", jid) + os.sep
+        if not clip or not os.path.isfile(src) or not src.startswith(box):
+            sys.exit(f"File blocking phải là bản làm việc trong work/_inbox/{jid}/ (không dùng file gốc): {fv}")
+        name = f"{jid}-{clip}"
+        import claude_cmd as C
+        reg, ag = C.load(), C.agents()
+        if ag is None:
+            sys.exit("Không đọc được danh sách phiên Claude, thử lại sau.")
+        busy = [n for n in c.get("clips", {}) if C.status(reg.get(f"{jid}-{n}", {"cid": "-" * 8}), ag) in ("chạy", "kẹt")]
+        if clip in c.get("clips", {}):
+            sys.exit(f"Clip '{clip}' đã có Agent: nhắn thêm bằng claude_cmd.py send {name} \"...\"")
+        if len(busy) >= MAX_SPLIT:
+            sys.exit(f"Đang có {len(busy)} Agent clip chạy ({', '.join(busy)}), tối đa {MAX_SPLIT}: chờ một clip xong.")
+        root, ext = os.path.splitext(src)  # cùng thư mục với file gốc: rig tham chiếu theo đường dẫn không bị đứt
+        dst, out_dir = f"{root}__{clip}{ext}", os.path.join(box, "clips", clip)
+        if os.path.exists(dst):
+            sys.exit(f"Đã có file {dst}: không ghi đè.")
+        rel = lambda p: os.path.relpath(p, ROOT).replace("\\", "/")
+        body = open(os.path.join(ROOT, "tools", "subsession", "briefs", "clip_template.md"), encoding="utf8").read()
+        for k, v in (("{ID}", jid), ("{TITLE}", c["title"]), ("{CLIP}", clip), ("{FV}", rel(dst)), ("{OUT}", rel(out_dir)), ("{NOTE}", note)):
+            body = body.replace(k, v)
+        if dry:
+            print(body)
+            return
+        os.makedirs(out_dir, exist_ok=True)
+        shutil.copy2(src, dst)
+        bp = os.path.join(out_dir, "brief.md")
+        open(bp, "w", encoding="utf8").write(body)
+        rc, txt = session_cmd("claude", ["run", name, "@" + bp])
+        print(txt)
+        if rc:
+            os.remove(dst)
+            sys.exit(rc)
+        d = load()  # đọc lại: Agent khác có thể vừa ghi sổ
+        d[jid].setdefault("clips", {})[clip] = {"file": rel(dst), "luc": time.strftime("%Y-%m-%d %H:%M")}
+        save(d)
+        log(jid, f"Mở Agent clip {clip}: {rel(dst)}")
     elif cmd in ("send", "logs"):
         if not a or (cmd == "send" and len(a) < 2):
             sys.exit('send <id> "<tin>"  |  logs <id> [--tail N]')
@@ -324,6 +390,95 @@ def main():
             log(jid, "Đã gửi vào thread" + (f" (file {os.path.basename(fp)})" if fp else "") + ": " + (text[:120] if text else ""))
         else:
             sys.exit(p.returncode)
+        if fp and os.path.isfile(os.path.join(ROOT, "work", "store", "live", jid, "live.json")):   # trang xem trực tiếp: demo tự hiện
+            lp = subprocess.run([PY, "-I", os.path.join(ROOT, "tools", "job_live.py"), "snap", jid, fp, "--demo"],
+                                capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+            if lp.returncode:
+                print("Chưa thêm được vào trang xem trực tiếp:", (lp.stderr or lp.stdout).strip()[:200])
+    elif cmd == "invite":
+        jid = a[0]
+        c = need(d, jid)
+        if c.get("live_sent") and "--again" not in a:
+            sys.exit(f"Đã gửi link cho người order lúc {c['live_sent']}. Người order hỏi lại: jobs.py invite {jid} --again")
+        jl = [PY, "-I", os.path.join(ROOT, "tools", "job_live.py")]
+        if subprocess.run(jl + ["up"], capture_output=True, cwd=ROOT).returncode:
+            sys.exit("Trang xem trực tiếp đang tắt và không bật được: báo Hậu, đừng gửi link.")
+        lp = subprocess.run(jl + ["url", jid], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+        if lp.returncode:
+            sys.exit((lp.stderr or lp.stdout).strip())
+        url = json.loads(lp.stdout)["url"]
+        text = (f"Bạn xem mình làm trực tiếp ở đây: {url} . Trang tự cập nhật, bấm \"Tua lại từ đầu\" để xem cả quá trình. "
+                "Hình trên trang là bản đang làm dở, chưa cần góp ý; tới demo mình sẽ nhắn bạn trong thread. Link mở được khi ở mạng công ty.")
+        rc = subprocess.run([PY, "-I", os.path.abspath(__file__), "say", jid, "--text", text], cwd=ROOT).returncode
+        if rc == 0:
+            d = load()
+            d[jid]["live_sent"] = time.strftime("%Y-%m-%d %H:%M")
+            save(d)
+        sys.exit(rc)
+    elif cmd == "live":
+        if len(a) < 2:
+            sys.exit("live <id> open | snap <file> | note \"...\" | url | off | on | newlink")
+        need(d, a[0])
+        sys.exit(subprocess.run([PY, "-I", os.path.join(ROOT, "tools", "job_live.py"), a[1], a[0]] + a[2:], cwd=ROOT).returncode)
+    elif cmd == "chot":
+        # Hậu 2026-12-23: chốt bước nào thì đưa video bước đó lên SyncSketch, đúng dự án (game) và review (nhân vật).
+        dry = "--dry-run" in a
+        a = [x for x in a if x != "--dry-run"]
+        proj, review, files = opt(a, "--project"), opt(a, "--review"), []
+        while "--file" in a:
+            files.append(opt(a, "--file"))
+        if len(a) != 2 or not files or not re.fullmatch(r"[\w-]+", a[1]):
+            sys.exit("chot <id> <bước: blocking | spline | polish | vai | ...> --file <video đã chốt> [--file ...] [--project <dự án SyncSketch> --review <Hero_Tên>] [--dry-run]")
+        jid, step = a
+        c = need(d, jid)
+        proj, review = proj or c.get("sync_project"), review or c.get("sync_review_name")
+        if not proj or not review:
+            sys.exit("Chưa biết dự án / review SyncSketch của việc này: thêm --project <tên đúng dự án = tên game> --review <Hero_Tên>. "
+                     "Xem ss_chrome.py reviews <dự án>; không chắc thì hỏi Hậu, không đoán.")
+        box = os.path.join(ROOT, "work", "_inbox", jid, "syncsketch")
+        plan = []
+        for f in files:
+            src = os.path.abspath(os.path.join(ROOT, f or ""))
+            root, ext = os.path.splitext(os.path.basename(src))
+            if not os.path.isfile(src) or ext.lower() not in (".mp4", ".mov", ".webm"):
+                sys.exit(f"Không phải file video: {f}")
+            if not root.startswith(review):  # quy ước team: Hero_<Tên>_<Clip>...
+                short = review.split("_", 1)[-1]
+                root = review + (root[len(short):] if root.startswith(short) else "_" + root)
+            if step.lower() not in root.lower():
+                root += "_" + step
+            dst = os.path.join(box, root + ext)
+            if dst in [p[1] for p in plan]:
+                sys.exit(f"Hai video trùng tên: {os.path.basename(dst)}")
+            if os.path.exists(dst) and open(dst, "rb").read() != open(src, "rb").read():
+                sys.exit(f"Đã có {os.path.basename(dst)} với nội dung khác: đặt tên có số bản mới.")
+            plan.append((src, dst))
+        names = ", ".join(os.path.basename(p[1]) for p in plan)
+        if dry:
+            print(f"Sẽ tải lên {proj} / {review}: {names}")
+            return
+        os.makedirs(box, exist_ok=True)
+        for src, dst in plan:
+            shutil.copy2(src, dst)
+        up = subprocess.run([PY, "-I", os.path.join(ROOT, "tools", "syncsketch", "ss_chrome.py"), "upload", str(proj), review] + [p[1] for p in plan],
+                            capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+        if up.returncode == 0:
+            info = json.loads(up.stdout.strip().splitlines()[-1])
+            d = load()  # đọc lại: Agent khác có thể vừa ghi sổ
+            d[jid].update(sync_project=proj, sync_review_name=review, sync_url=info["url"])
+            save(d)
+            text = f"Đã chốt {step}, đã đưa {len(plan)} video lên SyncSketch, dự án {info['du_an']}, review {review}: {info['url']} ({names})"
+        else:
+            why = (up.stderr or up.stdout).strip()[-300:]
+            print("Tải lên SyncSketch lỗi:", why)
+            text = (f"Đã chốt {step} nhưng CHƯA đưa được video lên SyncSketch ({why}). Video để ở {box} (máy {socket.gethostname()}): {names}. "
+                    f"Cần đưa vào dự án {proj}, review {review}.")
+        log(jid, text)
+        p = subprocess.run([PY, "-I", os.path.abspath(__file__), "notify-hau", jid, "--text", text],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+        print((p.stdout or "").strip() or (p.stderr or "").strip())
+        if up.returncode or p.returncode:
+            sys.exit(1)
     elif cmd == "notify-hau":
         # Nhắn Hậu trong chat riêng (Hậu dặn 2026-11-18): mỗi lần cần Hậu duyệt / góp ý. Chỉ gửi được cho Hậu.
         jid = a.pop(0)

@@ -5,7 +5,7 @@ description: "Đẩy mã nguồn của dự án lên GitHub (haunguyen99/AI_Anim
 
 # /push: đẩy mã nguồn lên GitHub
 
-Repo GitHub `main` **chỉ chứa mã nguồn**; nhánh `master` trên máy chứa cả dữ liệu làm việc nên **không bao giờ** đẩy `master`. Việc đẩy do `tools/push_source.py` làm: nó dựng một commit từ cây `origin/main` cộng các file nguồn trong danh sách cho phép (skill `.claude/skills/**`, bộ nhớ Claude `.claude/memory_store/**` (từ 2026-11-04, để tài khoản khác `tools/claude_memory.py restore` được; chạy `claude_memory.py backup` trước khi đẩy), `tools/**`, `docs/**`, kiến thức VFX (từ 2026-11-20, gộp từ nhánh `VFX`: `.claude/rules/**`, `Docs/VFX/**` trừ `_archive`, `contexte/**`; skill `vfx-*` nằm trong `.claude/skills`), số lần gọi công cụ `.claude/usage/*.jsonl` (từ 2026-11-21, `tools/tool_usage.py`; đi cùng nhóm kiến thức nên tự đẩy theo lịch, hook không nhắc vì nó), `README.md`, `MAP.md`, `requirements.txt`, `.gitignore`, `work/clips.json`, và mã các Lab: `work/pose_lab`, `work/review_page`, `work/rig_lab`, `work/mesh_lab`), dùng chỉ mục tạm nên không đụng nhánh và không commit lẫn file đang làm dở. Trả lời bằng tiếng Việt.
+Repo GitHub `main` **chỉ chứa mã nguồn**; nhánh `master` trên máy chứa cả dữ liệu làm việc nên **không bao giờ** đẩy `master`. Việc đẩy do `tools/push_source.py` làm: nó dựng một commit từ cây `origin/main` cộng các file nguồn trong danh sách cho phép (skill `.claude/skills/**`, bộ nhớ Claude `.claude/memory_store/**` (từ 2026-11-04, để tài khoản khác `tools/claude_memory.py restore` được; chạy `claude_memory.py backup` trước khi đẩy), `tools/**`, `docs/**`, kiến thức VFX (từ 2026-11-20, gộp từ nhánh `VFX`: `.claude/rules/**`, `Docs/VFX/**` trừ `_archive`, `contexte/**`; skill `vfx-*` nằm trong `.claude/skills`), số lần gọi công cụ `.claude/usage/*.jsonl` (từ 2026-11-21, `tools/tool_usage.py`; đi cùng nhóm kiến thức nên tự đẩy theo lịch, hook không nhắc vì nó), `README.md`, `MAP.md`, `requirements.txt`, `.gitignore`, `work/jobs/may_truc.json` (tên máy trực), và mã các Lab: `work/pose_lab`, `work/review_page`, `work/rig_lab`, `work/mesh_lab`), dùng chỉ mục tạm nên không đụng nhánh và không commit lẫn file đang làm dở. Trả lời bằng tiếng Việt.
 
 ## Chỉ có hai nhánh: `master` (máy) và `main` (GitHub)
 
@@ -25,7 +25,7 @@ Nhánh `spine-live` đã bỏ (người dùng 2026-11-11, đã đưa Spine Live 
 
 ## Gộp với GitHub trước mỗi lần đẩy + tự đẩy kiến thức (người dùng 2026-11-11)
 
-Nhiều máy cùng đẩy lên `main`, mà `push_source.py` ghi file trên máy ĐÈ lên GitHub và coi file máy khác vừa thêm là "XOÁ". Không gộp trước thì lần đẩy sau xoá mất việc của máy kia (2026-11-11: 30 file kiến thức khác nhau, 8 file `tools/` bị coi là XOÁ: plugin Frolvy `loop_seam`, `hero_textures`, `rig_pose_tools`…). Vì vậy **luôn gộp trước khi đẩy**, cả `/push` thường (tool, tài liệu, mã Lab, `MAP.md`, `clips.json`) lẫn đẩy riêng kiến thức. Kiến thức (`.claude/skills/**`, `.claude/memory_store/**`, `tools/claude_memory.py`) là phần quý nhất của repo, không để nằm lại chỉ trên máy.
+Nhiều máy cùng đẩy lên `main`, mà `push_source.py` ghi file trên máy ĐÈ lên GitHub và coi file máy khác vừa thêm là "XOÁ". Không gộp trước thì lần đẩy sau xoá mất việc của máy kia (2026-11-11: 30 file kiến thức khác nhau, 8 file `tools/` bị coi là XOÁ: plugin Frolvy `loop_seam`, `hero_textures`, `rig_pose_tools`…). Vì vậy **luôn gộp trước khi đẩy**, cả `/push` thường (tool, tài liệu, mã Lab, `MAP.md`) lẫn đẩy riêng kiến thức. Kiến thức (`.claude/skills/**`, `.claude/memory_store/**`, `tools/claude_memory.py`) là phần quý nhất của repo, không để nằm lại chỉ trên máy.
 
 ### Bước A: gộp (trước MỌI lần đẩy)
 1. `.venv\Scripts\python.exe -I tools\knowledge_merge.py` xem báo cáo (không ghi gì; `--scope knowledge` hoặc `--scope code` để chỉ một nhóm). Công cụ so từng file giữa máy này, `origin/main` và **gốc chung của file đó** (tự tìm: bản mới nhất trong lịch sử `origin/main` trùng một bản trong lịch sử `master`), nên không cần dấu đồng bộ và không bị lệch khi máy khác đã đẩy từ trước. Phạm vi = đúng các file `/push` đẩy.
@@ -55,6 +55,7 @@ Hai cơ chế tự động chạy song song với việc Claude tự đẩy cu�
 
 ## Quy tắc
 
+- **Không đẩy sổ công việc** (`work/clips.json`, `work/jobs/index.json`, `work/jobs/*.md`): có tên dự án, nhân vật (người dùng 2026-12-24). Mỗi máy giữ sổ riêng; bản cũ trên GitHub không tự mất và không được cập nhật nữa.
 - Không đẩy `master`, không `git push --force`, không đẩy dữ liệu (`work/*/pages`, `work/store`, models, clips, `.blend` / `.fbx` / video).
 - `.claude/launch.json` và `.mcp.json` giữ nguyên bản trên GitHub (bản trên máy có cấu hình riêng). Muốn đổi hai file này, sửa trên GitHub qua một commit riêng và nói rõ với người dùng.
 - Sửa danh sách cho phép / loại trừ: `ALLOW`, `DENY` đầu `tools/push_source.py`. Thêm loại file mới (vd thư mục Lab mới) thì thêm vào `ALLOW` rồi chạy `--dry-run` kiểm tra.

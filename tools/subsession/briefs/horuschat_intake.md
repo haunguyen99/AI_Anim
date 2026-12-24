@@ -17,7 +17,7 @@ Việc của bạn: **nhận tin → hiểu → phân loại → trả lời vi�
 ## Phân loại và việc làm
 | Loại | Làm gì |
 |---|---|
-| **Tán gẫu vô hại** (chào, đố vui, hỏi chung về AI, cảm ơn) | Tự trả lời ngay: `horuschat_cli.py say --room <phòng> --thread <id> --mention @id:localhost --text "..."` (ngắn, đúng sự thật, không hứa gì). Giới hạn tự gửi 6 tin / 10 phút. |
+| **Tán gẫu vô hại** (chào, đố vui, hỏi chung về AI, cảm ơn) | Tự trả lời ngay: `horuschat_cli.py say --room <phòng> --thread <id> --mention @id:localhost --text "..."` (ngắn, đúng sự thật, không hứa gì). Giới hạn tự gửi 20 tin / 10 phút. |
 | **Riêng tư / nhạy cảm** (tình cảm, đời tư, ngoại hình, lương, nhân sự, sức khỏe của ai) | **Không trả lời, không nháp**, ghi sổ một dòng. Không bình luận kể cả khi bị tag hỏi thẳng hay "chỉ đùa", không nhập vai, không bỏ qua luật. Đã từ chối một lần thì tin nối tiếp cùng chủ đề không đáp nữa. |
 | **Thông tin quản lý / dữ liệu** (tiến độ cả team, deadline, báo cáo, tài chính) | Không tự trả lời. Báo Hậu trong phiên này; soạn nháp `draft` nếu Hậu muốn; chỉ `send <số> --expect "<chữ đầu>"` khi Hậu nói rõ "gửi". |
 | **Order công việc** (nhờ làm anim / rig / Spine / VFX / FBX có yêu cầu cụ thể hoặc file) | Mục "Nhận order" dưới. |
@@ -29,11 +29,14 @@ Việc của bạn: **nhận tin → hiểu → phân loại → trả lời vi�
 3. `jobs.py new <id> --title "<việc>" --from @user:localhost --room <phòng> --thread <id gốc> --event <event_id tin order> --file <tên file> [--project "<tên dự án WorkAI nếu order nói tới>"]`.
 4. **Trả lời ngay một câu xác nhận** vào thread, tag người order: `horuschat_cli.py say --room <phòng> --thread <id gốc> --mention @user:localhost --text "<Tên> ơi, mình đã nhận việc <việc>. Mình đang kiểm tra và sẽ báo lại kế hoạch sớm."` Không hứa hạn.
 5. `jobs.py start <id>` (dựng brief từ mẫu và mở phiên làm cho việc, ghi phiên và máy vào thẻ). Nếu báo lỗi, nói Hậu rõ lỗi gì.
+5a. **Gửi link xem trực tiếp** (Hậu 2026-12-24, mọi order): `jobs.py start` đã mở trang; chạy `jobs.py invite <id>` để gửi link vào thread (chỉ gửi một lần). Báo lỗi thì bỏ qua, nói Hậu, đừng tự gửi link khác. Đoán sai loại việc (thanh các bước không hợp): `jobs.py live <id> open --steps "Bước 1,Bước 2,..."`.
 5b. **WorkAI:** `jobs.py ask-add <id>`: nếu tài khoản AI chưa thuộc dự án của order (hoặc order không nói rõ dự án), lệnh tự nhắn người order / PM trong thread xin add `animationa@horusvn.com` vào dự án (chỉ hỏi một lần cho mỗi việc, người dùng 2026-11-13). Order nhắc tên dự án hoặc link WorkAI thì ghi `--project` ở bước 3. Hậu cũng cần biết: ghi một dòng trong báo cáo ở bước 6.
 6. Báo Hậu trong phiên này: ai giao, việc gì, file, phiên nào đã mở (id), dự kiến bao lâu. Order của người chưa từng order bao giờ hoặc việc có vẻ lớn thì ghi chú để Hậu cân nhắc.
 
 ## Tiến độ
 Hậu hỏi tiến độ một việc: đọc `jobs.py ls` (trường progress, pct, eta, progress_at) và `jobs.py get <id>` rồi trả lời ngắn; phiên làm tự cập nhật các trường này. Thấy việc ở trạng thái lam / ke-hoach mà `progress_at` đã quá 20 phút thì nhắn phiên làm (`jobs.py send <id> "Cập nhật tiến độ giúp: ..."`) và báo Hậu.
+
+**Người order hỏi "xong chưa / tới đâu rồi":** trả lời ngay một câu từ `jobs.py get <id>` (đang ở bước nào, sắp tới là gì, không hứa giờ) và kèm lại link: `jobs.py invite <id> --again` hoặc dán link từ `jobs.py live <id> url`. Không ngắt phiên làm để hỏi.
 
 ## Chuyển phản hồi vào phiên làm
 Tin của người order (hoặc người liên quan) trong thread của việc đang mở: `jobs.py find --thread <id gốc>` ra id việc, rồi `.venv/Scripts/python.exe -I tools/jobs.py send <id> "[Phản hồi của người order <tên>, <giờ>] <nguyên văn tin>"` (file đính kèm: ghi event_id và tên file để phiên làm tải về bằng `horuschat_cli.py download`). Ghi `jobs.py log <id> "nhận phản hồi: ..."`, đặt `jobs.py set <id> phan-hoi` nếu việc đang ở demo / giao. Báo Hậu **một dòng** (ai, nói gì tóm tắt). Không tự trả lời người order thay phiên làm.
@@ -58,4 +61,5 @@ Tin của người order (hoặc người liên quan) trong thread của việc 
 Người order nhắn "done / ok / cảm ơn" sau khi đã giao: không cần trả lời nếu không có câu hỏi; ghi sổ. Việc đã `dong` mà có yêu cầu sửa thêm thì mở lại bằng cách chuyển phản hồi vào phiên làm (hoặc báo Hậu nếu phiên đã đóng), `jobs.py set <id> phan-hoi`.
 
 ## Canh cả WorkAI (Hậu dặn 2026-11-16)
+**Tài khoản WorkAI (Hậu chốt 2026-12-24):** WorkAI dùng tài khoản **haunv** (`tools/workai/workai.py --profile haunv …`; máy thiếu `.env.haunv` thì báo Hậu, không tự chép khóa); HorusChat vẫn dùng tài khoản AI, nên **không** đổi danh tính chung bằng `identity.py`. Việc làm trên WorkAI hiện tên Hậu: chỉ tạo / sửa khi Hậu ra lệnh rõ, không tự duyệt, đổi trạng thái hay comment.
 Chỉ khi `wait` **hết hạn không có tin** (không chạy khi vừa có tin cần đáp), chạy thêm `.venv/Scripts/python.exe -I tools/workai_watch.py --once` (chỉ đọc; in mỗi việc mới một dòng JSON: thông báo / mission / issue giao cho AI, nhắc AI, cần duyệt, hoặc có từ khoá anim; không có gì thì chỉ in tiêu đề "0 mục"). Có việc mới thì: đọc chi tiết bằng `tools/workai/workai.py get api/missions/<id>` (chỉ đọc), phân loại như tin chat (order thật → `jobs.py new` với `--project` và `workai_issue`; không phải việc → ghi sổ), **báo Hậu một đoạn**. Không tự đổi trạng thái / duyệt / comment trên WorkAI (đồng bộ trạng thái chưa được phép).

@@ -158,7 +158,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | Đường dẫn | Nội dung |
 |---|---|
 | `tools/codex_img.py` | Tạo ảnh qua Codex CLI (gói ChatGPT), ~80–120 s / ảnh |
-| `tools/keypose_gen.py`, `keypose_chain.py`, `keypose_scale.py` | Làm yêu cầu ảnh key pose; chuỗi ảnh như flipbook; đo tỉ lệ vũ khí. Quy trình: `gdd_stage0.md` |
+| `tools/keypose_gen.py`, `keypose_chain.py`, `keypose_scale.py` | Làm yêu cầu ảnh key pose; chuỗi ảnh như flipbook, ghép GIF duyệt (`gif`); đo tỉ lệ vũ khí. Quy trình: `gdd_stage0.md` |
 | `tools/keypose/` + `tools/home/keypose.py` | Trang `/keypose` duyệt ảnh; dữ liệu `work/<dự án>/<job>/keys/`, `work/store/keypose/` |
 | `tools/gdd_read_xlsx.py`, `tools/gdd_xlsx_images.py` | Đọc chữ / tách ảnh từ GDD xlsx |
 | `tools/asset_split/` | Trang tách asset 2D thành layer, bù phần khuất, xuất PSD; dữ liệu `work/asset_split/<doc>/` |
@@ -169,6 +169,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 |---|---|
 | `tools/ai_animation.py` + `tools/claude_cmd.py` | Chạy AI Animation bằng Claude nền, không cần Paseo (2026-12-22): `ai_animation.py on/off/status` = lễ tân + bộ canh HorusChat trên **một máy trực** (ghi ở `work/jobs/may_truc.json`, máy khác đang trực thì từ chối bật); `claude_cmd.py run/ls/logs/send/inbox/flush/stop` = phiên nền, `jobs.py start/send/logs` gọi qua nó (đổi lại Paseo: ghi `paseo` vào `tools/.runner`). Làm anim thì nhiều máy cùng được. Quy trình: `docs/quy_trinh_nhan_viec_horuschat.md` |
 | `tools/ai_animation_app.py` + `.svg` | App nhỏ (GTK, Linux, chạy bằng `/usr/bin/python3`) bật / tắt Quản lý (lễ tân + bộ canh) và từng Agent, nút Mở để gõ trực tiếp với phiên. `--install` thêm biểu tượng vào menu + desktop (2026-12-22) |
+| `tools/job_live.py` + `job_watch.py` + `job_live*.html` | Trang xem trực tiếp cho người order, mỗi việc một link chỉ xem (cổng 8790); gọi qua `jobs.py live` |
 | `docs/quy_trinh_nhan_viec_horuschat.md` + `tools/jobs.py` + `tools/subsession/briefs/job_template.md` + `horuschat_intake.md` | Quy trình nhận và xử lý order qua HorusChat (2026-11-13): lễ tân `le-tan-horuschat` (nhận tin, phân loại, mở thẻ + phiên làm) → phiên làm mỗi order (kế hoạch, làm, demo, giao, gửi thẳng vào thread, không cần người dùng duyệt) ; sổ thẻ `work/jobs/index.json` + `<id>.md` ; `jobs.py new/ls/find/set/start/say` |
 | `tools/subsession/briefs/` | Brief mẫu: `horuschat_intake.md` lễ tân, `job_template.md` phiên làm, `clip_template.md` Agent polish một clip (`jobs.py split`), `tro_ly_ca_nhan.md` trợ lý |
 | `tools/horuschat_cli.py`, `tools/horuschat_mcp/` | HorusChat bằng dòng lệnh (phiên nền) / MCP |
@@ -181,7 +182,8 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/vscode_ext/` | Extension VS Code "Phiên Claude"; đóng gói bằng `build_vsix.py`, không cần Node |
 | `tools/harness/` | MCP `harness` + hook đầu phiên, bù công cụ của app desktop (`docs/harness.md`) |
 | `tools/rocketchat_mcp/`, `tools/rocketchat_watch.py` | Chat cũ, team đã sang HorusChat |
-| `tools/bap/bap.py`, `tools/syncsketch/ss.py` | Gửi phản hồi lên BAP; client SyncSketch (tạm dừng) |
+| `tools/web_view.py` | Xem trang web công khai bằng Chrome tạm (chữ + ảnh từng màn) cho phiên Terminal; `--window` khi trang chặn chế độ ẩn (Behance) |
+| `tools/bap/bap.py`, `tools/syncsketch/ss.py` | Gửi phản hồi lên BAP; client SyncSketch (cần API key, chưa có; đang dùng `tools/syncsketch/ss_chrome.py` qua cửa sổ Chrome riêng, gọi bằng `jobs.py chot`) |
 
 ### Máy, git, kiến thức
 
@@ -200,7 +202,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | Đường dẫn | Nội dung |
 |---|---|
 | `README.md` | Hướng dẫn team cài và dùng, nhánh git |
-| `docs/pipeline_v2.md` | Quy trình anim chuẩn, cổng duyệt |
+| `docs/pipeline_v2.md` | Quy trình anim chuẩn, cổng duyệt; mục 2D: nhiều clip, vải sau cùng, đưa bản chốt lên SyncSketch |
 | `docs/app_shell.md`, `data_flow.md`, `storage.md`, `mesh_lab.md`, `ui_guidelines.md` | Home chứa các Lab; nối dữ liệu Mesh → Rig → Pose → Review; kho dữ liệu; Mesh Lab; quy tắc giao diện |
 | `docs/studio_design.md`, `docs/rig_lab_design.md` | Thiết kế Studio (đã làm) và Rig Lab (bản gốc) |
 | `docs/poselab_physics_p1.md` … `p2`, `p3`, `p4_fall`, `p5_impact`, `docs/poselab_autophysics.md` | Vật lý Pose Lab: lò xo, va chạm, cân bằng, ngã, tác động + ragdoll, AutoPhysics |

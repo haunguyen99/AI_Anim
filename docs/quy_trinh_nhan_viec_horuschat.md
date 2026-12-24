@@ -16,16 +16,21 @@ AI Animation là nhân viên AI của team Anim: tài khoản `@animationa:local
 | Bộ canh nền | Ghi tin liên quan vào hộp thư, báo thông báo Windows (không gửi gì) | `tools/horuschat_daemon.py`, `tools/workai_daemon.py` (danh tính `ai`) |
 | **Lễ tân** (phiên Claude nền chạy lâu) | Nhận tin, phân loại, trả lời việc nhẹ, mở thẻ + phiên làm cho order, chuyển phản hồi vào phiên làm | brief `tools/subsession/briefs/horuschat_intake.md` |
 | **Phiên làm** (mỗi order một phiên Claude nền) | Kế hoạch → làm → demo → sửa → giao; Hậu gõ trực tiếp bằng nút Mở trong app | mẫu `tools/subsession/briefs/job_template.md` |
+| **Agent clip** (tuỳ chọn, sau khi blocking đã chốt) | Spline + polish một clip, báo về Agent chính | mẫu `tools/subsession/briefs/clip_template.md`, lệnh `jobs.py split` |
 | **Sổ thẻ việc** | Mỗi order một thẻ, trạng thái, id phiên | `work/jobs/index.json` + `work/jobs/<id>.md`, công cụ `tools/jobs.py` |
 | Công cụ chat | wait / history / who / say / sendfile / download / draft / send | `tools/horuschat_cli.py` |
 | Công cụ phiên | Tạo / xem / nhắn / dừng phiên | `tools/claude_cmd.py` (mặc định), `tools/paseo_cmd.py` (tuỳ chọn) |
 
 ## Luồng một order
 
-1. **Nhận:** lễ tân thấy tin nhắc AI có yêu cầu việc cụ thể → kiểm không trùng thẻ → `jobs.py new` → **trả lời ngay** vào thread "đã nhận, sẽ báo kế hoạch" (không hứa hạn) → `jobs.py start` mở phiên làm → báo Hậu.
+1. **Nhận:** lễ tân thấy tin nhắc AI có yêu cầu việc cụ thể → kiểm không trùng thẻ → `jobs.py new` → **trả lời ngay** vào thread "đã nhận, sẽ báo kế hoạch" (không hứa hạn) → `jobs.py start` mở phiên làm **và trang xem trực tiếp** → `jobs.py invite` gửi link vào thread → báo Hậu.
 2. **Kế hoạch (`ke-hoach`):** phiên làm tải file, đọc, viết `KE_HOACH.md`, hỏi người order các câu chặn việc **gửi thẳng vào thread** (`jobs.py say`). Báo Hậu một đoạn.
 3. **Làm (`lam`):** làm, tự kiểm kỹ.
-4. **Demo (`demo`), video luôn có số frame** (`F n / tổng`, góc trái trên, đếm từ 1; `jobs.py say` tự ghi bằng `tools/frame_burn.py`, Hậu dặn 2026-11-13) để người order góp ý đúng frame: gửi thẳng vào thread kèm file, tag Hậu để Hậu biết kết quả (`jobs.py say --file ... --tag-hau`; **SyncSketch tạm tắt**, Hậu 2026-11-13 "chưa cần"). Khi bật lại thêm `--sync`: tải video lên SyncSketch (dự án 604066, mỗi việc một review, bản mới = phiên bản mới của item) và đưa link vào tin; ghi chú trên SyncSketch đọc bằng `jobs.py notes <id>`. Cần khóa trong `tools/syncsketch/.env` (xem `.env.example`); chưa có thì chỉ gửi file vào chat.
+   - **Order nhiều clip (Hậu chốt 2026-12-22):** một Agent làm blocking tất cả clip → Hậu chốt blocking → hỏi Hậu có chia không, đồng ý thì mỗi clip một Agent spline / polish trên file riêng (`jobs.py split`, tối đa 2 cùng lúc cho tới khi thử ổn) → Agent chính kiểm thế nối, director chấm, gửi demo → vải và phụ kiện làm sau cùng. Chỉ Agent chính nói chuyện với người order.
+4. **Demo (`demo`), video luôn có số frame** (`F n / tổng`, góc trái trên, đếm từ 1; `jobs.py say` tự ghi bằng `tools/frame_burn.py`, Hậu dặn 2026-11-13) để người order góp ý đúng frame: gửi thẳng vào thread kèm file, tag Hậu để Hậu biết kết quả (`jobs.py say --file ... --tag-hau`; bản demo chưa chốt chỉ gửi vào chat, không lên SyncSketch).
+   - **Chốt bước nào thì đưa video bước đó lên SyncSketch (Hậu 2026-12-23):** Hậu chốt rõ một bước (blocking, spline, polish, vải, bản cuối) → phiên làm chạy `jobs.py chot <id> <bước> --file <video đã chốt> ...` → video lên **đúng dự án của game, review của nhân vật (`Hero_<Tên>`, chưa có thì tự tạo)**, file tên `Hero_<Tên>_<Clip>_<bước>` → Hậu nhận link qua HorusChat. Không chắc game nào thì hỏi Hậu.
+   - Tải lên qua **cửa sổ Chrome riêng của AI Animation** (`tools/syncsketch/ss_chrome.py`), Hậu đăng nhập một lần trên máy đó; cổng điều khiển chỉ mở trong máy. Hết đăng nhập hoặc lỗi thì Agent nhắn Hậu, video đã gom ở `work/_inbox/<id>/syncsketch/`. Máy khác muốn tải lên phải mở cửa sổ này (`ss_chrome.py open`) và đăng nhập riêng. Mới kiểm trên Linux.
+   - `say --sync`, `notes`, `tools/syncsketch/ss.py` cần API key (chỉ gói SyncSketch cao mới có): chưa dùng, chưa kiểm với máy chủ thật.
 5. **Phản hồi (`phan-hoi`):** tin người order trong thread → lễ tân chuyển nguyên văn vào phiên làm (`jobs.py send`), báo Hậu một dòng → phiên làm ra bản mới (không ghi đè), gửi lại.
 6. **Giao (`giao`):** người order ok / xin file → xuất bản giao theo setting của Hậu, kiểm, gửi thẳng (file tối đa 10 MiB; lớn hơn thì báo Hậu).
 7. **Đóng (`dong`):** người order nhận bản giao; ghi bài học vào kiến thức.
@@ -34,13 +39,20 @@ AI Animation là nhân viên AI của team Anim: tài khoản `@animationa:local
 
 **Tiến độ (Hậu dặn 2026-11-13):** phiên làm cập nhật tiến độ mỗi khi xong / bắt đầu một bước và ít nhất mỗi ~10 phút: một dòng ngay trong phiên (bước n/6, xong gì, đang làm gì, còn gì, dự kiến), `jobs.py progress <id> "..." --pct N --eta "..."` (hiện ở `jobs.py ls`), và file `work/_inbox/<id>/TIEN_DO.md` đánh dấu [x]. Hỏi tiến độ thì đọc `jobs.py ls` / `jobs.py get <id>` trước, không phải dò nhật ký phiên.
 
+**Trang xem trực tiếp (Hậu chốt 2026-12-24, áp cho mọi order):** vì người order nóng lòng và hỏi liên tục khi việc còn đang làm.
+- Mỗi việc một link chỉ xem, tự mở lúc `jobs.py start`, tự khớp với phiên làm. Trên trang: hình Agent đang soi, câu "AI đang ...", dopesheet hoạt động thật (nghĩ, đọc, tách, vẽ, dựng, soi hình, Director), tua lại từ đầu, trạng thái chờ có hiệu ứng riêng.
+- Dữ liệu lấy từ nhật ký phiên làm, chỉ đưa ra loại việc và hình trong thư mục của việc đó; không đưa lệnh, lời chat, góp ý của Hậu.
+- Lễ tân gửi link một lần (`jobs.py invite`); ai hỏi tiến độ thì trả lời một câu + link, không ngắt phiên làm. Phiên làm đánh dấu bước bằng `jobs.py live <id> note ... --step N`.
+- Máy chủ cổng 8790 bật cùng `ai_animation.py on` và `jobs.py start`; tay: `job_live.py up`. Link chạy trên máy đang giữ trang, máy tắt thì link tắt. Khoá link: `jobs.py live <id> off`.
+- Chưa theo được các Agent clip tách bằng `jobs.py split` (chỉ thấy phiên chính + Director).
+
 **Không cần Hậu duyệt trước khi gửi cho người order** (Hậu chọn 2026-11-13): kế hoạch, câu hỏi, demo, bản giao đều gửi thẳng vào thread; kết quả tag Hậu. Phiên làm chỉ gửi được vào thread của chính order đó (`jobs.py say` bị khóa theo thẻ).
 
 ## Tin không phải order (lễ tân)
 
 | Loại | Xử lý |
 |---|---|
-| Tán gẫu vô hại nhắm AI | Tự trả lời (`say`, vào thread, tag người hỏi; tối đa 6 tin / 10 phút) |
+| Tán gẫu vô hại nhắm AI | Tự trả lời (`say`, vào thread, tag người hỏi; tối đa 20 tin / 10 phút) |
 | Riêng tư / nhạy cảm (tình cảm, đời tư, lương, nhân sự, sức khỏe) | Không trả lời, không nháp, ghi sổ |
 | Thông tin quản lý / dữ liệu (tiến độ cả team, deadline, báo cáo, tài chính) | Không tự trả lời: báo Hậu; có nháp thì chỉ gửi khi Hậu nói "gửi" |
 | Chưa chắc là việc hay chuyện phiếm | Hỏi lại người gửi một câu ngắn |
