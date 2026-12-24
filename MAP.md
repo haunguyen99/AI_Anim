@@ -57,6 +57,8 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 |---|---|
 | `.claude/skills/spine2d/` | Quy trình rig + anim Spine. `references/`: `psd-asset.md`, `rig-mesh-weight.md`, `skin-constraint-json.md`, `anim-timing.md`, `spine-live.md`, `cases.md` |
 | `.claude/skills/tachlayer/` (Spine) + `tools/asset_split/partkit.py` | Tách concept phẳng thành layer rig được: `guide` khớp + khối chi, sheet gửi model, căn theo nét gốc, `review` xem lại (viền, cùng tỉ lệ, bẻ thử) |
+| `.claude/skills/gamedesign/` | Nghiên cứu game tham khảo có ghi nguồn, viết design game mới từ base của game mẫu, viết / soát GDD, tách thành danh sách màn, asset, anim, VFX cho các khâu sau. Mẫu ở `assets/`; file từng game ở `work/<dự án>/gdd/` |
+| `.claude/skills/2dui/` | Quy trình đồ hoạ 2D cho game (icon, vật phẩm, nền, title, màn, popup): chốt yêu cầu, gen ảnh, tách nền bằng MCP `art-tools`, dựng UI trong FigCraft, kiểm và giao PNG. Chuẩn riêng từng game ở `art-profile.md` của game đó |
 | `tools/asset_split/part_table.py` | Kiểm bảng phân tích chi tiết (là gì, gắn vào đâu, trên / dưới, phần khuất) và đối chiếu với bộ layer |
 | `tools/asset_split/part_check.py` | Soi từng chi tiết sau khi ghép: so concept + xoay thử xem đủ cho rig / anim chưa |
 | `tools/asset_split/order_check.py` | Dò lớp Spine / PSD xếp sai thứ tự so với concept; `--suggest` thử đổi từng cặp |
