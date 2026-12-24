@@ -61,6 +61,9 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/asset_split/part_check.py` | Soi từng chi tiết sau khi ghép: so concept + xoay thử xem đủ cho rig / anim chưa |
 | `tools/asset_split/order_check.py` | Dò lớp Spine / PSD xếp sai thứ tự so với concept; `--suggest` thử đổi từng cặp |
 | `tools/spine/rig_kit.py` | Dựng skeleton từ thư mục layer + bảng khai báo xương / lưới / weight / IK; mẫu `.claude/skills/spine2d/examples/stand_rig_cfg.py` |
+| `tools/setup_doc.py` | Viết `HUONG_DAN_SETUP.pdf` (cài vào Unity / Godot / Unreal từng bước) từ bản giao Spine / FBX; `check` soát gói trước khi gửi, `runtime` lấy bộ cài Spine |
+| `tools/spine/engine_pack.py` | Đổi bản xuất Spine chuẩn thành gói cho Godot / Unreal / Unity màu Linear |
+| `tools/spine/unity_check.py` | Mở thử bản giao Spine trong Unity thật, chụp từng anim |
 | `tools/spine/mesh_check.py` | Soát lật / đè lưới Spine mọi frame hoặc theo tư thế bẻ thử, có tính IK |
 | `.claude/skills/skillidle/`, `.claude/skills/skillactive/` (Spine) | Dựng idle loop / active nối idle; `CASES.md` kho case đã duyệt, `examples/` cấu hình mẫu |
 | `.claude/skills/exportspine/` + `tools/spine/export_spine.py` | Xuất bản giao theo setting Export của người dùng; `--dry` xem trước, `--rename cũ:mới` |

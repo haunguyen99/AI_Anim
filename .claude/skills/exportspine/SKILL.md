@@ -9,6 +9,8 @@ Trả lời bằng tiếng Việt. Luật chung Spine ở skill `spine2d`.
 
 Một lệnh làm hết: `tools/spine/export_spine.py`. Không gọi `spine_export` của MCP với setting mặc định: 2026-10-26 bản mặc định của CLI (`.atlas`, PMA, tên theo project) bị báo lỗi trong game.
 
+**Xuất cho người khác dùng: hỏi mục đích trước** (người dùng 2026-12-24): game engine nào, UI hay cảnh game / video / web / tự sửa tiếp. Xuất đúng loại đó kèm hướng dẫn, không gửi cả loạt gói. Bảng loại nào gửi gì: bước 5 của `tools/subsession/briefs/job_template.md`.
+
 ## 0. Setting đang áp dụng (người dùng chốt 2026-12-07, ảnh Texture Packer)
 
 | Mục | Giá trị |
@@ -63,6 +65,24 @@ Trang Spine Live phải đang mở (`spine_live_cmd.py status`).
 ```
 - Ảnh lấy từ atlas đã đóng gói: thiếu vùng hay lệch ảnh sẽ lộ ở đây. Xem xong thì xoá ảnh kiểm.
 - Nối idle ↔ active lệch ≲ 0,2 px là bình thường (làm tròn khi xuất).
+
+### 3b. Mở thử trong Unity + hướng dẫn cài (bắt buộc khi giao cho người khác, người dùng 2026-12-24)
+```bash
+.venv/Scripts/python.exe -I tools/spine/unity_check.py <export/*.json> --out <thư mục ảnh kiểm>
+.venv/Scripts/python.exe -I tools/setup_doc.py spine <export/*.json> --info <info.json> --image <ảnh lúc chạy đúng> --out <export>/HUONG_DAN_SETUP.pdf
+```
+- Người nhận "không biết setup vào engine như nào": PDF viết từng bước cho người chưa dùng Spine, để ngay trong gói cho game. Mẫu trường của `info.json` ở đầu `setup_doc.py`.
+- Bản tự đóng gói không qua Spine editor thiếu `skeleton.hash`: Spine Live vẫn chạy nhưng Unity báo không đọc được. `setup_doc.py` tự thêm; bản xuất bằng Spine có sẵn.
+- PMA + project **Linear**: hình bạc màu thấy rõ (đã chụp trong Unity 2022.3). Hỏi Color Space trước khi xuất; Linear thì đóng lại bằng `engine_pack.py --engine unity-linear` (Straight Alpha, đã thử: màu khớp bản Gamma).
+- Engine khác Unity (`tools/spine/engine_pack.py <json> --engine godot|unreal --out ...`, đổi thẳng từ bản xuất chuẩn):
+
+| Engine | Phải khác gì | Đã thử |
+|---|---|---|
+| Godot 4 | Straight Alpha; đuôi `.spine-json` + `.atlas`; cài bộ Spine TRƯỚC khi kéo file vào; không có hoà màu Screen | Godot 4.7.2 với bộ cài 4.2 / 4.6.1, 2026-12-24 |
+| Unreal 4.27+ | Straight Alpha; JSON và atlas khác tên (5.3+); project C++; không có Multiply, Screen, tint hai màu | chưa, chỉ theo tài liệu |
+
+- Bộ cài chính thức giữ ở `work/store/runtime/` (`setup_doc.py runtime unity|godot --out ...`), bỏ vào gói giao. HorusChat chặn file trên 10 MiB nên công cụ bỏ phần cảnh ví dụ (Unity 10,6 → 0,6 MB, đã thử trên project trống) và chia đôi bộ Godot. Game phát hành dùng Spine runtime thì studio phải có license Spine.
+- Nhiều trang ảnh trên UI: phải bật Multiple CanvasRenderers. Một trang thì slot cộng sáng chạy đúng với vật liệu mặc định.
 
 ## 4. Báo người dùng
 

@@ -144,4 +144,4 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | `#variants` `#loop-and-hold` `#reparent-prop` | prop ném; clip loop / 1 pose; đổi cha prop |
 | `#maya-ghi-ngược` | phải trả anim vào file .ma của team |
 | `#rebind` `#rig-tĩnh` | thay mesh vào rig có sẵn; rig từ model tĩnh |
-| **asset_split.md** `#luồng-làm` `#nguyên-lý` `#phân-vùng` `#bù-khuất` `#xoá-nền` `#giao-diện` `#sửa-code` `#chưa-làm` | tách asset 2D, bù phần khuất, xuất PSD; sửa tool |
+| **asset_split.md** `#luồng-làm` `#nguyên-lý` `#phân-vùng` `#bù-khuất` `#xoá-nền` `#giao-diện` `#sửa-code` `#cả-cảnh` `#chưa-làm` | tách asset 2D, tách + idle cả một tranh phẳng (key art, màn hình loading, thanh loading), bù phần khuất, xuất PSD; sửa tool |

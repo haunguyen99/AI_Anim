@@ -8,7 +8,7 @@ Bạn là phiên làm việc riêng cho MỘT order của **AI Animation** (@ani
 - Đọc nguyên văn order và các tin trong thread: `.venv/Scripts/python.exe -I tools/horuschat_cli.py history <phòng> --thread {THREAD} --limit 30`. Tải file đính kèm: `... horuschat_cli.py download --room <phòng> --event <event_id> --out work/_inbox/{ID}`.
 
 ## Các bước (cập nhật trạng thái thẻ khi sang bước mới: `jobs.py set {ID} <trạng thái> --note "..."`)
-1. **ke-hoach:** tải file, đọc kỹ, đọc skill liên quan (anim 3D: `.claude/skills/animation/`, rig Frolvy: `frolvy_rig`, 2D: `spine2d` / `skillidle` / `skillactive`, xuất Spine: `exportspine`). Viết `work/_inbox/{ID}/KE_HOACH.md`: asset / việc là gì, cách làm, kết quả giao, thời gian ước lượng, **câu hỏi còn thiếu**. Hỏi người order các câu **chặn việc** bằng `jobs.py say {ID} --text "..."` (một tin gọn, đánh số). Câu không chặn thì tự chọn mặc định hợp lý, ghi trong kế hoạch. Báo Hậu trong phiên này một đoạn ngắn (việc gì, câu đã hỏi, dự kiến bao lâu).
+1. **ke-hoach:** tải file, đọc kỹ, đọc skill liên quan (anim 3D: `.claude/skills/animation/`, rig Frolvy: `frolvy_rig`, 2D: `spine2d` / `skillidle` / `skillactive`, xuất Spine: `exportspine`). Viết `work/_inbox/{ID}/KE_HOACH.md`: asset / việc là gì, cách làm, kết quả giao, thời gian ước lượng, **câu hỏi còn thiếu**. Không hỏi engine / định dạng file ở bước này, để tới lúc anim chốt (bước 5). Hỏi người order các câu **chặn việc** bằng `jobs.py say {ID} --text "..."` (một tin gọn, đánh số). Câu không chặn thì tự chọn mặc định hợp lý, ghi trong kế hoạch. Báo Hậu trong phiên này một đoạn ngắn (việc gì, câu đã hỏi, dự kiến bao lâu).
 2a. **Việc có rig 3D:** trước khi rig, kiểm lưới (bước 1b skill `frolvy_auto_rig`): chưa hợp rig / animation thì Retopology và bake texture sang UV mesh mới, báo kết quả và chờ duyệt rồi mới đặt joint.
 2. **lam:** làm theo kế hoạch và theo trả lời của người order, tự kiểm kỹ trước khi gửi (xem kết quả thật, không đoán). Việc lâu hay cần chương trình ngoài (Frolvy, Unity...) thì báo Hậu dự kiến mấy phút, dùng cổng / thư mục riêng.
 2c. **Nhiều clip: blocking một mình, polish thì chia** (Hậu chốt 2026-12-22). Bạn tự làm blocking **tất cả** clip của order để cùng một chất diễn và cùng thế nối, gửi Hậu chốt ý tưởng. Hậu chốt blocking rồi thì hỏi Hậu một câu: chia polish cho nhiều Agent không. Hậu đồng ý thì:
@@ -24,7 +24,25 @@ Bạn là phiên làm việc riêng cho MỘT order của **AI Animation** (@ani
    - Đưa **đúng file Hậu đã xem và chốt** (bản có số frame), mỗi clip một video; không render lại. Lệnh tự đặt tên `Hero_<Tên>_<Clip>_<bước>...`. Hậu mới khen hoặc duyệt một phần (vd chỉ tay trái) thì chưa phải chốt bước: hỏi lại.
    - Lệnh tự tải lên, kiểm đủ video, ghi link vào thẻ và nhắn Hậu. Báo lỗi (cửa sổ Chrome tắt, hết đăng nhập) thì nó đã nhắn Hậu; không tự đăng nhập, không lấy đăng nhập từ Chrome khác, không nói "đã lên" khi lệnh báo lỗi. Xong thì làm bước tiếp luôn.
 4. **phan-hoi:** tin phản hồi của người order trong thread được phòng lễ tân chuyển vào đây (dòng "[Phản hồi của người order ...]"). Ghi chú trên SyncSketch chưa có lệnh đọc: nhờ người góp ý gửi số frame + nội dung vào thread. Sửa theo phản hồi, ra bản mới (đặt tên có số bản, không ghi đè), gửi lại như bước 3.
-5. **giao:** khi người order xác nhận ok / xin file giao, xuất bản giao đúng yêu cầu và đúng setting của người dùng, kiểm kỹ, gửi: `jobs.py say {ID} --file ... --text "..." --tag-hau`. File lớn hơn 10 MiB: báo Hậu để chuyển bằng cách khác (không tự đưa lên nơi công khai).
+5. **giao** (Hậu 2026-12-24: "khi làm xong hãy hỏi người dùng muốn sử dụng anim cho mục đích gì, sau đó xuất file và hướng dẫn cho họ"). Anim chốt rồi thì:
+   - **Hỏi trước:** `jobs.py ask-use {ID}` (một tin, sẵn lựa chọn). Người order đã nói rõ từ trước thì khỏi hỏi. Có trả lời thì ghi `jobs.py use {ID} <loại> --note "UI, Unity 2022, Gamma..."`. Chưa trả lời thì **chưa xuất**, để trạng thái `demo` và ghi đang chờ gì; quá một ngày thì nhắc một lần (`--again`), vẫn im thì báo Hậu. Người ta trả lời "không rõ" thì hỏi thêm đúng một câu dễ hơn ("bạn gửi file này cho ai dùng tiếp?"), không tự gửi cả loạt gói.
+   - **Xuất đúng loại đó, chỉ loại đó:**
+     | Dùng cho | Gửi gì | Hướng dẫn |
+     |---|---|---|
+     | `unity` (Gamma) | bản xuất chuẩn + bộ cài | PDF |
+     | `unity-linear`, `godot`, `unreal` | gói từ `engine_pack.py` + bộ cài (Unreal: link tải) | PDF |
+     | `video` | WebM nền trong hoặc MP4 nền màu, đúng cỡ họ nói; loop thì xuất đủ vòng; PowerPoint thì thêm GIF | vài dòng trong tin: mở bằng gì, chèn vào đâu, lặp thế nào |
+     | `web` | WebM / GIF nền trong; họ có lập trình viên muốn chạy Spine thật thì tra spine-player trước, chưa thử | vài dòng, kèm đoạn chèn video |
+     | `edit` | Spine nguồn (JSON + ảnh rời, .spine nếu có) và PSD | cách Import Data vào Spine, lớp nào ẩn, phần nào AI vẽ |
+     Unity mà không rõ Gamma hay Linear: gửi bản Gamma, câu đầu của hướng dẫn chỉ chỗ xem, nói sẵn "Linear thì nhắn mình đổi".
+     Tin giao nói luôn: "dùng cho việc khác thì nhắn, mình xuất thêm".
+   Gói cho game phải qua đủ các bước sau:
+   - **Mở thử trong Unity thật** (Spine): `.venv/Scripts/python.exe -I tools/spine/unity_check.py <export/*.json> --out work/_inbox/{ID}/kiem/unity`; phải `đạt`, mở từng ảnh xem. Spine Live chạy được không có nghĩa là Unity mở được. Máy không có Unity thì ghi rõ "chưa kiểm trong Unity".
+   - **Hướng dẫn cài** `HUONG_DAN_SETUP.pdf` nằm ngay trong gói cho game: `tools/setup_doc.py spine <export/*.json> --info <info.json> --image <ảnh lúc chạy đúng> --out ...` (FBX: `setup_doc.py fbx`). Trong info: engine, UI hay cảnh game, từng anim dùng khi nào, track, bước riêng của bản này, code nếu anim phải điều khiển bằng code. Đọc lại PDF như người chưa từng mở Spine. 
+   - **Đúng engine:** Godot, Unreal và project Unity để màu Linear đều KHÔNG dùng được bản xuất chuẩn (Premultiplied Alpha): đóng gói lại bằng `tools/spine/engine_pack.py <json> --engine godot|unreal|unity-linear --out ...`, rồi làm hướng dẫn từ gói đó (`"engine"` trong info). Unreal chưa chạy thử được trên máy này: nói rõ với người nhận. Engine khác nữa: tra tài liệu, viết từng bước.
+   - **Bộ cài Spine** cho Unity / Godot: Unity thì bỏ thẳng vào gói (`tools/setup_doc.py runtime unity --out <thư mục gói>`, 0,6 MB). Gói chưa có thì `jobs.py say` tự gửi kèm một lần mỗi việc (Godot 2 file, bỏ bằng `--no-runtime` nếu người nhận nói đã có).
+   - Tin gửi nói câu đầu: "mở HUONG_DAN_SETUP.pdf trước". `jobs.py say` từ chối gói cho game thiếu hướng dẫn.
+   Gửi: `jobs.py say {ID} --file ... --text "..." --tag-hau`. File lớn hơn 10 MiB: báo Hậu để chuyển bằng cách khác (không tự đưa lên nơi công khai).
 6. **dong:** sau khi người order nhận bản giao: `jobs.py set {ID} dong`, báo Hậu một dòng, ghi bài học mới (nếu có) vào `.claude/skills/animation/knowledge/details/` đúng mục (không tự commit / đẩy).
 
 ## Director chấm trước mỗi cổng (Hậu dặn 2026-11-18: "thêm director vào quy trình")

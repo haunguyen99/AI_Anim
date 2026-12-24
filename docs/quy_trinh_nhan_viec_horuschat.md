@@ -32,7 +32,7 @@ AI Animation là nhân viên AI của team Anim: tài khoản `@animationa:local
    - Tải lên qua **cửa sổ Chrome riêng của AI Animation** (`tools/syncsketch/ss_chrome.py`), Hậu đăng nhập một lần trên máy đó; cổng điều khiển chỉ mở trong máy. Hết đăng nhập hoặc lỗi thì Agent nhắn Hậu, video đã gom ở `work/_inbox/<id>/syncsketch/`. Máy khác muốn tải lên phải mở cửa sổ này (`ss_chrome.py open`) và đăng nhập riêng. Mới kiểm trên Linux.
    - `say --sync`, `notes`, `tools/syncsketch/ss.py` cần API key (chỉ gói SyncSketch cao mới có): chưa dùng, chưa kiểm với máy chủ thật.
 5. **Phản hồi (`phan-hoi`):** tin người order trong thread → lễ tân chuyển nguyên văn vào phiên làm (`jobs.py send`), báo Hậu một dòng → phiên làm ra bản mới (không ghi đè), gửi lại.
-6. **Giao (`giao`):** người order ok / xin file → xuất bản giao theo setting của Hậu, kiểm, gửi thẳng (file tối đa 10 MiB; lớn hơn thì báo Hậu).
+6. **Giao (`giao`):** người order ok / xin file → **hỏi dùng vào việc gì** (`jobs.py ask-use`, Hậu 2026-12-24: game engine nào / video / web / tự sửa), ghi `jobs.py use` → xuất **đúng loại đó** → gói cho game thì **mở thử trong Unity** (`tools/spine/unity_check.py`), kèm **`HUONG_DAN_SETUP.pdf`** (`tools/setup_doc.py`, Hậu 2026-12-24), gửi thẳng (file tối đa 10 MiB; lớn hơn thì báo Hậu).
 7. **Đóng (`dong`):** người order nhận bản giao; ghi bài học vào kiến thức.
 
 **Director chấm trước mỗi cổng (Hậu dặn 2026-11-18):** phiên làm gọi `animation-director` chấm bước vừa xong (lưới / retopo, joint, skin, blocking, spline, polish, trước khi xuất FBX); Cần sửa thì sửa rồi chấm lại (tối đa 3 lượt), Duyệt mới gửi người order và nhắn Hậu qua HorusChat (`jobs.py notify-hau`). Mẫu: `tools/subsession/briefs/job_template.md`.

@@ -17,6 +17,8 @@ Mỗi order một thẻ trong work/jobs/index.json (+ nhật ký work/jobs/<id>.
   python -I tools/jobs.py access [--project <tên>]      # dự án WorkAI mà tài khoản AI đang thuộc (có --project: báo CÓ / CHƯA)
   python -I tools/jobs.py ask-add <id>                  # AI chưa thuộc dự án của order: nhắn người order / PM trong thread xin add (chỉ hỏi một lần)
   python -I tools/jobs.py say <id> --text "..." [--file <đường dẫn>] [--tag-hau] [--no-burn] [--sync]   # file video (mp4/mov/webm) tự được ghi số frame lên hình (tools/frame_burn.py) trước khi gửi; --no-burn để gửi nguyên bản   # --sync: tải video lên review SyncSketch của việc (mỗi việc một review, bản mới = phiên bản mới) và đưa link vào tin
+  python -I tools/jobs.py ask-use <id> [--again]         # anim đã chốt: hỏi người order dùng vào việc gì (một tin, có sẵn lựa chọn) TRƯỚC khi xuất file
+  python -I tools/jobs.py use <id> unity|unity-linear|godot|unreal|web|video|edit|khac [--note "..."]   # ghi câu trả lời; dùng nhiều nơi thì gọi nhiều lần
   python -I tools/jobs.py invite <id> [--again]           # gửi link trang xem trực tiếp cho người order vào đúng thread (mỗi việc một lần; --again khi họ hỏi lại)
   python -I tools/jobs.py live <id> open|snap|note|url|off ...      # trang xem trực tiếp cho người order (tools/job_live.py); đã mở trang thì `say --file` tự thêm hình vào đó
   python -I tools/jobs.py notify-hau <id> --text "..."   # nhắn Hậu trong chat riêng khi cần duyệt / góp ý (bắt buộc ở mỗi cổng duyệt)
@@ -38,6 +40,15 @@ STATUSES = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao", "dong", "huy"
 OPEN = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao")
 MAX_SPLIT = 2  # số Agent clip chạy cùng lúc của một việc; mới dự kiến 2, nâng khi đã thử nhiều cửa sổ Frolvy ổn (2026-12-22)
 HAU = "@haunv:localhost"
+USES = ("unity", "unity-linear", "godot", "unreal", "web", "video", "edit", "khac")
+ASK_USE = """Anim đã chốt rồi. Trước khi xuất file, cho mình biết bạn dùng vào việc gì để mình gửi đúng loại kèm hướng dẫn:
+
+1. Đưa vào game: engine nào (Unity, Godot, Unreal...)? Đặt ở màn hình UI hay trong cảnh game?
+2. Làm video, thuyết trình, đăng bài: cần nền trong suốt hay nền màu, kích thước bao nhiêu?
+3. Đưa lên trang web.
+4. Tự sửa tiếp trong Spine / Photoshop.
+
+Trả lời số là được, dùng nhiều việc thì ghi nhiều số. Dùng Unity thì xem giúp mình Edit > Project Settings > Player > Other Settings > Color Space đang ghi Gamma hay Linear; không rõ cứ nói không rõ."""
 HAU_DM = "!ix3d4pF50OCLntvV:localhost"  # chat riêng Hậu - AI
 
 
@@ -337,6 +348,13 @@ def main():
         c = need(d, jid)
         text, fp = opt(a, "--text", ""), opt(a, "--file")
         tag_hau = "--tag-hau" in a
+        if fp and "--no-doc" not in a:   # gói đưa vào game phải kèm hướng dẫn cài và mở được trong Unity (Hậu 2026-12-24)
+            import setup_doc
+            miss = setup_doc.check(fp)
+            if miss:
+                sys.exit("CHƯA GỬI. " + miss)
+            if setup_doc.is_game(fp) and not c.get("use"):
+                sys.exit(f"CHƯA GỬI. Chưa biết người order dùng vào việc gì: jobs.py ask-use {jid}, có câu trả lời thì jobs.py use {jid} <loại>, rồi xuất đúng loại đó.")
         if fp and os.path.splitext(fp)[1].lower() in (".mp4", ".mov", ".webm", ".mkv", ".avi") and "--no-burn" not in a:
             send_dir = os.path.join(ROOT, "work", "_inbox", jid, "send")
             os.makedirs(send_dir, exist_ok=True)
@@ -390,11 +408,55 @@ def main():
             log(jid, "Đã gửi vào thread" + (f" (file {os.path.basename(fp)})" if fp else "") + ": " + (text[:120] if text else ""))
         else:
             sys.exit(p.returncode)
-        if fp and os.path.isfile(os.path.join(ROOT, "work", "store", "live", jid, "live.json")):   # trang xem trực tiếp: demo tự hiện
+        eng = ""
+        if fp and "--no-runtime" not in a:   # kèm bộ cài Spine cho engine, mỗi việc một lần (Hậu 2026-12-24)
+            import setup_doc
+            eng = setup_doc.engine_of(fp)
+        if eng and c.get("runtime_sent") != eng:
+            try:
+                done = True
+                for k, what in setup_doc.kits(eng):
+                    rp = subprocess.run([PY, "-I", os.path.join(ROOT, "tools", "horuschat_cli.py"), "sendfile", "--room", c["room"], "--thread", c["thread"], "--file", k,
+                                         "--text", what + ", dùng ở mục 1 của HUONG_DAN_SETUP.pdf. Project đã có Spine 4.2 thì bỏ qua file này."],
+                                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+                    print((rp.stdout or rp.stderr).strip()[:300])
+                    done = done and rp.returncode == 0
+                if done:
+                    c["runtime_sent"] = eng
+                    dd = load()
+                    dd[jid]["runtime_sent"] = eng
+                    save(dd)
+                    log(jid, "Đã gửi bộ cài Spine cho " + eng)
+            except OSError as e:
+                print("Chưa gửi được bộ cài Spine:", e)
+        if fp and fp.lower().endswith((".mp4", ".webm", ".png", ".jpg", ".jpeg", ".webp", ".gif")) and os.path.isfile(os.path.join(ROOT, "work", "store", "live", jid, "live.json")):   # trang xem trực tiếp: demo tự hiện
             lp = subprocess.run([PY, "-I", os.path.join(ROOT, "tools", "job_live.py"), "snap", jid, fp, "--demo"],
                                 capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
             if lp.returncode:
                 print("Chưa thêm được vào trang xem trực tiếp:", (lp.stderr or lp.stdout).strip()[:200])
+    elif cmd == "ask-use":
+        jid = a[0]
+        c = need(d, jid)
+        if c.get("use"):
+            sys.exit(f"Đã biết: {c['use']}. Xuất theo đó.")
+        if c.get("use_asked") and "--again" not in a:
+            sys.exit(f"Đã hỏi lúc {c['use_asked']}, chờ trả lời. Nhắc lại: jobs.py ask-use {jid} --again")
+        rc = subprocess.run([PY, "-I", os.path.abspath(__file__), "say", jid, "--text", ASK_USE], cwd=ROOT).returncode
+        if rc == 0:
+            d = load()
+            d[jid]["use_asked"] = time.strftime("%Y-%m-%d %H:%M")
+            save(d)
+        sys.exit(rc)
+    elif cmd == "use":
+        note = opt(a, "--note")
+        if len(a) != 2 or a[1] not in USES:
+            sys.exit("use <id> " + "|".join(USES) + ' [--note "..."]')
+        c = need(d, a[0])
+        u = c.setdefault("use", {})
+        u[a[1]] = note or u.get(a[1], "")
+        save(d)
+        log(a[0], f"Mục đích dùng: {a[1]}" + (f" ({note})" if note else ""))
+        out({"id": a[0], "use": u})
     elif cmd == "invite":
         jid = a[0]
         c = need(d, jid)
