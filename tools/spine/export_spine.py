@@ -3,6 +3,7 @@
 Chạy (từ gốc dự án):
   .venv/Scripts/python.exe -I tools/spine/export_spine.py <skeleton.json> --name <TenAsset> [--anims idle,active,mix]
         [--scale 1.18] [--out <thư mục>] [--dry]
+        [--no-spine] [--max-mb 1] [--drop slot,slot] [--pages 1] [--approved <json đã duyệt>]
 
 Làm gì:
   1. Đọc setting Export JSON mới nhất của người dùng trong Spine (C:/Users/<user>/Spine/settings/editor-2.json, khoá
@@ -11,7 +12,12 @@ Làm gì:
   2. Bản giao <ten>_final.json: chỉ giữ các anim cần giao (mặc định: mọi anim trừ setup / rig_test / test_* / tên bắt đầu _).
   3. Import -> <TenAsset>_final.spine (project mới, không đè project làm việc), export -> <thư mục>/export/.
   4. Kiểm bản export: đủ anim, độ dài từng anim khớp bản nguồn (cleanUp xoá key giữ cuối -> anim ngắn lại: tự thêm
-     event `loop_end` ở cuối rồi xuất lại), atlas đúng đuôi, không PMA, liệt kê PNG + scale.
+     event `loop_end` ở cuối rồi xuất lại), atlas đúng đuôi, PMA đúng setting, có skeleton.hash, liệt kê PNG + scale.
+
+Máy KHÔNG cài Spine (hoặc --no-spine): tự đóng gói bằng pack_nospine.py theo setting team (scale 0.5, PMA, 1 trang), thêm
+skeleton.hash, rồi vẽ mọi frame bằng runtime thật và so với bản đã duyệt (mặc định là chính file nguồn; --approved nếu khác).
+--max-mb: tổng JSON + atlas + PNG (1 MB = 1.000.000 byte); nặng quá thì làm gọn JSON trước, còn nặng mới giảm scale.
+Nhánh này không ra file .spine; xong vẫn phải mở thử bằng unity_check.py.
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys
 
@@ -163,6 +169,11 @@ def main():
     ap.add_argument("--rename", help="đổi tên anim khi giao: cũ:mới,cũ:mới (vd active_fast:active); anim không giao thì khỏi đụng tên")
     ap.add_argument("--scale", type=float, help="ghi đè scale atlas (mặc định: scale trong setting Spine của người dùng)")
     ap.add_argument("--out", help="thư mục export (mặc định <thư mục json>/export)")
+    ap.add_argument("--no-spine", action="store_true", help="tự đóng gói, không gọi Spine (máy không cài Spine thì tự bật)")
+    ap.add_argument("--max-mb", type=float, help="tổng dung lượng gói tối đa, MB (chỉ nhánh không có Spine)")
+    ap.add_argument("--drop", help="slot bỏ hẳn khỏi bản giao, cách bằng dấu phẩy (chỉ nhánh không có Spine)")
+    ap.add_argument("--pages", type=int, default=1, help="số trang PNG tối đa (chỉ nhánh không có Spine; bản giao chuẩn là 1)")
+    ap.add_argument("--approved", help="skeleton JSON đã duyệt để so từng frame (mặc định: file nguồn)")
     ap.add_argument("--dry", action="store_true", help="chỉ in setting + danh sách anim, không xuất")
     a = ap.parse_args()
 
@@ -180,7 +191,15 @@ def main():
     if bad:
         raise SystemExit(f"--rename: anim {bad} không nằm trong danh sách giao {anims}")
     new = lambda x: ren.get(x, x)
-    sp, ej = user_settings()
+    nospine = a.no_spine or not os.path.isfile(SPINE_EXE)
+    if nospine:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pack_nospine as N
+        sp, ej = "setting team 2026-12-07 (máy không cài Spine: tự đóng gói)", N.TEAM
+    elif a.max_mb or a.drop or a.pages != 1 or a.approved:
+        raise SystemExit("--max-mb / --drop / --pages / --approved chỉ dùng với --no-spine")
+    else:
+        sp, ej = user_settings()
     st = cli_settings(ej, out_dir, a.scale)
     pa = st["packAtlas"]
     print(f"setting người dùng: {sp}")
@@ -193,8 +212,10 @@ def main():
     if a.dry:
         return
     if pa.get("premultiplyAlpha"):
-        print("CẢNH BÁO: setting người dùng đang bật premultiplyAlpha")
+        print("PMA đang bật: báo phía game đặt material đúng")
 
+    if nospine:
+        return deliver_nospine(N, a, skel, src, anims, new, src_len, st, out_dir)
     set_path = os.path.join(folder, "export_settings.json")
     json.dump(st, open(set_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     base = a.name
@@ -239,9 +260,47 @@ def main():
         exp = glob.glob(os.path.join(out_dir, "*.json"))
         ex = json.load(open(exp[0], encoding="utf-8"))
 
-    # ---- kiểm bản export ----
+    print(f"\nbản giao: {final_spine}")
+    ok = verify(out_dir, ex, anims, new, src_len, pa)
+    print("KẾT QUẢ:", "đạt" if ok else "CÓ LỖI")
+
+
+def deliver_nospine(N, a, skel, src, anims, new, src_len, st, out_dir):
+    """đóng gói không cần Spine -> kiểm như bản xuất thường -> so từng frame với bản đã duyệt."""
+    folder, pa = os.path.dirname(src), st["packAtlas"]
+    im = os.path.normpath(os.path.join(folder, skel["skeleton"].get("images") or "./images/"))
+    im = im if os.path.isdir(im) else os.path.join(folder, "images")
+    fin = json.loads(json.dumps(skel))
+    fin["animations"] = {new(x): fin["animations"][x] for x in anims}
+    if a.drop:
+        N.drop_slots(fin, a.drop.split(","))
+    files, scale, slimmed = N.pack(fin, im, a.name, pa["scale"][0], pa, a.pages, a.max_mb)
+    if os.path.isdir(out_dir):
+        shutil.rmtree(out_dir + "_old", ignore_errors=True)
+        shutil.move(out_dir, out_dir + "_old")
+    os.makedirs(out_dir)
+    for n, b in files.items():
+        open(os.path.join(out_dir, n), "wb").write(b)
+    print(f"\nscale thật {scale:g}{' (đã giảm để vừa ' + format(a.max_mb, 'g') + ' MB)' if scale != pa['scale'][0] else ''}"
+          f"{' · JSON đã làm gọn' if slimmed else ''} · tổng {sum(map(len, files.values())) / 1e6:.2f} MB")
+    out = os.path.join(out_dir, a.name + ".json")
+    ok = verify(out_dir, json.load(open(out, encoding="utf-8")), anims, new, src_len, pa)
+    ref = os.path.abspath(a.approved or src)
+    ra = json.load(open(ref, encoding="utf-8")).get("animations", {})
+    pairs = [(x if x in ra else new(x), new(x)) for x in anims]
+    kw = {} if a.approved else {"images": im}
+    ok &= N.compare(ref, out, pairs, scale, out_dir.rstrip("/\\") + "_so_ban_duyet.png", **kw)
+    print("KẾT QUẢ:", "đạt" if ok else "CÓ LỖI")
+    print("Chưa mở thử trong Spine (máy không cài). Bước bắt buộc tiếp theo, mở thử trong Unity:\n"
+          f"  .venv/Scripts/python.exe -I tools/spine/unity_check.py {out} --out <thư mục ảnh kiểm>")
+    if not ok:
+        sys.exit(1)
+
+
+def verify(out_dir, ex, anims, new, src_len, pa):
+    """đủ anim, đúng độ dài, atlas đúng đuôi, PMA đúng setting, có hash."""
     ok = True
-    print(f"\nbản giao: {final_spine}\nexport: {out_dir}")
+    print(f"export: {out_dir}")
     for x in anims:
         if new(x) not in ex.get("animations", {}):
             print(f"  THIẾU anim {new(x)}"); ok = False; continue
@@ -260,11 +319,14 @@ def main():
         txt = open(os.path.join(out_dir, atl[0]), encoding="utf-8").read()
         pma = re.search(r"pma\s*:\s*true", txt) is not None
         sizes = re.findall(r"size\s*:\s*(\d+)\s*,\s*(\d+)", txt)
-        print(f"  atlas {atl[0]} · PMA {'CÓ (sai)' if pma else 'không'} · trang {', '.join('x'.join(s) for s in sizes)}")
-        ok &= not pma
+        want = bool(pa.get("premultiplyAlpha"))
+        print(f"  atlas {atl[0]} · PMA {'có' if pma else 'không'}{'' if pma == want else ' (SAI so với setting)'} · trang {', '.join('x'.join(s) for s in sizes)}")
+        ok &= pma == want
+    if not ex["skeleton"].get("hash"):
+        print("  THIẾU skeleton.hash: Unity không đọc được"); ok = False
     print(f"  PNG: {', '.join(pngs)}")
     print(f"  file: {', '.join(sorted(os.listdir(out_dir)))}")
-    print("KẾT QUẢ:", "đạt" if ok else "CÓ LỖI")
+    return ok
 
 
 if __name__ == "__main__":
