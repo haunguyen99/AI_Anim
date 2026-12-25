@@ -9,6 +9,7 @@ Mục: [Nhịp](#nhịp) · [Overlap và physics](#overlap-và-physics) · [Curv
 - 30 fps mặc định. Có chuẩn bị, hành động nhanh, giữ ngắn, trả về chậm hơn lúc vào.
 - **Mốc sự kiện là hằng số** (`T0` chạm, `R` thả, `LAND`…), mọi hàm phụ thuộc mốc. "Rơi nhanh hơn", "nảy cao thêm" chỉ đổi hằng số.
 - **Làm nhanh hơn: chỉ nén phần chủ động** (nhún + bật). Giữ nguyên phần người dùng đã tinh chỉnh (lắc, biên độ overlap) và **giãn** các nhịp tắt dần cuối (3 → 5 → 7F, biên độ nhỏ dần). Co đều bị chê mất nhịp .
+- **Rút độ dài sau khi đã duyệt diễn**: bớt đoạn đứng đầu / cuối và nhịp giữ, giữ nguyên số frame của phần nhấc và hạ. 90 → 72F (2026-12-25): đầu −5, giữ −8, cuối −5; gia tốc tay 0,6 → 0,7 px/f². Sóng thở, run phải đổi về số chu kỳ nguyên trên độ dài mới.
 - **Nhịp overlap thêm phải đủ lớn để thấy**: ≥ 4–8 px trên khung ~1250 px. ±2–4 px gần như không nhìn ra.
 - Cú "dứt khoát": ít frame, key giữa dốc đứng, dừng gọn ở đỉnh; nhún nhỏ, nảy mạnh. Anim một lần gọn: rút lấy đà + hồi về trước (nhân vật cầm cờ 50F: lấy đà 8, nhún 11, nảy 7, hồi 24).
 - Nảy NẶNG = dẹt sâu giữ 3 frame + nảy thấp.

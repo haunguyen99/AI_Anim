@@ -36,6 +36,8 @@ Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương
   - Vùng mask = **vùng hở mắt**: không phải da (r − b < 60) và không phải đường mi (độ sáng > 135), vùng lớn nhất, lấp lỗ, `approxPolyDP` 0.5 px (36–39 điểm). Chỉ lấy trắng sáng thì hở ở mí.
   - Mask không được trùm ra đường mi: co vào 1 px, không nới.
   - Con ngươi = region, xương ở tâm lòng trắng = nhìn thẳng người chơi. Mask chỉ cho con ngươi, không lên layer mí.
+- **Con ngươi đảo được mà không cần clipping** (mặt 3/4, đã duyệt 2026-12-25): khoét hai lỗ mắt trong ảnh đầu, đặt lớp lòng trắng rồi lớp con ngươi NẰM DƯỚI đầu. Vẽ bù 1 ảnh "mắt chỉ có lòng trắng"; con ngươi cắt elip từ ảnh gốc, phần bị mí che lấp bằng màu lân cận.
+- **Mắt nhìn vào một vật**: hướng con ngươi = đường từ mắt tới vật ở ĐÚNG frame đang nhìn, và mí trên phải hạ theo. Dời 2,7 px sang bên bị người duyệt trả "hướng đảo mắt chưa nhìn vào điện thoại" vì thành liếc ngang. Đạt: con ngươi xuống 6,8 px + vào phía mũi 2,4 px (chạm mí dưới), xương mí trên hạ 6,6 / 6,2 px, đầu cúi 3,6° (nhân vật cao 1093 px). Kẻ đường từ hai con ngươi tới vật rồi soi; che vật đi vẫn thấy đang nhìn xuống là được. Đo hướng bằng độ dời so với dáng nghỉ thì sai nếu dáng nghỉ đã liếc sẵn.
 - Có ảnh mí nhắm đè lên mắt mở: slot mí trống ở setup; lúc nhắm bật mí và tắt ảnh mắt mở + con ngươi.
 - Không có ảnh mắt nhắm: mắt là region ở xương con của head, trục X dọc mắt (PCA), chớp = scaleX 100 % → 8 % (2F), giữ 1F, mở 3F. Mắt bị vật khác che thì neo xương ở mép che.
 - **Miệng nằm trong mesh đầu**: 3 xương (môi dưới + 2 mép), lưới dày quanh môi. Vùng weight mép là **elip lệch lên**, ăn cả chân ria (lõi 30 % bán kính = 100 %, giảm mượt ra viền). Chỉ 5 đỉnh > 50 % thì cười 6 px vẫn không thấy.
@@ -80,6 +82,9 @@ Bắp tay / cẳng tay là layer riêng (người đứng nửa thân 2026-11-18
 - Mảng cẳng tay: chỉ **chỏm khuỷu quanh tâm khớp** theo bắp tay, chuyển **tròn** (100 % trong 12 px, hết ở 55 px). Chuyển dọc trục cẳng tay làm tay áo gãy khúc. Thêm vùng giữ tròn 15 → 45 px ở nếp trong khuỷu nếu mảng phủ khe nền.
 - Không dùng "xương gần nhất" khi bắp tay chạy chéo qua mảng cẳng tay.
 - Kiểm: xoay riêng từng khớp ±20° cả hai chiều, cắt cận khuỷu.
+
+- **Cổ tay có vòng / đồng hồ**: bàn tay + vòng là một mảng cứng riêng, cẳng tay vẽ nối tiếp chui dưới vòng. Để chung một lưới thì gập 28° là da dưới vòng khấc lõm và lật tam giác; tách ra thì 0 lật (2026-12-25).
+- **Tay nhấc lộ phần sau nó** (quai, áo, ba lô): mảng vẽ bù sau tay ổn ở biên độ nhỏ, nhấc thêm 25–30 px là lộ quai khác màu, mép gợn. Dựng lại quai bằng hai mép trơn, màu nội suy giữa hai mặt cắt quai gốc ở trên và dưới chỗ khuất.
 
 ### Tay buông → tay giơ: hai bộ ống tay chung xương
 Người mặc vest giơ tay vẫy, đã duyệt 2026-12-25. Một bộ ống tay xoay 180° ở khuỷu thì vải và nút sai hẳn, nên dùng bộ buông (bắp + cẳng rời) và bộ giơ (một mảng cong, cắt từ ảnh dáng giơ).

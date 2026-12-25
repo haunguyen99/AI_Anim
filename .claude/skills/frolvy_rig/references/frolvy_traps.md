@@ -77,3 +77,9 @@ Bản cũ hơn vẫn phải né:
 - Frolvy **lật V của texture**: PNG / TGA phải lật dọc mới đúng trong Frolvy; Unity dùng ảnh gốc.
 - `save_scene` đè lên file `/tmp` lần chạy trước đã lưu có thể trả về False và không ghi gì (0.9.101, gặp 2026-12-25, chưa rõ nguyên nhân): lưu tên mới có giờ, đọc giá trị trả về, mở lại kiểm.
 - **Cập nhật gói Frolvy khi cửa sổ khác đang mở làm cửa sổ đó sập** (2026-12-25, 0.9.101 lên 1.0.4): lệnh báo "cửa sổ không còn". Lưu file sau mỗi bước ghi key; mở lại bằng `systemd-run` ở cổng riêng (`--setenv=DCC_MCP_PORT=<cổng>`), mở rig, đo lại control ở dáng gốc rồi mới ghi tiếp.
+
+## Surface Grips và dấu mặt cho đầu trơn (2026-12-25, Frolvy 1.0.4, chibi đầu tròn)
+- `auto_generate_surface_grips` trỏ vào **joint** thay vì control khi joint skin được lái qua joint DEF (vải, đốt ngón, joint Part). Cách sửa: chia mặt mesh theo weight lớn nhất rồi `assign_surface_grip` vào `CTL_*`; kiểm `list_surface_grips()` không còn tên nào thiếu `CTL_`.
+- Surface Grips theo reference: bản 1.0.4 không mang sang scene anim (đếm được 0), **từ 1.0.5 có** (đếm đủ 40, tên kèm namespace). Vùng chỉ lưu tên control FK; app tự đổi sang control IK theo `fkIk` lúc bấm (theo ghi chú phát hành, chưa kiểm bằng chuột). Vùng gán tay và vùng tự tạo lưu giống nhau.
+- Đầu trơn không mắt mũi, "khó phân biệt đâu là mặt": gắn dấu mặt (hai mắt, đường giữa, đường ngang mắt) dưới control đầu trong file rig. Dùng **mesh**, không dùng curve: animator ẩn Curves là curve mất theo. Dựng từ `create_primitive('sphere')` uốn theo mặt cầu, vật liệu unlit, layer hiển thị đặt `reference` để không bấm trúng.
+- Dấu bằng mesh **đi vào FBX kể cả khi ẩn layer** (đã đo): xoá các `GUIDE_*` trên bản sao trước khi xuất giao.

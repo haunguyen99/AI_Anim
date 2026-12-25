@@ -120,3 +120,18 @@ Người béo mặc áo sơ vin, thắt lưng khóa to, khăn cổ, mũ vành r�
 - **Hỏi độ dài ngay tin đầu**: 107F → 72F → 54F, ba lần tính lại nhịp. Người order nói frame có thể theo fps khác, lấy giây làm chuẩn.
 - "lúc đang vẫy tay không cần phải chớp mắt", sau đó "khi đưa tay lên và mỉm cười cần chớp mắt 1 cái để đổi trạng thái": chớp mắt để che chỗ đổi, không phải để trang trí.
 - Cách làm: hai bộ ống tay và miệng ở `rig-mesh-weight.md`, nhịp ở `anim-timing.md`, nén ảnh ở `exportspine`.
+
+## Người đeo ba lô lo lắng, xem giờ trên điện thoại (toàn thân, 2026-12-25)
+
+Chốt sau 4 bản gửi (v2–v4, rồi rút độ dài), 72 phút từ order tới chốt. Order: "biểu cảm lo lắng… tham khảo ref này làm anim và biểu cảm"; ref là nhân vật khác, há miệng, xoè hai tay.
+- **"Theo ref" không có nghĩa là lấy dáng của ref.** Bản đầu buông quai ba lô để xoè tay như ref và vẽ lại cả mặt → trả: "giữ nguyên shape mặt của nhân vật mắt hơi đảo để nhìn điện thoại thôi, tay trái giữ nguyên tư thế". Trước đó: "lo lắng thôi không cần há mồm". Mất công tay xoè (vẽ bù, rig, 2 lượt director). Lần sau: ref chỉ cho cảm xúc và nhịp; muốn đổi dáng tay hoặc nét mặt so với concept thì gửi MỘT ảnh tĩnh hỏi trước khi rig.
+- **Mặt**: giữ pixel concept, chỉ thay vùng lông mày và miệng từ ảnh vẽ bù (prompt "Change ONLY the eyebrows and the mouth"), rồi trừ frame nghỉ với concept.
+- "tay cầm điện thoại hơi nhấc lên thêm gần mặt hơn. Mắt hướng về phía điện thoại như kiểu đang xem giờ": bản chỉ đảo mắt quá nhẹ, không đọc ra hành động. Đã duyệt: mắt + mí đi trước 4–5F (chớp che lúc đổi hướng), tay nhấc 15F theo thứ tự vai → bắp → khuỷu → cổ tay (10 / 20 / −28°, đỉnh máy cách cằm ~17 px), giữ ~22F, mắt ngước lên trước rồi tay hạ 20F.
+- Độ dài: đã hỏi ngay tin đầu nhưng không được trả lời; chốt 72F = 2,4 giây.
+
+### Cùng nhân vật, bộ đồ khác (2026-12-25)
+Order "làm tương tự với shipper này": áo hoa tay ngắn, tay trần. Chốt ngay bản gửi đầu, 33 phút từ order tới chốt; director duyệt lượt 1.
+- **Đo trước**: dò mẫu từng vùng giữa hai ảnh (mặt, mũ, ba lô, tay). Lệch 1 px thì dùng thẳng toạ độ, xương, key cũ; chỉ đo lại chỗ lệch (hai tay 4–7 px). 20 xương giữ key y hệt, thêm 3 xương cho vạt áo và dây rút (trễ 5–7F).
+- **Tay trần gập khuỷu**: bắp tay và cẳng tay hai lớp, cẳng tay weight nan quạt quanh đỉnh nếp gập (góc 20 → 128° chuyển từ bắp sang cẳng), lớp bắp chạy tiếp dưới nếp gập ~15 px. Gập 20° không lộ đường nối.
+- **Hoạ tiết sau tay**: gen riêng một ảnh "chỉ điền vùng xám", rồi uốn cho đầu lá trùng nét gốc (lệch tới 7 px). Bóng đổ của tay trong ảnh gốc phải cho nhạt dần ở phần vẽ bù, không thì có đường cắt ngang khi tay nhấc.
+- Hai skeleton riêng 0,21 MB mỗi bộ; gộp chung chỉ bớt ~24 KB (hoạt ảnh + xương) nên không gộp. Đổi đồ trong Godot: hai SpineSprite cùng chỗ, cùng phát, bật / tắt Visible (đã thử, khớp nhịp).

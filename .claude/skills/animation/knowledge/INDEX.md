@@ -93,6 +93,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | `#flat-prop-orient` `#gun-aim` | prop dẹt; súng ngắm |
 | `#thrown-prop` `#studio-props` | prop bay / ném; vật thể phụ trong Studio |
 | `#prop-rescale-keep-grip` | phóng to prop đã có anim |
+| `#back-pods` `#lowered-gun` | hai vật đeo sau lưng bị lệch; dáng đứng nghỉ hạ / chống súng to |
 | `#long-staff-mid-grip` `#axe-grip` | trượng cầm giữa cán; rìu, lưỡi bị ngược |
 | **qa_anatomy.md** `#pre-send-checklist` | trước mỗi lần gửi review |
 | `#anatomy-check` `#elbow-skin` | anatomy pass, ngưỡng da; skin khuỷu xấu |
@@ -124,7 +125,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 |---|---|
 | **idle.md** `#goals` `#breath-recipe` `#params` | làm idle thở |
 | `#feedback` `#errors` `#qa-checklist` | sửa feedback idle; QA |
-| `#one-pose-aim` `#guard-pose` `#hover-lag` | idle 1 pose, tấn đứng; thế thủ chibi; tay trễ theo thân, idle lơ lửng trong Frolvy |
+| `#one-pose-aim` `#guard-pose` `#hover-lag` | idle 1 pose, tấn đứng; thế thủ chibi; tay trễ theo thân, idle lơ lửng, giữ nhịp lên xuống trong mọi clip lơ lửng |
 | **attack.md** `#goals` `#recipe` `#feedback` `#qa-checklist` | làm attack |
 | `#force-check` | **mọi đòn đánh, trước khi gửi key pose / blocking**: vẽ line of action + đường mũi vũ khí ở 3 góc |
 | `#heavy-pose-notes` `#throw-attack` `#walk-attack` `#frolvy-attack` `#one-hand-greatsword` | đòn chùy nặng; ném dao; đòn trong walk; attack trong Frolvy; đại kiếm một tay, AI tự dựng attack từ design (ca không đạt) |

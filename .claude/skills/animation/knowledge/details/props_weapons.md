@@ -97,3 +97,11 @@ Tay chibi găng liền (một khối ngón 2 khớp + ngón cái 1 khớp) cầm
 - **Hỏng vì:** gậy đặt theo khớp vũ khí của hero cũ (điểm giữa bàn tay), chỉ gập ngón 42 / 48°: cán đâm xuyên qua khối ngón. Số đo cổ tay, khuỷu đều sạch nên không ai bắt, kể cả director. Phải **nhìn cận bàn tay ở 2 góc** (phía lòng, phía mu) ngay lúc chốt P0.
 - **Đúng:** dời cán vào sâu trong lòng bàn tay (6 cm về phía cổ tay, 1,7 cm lên phía lòng), nghiêng cán 13° so với bàn tay, ngón gập 50 / 84°, ngón cái áp dọc cán. Tìm bằng cách chấm **độ che phủ quanh cán** (mặt ngoài bàn tay phải nằm ngoài cán ở mọi hướng), không chấm khoảng cách gần nhất: chấm khoảng cách ra tay chụm hờ bên cạnh cán.
 - Đổi cách cầm là đổi tầm với: điểm chống xuống đất phải dời gần người 9–11 cm, giải lại mọi key. Làm đúng ngay ở P0 thì khỏi làm lại cả bộ blocking.
+
+## back-pods — Hai vật đeo sau lưng (hộp phóng, cánh, bình)
+- **Hai bên phải cân qua trục người khi nhìn từ camera game** (chibi đeo hai hộp phóng, 2026-12-25; người dùng: "hai vk này nên đối xứng nhau, nó đang làm mất cân bằng của cả nhân vật"). Ngực xoay 44° để ôm súng kéo hai hộp theo: hộp phải thấp hơn 34,5 cm trên màn hình. Chữa: đặt vị trí hộp theo trục người (tâm giữa ngực và đầu), bỏ phần xoay / nghiêng của dáng gốc, chỉ cho hộp nhận một phần rung của ngực (ngang 50 %, nghiêng 20 %); tay đỡ xoay bù, khớp cuối phải dời được. Còn lệch 0–2,7 cm. Đo bằng camera game, đừng nhìn góc trước.
+- Vật nặng sau lưng cùng chiều với ngực, tới sau 5–10F; đi trước thân thì đọc ra vật kéo người.
+
+## lowered-gun — Dáng hạ súng to, tay ngắn
+- Người dùng chê "chưa pose nào ổn cả" với dáng: chân sát và thẳng, vai ngang, thân thẳng đứng, tay kia lơ lửng cạnh hông (2026-12-25). Trước khi gửi dáng đứng, soi đủ: hông lệch, vai nghiêng ngược hông, chân có một bên thả, tay chống hông **tì thật** (đo khoảng hở nắm tay với thân, dưới 5 mm), cổ tay thẳng theo cẳng tay.
+- Hỏi người duyệt chọn dáng bằng ảnh tĩnh rồi mới làm chuyển động; làm trước chuyển động theo phương án tự đề xuất đã phải bỏ hai bản. Hai người duyệt khác ý thì dựng cả hai thành ảnh cạnh nhau, cùng góc.
