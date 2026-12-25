@@ -26,6 +26,9 @@ Bài dùng cho mọi loại nằm ở file chủ đề (`arms_hands`, `props_wea
 | "Vũ khí đang chưa thể hiện được độ nặng" (Attack 50) | → `timing_spline.md#heavy-prop-weight` |
 | "2 tay rìu bị ngược…", "cẳng và cổ tay đều bị xoáy quá đà" (chibi rìu) | → `props_weapons.md#axe-grip` |
 
+- **Hỏi loại đòn trước khi chọn lực: đòn thường (đánh lặp) hay đòn mạnh** (chibi cầm trượng bắn phép khi đang bay, 2026-12-25). Bản đầu làm thân lao 16 cm, giật lùi rõ, 36F, bị trả: "Giật người ra sau mạnh quá, đòn đánh thường thôi mà cần gì nhiều lực như vậy đâu". Bản được chốt: thân lùi 3 cm, tới 5 cm, không giật lùi, lực ở tay và đầu gậy (108 rồi 13, 2 cm/F, khựng 3F), 30F, phóng F14, nối đòn được từ F24.
+- Đòn bắn xa: đo góc ngang của vũ khí so với hướng mục tiêu ở frame phóng (từng lệch 18–20° mà ảnh góc bên không thấy). Tay phải vươn xa nhất lúc phóng, co lại lúc dội; ngược lại là lực sai chiều.
+
 ## force-check
 **Bắt buộc với mọi đòn đánh, trước khi gửi key pose 3D hoặc blocking** (Hậu đồng ý 2026-12-23, sau hai bộ đòn kiếm to bị trả "chưa có lực", "chả có lực gì" dù số đo sạch và director đã duyệt). Chưa có hình này thì chưa gọi director, chưa gửi người dùng.
 1. **Vẽ hai đường chồng lên ảnh, ở 3 góc: ngang, trên, chính diện.** Camera game khác ba góc này thì thêm góc đó.

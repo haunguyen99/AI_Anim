@@ -8,6 +8,8 @@ Sở thích của người duyệt (animator lead):
 - Muốn AI tự xem lại và đo ("bạn hãy tự view lại và đo..."): luôn kèm số đo.
 - Thích ít key + đường cong tròn, tự đặt pose. Pose user đã chỉnh hoặc đã duyệt: không đổi, xem `#keep-user-keys`.
 
+- **Góp ý của người order và của chủ dự án trái nhau** (2026-12-25): không tự gộp hai ý vào bản đã chốt. Chủ dự án muốn bay trôi nhiều hơn, người order đã chốt bản êm; chủ dự án nói làm theo ý người order. Lần sau: báo cho cả hai, chờ câu trả lời rồi mới dựng bản khác.
+
 ## keep-user-keys
 - **Polish / breakdown / refine chỉ thêm** overlap, vải, spacing, key trung gian; không dời / đổi pose chính đã duyệt (chibi kunai Attack polish_v7, user 2026-10-30:
   "sao lại tự ý chỉnh sửa bản polish khác với blocking vậy"; mở rộng cho breakdown + refine 2026-12-03). Thấy pose cần đổi, kể cả khi Director chê: báo frame + bộ
