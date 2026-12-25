@@ -42,6 +42,8 @@ Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương
 - **Mày**: lõi = đường bao mày (100 %), da quanh mày giảm dần ra 30–75 px (tắt trong 12 px thì lưới đè lên nhau khi nhíu 13 px), thêm vòng điểm thứ hai. Nhân (1 − mặt nạ tóc) để không kéo tóc. Gốc xương ở tâm mày thật.
 
 - **Ria nhún**: lưới quanh ria dày ~8 px, xương đặt ở gốc ria giữa mũi, cả nửa ria tới đầu nhọn đi một khối (weight 100 %), về 0 trước viền má. Lưới 22 px + dải weight hẹp + xoay 17 độ làm đầu ria vuông, có mấu; sửa còn 9,5–10 độ, đầu ria tròn, vẫn thấy rõ (người cao ~1000 px, 2026-12-24).
+- **Mím sang mỉm cười hé răng, không nhảy hình** (người mặc vest, đã duyệt 2026-12-25; trước đó đổi cả ảnh mặt bị chê "chuyển đổi biểu cảm"): 4 xương (2 mép, môi trên, môi dưới) + một mảng ảnh miệng cười chỉ to quanh miệng. Mảng này gắn weight ở **tư thế xương đã dời hết cỡ cười**, nên hai lớp trùng môi ở mọi mức; alpha lên trong lúc xương chạy (0 → 1 khi mức cười 0,28 → 0,72). Lưới thêm hàng điểm theo đường môi (cách ngang 4,5 px, ở 1×). Đầu chỉ cần một ảnh, nhẹ hơn hẳn hai ảnh mặt.
+- **Chớp mắt che lúc đổi trạng thái** (cùng ca, người duyệt yêu cầu "chớp mắt 1 cái để đổi trạng thái"): nửa 1F, nhắm 3F, nửa 1F ở 30 fps, miệng đổi trong lúc nhắm. Mí nửa = kéo ảnh mí nhắm lên theo đường mi, phần mắt dưới mi giữ ảnh gốc: không phải vẽ thêm.
 
 ## Lưới
 
@@ -78,6 +80,14 @@ Bắp tay / cẳng tay là layer riêng (người đứng nửa thân 2026-11-18
 - Mảng cẳng tay: chỉ **chỏm khuỷu quanh tâm khớp** theo bắp tay, chuyển **tròn** (100 % trong 12 px, hết ở 55 px). Chuyển dọc trục cẳng tay làm tay áo gãy khúc. Thêm vùng giữ tròn 15 → 45 px ở nếp trong khuỷu nếu mảng phủ khe nền.
 - Không dùng "xương gần nhất" khi bắp tay chạy chéo qua mảng cẳng tay.
 - Kiểm: xoay riêng từng khớp ±20° cả hai chiều, cắt cận khuỷu.
+
+### Tay buông → tay giơ: hai bộ ống tay chung xương
+Người mặc vest giơ tay vẫy, đã duyệt 2026-12-25. Một bộ ống tay xoay 180° ở khuỷu thì vải và nút sai hẳn, nên dùng bộ buông (bắp + cẳng rời) và bộ giơ (một mảng cong, cắt từ ảnh dáng giơ).
+- Bộ giơ gắn weight theo **tư thế giơ** (vị trí khớp đo trên ảnh dáng giơ), chi co ngắn vì phối cảnh thì ghi bằng scaleX xương (0,62 / 0,78).
+- Đổi bộ ở frame bàn tay **chạy nhanh nhất** (F8/54: 105 px/F), cả ống tay lẫn bàn tay cùng frame. Chỉnh scaleY hai bộ cho cùng bề ngang quanh frame đổi (dày lên 1,12–1,24, bộ kia còn 0,86–0,88), không thì ống tay phình rồi xẹp.
+- Góc cẳng tay khai theo **thế giới**, trừ phần thân + vai đã xoay.
+- `mesh_check` so với tư thế gốc nên báo lật giả ở bộ giơ: tính tỉ lệ so với diện tích trên ảnh (UV).
+- Khuỷu bộ giơ: ranh giới weight là đường từ nếp gấp trong ra mũi khuỷu, hẹp ở trong (±30 px), rộng ở ngoài (±120 px, canvas 2×). Mép trên ống tay kéo sâu vào sau thân áo, vai chảy một đường, không để bậc.
 
 ## Vải, dây, tóc
 

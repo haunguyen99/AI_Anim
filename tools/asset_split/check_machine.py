@@ -51,6 +51,10 @@ def main():
     sam = all(os.path.exists(os.path.join(HERE, "models", f)) for f in engine._SAM_FILES)
     line(sam, "MobileSAM (chia vùng nhìn thấy)" + ("" if sam else ": chưa tải, lần đầu dùng tự tải ~44 MB"))
 
+    import lama
+    line(lama.has_model(), "LaMa (lấp phần khuất nhỏ ngay trên máy)" + ("" if lama.has_model() else ": chưa tải, không bắt buộc khi đã có gpt-image / Codex" if g or cx
+         else ": chưa tải (~208 MB, tự tải khi cần), tải sẵn: .venv/Scripts/python.exe -I tools/asset_split/lama.py download"))
+
     b = engine.gen_backend()
     print()
     if os.environ.get("ASSET_FAKE_CODEX"):
@@ -64,6 +68,13 @@ def main():
         return 1
     elif b == "codex":
         print("KẾT LUẬN: vẽ bù bằng Codex. Vẽ được mọi phần nhưng chậm, từng ảnh một, có hạn mức theo gói ChatGPT. Nên nối gpt-image như trên.")
+    elif b == "lama":
+        print("KẾT LUẬN: chỉ có LaMa, KHÔNG đủ để tách cả nhân vật. Nên nối gpt-image như trên trước.\n"
+              "  Lấp được: lỗ nhỏ kẹp giữa hai phía còn thấy (chuôi, bím tóc, tà áo), vá nền, bù mép mỏng, khi đã biết hình phần khuất.\n"
+              "  Không làm được: bàn tay, mặt, dáng tay mới, đầu chi / tóc / vải khuất dài về một phía, vật khuất quá nửa.\n"
+              "  Phần nào công cụ báo \"cần vẽ tay hoặc máy có gpt-image\" thì để trống và nói rõ, không giao ảnh lấp. "
+              "Không tự tải thêm rembg, BiRefNet, ISNet: chúng chỉ tách nền.")
+        return 1
     else:
         print("KẾT LUẬN: máy này CHƯA vẽ bù được phần khuất. Nối gpt-image như trên rồi hãy tách.\n"
               "Vẫn làm được: xoá nền, chia vùng nhìn thấy, bảng tách, khung khớp. Không tự tải mô hình khác (rembg, BiRefNet, ISNet...) để thay: "

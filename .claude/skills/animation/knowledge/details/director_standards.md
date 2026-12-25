@@ -41,7 +41,7 @@ Rig / skin:
 - 2D Spine, chỗ tay chui vào ống tay áo lộ lòng ống tối khi tay di chuyển (người béo xoa bụng 2026-12-24, người order: "bị hở khớp tay nối với ống tay áo"; Director v2 cho đạt vì không thấy nền lọt) → da phải kín cửa ống ở mọi frame, không chỉ kín nền. Cách sửa: `spine2d/references/cases.md`. [suy ra]
 - 2D Spine, chấm bằng ảnh toàn thân rồi duyệt (pháp sư chibi, 6 anim, 2026-12-24; user: "khi diễn lộ ra nhiều lỗi layer với bộ phận", "tay ở xa đang to hơn tay ở gần cam"; Director v4 duyệt cả bộ) → trước khi duyệt phải soi cận mặt, cổ tay, eo, chân ở frame cực đại và so cỡ tay gần / xa. [suy ra]
 - 2D Spine, ngón tay đứng cứng, đổi ảnh bàn tay giữa đòn, tay lấy đà duỗi thẳng ra sau (cùng ca, user trả 5 / 6 anim; Director v8 duyệt) → ngón phải cử động, mỗi tay một dáng. [suy ra]
-- 2D Spine, tay làm động tác mà vai đứng im (cùng ca, user: "cần thêm chút chuyển động của vai"; Director v1, v2 không nhắc) → đo px vai trên ảnh, vai phải đi trước tay vài frame. [suy ra]
+- 2D Spine, tay làm động tác mà vai đứng im (cùng ca, user: "cần thêm chút chuyển động của vai"; Director v1, v2 không nhắc) → đo px vai trên ảnh, vai phải đi trước tay vài frame. **Chỉ áp dụng khi ref cũng động vai hoặc không có ref**: người vẫy tay 2026-12-25, director đòi vai + đầu nhún gấp đôi trong khi ref đứng yên thân, người order trả "lắc nhiều quá". Clip bám ref: so độ động vai / thân và độ cười với ref trước. [suy ra]
 
 ## severity
 Lỗi người dùng **đã bỏ qua khi duyệt** (hạ mức khi chấm loại tương tự):

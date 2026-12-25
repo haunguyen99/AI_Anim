@@ -25,6 +25,7 @@ Thêm 5 ca nhiều lớp (90–112 layer: người cưỡi thú, giáp samurai, 
 `.venv/Scripts/python.exe -I tools/asset_split/check_machine.py` rồi nói với người dùng: máy đang vẽ bù bằng gì, thiếu gì.
 - **gpt-image** (đường chính): dùng chung địa chỉ + khoá API của team đã cấu hình cho Claude Code, không cài thêm. Máy đăng nhập Claude bằng tài khoản thường: đặt thêm cặp `GPT_IMAGE_*` theo lời lệnh kiểm in ra, không đổi cách đăng nhập. Khoá do người dùng tự dán vào file, không dán vào chat.
 - **Codex**: dự phòng, chậm, từng ảnh một.
+- **Chỉ có LaMa** (lấp theo vùng xung quanh, chạy trên máy, tự tải 208 MB): KHÔNG đủ để tách cả nhân vật, nên nối gpt-image trước. Đã biết hình phần khuất thì `tools/asset_split/lama.py fill <phần thấy.png> <hình đủ.png> --out ... --name <tên>`, nó tự xét: "được", "xem kỹ" (phóng to xem), hoặc "không" (không ghi ảnh). Phần "không" để trống, báo người dùng "cần vẽ tay hoặc máy có gpt-image", KHÔNG giao như đã xong. Dùng được tới đâu: `asset_split.md#lama`.
 - **Chưa có gì**: dừng ở bước 2 (bảng tách, khung khớp) và nói rõ, đừng giao phần khuất lấp tạm. **Không tự tải mô hình khác** (rembg, BiRefNet, ISNet): một máy đã làm vậy (2026-12), chúng chỉ tách nền, kết quả tách kém.
 
 ### 1. Nhận việc (hỏi gộp một lần)

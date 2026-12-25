@@ -2,7 +2,8 @@
 
 - region():   Auto Region, chọn vùng màu liền kề, bị chặn bởi cạnh (như Object Selection của Photoshop, bản OpenCV)
 - grabcut():  tinh chỉnh vùng chọn thô (lasso / brush) bám đúng mép vật
-- run_gen():  gọi model ảnh: gpt-image (mặc định, chạy song song được; tools/gpt_image.py) hoặc Codex CLI (dự phòng); ép bằng ASSET_GEN=gpt-image|codex
+- run_gen():  gọi model ảnh: gpt-image (mặc định, chạy song song được; tools/gpt_image.py) hoặc Codex CLI (dự phòng); ép bằng ASSET_GEN=gpt-image|codex|lama
+- lama_part(): dự phòng cuối, lấp phần khuất nhỏ ngay trên máy (lama.py); không theo lời tả, không vẽ được vật mới
 - gen_*():    gen lại phần khuyết qua run_gen(): cắt ô vuông quanh vùng, tô magenta vùng cần gen,
               ghép kết quả CHỈ trong vùng đó (ngoài vùng giữ nguyên pixel gốc)
 - export_psd(): PSD nhiều layer (psd-tools) + PNG từng layer đã cắt sát + layers.json (toạ độ)
@@ -239,19 +240,52 @@ def gpt_image_script():
 
 
 def gen_backend():
-    """'fake' | 'gpt-image' | 'codex' | None. gpt-image khi máy có cấu hình dùng được (không hỏi mạng; muốn chắc thì check_machine.py), không thì Codex."""
+    """'fake' | 'gpt-image' | 'codex' | 'lama' | None. gpt-image khi máy có cấu hình dùng được (không hỏi mạng; muốn chắc thì check_machine.py), không thì Codex,
+    không thì LaMa (chỉ lấp phần khuất nhỏ qua lama_part; run_gen sẽ báo lỗi)."""
     if os.environ.get("ASSET_FAKE_CODEX"):
         return "fake"
     want = os.environ.get("ASSET_GEN")
-    if want != "codex" and gpt_image_script():
+    if want not in ("codex", "lama") and gpt_image_script():
         return "gpt-image"
     if want == "gpt-image":
         return None
-    try:
-        find_codex()
-        return "codex"
-    except (SystemExit, ImportError):
+    if want != "lama":
+        try:
+            find_codex()
+            return "codex"
+        except (SystemExit, ImportError):
+            pass
+    if want == "codex":
         return None
+    try:
+        import lama
+        return "lama" if lama.has_runtime() else None
+    except ImportError:
+        return None
+
+
+def lama_small():
+    """bật bằng ASSET_LAMA_SMALL=1: phần khuất nhỏ mức "được" thì lấp bằng LaMa cho nhanh dù máy có gpt-image. Mặc định TẮT: mới so 10 phần."""
+    return os.environ.get("ASSET_LAMA_SMALL") == "1"
+
+
+def lama_part(rgba, V, Hc, hid=None, name="", patch=False, band=16):
+    """Lấp phần khuất bằng LaMa. hid = hình phần khuất đã biết (nét Vùng bù); chưa có thì chỉ lấp khe kẹp giữa hai phía nhìn thấy và dải mép `band` px.
+    Trả (dataURL, x, y, w, h, stat) như complete_finish, hoặc (None, lý do) khi phần này cần vẽ tay / máy có gpt-image."""
+    import lama
+    if hid is not None and hid.any() or patch:
+        H = Hc & ~V
+    else:
+        d = cv2.distanceTransform((~V).astype(np.uint8), cv2.DIST_L2, 5)
+        H = Hc & ~V & ((d <= band) | (lama.enclosed(V, Hc & ~V) & (d <= lama.LIMIT["được"]["kin"])))
+    im, lv, why, st = lama.fill(rgba, V, V | H, name, patch)
+    if im is None:
+        return None, "%s (%s)" % (lama.REDRAW, why)
+    ys, xs = np.where(im[..., 3] > 8)
+    x0, x1, y0, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) + 1
+    n = int(H.sum())
+    s = dict(cov=1.0, added=n, fill=round(n / max(int((Hc & ~V).sum()), 1), 3), lama=lv, why=why)
+    return to_dataurl(Image.fromarray(im[y0:y1, x0:x1], "RGBA")), x0, y0, x1 - x0, y1 - y0, s
 
 
 def flat_on_key(im, key):
@@ -271,6 +305,9 @@ def run_gen(prompt, in_png, out_png, key=None, timeout=600, size="1024x1024", ra
     b = gen_backend()
     if b is None:
         raise RuntimeError("Máy này chưa có công cụ tạo ảnh (gpt-image hoặc Codex): chạy tools/asset_split/check_machine.py để xem cách nối")
+    if b == "lama":
+        raise RuntimeError("Máy này chỉ có LaMa: lấp được phần khuất nhỏ, không vẽ theo lời tả được. Phần này cần vẽ tay hoặc máy có gpt-image "
+                           "(cách nối: tools/asset_split/check_machine.py)")
     if b != "gpt-image":
         return run_codex(prompt, in_png, out_png)
     if os.path.exists(out_png):   # script không ghi đè

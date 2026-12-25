@@ -112,3 +112,11 @@ Người béo mặc áo sơ vin, thắt lưng khóa to, khăn cổ, mũ vành r�
 - Đưa sẵn mọi góp ý của ca trước vào bản đầu (da trong ống áo, vai dẫn): không bị nhắc lại lỗi nào.
 - **Áo sơ vin**: quần + thắt lưng nằm TRÊN áo; vạt áo chuyển dần từ bụng sang hông trong ~150 px (canvas gấp 2) trước mép thắt lưng, thắt lưng theo bụng 16 %. 72 frame không hở. Tay xuống thấp nhất phải nâng ~5 px so với ca áo thả để không che khóa.
 - **Nét riêng của nhân vật để ở phụ kiện + mặt**, không đổi nhịp thân: ngửa đầu 1,6 độ và mày nhướng lúc hít sâu, ria nhún hai cái, khăn / vành mũ trễ 5–9F.
+
+## Người mặc vest vẫy tay, mỉm cười theo ref (toàn thân, 2026-12-25)
+
+Đã chốt ở v5, 82 phút từ order tới chốt (09:31 gửi bản đầu là v2). Một ảnh gốc, tay kia đút túi giữ nguyên pixel gốc. 8 lượt gen + 1 lượt miệng cười nhẹ.
+- Order viết "cười tươi" nhưng ý là **mỉm cười hé răng**: bản cười to, híp mắt bị trả "chỉ mỉm cười nhẹ nhàng như ref". Độ cười lấy theo ref, không theo chữ; chưa chắc thì gửi một ảnh mặt trước khi dựng anim.
+- **Hỏi độ dài ngay tin đầu**: 107F → 72F → 54F, ba lần tính lại nhịp. Người order nói frame có thể theo fps khác, lấy giây làm chuẩn.
+- "lúc đang vẫy tay không cần phải chớp mắt", sau đó "khi đưa tay lên và mỉm cười cần chớp mắt 1 cái để đổi trạng thái": chớp mắt để che chỗ đổi, không phải để trang trí.
+- Cách làm: hai bộ ống tay và miệng ở `rig-mesh-weight.md`, nhịp ở `anim-timing.md`, nén ảnh ở `exportspine`.

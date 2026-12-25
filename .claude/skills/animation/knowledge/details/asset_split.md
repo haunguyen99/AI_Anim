@@ -1,6 +1,6 @@
 # Asset Split (tách asset 2D kiểu Photoshop)
 
-Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc: cắt vật ra khỏi ảnh thành layer đủ hình, bù phần bị che bằng model ảnh (`engine.run_gen`: gpt-image mặc định, Codex dự phòng, ép bằng `ASSET_GEN=gpt-image|codex`; kiểm máy có gì: `tools/asset_split/check_machine.py`), xuất PSD cho Spine / Photoshop. Phần tạo ảnh đổi sang `gpt-image` ngày 2026-12-23. Script vẽ: `ASSET_GPT_IMAGE` → skill ở `~/.claude/skills/gpt-image/` → `tools/gpt_image.py` của repo (từ 2026-12-25, trước đó máy khác kéo repo về là không có gì để vẽ); địa chỉ + khoá lấy từ cấu hình Claude Code của máy, chưa có thì coi như không có gpt-image.
+Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc: cắt vật ra khỏi ảnh thành layer đủ hình, bù phần bị che bằng model ảnh (`engine.run_gen`: gpt-image mặc định, Codex dự phòng, LaMa cuối cùng, ép bằng `ASSET_GEN=gpt-image|codex|lama`; kiểm máy có gì: `tools/asset_split/check_machine.py`), xuất PSD cho Spine / Photoshop. Phần tạo ảnh đổi sang `gpt-image` ngày 2026-12-23. Script vẽ: `ASSET_GPT_IMAGE` → skill ở `~/.claude/skills/gpt-image/` → `tools/gpt_image.py` của repo (từ 2026-12-25, trước đó máy khác kéo repo về là không có gì để vẽ); địa chỉ + khoá lấy từ cấu hình Claude Code của máy, chưa có thì coi như không có gpt-image.
 
 ## luồng-làm — Luồng làm
 1. Mở / kéo thả / dán ảnh (hoặc Doc trống, Doc mới từ clipboard Ctrl+Shift+V). Ctrl+V khi đã có doc = thêm layer.
@@ -47,6 +47,23 @@ Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc:
 - Prompt magenta: "mọi pixel magenta phải thành phần này, không để nền" (cho phép để nền thì model để nền hết). `fill` < 0,3 → thử lại tối đa 3 lần với prompt chặt hơn → vá tạm bằng inpaint + cảnh báo, không im lặng. Codex từ chối an toàn ngẫu nhiên: thử lại.
 - Một phần ≈ 75–140 s. (Codex; `gpt-image` ~1 phút.) **Không chạy Codex song song** (khoá `codex_img.lock` chung với `tools/codex_img.py`). "image generator reached its usage limit" = hết hạn mức ảnh gói ChatGPT, chờ reset.
 - **Tự kiểm anim** (`engine.qa_report`): ghép các phần so ảnh gốc + dời từng phần ±8 px đếm pixel khớp lộ khuyết; ⚠ khi > 8 % vòng khớp và > 60 px.
+
+## lama — LaMa, dự phòng cuối (2026-12-25)
+Máy không có gpt-image lẫn Codex thì `gen_backend()` = `lama`: `engine.lama_part` / `lama.py fill` lấp theo màu và hoạ tiết xung quanh, ~2 giây / phần trên CPU. Không hiểu lời tả, không vẽ được vật mới; `run_gen` báo lỗi rõ. Mô hình HF `Carve/LaMa-ONNX`, `lama_fp32.onnx`, 208 MB, Apache-2.0 (gốc `advimman/lama` cũng Apache-2.0), ghim bản + mã băm.
+- **Đo trên 144 phần của 4 nhân vật (3 chibi có viền, 1 sơn 3D), so layer đã duyệt.** Yếu tố quyết định là chỗ khuất **kín** (còn thấy ở hai phía đối nhau) hay **hở** (kéo ra một phía), không phải chỉ tỉ lệ khuất. Lệch màu trung vị (LAB), khoảng cách tính ở khung 512:
+
+| Cách phần nhìn thấy | Kín | Hở |
+|---|---|---|
+| 0–8 px | 5 | 8 |
+| 16–24 px | 9 | 14 |
+| 32–48 px | 10 | 19 |
+| 64–96 px | 13 | 27 |
+| > 96 px | 23 | 42 (xám rêu) |
+
+- **Ngưỡng** (`lama.LIMIT`): "được" = kín ≤ 64, hở ≤ 32, thu nhỏ ≤ 1,3 lần, khuất ≤ 50 %, màu lạ ≤ 12 %; "xem kỹ" = 90 / 60 / 2,0 / 60 % / 20 %; hơn nữa, hoặc tên là bàn tay / mặt: không trả ảnh. Ra 17 "được" (nhìn mắt: 14 ổn; 3 hỏng vì mất khoen túi, đầu tay áo tối, nút dây sai chất), 24 "xem kỹ", 103 "không". Vẫn phải nhìn từng phần.
+- Lấp ổn: chuôi kiếm, bím tóc, vạt / tà áo, diềm, gáy sách, thân áo sau tay. Hỏng: đùi, bắp tay, tóc sau, tay áo dài, đầu dải lụa, bàn tay.
+- Cách gọi quyết định kết quả: giấu cả nền trong suốt quanh vật khỏi mô hình (`known=V`); tô trắng hoặc kéo màu mép ra nền thì viền đen / màu nền loang vào. Lấp từng lớp từ mép vào (16–32 px) không khá hơn.
+- **Cạnh gpt-image, cùng 10 phần, 1 lượt không ghi chú:** LaMa giữ đúng hình vì được cho sẵn hình khuất; gpt-image nét hơn, có viền, nhưng tự đổi mẫu (thêm dải đánh dấu sách, cổ áo mở) và không ép theo hình đích. Chưa phải so với quy trình `/tachlayer` đầy đủ. Vì vậy có gpt-image thì mặc định vẫn gpt-image; `ASSET_LAMA_SMALL=1` cho phép LaMa làm phần mức "được".
 
 ## xoá-nền — Xoá nền
 - Màu nền = k-means trên viền ảnh (chỉ giữ cụm ≥ 25 % cụm lớn nhất, nếu không ăn nhầm chân nhân vật bị khung cắt); chỉ xoá vùng NỐI với viền; dải mép ±2 px tính alpha rồi gỡ màu nền. Lỗ nền kín (kẽ tóc, khoảng giữa hai chân) và bóng đất KHÔNG tự xoá: phải xoá thêm tay. Không thấy nền (< 1 %) hoặc xoá > 97 % thì bỏ qua và báo.

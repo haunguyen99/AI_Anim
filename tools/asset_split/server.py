@@ -5,7 +5,7 @@ Chạy:  .venv/bin/python -I tools/asset_split/server.py   rồi mở http://127
 Cổng: ASSET_PORT (mặc định 8782). Dữ liệu: work/asset_split/<tên doc>/ (doc.json, layers/*.png, gen_mask.png, export/)
 
 API:
-  GET  /api/asset/info                  {codex: bool (có công cụ tạo ảnh), gen: gpt-image|codex|fake|null, docs: n}
+  GET  /api/asset/info                  {codex: bool (có công cụ tạo ảnh), gen: gpt-image|codex|lama|fake|null, docs: n}
   GET  /api/asset/docs                  danh sách doc đã lưu
   POST /api/asset/save   {name, w, h, layers:[{id,name,x,y,vis,opacity,png}], gen(png|null), view?}
   GET  /api/asset/load?doc=             {doc.json + layers[].png (dataURL) + gen}
@@ -165,6 +165,17 @@ def gen_job(job, b):
         os.makedirs(gd, exist_ok=True)
         layer = np.asarray(engine.from_dataurl(b["image"]))
         mask = mask_of(b["mask"])
+        if engine.gen_backend() == "lama":
+            job["msg"] = "Đang lấp bằng LaMa trên máy (lần đầu tải mô hình ~208 MB)"
+            m = mask > 127
+            solid = layer[..., 3] > 127
+            r = engine.lama_part(layer, solid & ~m, m, m, patch=bool(solid[~m].mean() > 0.98))   # layer đặc kín = vá nền
+            if r[0] is None:
+                raise RuntimeError("LaMa không lấp được chỗ này: " + r[1])
+            job["results"].append(dict(png=r[0], x=r[1], y=r[2], w=r[3], h=r[4]))
+            job["status"], job["msg"] = "done", "Đã lấp bằng LaMa" + (". Xem kỹ: " + r[5]["why"] if r[5]["why"] else "")
+            job["t"] = time.time() - job["t0"]
+            return
         prep = engine.gen_prepare(layer, mask)
         prompt = engine.build_prompt(b.get("prompt"), prep["key"])
         stamp = time.strftime("%H%M%S")
@@ -216,6 +227,21 @@ def complete_job(job, b):
                 if int(Hc.sum()) < max(40, 0.01 * n):
                     job["results"].append(dict(part=i, skip="không có phần nào nằm trước nó che nó (và chưa vẽ Vùng bù) nên không cần bù"))
                     continue
+                backend = engine.gen_backend()
+                if backend == "lama" or backend != "fake" and engine.lama_small():
+                    r = engine.lama_part(rgba, V, Hc, hid, name)
+                    if r[0] is not None and (backend == "lama" or r[5]["lama"] == "được"):
+                        w = [r[5]["why"]] if r[5]["why"] else []
+                        if hid is None or not hid.any():
+                            w.append("chưa tô ▨ Vùng bù nên chỉ lấp khe và dải mép mỏng")
+                        item = dict(part=i, png=r[0], x=r[1], y=r[2], w=r[3], h=r[4], cov=1.0, added=r[5]["added"])
+                        if w:
+                            item["warn"] = "lấp bằng LaMa, phóng to xem kỹ: " + "; ".join(w)
+                        job["results"].append(item)
+                        continue
+                    if backend == "lama":
+                        job["results"].append(dict(part=i, skip=r[1]))
+                        continue
                 objm = (b.get("mode") == "object")
                 if objm:   # "vẽ cả vật": phần được phép nhận = sau các phần che (dải rộng hơn) + nét Vùng bù
                     Hc2 = engine.hidden_candidates(V, occ, hid, int(np.clip(0.4 * L, 20, 220)))

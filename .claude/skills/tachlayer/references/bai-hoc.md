@@ -27,6 +27,9 @@ Mục: [cơ thể](#cơ-thể) · [vẽ lại mọi phần](#vẽ-lại) · [v�
 - **Áo / thân vừa thấy vừa bị che** (người béo đổi dáng tay, 2026-12-24): bản vẽ bù lệch ve cổ, túi, nút 10–15 px so với concept. Chỗ nhìn thấy dùng thẳng ảnh gốc, chỉ chỗ bị che dùng bản vẽ bù; kéo màu bản vẽ bù về ảnh gốc theo vùng, dời chi tiết lệch (túi, nẹp) cho trùng rồi mới trộn. Chỉ hợp khi giao đúng cỡ concept (1×). Model tự thêm nút áo: đếm lại nút.
 - Model trả tay / ống áo rời **không đúng ô, không đúng cỡ** (lệch tới 30 %): dò tỉ lệ + góc + dời theo ảnh dáng mới rồi ECC. Phần nào thấy trọn trong ảnh dáng mới (ống tay xa) thì cắt từ ảnh đó, không cần gen riêng.
 
+- **Tách tay buông khỏi thân** (người mặc vest, 2026-12-25): mặt nạ "bên phải đường may" không chặn dưới đã cắt cụt mũi giày; mọi ảnh cận tay, mặt đều sạch, chỉ director soi toàn thân mới thấy. Luôn trừ dựng F0 với ảnh gốc (`f0.py` của ca: đếm px lệch theo ô). Mép tay áo khuất sau vạt áo: kéo một đường **thẳng** từ khuỷu tới cổ tay, bám theo đường may thì tay giơ ra lộ mép gợn. Phần nới thêm tô bằng màu vải làm mờ, không kéo nguyên pixel tối ở đường may.
+- **Cổ sau cằm**: đầu nhấc 5–8 px là lộ; vẽ sẵn cột cổ + cánh cổ áo sau cằm, soi ở 6× (pixel bị kéo màu ra lấm tấm).
+
 ## mặc-quanh
 - **Khăn, nơ, tóc đuôi nằm trên vai**: đường vai bên dưới phải vẽ liền và sắc mép. Dáng gốc che kín nên không thấy; vai hạ + đuôi khăn nhấc là lộ mép nhoè, gãy bậc (director chặn 2026-12-24).
 - **Vật mặc quanh người phải vẽ như đang ÔM người, không vẽ như vật rời** (người dùng khoanh đai, cổ giày, gốc tóc 2026-12-23):

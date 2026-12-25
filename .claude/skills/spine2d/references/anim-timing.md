@@ -74,6 +74,7 @@ Mục: [Nhịp](#nhịp) · [Overlap và physics](#overlap-và-physics) · [Curv
 - **Gợn quanh vật nổi**: nửa vòng trái / phải (mép mờ ở tâm), sinh luân phiên, khoảng cách ngẫu nhiên có seed (tổng = độ dài loop), mỗi bên xoay vòng 3 slot. Vân nước vào bờ sớm hơn bọt cát.
 - **Thở**: `skillidle` (preset đứng).
 - **Ảnh đổi theo frame** (cánh quạt): đặt key sớm 0,0001 s, nếu không ảnh lệch một frame do làm tròn thời gian.
+- **Vẫy tay chào** (đã duyệt 2026-12-25, 54F = 1,8 s, lặp được): lấy đà 2F, giơ tới F13 (khuỷu dẫn, bàn tay rủ trễ, mở lòng ở F8), vẫy 2 nhịp × 14F, hạ F40–52, lắng tới F54. Chỉ cẳng tay lắc (61° ↔ 98°), bắp gần yên, bàn tay + ngón trễ theo. Vai, đầu lúc vẫy ≤ 4 px (người cao 1130 px): bản nhún 12–14 px bị trả "lắc nhiều quá". Nhịp 14–20F đều đọc tốt; cần ngắn thì **bớt nhịp và chồng giơ / hạ vào nhịp đầu / cuối**, đừng nén nhịp. Bàn tay trễ chưa kịp lắng ở frame cuối: ép độ trễ về 0 trong 4F cuối, đo lại F0 = F cuối.
 
 ## Bước đi, dừng, ngã
 
