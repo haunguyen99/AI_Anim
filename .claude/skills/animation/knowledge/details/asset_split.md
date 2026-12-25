@@ -1,6 +1,6 @@
 # Asset Split (tách asset 2D kiểu Photoshop)
 
-Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc: cắt vật ra khỏi ảnh thành layer đủ hình, bù phần bị che bằng model ảnh (`engine.run_gen`: skill `gpt-image` mặc định, Codex dự phòng, ép bằng `ASSET_GEN=gpt-image|codex`), xuất PSD cho Spine / Photoshop. Phần tạo ảnh đổi sang `gpt-image` ngày 2026-12-23.
+Trang `tools/asset_split/` (server 8782, `http://127.0.0.1:8782/asset`). Việc: cắt vật ra khỏi ảnh thành layer đủ hình, bù phần bị che bằng model ảnh (`engine.run_gen`: gpt-image mặc định, Codex dự phòng, ép bằng `ASSET_GEN=gpt-image|codex`; kiểm máy có gì: `tools/asset_split/check_machine.py`), xuất PSD cho Spine / Photoshop. Phần tạo ảnh đổi sang `gpt-image` ngày 2026-12-23. Script vẽ: `ASSET_GPT_IMAGE` → skill ở `~/.claude/skills/gpt-image/` → `tools/gpt_image.py` của repo (từ 2026-12-25, trước đó máy khác kéo repo về là không có gì để vẽ); địa chỉ + khoá lấy từ cấu hình Claude Code của máy, chưa có thì coi như không có gpt-image.
 
 ## luồng-làm — Luồng làm
 1. Mở / kéo thả / dán ảnh (hoặc Doc trống, Doc mới từ clipboard Ctrl+Shift+V). Ctrl+V khi đã có doc = thêm layer.

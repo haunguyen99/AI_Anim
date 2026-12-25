@@ -2,7 +2,7 @@
 
 - region():   Auto Region, chọn vùng màu liền kề, bị chặn bởi cạnh (như Object Selection của Photoshop, bản OpenCV)
 - grabcut():  tinh chỉnh vùng chọn thô (lasso / brush) bám đúng mép vật
-- run_gen():  gọi model ảnh: skill gpt-image (mặc định, chạy song song được) hoặc Codex CLI (dự phòng); ép bằng ASSET_GEN=gpt-image|codex
+- run_gen():  gọi model ảnh: gpt-image (mặc định, chạy song song được; tools/gpt_image.py) hoặc Codex CLI (dự phòng); ép bằng ASSET_GEN=gpt-image|codex
 - gen_*():    gen lại phần khuyết qua run_gen(): cắt ô vuông quanh vùng, tô magenta vùng cần gen,
               ghép kết quả CHỈ trong vùng đó (ngoài vùng giữ nguyên pixel gốc)
 - export_psd(): PSD nhiều layer (psd-tools) + PNG từng layer đã cắt sát + layers.json (toạ độ)
@@ -216,15 +216,34 @@ def build_prompt(user, key, has_mag=True):
     return s
 
 
-GPT_IMAGE = os.path.expanduser(os.environ.get("ASSET_GPT_IMAGE") or "~/.claude/skills/gpt-image/gpt_image.py")
+_SKILL_GPT = os.path.join(os.path.expanduser("~"), ".claude", "skills", "gpt-image", "gpt_image.py")
+_REPO_GPT = os.path.normpath(os.path.join(HERE, "..", "gpt_image.py"))
+
+
+def gpt_image_script():
+    """Script vẽ gpt-image dùng được trên máy này, hoặc None. Thứ tự: ASSET_GPT_IMAGE -> skill ở máy -> tools/gpt_image.py của repo.
+    Có file mà máy chưa có địa chỉ + khoá API thì vẫn là None."""
+    own = os.environ.get("ASSET_GPT_IMAGE")
+    if own:   # người dùng tự chỉ script: tự lo cấu hình của nó
+        own = os.path.expanduser(own)
+        return own if os.path.isfile(own) else None
+    try:
+        import gpt_image
+        c = gpt_image.find_config()
+    except ImportError:
+        return None
+    if not c:
+        return None
+    # skill ở máy chỉ biết cặp ANTHROPIC_*; cấu hình riêng cho ảnh (GPT_IMAGE_*) thì phải dùng bản của repo
+    return _SKILL_GPT if c[2] == "ANTHROPIC_BASE_URL" and os.path.isfile(_SKILL_GPT) else _REPO_GPT
 
 
 def gen_backend():
-    """'fake' | 'gpt-image' | 'codex' | None. Mặc định gpt-image nếu máy có skill, không thì Codex."""
+    """'fake' | 'gpt-image' | 'codex' | None. gpt-image khi máy có cấu hình dùng được (không hỏi mạng; muốn chắc thì check_machine.py), không thì Codex."""
     if os.environ.get("ASSET_FAKE_CODEX"):
         return "fake"
     want = os.environ.get("ASSET_GEN")
-    if want != "codex" and os.path.isfile(GPT_IMAGE):
+    if want != "codex" and gpt_image_script():
         return "gpt-image"
     if want == "gpt-image":
         return None
@@ -251,13 +270,13 @@ def run_gen(prompt, in_png, out_png, key=None, timeout=600, size="1024x1024", ra
     size: 1024x1024 (thật ra nhận 1254x1254), 1536x1024, 1024x1536; xin lớn hơn vẫn chỉ được các cỡ này."""
     b = gen_backend()
     if b is None:
-        raise RuntimeError("Máy này chưa có công cụ tạo ảnh (skill gpt-image hoặc Codex)")
+        raise RuntimeError("Máy này chưa có công cụ tạo ảnh (gpt-image hoặc Codex): chạy tools/asset_split/check_machine.py để xem cách nối")
     if b != "gpt-image":
         return run_codex(prompt, in_png, out_png)
     if os.path.exists(out_png):   # script không ghi đè
         os.remove(out_png)
     ins = [in_png] if isinstance(in_png, str) else list(in_png)
-    cmd = [sys.executable, GPT_IMAGE, "--prompt", prompt, "--size", size, "--out", os.path.abspath(out_png)]
+    cmd = [sys.executable, gpt_image_script(), "--prompt", prompt, "--size", size, "--out", os.path.abspath(out_png)]
     for f in ins:
         cmd += ["--image", os.path.abspath(f)]
     try:

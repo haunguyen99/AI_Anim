@@ -21,6 +21,12 @@ Thêm 5 ca nhiều lớp (90–112 layer: người cưỡi thú, giáp samurai, 
 
 ## Quy trình
 
+### 0. Kiểm máy (trước mọi việc, vài giây)
+`.venv/Scripts/python.exe -I tools/asset_split/check_machine.py` rồi nói với người dùng: máy đang vẽ bù bằng gì, thiếu gì.
+- **gpt-image** (đường chính): dùng chung địa chỉ + khoá API của team đã cấu hình cho Claude Code, không cài thêm. Máy đăng nhập Claude bằng tài khoản thường: đặt thêm cặp `GPT_IMAGE_*` theo lời lệnh kiểm in ra, không đổi cách đăng nhập. Khoá do người dùng tự dán vào file, không dán vào chat.
+- **Codex**: dự phòng, chậm, từng ảnh một.
+- **Chưa có gì**: dừng ở bước 2 (bảng tách, khung khớp) và nói rõ, đừng giao phần khuất lấp tạm. **Không tự tải mô hình khác** (rembg, BiRefNet, ISNet): một máy đã làm vậy (2026-12), chúng chỉ tách nền, kết quả tách kém.
+
 ### 1. Nhận việc (hỏi gộp một lần)
 - Danh sách anim, có buông / đổi vũ khí không, có hạ khiên không, cỡ hiển thị trong game. Chưa có thì tạm tính idle + đánh và nói rõ.
 - Số ảnh AI sẽ tốn (ước ~10 cho một nhân vật mặc giáp; mỗi ảnh ~1 phút). Ca đầu tốn 24 vì làm lại nhiều.
