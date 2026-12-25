@@ -1,6 +1,7 @@
 """Bộ canh HorusChat chạy ngầm từ lúc mở máy (không cần phiên Claude). Chỉ ĐỌC, không đăng gì lên HorusChat.
 
 Dùng đúng bộ lọc của tools/horuschat_watch.py (tag, nhắn riêng, nhắc tên, trả lời tin của bạn, thread đã tham gia, lời mời).
+Thêm (Hậu duyệt 2026-12-24): mọi tin của Hậu trong phòng nhóm mà tài khoản đang canh đã vào, dù không tag và không ở thread đang theo.
 Có tin mới liên quan thì: hiện thông báo Windows + ghi một dòng JSON vào work/store/_sys/watch/horuschat_inbox.jsonl.
 Mốc riêng: horuschat_daemon.json (không đụng mốc của horuschat_watch.py); nhật ký horuschat_daemon.log; một bản chạy (khoá).
 
@@ -21,6 +22,8 @@ DIR = os.path.join(ROOT, "work", "store", "_sys", "watch")
 STATE = identity.state_path(os.path.join(DIR, "horuschat_daemon.json"))
 INBOX = identity.state_path(os.path.join(DIR, "horuschat_inbox.jsonl"))
 LOG = identity.state_path(os.path.join(DIR, "horuschat_daemon.log"))
+HAU = "@haunv:localhost"
+WHY_HAU = "Hậu nhắn trong phòng nhóm, không tag"
 LOCK = identity.state_path(os.path.join(DIR, "horuschat_daemon.lock"))
 
 
@@ -69,6 +72,28 @@ def new_cursor(hc, st):
     save(st)
 
 
+def pick(hc, me, events, threads, cache):
+    """Lọc tin cần báo: [(lý do, tin)]. Thread đang theo (`threads`) được bổ sung tại chỗ."""
+    found = []
+    for ev in events:
+        troot = W.thread_of(ev)
+        sender = (ev.get("sender") or {}).get("user_id")
+        if sender == me["user_id"]:
+            if troot:
+                threads.add(troot)
+            continue
+        why = W.reason(hc, me, ev, cache)
+        if not why and troot and troot in threads:
+            why = "tin trong thread bạn tham gia"
+        if why:
+            if troot:
+                threads.add(troot)
+            found.append((why, ev))
+        elif sender == HAU and ev.get("type") == "message":  # không theo thread này: tin của người khác trong đó vẫn không báo
+            found.append((WHY_HAU, ev))
+    return found
+
+
 def main():
     once = "--once" in sys.argv
     if not once and not lock():
@@ -92,20 +117,8 @@ def main():
             r = hc.call("GET", "/v1/developer/events", params={
                 "after": st["cursor"], "wait": 0 if once else W.WAIT, "limit": 200,
                 "addressed_only": False, "include_own": True}, timeout=W.WAIT + 20)
-            found, threads = [], set(st.get("threads") or [])
-            for ev in r.get("events") or []:
-                troot = W.thread_of(ev)
-                if (ev.get("sender") or {}).get("user_id") == me["user_id"]:
-                    if troot:
-                        threads.add(troot)
-                    continue
-                why = W.reason(hc, me, ev, cache)
-                if not why and troot and troot in threads:
-                    why = "tin trong thread bạn tham gia"
-                if why:
-                    if troot:
-                        threads.add(troot)
-                    found.append((why, ev))
+            threads = set(st.get("threads") or [])
+            found = pick(hc, me, r.get("events") or [], threads, cache)
             st["threads"] = sorted(threads)[-500:]
             if r.get("next_cursor"):
                 st["cursor"] = r["next_cursor"]

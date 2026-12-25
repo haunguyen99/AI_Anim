@@ -111,7 +111,7 @@ def main():
     first = len(refs) + 1
     refs += concepts
     if keypose.CONCEPT_TAG not in prompt:
-        prompt += keypose.concept_text(list(range(first, first + len(concepts))))
+        prompt += keypose.concept_text(list(range(first, first + len(concepts))), keypose.hidden_for(jd))
     prev_img = keypose_chain.img_path(jd, prev["name"]) if prev else None
     if master and (not prev or master["name"] != prev["name"]) and not new_view:
         refs.append(keypose_chain.img_path(jd, master["name"]))

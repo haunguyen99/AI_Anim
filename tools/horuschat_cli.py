@@ -1,6 +1,6 @@
 """HorusChat bằng dòng lệnh cho phiên con (phiên nền không nạp MCP): nhận tin, đọc lịch sử, soạn NHÁP, gửi sau khi người dùng duyệt.
 
-  python -I tools/horuschat_cli.py wait [--timeout 600]      # chờ tin mới (hộp thư của bộ canh nền), in mỗi tin một dòng JSON
+  python -I tools/horuschat_cli.py wait [--timeout 600]      # chờ tin mới (hộp thư của bộ canh nền), in mỗi tin một dòng JSON; gồm cả tin của Hậu trong phòng nhóm dù không tag
   python -I tools/horuschat_cli.py rooms [lọc]               # phòng đã vào
   python -I tools/horuschat_cli.py history <phòng> [--limit 30] [--thread <event_id>]
   python -I tools/horuschat_cli.py draft --room <phòng> --text "..." [--thread <event_id>] [--mention @a:host,@b:host] [--why "..."]   # soạn nháp, KHÔNG gửi
@@ -11,6 +11,7 @@
   python -I tools/horuschat_cli.py who <tên>   # tìm user_id để --mention
   python -I tools/horuschat_cli.py download --room <phòng> --event <event_id> --out <thư mục> [--url mxc://..]   # tải file đính kèm
   python -I tools/horuschat_cli.py sendfile --room <phòng> --file <đường dẫn> [--text ..] [--thread ..] [--mention ..] [--max-mib N]   # gửi file (mặc định <=10 MiB), chỉ khi người dùng đã nói rõ
+  python -I tools/horuschat_cli.py join <room_id>            # nhận lời mời vào phòng (chat riêng: tự nhận; phòng nhóm: hỏi Hậu)
   python -I tools/horuschat_cli.py reject <id nháp> [lý do]  # bỏ nháp
 
 Danh tính: theo tools/identity.py (--profile / AI_PROFILE / tools/.profile). Nháp: work/store/_sys/watch/horuschat_drafts[_<danh tính>].json
@@ -280,7 +281,14 @@ def cmd_reject(args):
     out({"đã bỏ": d["id"]})
 
 
-CMDS = {"wait": cmd_wait, "rooms": cmd_rooms, "history": cmd_history, "draft": cmd_draft,
+def cmd_join(args):
+    """Nhận lời mời vào phòng (Hậu cho phép 2026-12-24: lễ tân tự nhận lời mời chat riêng)."""
+    if not args:
+        sys.exit("join <room_id>")
+    out(HorusChat().call("POST", f"/v1/developer/rooms/{q(args[0])}/join", body={}))
+
+
+CMDS = {"join": cmd_join, "wait": cmd_wait, "rooms": cmd_rooms, "history": cmd_history, "draft": cmd_draft,
         "drafts": cmd_drafts, "send": cmd_send, "say": cmd_say, "who": cmd_who, "download": cmd_download, "sendfile": cmd_sendfile, "reject": cmd_reject}
 
 if __name__ == "__main__":

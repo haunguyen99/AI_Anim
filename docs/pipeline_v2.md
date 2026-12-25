@@ -20,10 +20,11 @@ Quy trình A (từ video ref) đầy đủ, và sơ đồ ba quy trình. Công c
 5. **Mỗi góp ý thành dữ liệu:** frame, bộ phận, vấn đề, cách sửa. Bài học chung ghi vào skill.
 6. Người dùng chỉnh tay bất kỳ lúc nào; Claude đọc lại key và không ghi đè.
 
-## 2. Quy trình A: 7 bước, 3 cổng duyệt
+## 2. Quy trình A: 8 bước, 4 cổng duyệt
 ```
- 1 Intake ─► 2 Phân tích ref ─►[DUYỆT 1]─► 3 Rig & camera ─► 4 P0 + Blocking ─►[DUYỆT 2]
-          ─► 5 Spline + Polish ─► 6 QA + Playblast ─►[DUYỆT 3]─► 7 Export
+ 1 Intake ─► 2 Phân tích ref ─►[DUYỆT 1]─► 3 Rig & camera ─► 3b Ảnh pose chính + GIF ─►[DUYỆT GIF]
+          ─► 4 P0 + Blocking ─►[DUYỆT 2]
+          ─► 5 Spline + Polish ─► 6 QA + Playblast ─►[DUYỆT 3]─► Vải (nếu có, mục 2D) ─► 7 Export
                       ▲                                   │
                       └────── góp ý (frame/bộ phận) ◄─────┘
 ```
@@ -64,14 +65,24 @@ Mỗi bộ phận ghi theo một mẫu:
 - Rig: `/rig`, `/frolvy_rig`. Ngay sau khi rig: khai báo **trục và giới hạn khớp theo model** (đề xuất của người dùng), kiểm **chiều gập ở rest** cho từng tay / chân (rig boss chùy gập khuỷu trái ra sau).
 - Tự kiểm rig: hạ hông 4 cm thì chân trượt 0; cổ tay trượt trên prop 0; không đỉnh thân nằm trong prop ở pose gốc.
 
+### Bước 3b. Ảnh pose chính + GIF ▸ **DUYỆT GIF** (Hậu 2026-12-23, cho mọi clip AI tự dựng pose, kể cả khi có video ref)
+1. **Tắt phụ kiện che người** (áo choàng, khăn, váy, giáp rời) trên bản sao file Rig, rồi chụp **T-pose** làm mẫu vẽ. Giữ body, đầu và vũ khí.
+2. **Vẽ các pose chính** của từng anim dựa trên ảnh chụp đó và bản phân tích đã chốt.
+3. **Ghép thành một GIF cho mỗi anim**, đúng thứ tự và đúng nhịp trong bảng timing, có tên pose và số frame.
+4. Director chấm, rồi gửi người dùng duyệt GIF. Chưa duyệt thì chưa dựng pose 3D.
+
+Cách làm, lệnh và lỗi hay gặp: `gdd_stage0.md#body-base`. Quy trình B (người dùng đã key blocking) không cần bước này.
+
 ### Bước 4. P0 + Blocking (stepped) ▸ **DUYỆT 2**
+- **Dựng theo ảnh pose đã duyệt**, tầm với và chiều dài vũ khí lấy theo rig. So ảnh với model ở cùng góc, rồi chụp góc ngang, trên, chính diện từ model để kiểm chiều sâu. Bật lại phụ kiện để soi chạm trước khi gửi.
 - **P0 dựng từ dưới lên: thế đứng trước.** Đo vị trí từng bàn chân, hướng hông và ngực ở góc top và góc nghiêng, rồi mới tới sống, đầu, tay, prop. Không mặc định đứng chính diện (Idle: bản gốc xoay hông 20°, chân so le 50 cm; P0 chính diện làm mọi sửa sau đó chỉ là bù sai).
 - **Kiểm P0 trước tiên**, cả prop: prop lệch 15–17 cm ở P0 thì mọi key kế thừa. Đặt REF cạnh ANIM ở **cả góc top và góc game**; front và bên che lỗi chiều sâu.
 - Key extreme và breakdown theo `analysis.json`, stepped. Thứ tự mỗi pose: chân + hông → prop (đo trục) → thân + đầu (đo đỉnh đầu; xoắn đọc bằng mắt) → tay (giải, không ép) → nhìn cận. Chi tiết: `review_process.md#coarse-to-fine`, `arms_hands.md`.
+- **Đòn đánh, ở cả ba quy trình (Hậu 2026-12-23):** trước khi gửi key pose 3D hoặc blocking, vẽ line of action và đường mũi vũ khí ở 3 góc (ngang, trên, chính diện), soi lấy đà và lực trước lỗi kỹ thuật. Chưa có hình thì chưa gọi director, chưa gửi duyệt. Cách soi: `attack.md#force-check`.
 - Playblast stepped cạnh ref → người dùng duyệt pose và timing.
 
 ### Bước 5. Spline + Polish
-Overlap theo chuỗi, ease, arc, secondary, trọng lượng: `timing_spline.md`. Không đổi pose đã duyệt: `review_process.md#keep-user-keys`.
+Overlap theo chuỗi, ease, arc, trọng lượng của thân, tay, prop: `timing_spline.md`. Không đổi pose đã duyệt: `review_process.md#keep-user-keys`. Vải và phụ kiện để sau khi thân đã chốt (mục 2D).
 
 ### Bước 6. QA + Playblast ▸ **DUYỆT 3**
 | Kiểm tra | Ngưỡng |
@@ -96,16 +107,41 @@ Overlap theo chuỗi, ease, arc, secondary, trọng lượng: `timing_spline.md`
 ```
  F1 AI rig trên Frolvy ─►[DUYỆT RIG]─► F2 Người dùng key ─►["KEY XONG"]─► F3 FBX → Studio ─►[KHỚP FILE]
    ─► 2 Phân tích ─►[DUYỆT PHÂN TÍCH]─► 3 Sửa lỗi ─► 4 Pose chuyển tiếp ─► 5 Trọng lượng ─►[DUYỆT 75%]
-   ─► 6 Spline + polish ─►[DUYỆT POLISH]─► 7 FBX
+   ─► 6 Spline + polish ─►[DUYỆT POLISH]─► Vải (nếu có, mục 2D) ─► 7 FBX
 ```
 Team đưa sẵn FBX blocking thì vào thẳng [KHỚP FILE]. File blocking là chuẩn về pose và timing. Chi tiết: `.claude/skills/animation/knowledge/details/user_blocking.md`.
 
 ## 2C. Quy trình C: chỉ có yêu cầu bằng lời (2026-10-24)
 ```
- C1 Intake gộp ─► C2 Thiết kế + timing ─►[DUYỆT]─► C2b Ảnh key pose ─►[DUYỆT ẢNH]─► C3 Pose 10% ─►[DUYỆT POSE]
+ C1 Intake gộp ─► C2 Thiết kế + timing ─►[DUYỆT]─► C2b Ảnh pose chính + GIF ─►[DUYỆT GIF]─► C3 Pose 10% ─►[DUYỆT POSE]
    ─► C4 Blocking 25–50% ─►[DUYỆT BLOCKING]─► nhánh B bước 3–7
 ```
 Chi tiết: `.claude/skills/animation/knowledge/details/text_brief.md`. Có GDD: `.claude/skills/animation/knowledge/details/gdd_stage0.md` chạy trước.
+
+## 2D. Áp dụng cho cả ba quy trình: nhiều clip, vải, SyncSketch (Hậu chốt 2026-12-22 và 2026-12-23)
+```
+ Blocking TẤT CẢ clip (một Agent) ─►[CHỐT BLOCKING]─► Hỏi: chia polish không? ─► Spline + polish từng clip
+   ─► Ghép, kiểm thế nối ─► Director ─►[CHỐT POLISH]─► Vải + phụ kiện ─►[CHỐT VẢI]─► Xuất
+ Mỗi lần người dùng CHỐT một bước ─► đưa đúng video đã chốt của bước đó lên SyncSketch
+```
+
+**Nhiều clip của một nhân vật**
+1. **Một Agent blocking tất cả clip**, để cùng một chất diễn và cùng thế nối. Gửi người dùng chốt ý tưởng cả bộ.
+2. Blocking đã chốt thì hỏi một câu: có chia polish cho nhiều Agent không. Chỉ một clip hoặc các clip ngắn thì không chia.
+3. Trước khi chia, ghi vào kế hoạch: pose nối (đầu / cuối mỗi clip), mốc frame, điểm trúng đòn. Mỗi Agent một clip, một file riêng, tối đa 2 Agent cùng lúc (`jobs.py split`, cần có thẻ việc; không có thẻ thì làm lần lượt trong một phiên).
+4. Agent clip chỉ làm spline + polish phần thân, giữ nguyên pose và frame đã chốt.
+5. Agent chính ghép và kiểm: pose chốt không đổi, thế nối khớp nhau, cùng chất diễn. Đủ clip mới gọi director rồi gửi duyệt.
+
+**Vải và phụ kiện làm sau cùng**, kể cả khi chỉ có một clip: tắt vải khi blocking và polish, thân chốt rồi mới làm (`/clothphysics`), một Agent làm cho mọi clip, không đổi key thân. Thân đổi thì chạy lại vải.
+
+**Chốt bước nào, đưa video bước đó lên SyncSketch** (blocking, spline, polish, vải, bản cuối)
+- Chỉ khi người dùng chốt rõ cả bước. Khen, hoặc duyệt một phần (vd chỉ tay trái), thì chưa phải chốt: hỏi lại. Bản chưa chốt không đưa lên.
+- Đưa đúng file người dùng đã xem, có số frame trên hình, mỗi clip một video, không render lại.
+- Dự án SyncSketch = game, review = nhân vật (`Hero_<Tên>`), file `Hero_<Tên>_<Clip>_<bước>`. Không chắc game nào thì hỏi, không đoán.
+- Có thẻ việc: `jobs.py chot <id> <bước> --file <video>`. Không có thẻ: `tools/syncsketch/ss_chrome.py upload <dự án> <review> <video>`, tự đặt tên file theo quy ước trên.
+- Lỗi hoặc hết đăng nhập thì báo người dùng, không nói "đã lên". Mới kiểm trên Linux.
+
+Chi tiết cho việc nhận qua chat: `docs/quy_trinh_nhan_viec_horuschat.md`.
 
 ## 3. Phân vai
 | Việc | Ai làm |

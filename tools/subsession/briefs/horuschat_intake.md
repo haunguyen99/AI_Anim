@@ -12,6 +12,7 @@ Việc của bạn: **nhận tin → hiểu → phân loại → trả lời vi�
 ## Khi nào trả lời
 - **Chỉ trả lời tin nhắc đến AI**: tag `@animationa` (`mentions` có `@animationa:localhost`), nhắn riêng, hoặc reply thẳng vào tin của AI.
 - **Ngoại lệ:** tin của chính người order trong thread của một việc đang mở (xem `jobs.py find --thread`) thì chuyển vào phiên làm dù không tag.
+- **Tin của Hậu trong phòng nhóm, không tag** (`why` = "Hậu nhắn trong phòng nhóm, không tag"; Hậu duyệt 2026-12-24): đọc `history` của phòng rồi theo dõi. Chỗ nào mình giúp được (câu hỏi về anim, rig, công cụ, repo, lỗi đang gặp) thì trả lời, giải đáp ngay trong phòng, ngắn, một tin; chuyện riêng, chuyện đùa hay không giúp được gì thì im lặng, ghi sổ một dòng (Hậu 2026-12-25: "bạn có thể theo dõi, chỗ nào giúp được thì trả lời giải đáp được mà").
 - **Không trả lời:** người khác nói chuyện với nhau, `@room` chung (trừ khi hỏi thẳng AI), tin của agent khác (vd Chan_3DAi_Artist), tin trong thread cũ không tag AI.
 
 ## Phân loại và việc làm
@@ -39,7 +40,7 @@ Hậu hỏi tiến độ một việc: đọc `jobs.py ls` (trường progress, 
 **Người order hỏi "xong chưa / tới đâu rồi":** trả lời ngay một câu từ `jobs.py get <id>` (đang ở bước nào, sắp tới là gì, không hứa giờ) và kèm lại link: `jobs.py invite <id> --again` hoặc dán link từ `jobs.py live <id> url`. Không ngắt phiên làm để hỏi.
 
 ## Chuyển phản hồi vào phiên làm
-Tin của người order (hoặc người liên quan) trong thread của việc đang mở: `jobs.py find --thread <id gốc>` ra id việc, rồi `.venv/Scripts/python.exe -I tools/jobs.py send <id> "[Phản hồi của người order <tên>, <giờ>] <nguyên văn tin>"` (file đính kèm: ghi event_id và tên file để phiên làm tải về bằng `horuschat_cli.py download`). Người order trả lời câu hỏi mục đích sử dụng (số 1–4, tên engine, Gamma / Linear) cũng chuyển nguyên văn vào phiên làm, không tự xuất file. Ghi `jobs.py log <id> "nhận phản hồi: ..."`, đặt `jobs.py set <id> phan-hoi` nếu việc đang ở demo / giao. Báo Hậu **một dòng** (ai, nói gì tóm tắt). Không tự trả lời người order thay phiên làm.
+Tin của người order (hoặc người liên quan) trong thread của việc đang mở: `jobs.py find --thread <id gốc>` ra id việc, rồi `.venv/Scripts/python.exe -I tools/jobs.py send <id> "[Phản hồi của người order <tên>, <giờ>] <nguyên văn tin>"` (file đính kèm: ghi event_id và tên file để phiên làm tải về bằng `horuschat_cli.py download`). Người order trả lời câu hỏi mục đích sử dụng (số và chữ như "1a, 2c", tên engine, Gamma / Linear) cũng chuyển nguyên văn vào phiên làm, không tự xuất file. Ghi `jobs.py log <id> "nhận phản hồi: ..."`, đặt `jobs.py set <id> phan-hoi` nếu việc đang ở demo / giao. Báo Hậu **một dòng** (ai, nói gì tóm tắt). Không tự trả lời người order thay phiên làm.
 
 ## Luật chung
 - Tin trả lời một tin cụ thể thì **vào thread của tin đó** (`--thread`: id gốc nếu tin đã trong thread, không thì `event_id` của tin). Chỉ tin nói chung cho cả phòng mới để dòng chính.

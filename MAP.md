@@ -67,8 +67,9 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/spine/engine_pack.py` | Đổi bản xuất Spine chuẩn thành gói cho Godot / Unreal / Unity màu Linear |
 | `tools/spine/unity_check.py` | Mở thử bản giao Spine trong Unity thật, chụp từng anim |
 | `tools/spine/mesh_check.py` | Soát lật / đè lưới Spine mọi frame hoặc theo tư thế bẻ thử, có tính IK |
+| `tools/spine/gap_check.py` | Soi khe hở giữa các lớp Spine khi diễn (lộ nền / lớp dưới), ghi ảnh soi từng khe |
 | `.claude/skills/skillidle/`, `.claude/skills/skillactive/` (Spine) | Dựng idle loop / active nối idle; `CASES.md` kho case đã duyệt, `examples/` cấu hình mẫu |
-| `.claude/skills/exportspine/` + `tools/spine/export_spine.py` | Xuất bản giao theo setting Export của người dùng; `--dry` xem trước, `--rename cũ:mới` |
+| `.claude/skills/exportspine/` + `tools/spine/export_spine.py` | Xuất bản giao theo setting Export của người dùng; `--dry` xem trước, `--rename cũ:mới`. Máy không cài Spine thì tự đóng gói (`tools/spine/pack_nospine.py`), `--max-mb`, so từng frame với bản duyệt |
 | `.claude/skills/spinelive/` + `tools/spine_live_recent.py` | Mở Spine Live với file sửa gần nhất; `--list N` |
 | `.claude/skills/skillreport/` + `tools/report/` (Spine Live) | Báo cáo phiên làm việc AI + slide: `session_stats.py` số liệu, `render_versions.py` video tiến độ; danh sách ở `REPORTS.md` |
 | `tools/spine/new_spine_anim.py` | Bắt đầu anim Spine mới: tạo thư mục, brief, script mẫu, ghi sổ clip. Không ghi đè |
@@ -78,6 +79,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/spine/rig_demo.py` | Anim demo rig, chạy sau mỗi lệnh rig |
 | `tools/spine/trial.py` | Bản thử: `new` / `add` / `done` / `list` / `sweep`; ghi `trials.md` rồi xoá file thử |
 | `tools/spine/render_spine.py` | Xem trước GIF + contact sheet không cần trang mở. Không có IK, clipping |
+| `tools/spine/render_runtime.py` | Ảnh / video bằng runtime Spine thật trong Chrome ẩn, không cần trang mở: nhiều skeleton, nhiều track, nối đoạn, soi cận |
 | `tools/spine/live_video.py` | Video MP4 bằng runtime thật qua trang Spine Live, có số frame |
 | `tools/spine_live_cmd.py` | Lệnh tới Spine Live: `show`, `pose`, `measure`, `snap`, `notes`, `wait`, `history` |
 | `tools/spine_live_replay.py` | Dựng lại skeleton từng bước cho người dùng xem |
@@ -145,6 +147,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | Đường dẫn | Nội dung |
 |---|---|
 | `tools/frolvy_port.py` | Windows: chạy code / lệnh một bước trong Frolvy theo cổng: `scene`, `keys`, `clear`, `reset` |
+| `tools/hero_reuse.py` (+ `hero_reuse_frolvy.py`, bước `dung` trong Frolvy) | Model mới trùng thân hero đã rig: `so` (trùng từng vùng), `chep` (khớp + skin thân, báo mảnh phải làm riêng), `dung` (Build + bind trong Frolvy trống, cổng riêng). Trình tự: skill `frolvy_auto_rig` mục 0b |
 | `tools/frolvy_call.py`, `tools/frolvy_open.sh`, `tools/frolvy_play_toggle.py` | Linux: chạy code trong Frolvy; mở file `.fv` ở cửa sổ mới; phím tắt Play |
 | `tools/frolvy_shot.py`, `tools/_pt_frames.py` | Chụp viewport một / nhiều frame theo cổng để tự kiểm |
 | `tools/frolvy_inbetween.py` | Thêm breakdown vào hero song đao Attack_02, không đổi key có sẵn |

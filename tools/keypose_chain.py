@@ -8,6 +8,8 @@
 
   .venv/Scripts/python.exe -I tools/keypose_chain.py check <job> <anim>      # đọc/đo cả chuỗi (không gọi Codex)
   .venv/Scripts/python.exe -I tools/keypose_chain.py measure ảnh.png ...
+  .venv/Scripts/python.exe -I tools/keypose_chain.py gif <job> <anim> [--view q34] [--out file.gif] [--hold 0.9]
+      # ghép ảnh các pose chính thành GIF cho người dùng duyệt: một lượt chậm (mỗi pose --hold giây), rồi hai lượt đúng nhịp theo bảng pha; có tên pose + số frame
 """
 import json, os, re, shutil, sys
 
@@ -305,11 +307,85 @@ def summary(rec):
     return s
 
 
+def _font(size):
+    from PIL import ImageFont
+    for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "C:/Windows/Fonts/arial.ttf"):
+        if os.path.isfile(f):
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default(size)
+
+
+def make_gif(items, frames, fps, out, hold=0.9, height=640):
+    """items = [(frame, tên pose, đường dẫn ảnh)] theo thứ tự frame. Lượt 1 chậm, lượt 2-3 đúng nhịp. Trả số giây của một lượt đúng nhịp."""
+    from PIL import ImageDraw
+    base = []
+    w0 = None
+    for f, name, p in items:
+        im = Image.open(p).convert("RGB")
+        im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+        w0 = w0 or im.width
+        if im.width != w0:   # khổ khác key đầu: đặt giữa, không kéo méo
+            c = Image.new("RGB", (w0, height), im.getpixel((0, 0)))
+            c.paste(im, ((w0 - im.width) // 2, 0))
+            im = c
+        base.append(im)
+    font = _font(20)
+
+    def tag(im, text):
+        im = im.copy()
+        d = ImageDraw.Draw(im)
+        d.rectangle([(0, 0), (d.textlength(text, font=font) + 20, 32)], fill=(20, 20, 20))
+        d.text((10, 4), text, font=font, fill=(255, 255, 255))
+        return im
+
+    seq, dur = [], []
+    label = [f"F{f} / {frames}  {name}" for f, name, _ in items]
+    for im, t in zip(base, label):
+        seq.append(tag(im, "CHẬM  " + t))
+        dur.append(int(hold * 100) * 10)
+    ends = [i[0] for i in items[1:]] + [max(frames + 1, items[-1][0] + 1)]
+    t0 = items[0][0]
+    cs = [round((e - t0) * 100 / fps) for e in ends]   # mốc theo 1/100 s (đơn vị của GIF), cộng dồn nên không trôi nhịp
+    real = [max(2, b - a) * 10 for a, b in zip([0] + cs, cs)]
+    for _ in range(2):
+        for im, t, d in zip(base, label, real):
+            seq.append(tag(im, "ĐÚNG NHỊP  " + t))
+            dur.append(d)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    seq[0].save(out, save_all=True, append_images=seq[1:], duration=dur, loop=0, disposal=1)
+    return sum(real) / 1000
+
+
+def gif(job, clip, view="", out=None, hold=0.9):
+    jd = keypose.job_dir(job)
+    e = keypose._entry(keypose._cfg(jd), clip) or {}
+    suffix = "" if not view or view == keypose.views_cfg(jd)["main"] else "__" + view
+    items, miss = [], []
+    for p in phases(jd, clip):
+        if not p.get("key"):
+            continue   # pha chuyển tiếp: giữ ảnh pose trước
+        n = chosen(jd, job, p["key"], suffix)
+        if n:
+            items.append((int(p.get("f") or 0), p.get("name") or p["key"], img_path(jd, n)))
+        else:
+            miss.append(p["key"])
+    if miss or not items:
+        sys.exit("Chưa ghép GIF được, thiếu ảnh: " + (", ".join(miss) or "chưa có pose nào trong bảng pha"))
+    out = out or os.path.join(jd, "review", f"{clip}_keypose{suffix}.gif")
+    frames, fps = int(e.get("frames") or items[-1][0]), float(e.get("fps") or 30)
+    s = make_gif(items, frames, fps, out, hold)
+    print(f"{out}: {len(items)} pose, {frames}F @ {fps:g} fps, một lượt đúng nhịp {s:.2f} s, {os.path.getsize(out) / 2 ** 20:.1f} MB")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) >= 3 and sys.argv[1] == "measure":
         for p in sys.argv[2:]:
             print(p, json.dumps(measure(p)))
+        return
+    if len(sys.argv) >= 4 and sys.argv[1] == "gif":
+        o = dict(zip(sys.argv[4::2], sys.argv[5::2]))
+        gif(sys.argv[2], sys.argv[3], o.get("--view", ""), o.get("--out"), float(o.get("--hold", 0.9)))
         return
     if len(sys.argv) >= 4 and sys.argv[1] == "check":
         job, clip = sys.argv[2], sys.argv[3]

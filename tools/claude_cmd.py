@@ -2,15 +2,17 @@
 
   python -I tools/claude_cmd.py run <tên-ngắn-không-dấu> @<file brief>     # tạo phiên, in id
   python -I tools/claude_cmd.py run <tên-ngắn-không-dấu> "<brief ngắn>"
-  python -I tools/claude_cmd.py ls [lọc]                      # phiên đã tạo + trạng thái + số tin đang chờ
+  python -I tools/claude_cmd.py ls [lọc]                      # phiên đã tạo + trạng thái (chạy / rảnh / chờ trả lời / ngủ / kẹt / dừng) + số tin đang chờ
   python -I tools/claude_cmd.py logs <tên|id> [--tail 30]
-  python -I tools/claude_cmd.py send <tên|id> "<tin>"         # phiên rảnh: chuyển ngay; đang chạy: vào hộp thư, phiên tự đọc bằng `inbox`
+  python -I tools/claude_cmd.py send <tên|id> "<tin>"         # phiên rảnh, chờ trả lời, ngủ: chuyển ngay; đang chạy: vào hộp thư, phiên tự đọc bằng `inbox`
   python -I tools/claude_cmd.py inbox <tên>                   # (phiên con gọi) lấy tin đang chờ
   python -I tools/claude_cmd.py flush                         # chuyển tin còn chờ vào các phiên đã rảnh (lễ tân gọi mỗi vòng)
   python -I tools/claude_cmd.py stop <tên|id>                 # tắt: tin mới nằm chờ trong hộp thư, không tự đánh thức phiên
   python -I tools/claude_cmd.py resume <tên|id>               # bật lại phiên đã tắt / bị ngắt, làm tiếp từ chỗ dở
   python -I tools/claude_cmd.py attach <tên|id>               # mở phiên trong terminal này để gõ trực tiếp
 
+Trạng thái: "kẹt" = có hộp thoại (duyệt quyền...) đang mở, chỉ người dùng bấm được, tin giữ trong hộp thư. "chờ trả lời" = đã xong lượt, câu cuối
+là câu hỏi. "ngủ" = tiến trình đã tắt, hội thoại còn. Với `send` / `flush` / nơi gọi status(), hai loại sau đều là "rảnh" (2026-12-24).
 Người dùng nói chuyện trực tiếp với một phiên: gõ `claude_cmd.py attach <tên>` trong terminal, hoặc nút Mở trong app AI Animation (Ctrl+Z để thoát ra, phiên vẫn chạy).
 Brief + sổ phiên: work/_subsessions/claude/ (riêng từng máy, không lên git). Chế độ quyền: auto (đổi bằng biến CLAUDE_MODE).
 Phiên nền không nạp MCP (hộp thoại duyệt MCP làm kẹt phiên): Frolvy gọi qua tools/frolvy_call.py / tools/frolvy_port.py.
@@ -95,19 +97,35 @@ def agents():
         return None
 
 
+def entry(v, ag):
+    return next((x for k, x in (ag or {}).items() if k.startswith(v["cid"][:8])), None)
+
+
 def status(v, ag):
-    """chạy / rảnh (xong lượt) / kẹt (chờ duyệt quyền) / dừng"""
+    """chạy / rảnh (xong lượt, kể cả đang chờ trả lời hoặc đã ngủ) / kẹt (hộp thoại duyệt quyền đang mở) / dừng"""
     if ag is None:
         return "không rõ"
-    a = next((x for k, x in ag.items() if k.startswith(v["cid"][:8])), None)
+    a = entry(v, ag)
     if a is None or v.get("stopped"):
         return "dừng"
     st = a.get("state") or a.get("status")
     if st == "blocked":
-        return "kẹt"
+        # Claude ghi "blocked" cho cả ba trường hợp (đo trên 2.1.358): hộp thoại đang mở = status "waiting" + waitingFor;
+        # xong lượt bằng một câu hỏi = status "idle"; đã bị cho ngủ = không có pid. Không chắc thì coi là kẹt.
+        return "rảnh" if a.get("status") == "idle" or not (a.get("pid") or a.get("status")) else "kẹt"
     if st in ("idle", "done", "exited", "stopped", "failed", "completed"):
         return "rảnh"
     return "chạy"
+
+
+def label(v, ag):
+    """Như status() nhưng nói rõ hơn cho người đọc (chỉ dùng để in ra ở `ls`)."""
+    s, a = status(v, ag), entry(v, ag) or {}
+    if s == "rảnh" and not a.get("pid"):
+        return "ngủ"
+    if s == "rảnh" and a.get("state") == "blocked":
+        return "chờ trả lời"
+    return s
 
 
 def find(r, key):
@@ -175,7 +193,7 @@ def cmd_ls(a):
     r, ag = load(), agents()
     for n, v in r.items():
         if f in n:
-            print(f"{v['cid'][:8]}  {status(v, ag):8} {n}  (tạo {v['started']}, tin chờ: {len(v.get('queue', []))})")
+            print(f"{v['cid'][:8]}  {label(v, ag):11} {n}  (tạo {v['started']}, tin chờ: {len(v.get('queue', []))})")
 
 
 def cmd_logs(a):

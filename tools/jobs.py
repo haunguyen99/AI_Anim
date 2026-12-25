@@ -17,8 +17,11 @@ Mỗi order một thẻ trong work/jobs/index.json (+ nhật ký work/jobs/<id>.
   python -I tools/jobs.py access [--project <tên>]      # dự án WorkAI mà tài khoản AI đang thuộc (có --project: báo CÓ / CHƯA)
   python -I tools/jobs.py ask-add <id>                  # AI chưa thuộc dự án của order: nhắn người order / PM trong thread xin add (chỉ hỏi một lần)
   python -I tools/jobs.py say <id> --text "..." [--file <đường dẫn>] [--tag-hau] [--no-burn] [--sync]   # file video (mp4/mov/webm) tự được ghi số frame lên hình (tools/frame_burn.py) trước khi gửi; --no-burn để gửi nguyên bản   # --sync: tải video lên review SyncSketch của việc (mỗi việc một review, bản mới = phiên bản mới) và đưa link vào tin
-  python -I tools/jobs.py ask-use <id> [--again]         # anim đã chốt: hỏi người order dùng vào việc gì (một tin, có sẵn lựa chọn) TRƯỚC khi xuất file
-  python -I tools/jobs.py use <id> unity|unity-linear|godot|unreal|web|video|edit|khac [--note "..."]   # ghi câu trả lời; dùng nhiều nơi thì gọi nhiều lần
+  python -I tools/jobs.py ask-use <id> [--more "<câu chặn việc khác>"] [--again] [--final] [--dry-run]
+                                                       # NGAY TIN HỎI ĐẦU: hỏi mục đích dùng, engine, dung lượng, dự án SyncSketch bằng lựa chọn sẵn, chỉ hỏi phần thẻ chưa có; --more gộp câu khác vào cùng tin.
+                                                       # Anim đã chốt (thẻ "giao", hoặc --final): đã có câu trả lời thì chỉ gửi một tin xác nhận lại; --dry-run chỉ in ra
+  python -I tools/jobs.py use <id> [unity|unity-linear|godot|unreal|web|video|edit|khac] [--note "..."] [--max-mb N|0] [--sync-project "<tên đúng>"]
+                                                       # ghi câu trả lời; dùng nhiều nơi thì gọi nhiều lần; --max-mb 0 = không giới hạn
   python -I tools/jobs.py invite <id> [--again]           # gửi link trang xem trực tiếp cho người order vào đúng thread (mỗi việc một lần; --again khi họ hỏi lại)
   python -I tools/jobs.py live <id> open|snap|note|url|off ...      # trang xem trực tiếp cho người order (tools/job_live.py); đã mở trang thì `say --file` tự thêm hình vào đó
   python -I tools/jobs.py notify-hau <id> --text "..."   # nhắn Hậu trong chat riêng khi cần duyệt / góp ý (bắt buộc ở mỗi cổng duyệt)
@@ -41,14 +44,42 @@ OPEN = ("nhan", "ke-hoach", "lam", "demo", "phan-hoi", "giao")
 MAX_SPLIT = 2  # số Agent clip chạy cùng lúc của một việc; mới dự kiến 2, nâng khi đã thử nhiều cửa sổ Frolvy ổn (2026-12-22)
 HAU = "@haunv:localhost"
 USES = ("unity", "unity-linear", "godot", "unreal", "web", "video", "edit", "khac")
-ASK_USE = """Anim đã chốt rồi. Trước khi xuất file, cho mình biết bạn dùng vào việc gì để mình gửi đúng loại kèm hướng dẫn:
+USE_NAMES = {"unity": "Unity (màu Gamma)", "unity-linear": "Unity (màu Linear)", "godot": "Godot", "unreal": "Unreal", "web": "trang web",
+             "video": "video / thuyết trình / đăng bài", "edit": "file nguồn để tự sửa tiếp", "khac": "mục đích riêng bạn đã nói"}
 
-1. Đưa vào game: engine nào (Unity, Godot, Unreal...)? Đặt ở màn hình UI hay trong cảnh game?
-2. Làm video, thuyết trình, đăng bài: cần nền trong suốt hay nền màu, kích thước bao nhiêu?
-3. Đưa lên trang web.
-4. Tự sửa tiếp trong Spine / Photoshop.
 
-Trả lời số là được, dùng nhiều việc thì ghi nhiều số. Dùng Unity thì xem giúp mình Edit > Project Settings > Player > Other Settings > Color Space đang ghi Gamma hay Linear; không rõ cứ nói không rõ."""
+def kind_of(c):
+    t = f"{c['title']} {c.get('file') or ''}".lower()
+    return c.get("kind") or ("spine" if re.search(r"spine|2d|psd|tách|layer|lớp", t) else "rig" if re.search(r"\brig\b|skin|joint", t) else "3d")
+
+
+def ask_text(c, final, more=""):
+    """Tin hỏi đầu việc (chỉ phần thẻ chưa có), hoặc tin xác nhận lại khi anim đã chốt mà người order đã trả lời từ đầu. Rỗng = không còn gì để hỏi."""
+    spine = kind_of(c) == "spine"
+    if final and c.get("use"):
+        names = ", ".join(USE_NAMES[u] if spine or u != "unity" else "Unity" for u in c["use"])
+        mb = f", tối đa {c['max_mb']:g} MB" if c.get("max_mb") else ""
+        return f"Bản cuối đã chốt rồi. Mình xuất file theo thông tin bạn cho từ đầu: {names}{mb}. Đúng thì bạn khỏi trả lời, cần đổi hay thêm nơi dùng thì nhắn mình ngay nhé."
+    q = []
+    if not c.get("use"):
+        q.append("Dùng vào việc gì: a) đưa vào game, b) video / thuyết trình / đăng bài (ghi nền trong hay nền màu, cỡ bao nhiêu), c) trang web, d) tự sửa tiếp trong " + ("Spine / Photoshop" if spine else "Maya / Blender"))
+        if spine:
+            q.append("Nếu vào game, engine nào: a) Unity màu Gamma, b) Unity màu Linear, c) Unity, không rõ màu, d) Godot (ghi bản mấy, thường hay .NET), e) Unreal, f) khác. "
+                     "Màu của Unity xem ở Edit > Project Settings > Player > Other Settings > Color Space. Ghi thêm: đặt ở màn hình UI hay trong cảnh game")
+        else:
+            q.append("Nếu vào game, engine nào: a) Unity, b) Unreal, c) Godot, d) khác. Ghi thêm phiên bản nếu biết")
+    if c.get("max_mb") is None:
+        q.append("Giới hạn dung lượng: a) không giới hạn, b) dưới 1 MB, c) dưới 5 MB, d) số khác")
+    if not c.get("sync_project"):
+        q.append("Dự án trên SyncSketch để mình đưa video duyệt lên: a) tên là ..., b) chưa có, c) không biết")
+    if more:
+        q.append(more)
+    if not q:
+        return ""
+    head = "Bản cuối đã chốt rồi. Trước khi xuất file, cho mình hỏi mấy câu" if final else "Cho mình hỏi mấy câu để làm đúng loại file bạn cần"
+    return (head + ' (trả lời kiểu "1a, 2c" là được, không rõ thì ghi không rõ):\n\n' + "\n".join(f"{i}. {x.rstrip('.')}{'' if x.endswith('?') else '.'}" for i, x in enumerate(q, 1)))
+
+
 HAU_DM = "!ix3d4pF50OCLntvV:localhost"  # chat riêng Hậu - AI
 
 
@@ -229,8 +260,9 @@ def main():
             save(d)
             log(jid, f"Mở phiên {run} {m.group(1)} trên máy {c['machine']}")
             # trang xem trực tiếp (Hậu 2026-12-24): mọi order đều có; lỗi ở đây không chặn việc
-            t = f"{c['title']} {c.get('file') or ''}".lower()
-            kind = opt(a, "--kind") or ("spine" if re.search(r"spine|2d|psd|tách|layer|lớp", t) else "rig" if re.search(r"\brig\b|skin|joint", t) else "3d")
+            kind = opt(a, "--kind") or kind_of(c)
+            c["kind"] = kind   # ask-use hỏi theo loại việc
+            save(d)
             jl = [PY, "-I", os.path.join(ROOT, "tools", "job_live.py")]
             for x in (["up"], ["open", jid, "--title", c["title"], "--kind", kind], ["ai", jid]):
                 lp = subprocess.run(jl + x, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
@@ -435,28 +467,49 @@ def main():
             if lp.returncode:
                 print("Chưa thêm được vào trang xem trực tiếp:", (lp.stderr or lp.stdout).strip()[:200])
     elif cmd == "ask-use":
+        dry, again, fin = "--dry-run" in a, "--again" in a, "--final" in a
+        a = [x for x in a if x not in ("--dry-run", "--again", "--final")]
+        more = (opt(a, "--more") or "").strip()
+        if len(a) != 1:
+            sys.exit('ask-use <id> [--more "..."] [--again] [--final] [--dry-run]')
         jid = a[0]
         c = need(d, jid)
-        if c.get("use"):
-            sys.exit(f"Đã biết: {c['use']}. Xuất theo đó.")
-        if c.get("use_asked") and "--again" not in a:
-            sys.exit(f"Đã hỏi lúc {c['use_asked']}, chờ trả lời. Nhắc lại: jobs.py ask-use {jid} --again")
-        rc = subprocess.run([PY, "-I", os.path.abspath(__file__), "say", jid, "--text", ASK_USE], cwd=ROOT).returncode
+        final = fin or c["status"] == "giao"
+        key = "use_confirmed" if final and c.get("use") else "use_asked"
+        text = ask_text(c, final, more)
+        if not text:
+            sys.exit(f"Thẻ đã đủ thông tin, không cần hỏi: {c['use']}, dung lượng {c['max_mb'] or 'không giới hạn'}, SyncSketch {c['sync_project']}.")
+        if dry:
+            print(text)
+            return
+        if c.get(key) and not again:
+            sys.exit(f"Đã {'xác nhận lại' if key == 'use_confirmed' else 'hỏi'} lúc {c[key]}. Gửi lại: thêm --again")
+        rc = subprocess.run([PY, "-I", os.path.abspath(__file__), "say", jid, "--text", text], cwd=ROOT).returncode
         if rc == 0:
             d = load()
-            d[jid]["use_asked"] = time.strftime("%Y-%m-%d %H:%M")
+            d[jid][key] = time.strftime("%Y-%m-%d %H:%M")
             save(d)
         sys.exit(rc)
     elif cmd == "use":
-        note = opt(a, "--note")
-        if len(a) != 2 or a[1] not in USES:
-            sys.exit("use <id> " + "|".join(USES) + ' [--note "..."]')
+        note, mb, sp = opt(a, "--note"), opt(a, "--max-mb"), opt(a, "--sync-project")
+        if not a or len(a) > 2 or (len(a) == 2 and a[1] not in USES) or (len(a) == 1 and mb is None and not sp) or (
+                mb is not None and not re.fullmatch(r"\d+(\.\d+)?", mb)):
+            sys.exit("use <id> [" + "|".join(USES) + '] [--note "..."] [--max-mb N, 0 = không giới hạn] [--sync-project "<tên>"]')
         c = need(d, a[0])
-        u = c.setdefault("use", {})
-        u[a[1]] = note or u.get(a[1], "")
+        said = []
+        if len(a) == 2:
+            u = c.setdefault("use", {})
+            u[a[1]] = note or u.get(a[1], "")
+            said.append(f"dùng cho {a[1]}")
+        if mb is not None:
+            c["max_mb"] = float(mb)
+            said.append(f"tối đa {mb} MB" if float(mb) else "không giới hạn dung lượng")
+        if sp:
+            c["sync_project"] = sp
+            said.append(f"dự án SyncSketch {sp}")
         save(d)
-        log(a[0], f"Mục đích dùng: {a[1]}" + (f" ({note})" if note else ""))
-        out({"id": a[0], "use": u})
+        log(a[0], "Mục đích dùng: " + ", ".join(said) + (f" ({note})" if note else ""))
+        out({"id": a[0], "use": c.get("use"), "max_mb": c.get("max_mb"), "sync_project": c.get("sync_project")})
     elif cmd == "invite":
         jid = a[0]
         c = need(d, jid)

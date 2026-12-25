@@ -124,7 +124,13 @@ def jobs():
 CONCEPT_TAG = "ORIGINAL CHARACTER CONCEPT"
 
 
-def concept_text(nums):
+def hidden_for(jd):
+    """phụ kiện đã tắt khi chụp model (Hậu 2026-12-23: áo choàng, khăn, váy, giáp rời che mất body base): keys/keypose.json {"hidden": ["cape", ...]},
+    tên tiếng Anh để đưa vào prompt."""
+    return [str(x) for x in (_cfg(jd).get("hidden") or [])]
+
+
+def concept_text(nums, hidden=()):
     """Đoạn prompt đi kèm ảnh concept (nums = số thứ tự ảnh concept trong các ảnh gửi kèm, đếm từ 1):
     concept quyết định nhân vật là ai, render model quyết định hình khối và màu 3D."""
     which = "attached image " + str(nums[0]) if len(nums) == 1 else "attached images " + ", ".join(map(str, nums))
@@ -132,7 +138,9 @@ def concept_text(nums):
             + ("is" if len(nums) == 1 else "are") + " the original concept art. Draw exactly this same character: same face, hair, body proportions, costume pieces, "
             "accessories and prop type. Never invent a different person, extra clothing, extra accessories, armour, weapons or objects "
             "that are not in the concept. The 3D model renders give the exact game shapes and colours; where concept and model differ in "
-            "detail, follow the model render, but never add anything that neither of them shows.")
+            "detail, follow the model render, but never add anything that neither of them shows."
+            + (" EXCEPTION, INTENTIONALLY REMOVED PIECES: " + ", ".join(hidden) + ". They are hidden on the 3D model so the body pose stays readable. "
+               "Do NOT draw them, even though the concept art shows them; draw the bare body base exactly as in the model render." if hidden else ""))
 
 
 def concept_for(jd):
