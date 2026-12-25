@@ -49,3 +49,4 @@ tools/syncsketch/.env
 ComfyUIMCP/
 tools/.tro_ly_owner
 tools/asset_split/models/*.onnx
+tools/cloth/config.local.json

@@ -9,9 +9,9 @@ App rig + anim giống Maya, làm việc qua MCP `frolvy` (cổng 9877; bản th
 
 | Máy | Cách nối |
 |---|---|
-| haunv, Linux | `/opt/frolvy` (gói deb), MCP `frolvy` = `/opt/frolvy/Frolvy-mcp` (đăng ký local 2026-12-22). Mở file: `tools/frolvy_open.sh <file.fv>`; chạy code: `tools/frolvy_call.py <cổng> <file.py>` |
+| haunv, Linux | `/opt/frolvy` (gói deb), MCP `frolvy` = `/opt/frolvy/Frolvy-mcp` (đăng ký local 2026-12-22). Mở file: `tools/frolvy/frolvy_open.sh <file.fv>`; chạy code: `tools/frolvy/frolvy_call.py <cổng> <file.py>` |
 | Linux khác | AppImage trong `~/Applications` hoặc `~/.local/share/frolvy`; cùng hai lệnh trên |
-| Windows | `C:\Program Files\Frolvy`; `tools/frolvy_port.py <cổng> <script>` (có `scene`, `keys`, `clear`, `reset`) |
+| Windows | `C:\Program Files\Frolvy`; `tools/frolvy/frolvy_port.py <cổng> <script>` (có `scene`, `keys`, `clear`, `reset`) |
 
 - Một cửa sổ = một scene = một cổng. Đọc cổng ở tiêu đề `[MCP 98xx]` (`wmctrl -l | grep -iE 'frolvy|fovy'`), không đoán: 9877 thường là của người dùng hoặc phiên khác.
 - Mở đầu mọi việc bằng xem scene: người dùng hay mở lại / đổi file giữa hai lượt.

@@ -38,12 +38,13 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 
 | Skill (`.claude/skills/<tên>/`) | Dùng khi |
 |---|---|
-| `new_clip`, `check_fb`, `project`, `studio`, `rig` | Đăng ký clip; nhận góp ý đã gửi; mở Home; mở Studio; rig trong Studio |
-| `frolvy_rig` | Luật rig trong Frolvy. `references/`: `joints.md` đặt joint, `skin_rules.md`, `controls_picker.md`, `frolvy_traps.md` bẫy app, `unity_export.md`, `fit_table_example.md` |
-| `frolvy_rig/scripts/` | `frolvy_rig_tools.py` (kiểm model, sau Rebuild, thử biến dạng), `frolvy_layers.py` (sửa anim trên layer) |
-| `frolvy_auto_rig` | Trình tự rig nhân vật mới. `references/`: `cases.md` số thật từng con, `retopo_blender.md` bước 1b, `make_fit_template.py`; `scripts/auto_rig.py`, `scripts/ctl_rings.py` |
-| `clothphysics` | Vải trong Frolvy. `references/team_cloth.md` mốc vải đã duyệt, `references/simulation.md` mô phỏng từng bước, đo xuyên |
-| `mirror_arm`, `mirror_arm_run_walk` | Copy tay trái ↔ phải trong Frolvy: cùng nhịp / lệch nửa chu kỳ |
+| `new_clip`, `check_fb`, `project`, `studio`, `rig` | Đăng ký clip; nhận góp ý đã gửi; mở Home; mở Studio; rig trong Studio (legacy — 3D mới dùng `frolvy_rig`) |
+| `anim3d_idle`, `anim3d_locomotion`, `anim3d_attack`, `anim3d_shoot_reload`, `anim3d_skill`, `anim3d_hit_death`, `anim3d_interact` | Bộ 7 skill theo từng loại anim game 3D trên Frolvy (công thức pha, trình tự dựng, checklist, nối tới `animation/knowledge/details/`) |
+| `anim3d_retro` | Tự rút kinh nghiệm sau mỗi clip/order 3D: cập nhật bài học, hiệu chuẩn Director, tự nâng cấp Skill/Tool, chủ động đề xuất Skill/Tool mới |
+| `frolvy_rig` | Quy trình + luật rig nhân vật game trong Frolvy (đã gộp `frolvy_auto_rig`). `references/`: `joints.md`, `skin_rules.md`, `controls_picker.md`, `frolvy_traps.md`, `unity_export.md`, `fit_table_example.md`, `cases.md`, `retopo_blender.md`, `make_fit_template.py`; `scripts/`: `auto_rig.py`, `ctl_rings.py`, `frolvy_rig_tools.py`, `frolvy_layers.py` |
+| `fbx_export` | Xuất & kiểm FBX (Base + Anim) trước khi giao Unity (`tools/fbx/cli.py`, `references/checklist_fbx.md`, `setup_doc.py fbx`) |
+| `clothphysics` | Vải trong Frolvy (`tools/cloth/`). `references/team_cloth.md` mốc vải đã duyệt, `references/simulation.md` mô phỏng từng bước, đo xuyên |
+| `mirror_arm` | Copy tay trái ↔ phải trong Frolvy (2 chế độ: cùng nhịp và lệch nửa chu kỳ `shift = N/2` cho run/walk) |
 | `vfx-maker`, `vfx-shader`, `vfx-code` | VFX Unity: texture + particle / cần shader / hoàn toàn bằng code |
 | `agent-free`, `agent-mini`, `subsession`, `agent-dashboard` | Phiên Paseo dài; subagent ngắn; phiên nền VS Code; sơ đồ agent / skill |
 | `assistant`, `assistant_on`, `assistant_off`, `doi_danh_tinh` | Trợ lý cá nhân; đổi danh tính WorkAI / HorusChat |
@@ -116,7 +117,7 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `work/store/` | Kho dữ liệu các trang (key, ghi chú, cổng duyệt, skin); `_sys/` là trạng thái bộ canh, log |
 | `work/snapshots/` | Bản nhân vật cố định cho team xem, xoay khớp, khoanh ghi chú; https://claude.ai/artifact/WBG7GjNKiCq17YTa3m8wH9 |
 
-### Anim và rig ngoài Frolvy
+### Anim và rig ngoài Frolvy (dùng chung & Legacy)
 
 | Đường dẫn | Nội dung |
 |---|---|
@@ -124,45 +125,32 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/poselab_model.py` | Rig FBX + texture + frame pose → model Pose Lab |
 | `tools/joint_rules.py` + `tools/joint_rules/biped.json` | Giới hạn + liên động khớp: `audit`, `apply`. Chạy sau mỗi key; luật riêng của job ở `joint_rules.json` |
 | `tools/retarget/` | Retarget Mixamo → xương team: `retarget.py`, `restyle.py` theo style game, `compare.py`, `compare_video.py`, `maps/` bảng nối xương |
-| `tools/physics_sim.py` | Bản Python của lớp vật lý Pose Lab, để kiểm chéo |
 | `tools/render_fbx_tex.py` | Ảnh tĩnh FBX đúng màu, trực giao, không cần GPU; làm ảnh ref model thật |
 | `tools/quick_sheet.py`, `tools/lookgrid.py` | Gộp render nhanh / ảnh look nhiều frame thành một ảnh để tự kiểm |
-| `tools/ref_timing.py`, `tools/part_strips.py`, `tools/part_overlay.py` | Phân tích video ref: đo chuyển động từng bộ phận, dải thời gian, chồng khối lên ref |
-| `tools/eye_diff.py`, `tools/sweep_score.py`, `tools/clip_check.py`, `tools/keyedit.py` | Đồ của quy trình ref cũ: so silhouette, chấm điểm, prop xuyên thân, sửa `keys.json` |
 | `tools/frame_burn.py` | Ghi số frame lên video demo |
-| `tools/maya_mcp/` | MCP Maya 2024 qua cổng 7022; bật listener trong Maya trước (README) |
-| `tools/maya_tools/straighten_uv/` | Tool Maya duỗi thẳng UV, kéo thả vào viewport để cài (README) |
+| `tools/legacy_3d/` | Đồ cũ & đặc thù dự án (chưa xóa): `pet_*.py`, `workai_pet_sync.py`, `sdr_paths.py`, `physics_sim.py`, bộ ref cũ (`ref_timing.py`, `part_strips.py`, `part_overlay.py`, `eye_diff.py`, `sweep_score.py`, `clip_check.py`, `keyedit.py`), `maya_mcp/`, `maya_tools/` |
 
-### FBX
-
-| Đường dẫn | Nội dung |
-|---|---|
-| `tools/fbxanim.py` | Đọc xương + đường cong anim FBX binary |
-| `tools/fbx_rebind.py` | Mesh mới vào rig cũ của game, một lệnh, có báo cáo + ảnh kiểm |
-| `tools/fbx_replace_mesh.py`, `tools/fbx_remove_mesh.py` | Thay / xoá mesh trong FBX binary, phần còn lại giữ từng byte |
-| `tools/fbx_root_skin.py` | Kiểm / sửa joint `root` lỡ có skin (luật: root không skin); chạy trước khi đẩy rig |
-| `tools/fbx_ascii_keep.py` | Lọc FBX ASCII của Frolvy: giữ cây xương + mesh; `--no-meshes` cho file anim |
-| `tools/fbx_unity_bind.py`, `fbx_unity_bind_rot.py`, `fbx_add_bindpose.py` | Sửa bind pose FBX Frolvy cho Unity; bản `_rot` cho rig có joint orient |
-| `tools/fbx_add_root.py`, `fbx_add_sibling.py`, `fbx_reparent.py`, `fbx_strip_anim.py`, `fbx_fix_mesh_frame.py` | Thêm nút root / Dummy, đổi cha, bỏ clip khỏi Base, sửa mesh sai khung. Chọn cái nào: `export.md#frolvy-unity` |
-| `tools/sdr_paths.py` | Đường dẫn Unity game bắn ngang theo map |
-
-### Frolvy
+### FBX (`tools/fbx/`)
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `tools/frolvy_port.py` | Windows: chạy code / lệnh một bước trong Frolvy theo cổng: `scene`, `keys`, `clear`, `reset` |
-| `tools/hero_reuse.py` (+ `hero_reuse_frolvy.py`, bước `dung` trong Frolvy) | Model mới trùng thân hero đã rig: `so` (trùng từng vùng), `chep` (khớp + skin thân, báo mảnh phải làm riêng), `dung` (Build + bind trong Frolvy trống, cổng riêng). Trình tự: skill `frolvy_auto_rig` mục 0b |
-| `tools/frolvy_call.py`, `tools/frolvy_open.sh`, `tools/frolvy_play_toggle.py` | Linux: chạy code trong Frolvy; mở file `.fv` ở cửa sổ mới; phím tắt Play |
-| `tools/frolvy_shot.py`, `tools/_pt_frames.py` | Chụp viewport một / nhiều frame theo cổng để tự kiểm |
-| `tools/frolvy_inbetween.py` | Thêm breakdown vào hero song đao Attack_02, không đổi key có sẵn |
-| `tools/frolvy_plugins/fit_controls/`, `rig_pose_tools/` | Đưa control ra ngoài mesh (chạy ngay sau Build Rig); về T-pose một nút |
-| `tools/frolvy_plugins/anim_ops/`, `loop_seam/`, `mirror_limb/`, `overlapper/` | Lệnh scene / key một bước; nối mượt loop; copy tay trái ↔ phải; overlap cho chuỗi |
-| `tools/frolvy_plugins/motion_trail/`, `hero_textures/`, `ai_retopo/` | Vẽ quỹ đạo (Clear trước khi lưu / xuất); gắn texture hero song đao; retopo |
-| `tools/retopo/` | Bước 1b: retopo + bake bằng Blender nền (`ai_retopo.py`), bake sang mesh có sẵn, add-on Blender. Chỗ duy nhất còn dùng Blender |
-| `tools/cloth_job.py`, `tools/cloth_launch.sh` | Vải: một lệnh cho một file anim; mở / tắt cửa sổ Frolvy ở cổng riêng |
-| `tools/cloth_batch.py`, `cloth_generic.py`, `frolvy_cloth_sim.py`, `frolvy_cloth_drape.py`, `cloth_test_run.py` | Vải: bộ mô phỏng chạy trong Frolvy (rig mẫu / rig bất kỳ), chạy lô thử |
-| `tools/cloth_eval.py`, `cloth_fit.py`, `cloth_fit_collect.py`, `cloth_ref_run.py`, `cloth_ref_dump.py`, `cloth_ref_analyze.py`, `cloth_ref_apply.py` | Vải: đo xuyên, học tham số, thu và cóp vải đã duyệt của team |
-| `tools/pet_chot.py`, `pet_fbx_finalize.py`, `pet_frolvy_tidy.py`, `pet_playblast.py`, `workai_pet_sync.py` | Pet: dọn + kiểm khi chốt, sửa FBX cho Unity, mở bản mới nhất, playblast, trạng thái WorkAI |
+| `tools/fbx/cli.py` | CLI thống nhất: `check` (kiểm Base/Anim, `root` không skin), `fix-unity` (lọc ASCII + BindPose), `root-fix`, `rebind` |
+| `tools/fbx/fbxanim.py` | Đọc xương + đường cong anim FBX binary |
+| `tools/fbx/fbx_rebind.py`, `fbx_replace_mesh.py`, `fbx_remove_mesh.py`, `fbx_root_skin.py` | Rebind mesh mới vào rig cũ; thay/xóa mesh giữ nguyên byte; kiểm/sửa joint `root` không skin |
+| `tools/fbx/fbx_ascii_keep.py`, `fbx_unity_bind.py`, `fbx_unity_bind_rot.py`, `fbx_add_bindpose.py` | Lọc FBX ASCII Frolvy; sửa BindPose cho Unity (`_rot` cho rig có joint orient) |
+| `tools/fbx/fbx_add_root.py`, `fbx_add_sibling.py`, `fbx_reparent.py`, `fbx_strip_anim.py`, `fbx_fix_mesh_frame.py` | Thêm nút root / Dummy, đổi cha, bỏ clip khỏi Base, sửa mesh sai khung (`export.md#frolvy-unity`) |
+
+### Frolvy & Cloth (`tools/frolvy/`, `tools/cloth/`)
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `tools/frolvy/cli.py` | CLI đa nền tảng (Windows + Linux) gọi Frolvy theo cổng: chạy script, `--tool`, hoặc lệnh nhanh `scene`, `keys`, `clear`, `reset` |
+| `tools/frolvy/frolvy_port.py`, `frolvy_call.py`, `frolvy_open.sh`, `frolvy_play_toggle.py`, `frolvy_shot.py`, `frolvy_inbetween.py`, `_pt_frames.py` | Lớp gọi cổng Win/Linux, mở `.fv`, chụp viewport, inbetween |
+| `tools/frolvy/hero_reuse.py` (+ `hero_reuse_frolvy.py`) | Tái sử dụng khớp + skin thân hero đã rig: `so`, `chep`, `dung` (trình tự: skill `frolvy_rig` Phần A mục 0) |
+| `tools/frolvy/plugins/` | 8 plugin Frolvy: `fit_controls/`, `rig_pose_tools/`, `anim_ops/`, `loop_seam/`, `mirror_limb/`, `overlapper/`, `motion_trail/`, `hero_textures/`, `ai_retopo/` |
+| `tools/retopo/` | Bước 1: retopo + bake bằng Blender nền (`ai_retopo.py`). Chỗ duy nhất còn dùng Blender |
+| `tools/cloth/` + `tools/cloth/config.py` | Vải sản xuất: `cloth_job.py`, `cloth_generic.py`, `cloth_ref_apply.py`, `cloth_eval.py`, `cloth_batch.py`, `frolvy_cloth_sim.py`, `frolvy_cloth_drape.py`, `cloth_launch.sh` (cấu hình máy: `config.local.json`, mẫu `config.example.json`) |
+| `tools/cloth/research/` | Script thử nghiệm & học tham số vải: `cloth_fit.py`, `cloth_fit_collect.py`, `cloth_ref_run.py`, `cloth_ref_dump.py`, `cloth_ref_analyze.py`, `cloth_test_run.py` |
 | `work/frolvy_feedback.md` | Sổ lỗi Frolvy, soạn sẵn để gửi khi người dùng đồng ý |
 
 ### Ảnh key pose, GDD, asset 2D

@@ -4,7 +4,7 @@ duyệt cho tay và prop: `timing_spline.md#inertia-layer`, `#prop-overlap-weigh
 
 ## springs
 - Thẻ Vật lý: khớp / bản lề / prop / đu khuỷu, mức Nhẹ / Vừa / Nặng / Rất nặng (chu kỳ F, nảy = 1 − zeta, giới hạn), bộ boss chùy = "Mức của nhân vật"; frame
-  ghim (dải vàng), ease cuối, bake. Bản Python cùng bước: `tools/physics_sim.py` (lệch ≤ 0,02°).
+  ghim (dải vàng), ease cuối, bake. Bản Python cùng bước: `tools/legacy_3d/physics_sim.py` (lệch ≤ 0,02°).
 - Va chạm phải là **ràng buộc không đàn hồi**, không phải đệm mềm: đệm theo độ sâu trên mesh hỗn loạn (1e-6 → 12°), treo prop ở frame nghỉ, đệm cứng thì rung.
   Đẩy prop ra quanh điểm cầm theo độ sâu (trung bình có trọng số mọi điểm bên trong, không lấy điểm gần nhất), khử tốc độ đi vào, 64 bước con cho prop.
 - Cờ đồ thị tốc độ: "stop-go" chỉ tính khi KHÔNG đổi chiều; chỉ hiện cờ do vật lý thêm vào, không tính cú giật của chính key.

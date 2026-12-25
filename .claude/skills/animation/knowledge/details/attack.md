@@ -33,7 +33,7 @@ Bài dùng cho mọi loại nằm ở file chủ đề (`arms_hands`, `props_wea
 **Bắt buộc với mọi đòn đánh, trước khi gửi key pose 3D hoặc blocking** (Hậu đồng ý 2026-12-23, sau hai bộ đòn kiếm to bị trả "chưa có lực", "chả có lực gì" dù số đo sạch và director đã duyệt). Chưa có hình này thì chưa gọi director, chưa gửi người dùng.
 1. **Vẽ hai đường chồng lên ảnh, ở 3 góc: ngang, trên, chính diện.** Camera game khác ba góc này thì thêm góc đó.
    - Line of action ở từng key chính: chân trụ → hông → ngực → đầu.
-   - Đường đi của mũi vũ khí, mỗi frame một chấm, ghi số frame ở các key chính. Đòn tay không: lấy nắm đấm hoặc bàn chân ra đòn. Blocking đang stepped thì chuyển thử sang spline trên bản sao để có chấm từng frame (chưa kiểm). Trong Frolvy có sẵn `tools/frolvy_plugins/motion_trail/`; xoá đường vẽ trước khi lưu / xuất.
+   - Đường đi của mũi vũ khí, mỗi frame một chấm, ghi số frame ở các key chính. Đòn tay không: lấy nắm đấm hoặc bàn chân ra đòn. Blocking đang stepped thì chuyển thử sang spline trên bản sao để có chấm từng frame (chưa kiểm). Trong Frolvy có sẵn `tools/frolvy/plugins/motion_trail/`; xoá đường vẽ trước khi lưu / xuất.
 2. **Phải thấy:** gập lấy đà → cung ngược → duỗi thành một đường lúc trúng → cung thuận. Chân và hông đi trước, vũ khí tới sau.
 3. **Đường mũi vũ khí:** một cung liền, không gãy; chấm thưa dần tới lúc trúng; lưỡi dẫn theo tiếp tuyến cung. Nhát chém nhìn chính diện gần như một đường thẳng.
 4. **Chấm theo thứ tự:** lấy đà → lực → trọng lượng vũ khí → rồi mới tới lỗi kỹ thuật (xuyên lưới, góc khớp). Chưa đạt ba ý đầu thì sửa hông và thân trước, đừng sửa tay.

@@ -1,6 +1,6 @@
 # Vải đã duyệt của team: mốc và tham số học được
 
-Đo 2026-12-16 trên 40 file anim gốc hero song đao (chỉ đọc). Thu: `tools/cloth_ref_run.py`. Phân tích: `python3 tools/cloth_ref_analyze.py [__sim]` (`__sim` = cùng thước đo cho file máy làm). Khớp tham số: `tools/cloth_fit.py collect|grid|report`.
+Đo 2026-12-16 trên 40 file anim gốc hero song đao (chỉ đọc). Thu: `tools/cloth/research/cloth_ref_run.py`. Phân tích: `python3 tools/cloth/research/cloth_ref_analyze.py [__sim]` (`__sim` = cùng thước đo cho file máy làm). Khớp tham số: `tools/cloth/research/cloth_fit.py collect|grid|report`.
 
 ## 1. Tính cách vải team
 
@@ -46,7 +46,7 @@ Mô hình: lò xo tự do không va chạm, tần số đốt k = f0 · r^k. 10 
 
 ## 4. Biên độ đích theo năng lượng thân
 
-Biên độ (độ RMS mỗi đốt) = sàn + hệ số × gia tốc điểm treo (cm/s² RMS, chia 1000; hàm `energy()` trong `tools/cloth_fit.py`):
+Biên độ (độ RMS mỗi đốt) = sàn + hệ số × gia tốc điểm treo (cm/s² RMS, chia 1000; hàm `energy()` trong `tools/cloth/research/cloth_fit.py`):
 
 | Loại | Sàn | Hệ số | R² |
 |---|---|---|---|

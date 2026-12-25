@@ -68,7 +68,7 @@ Cách dựng hình phải sửa đúng hai điểm này. Không được tin s�
    - mọi phần lò xo (khớp mềm, bản lề, đung đưa khuỷu, vật cầm tay) đều tránh các khúc thân;
    - dùng ràng buộc không nảy của giai đoạn 1: xoay phần đó ra khỏi thân đúng phần lẹm và bỏ vận tốc lao vào;
    - mức sàn = min(lúc nghỉ, pose key), nên vật lý không bao giờ làm xuyên sâu hơn key.
-3. **Python:** `tools/physics_sim.py` dùng cùng bộ hình. QA của AI (`polish_check.py` và các bản sau) thêm mục "xuyên thân".
+3. **Python:** `tools/legacy_3d/physics_sim.py` dùng cùng bộ hình. QA của AI (`polish_check.py` và các bản sau) thêm mục "xuyên thân".
 
 ## 6. Nghiệm thu
 
@@ -93,7 +93,7 @@ Cách dựng hình phải sửa đúng hai điểm này. Không được tin s�
 
 ## 9. Đã làm (2026-10-25)
 
-- **Code:** `work/pose_lab/index.html`, phần "body collision" (`buildBody`, `pairDepth`, `bodyIssues`, `scanBody`, `drawBodyViz`), phần "body collision for the springs" (`bodyLink`, `bodyPush`, `bodySafe`) và phần "body collision panel". Bản Python: lớp `Body` trong `tools/physics_sim.py`.
+- **Code:** `work/pose_lab/index.html`, phần "body collision" (`buildBody`, `pairDepth`, `bodyIssues`, `scanBody`, `drawBodyViz`), phần "body collision for the springs" (`bodyLink`, `bodyPush`, `bodySafe`) và phần "body collision panel". Bản Python: lớp `Body` trong `tools/legacy_3d/physics_sim.py`.
 - **Cách đo cuối cùng (sửa qua 4 lần, mỗi lần soi tận mắt):**
   - lõi con nhộng bán kính phân vị 40 %, tính chỉ từ đỉnh của chính khúc đó;
   - khúc dày hơn khúc đối xứng quá 30 % (cẳng tay có khiên) thì lấy bán kính của bên kia;

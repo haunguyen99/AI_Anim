@@ -186,7 +186,7 @@ Sổ quạt game công nhân Clean Output (2026-11-03):
 - Playblast / nút Phát chạy f1..f(N−1): chạy cả fN là một frame khựng mỗi vòng (chibi kunai Idle, user: "loop bị giật"). User báo loop giật: đo nối trước,
   rồi kiểm số frame của video (= frames − 1).
 - **Frolvy, mọi clip idle / run / walk** (user 2026-11-05: "ghi lệnh tự động smooth đầu cuối sau khi sửa xong 1 lệnh cho các anim idle run walk"): sau
-  MỖI lượt sửa xong, trước khi báo user, chạy `smooth(api)` của `tools/frolvy_plugins/loop_seam/loop_seam.py` (cũng ở menu Plugins: Smooth Loop Seam).
+  MỖI lượt sửa xong, trước khi báo user, chạy `smooth(api)` của `tools/frolvy/plugins/loop_seam/loop_seam.py` (cũng ở menu Plugins: Smooth Loop Seam).
   - Hai nguyên nhân giật: key cuối trôi khỏi key đầu (cổ tay rx −1,3° ở layer; đao 40 cm làm mũi vọt 16 mm/F, thường ~6) và tiếp tuyến tự động ở
     hai key mút tính một phía.
   - Lệnh làm theo từng layer: trừ đường thẳng để key cuối = key đầu, rồi cùng một tiếp tuyến hai mút `s = (v(sau đầu) − v(trước cuối)) / Δt`

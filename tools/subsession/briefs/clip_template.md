@@ -7,7 +7,7 @@ Bạn chỉ làm **spline và polish phần thân cho MỘT clip: {CLIP}**, từ
 - Ghi chú riêng cho clip này: {NOTE}
 
 ## Cách làm
-1. Mở file trong **cửa sổ Frolvy và cổng riêng của bạn** (`tools/frolvy_open.sh`, `tools/frolvy_port.py`, `tools/frolvy_call.py`). Trước mỗi đợt sửa, kiểm cửa sổ ở cổng đó đang mở đúng file của bạn. Không đụng cổng, cửa sổ của Agent khác hay của Hậu, không đóng cửa sổ không phải mình mở.
+1. Mở file trong **cửa sổ Frolvy và cổng riêng của bạn** (`tools/frolvy/frolvy_open.sh`, `tools/frolvy/frolvy_port.py`, `tools/frolvy/frolvy_call.py`). Trước mỗi đợt sửa, kiểm cửa sổ ở cổng đó đang mở đúng file của bạn. Không đụng cổng, cửa sổ của Agent khác hay của Hậu, không đóng cửa sổ không phải mình mở.
 2. **Giữ nguyên pose và frame của các key blocking đã chốt.** Chỉ thêm key giữa, chỉnh đường cong, overlap. Thấy pose chốt có lỗi thì báo Agent chính, không tự đổi.
 3. Thế đầu và thế cuối phải trùng pose nối đã ghi trong kế hoạch (thường là Idle F0): đo và ghi độ lệch.
 4. Phụ kiện vải (áo choàng, khăn) tắt, không diễn: Agent chính làm sau khi ghép.

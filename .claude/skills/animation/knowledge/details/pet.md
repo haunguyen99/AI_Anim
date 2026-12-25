@@ -3,7 +3,7 @@ Gom từ pet chó máy, pet tắc kè, pet rùa, đổi mesh v2 (11/2026). Xuấ
 
 ## anim
 - **Mọi Pet bay lơ lửng** (người dùng 2026-11-11; GDD ghi "nhún nhảy 4 chân" nhưng user chỉnh lại): không khoá chân, không tiếp đất. Root hover ~0,12 m, nhún nhẹ; IK chân / tay ngay dưới thân, thả lủng lẳng, trễ pha 1–2F. Attack lao tới, không có frame chạm đất.
-- User đang làm Pet: `tools/pet_frolvy_tidy.py --loop 60` chạy nền (đóng bản cũ cùng clip, mở .fv mới nhất, cổng từ 9900, không đóng cửa sổ có `*`). Trạng thái WorkAI: `tools/workai_pet_sync.py`.
+- User đang làm Pet: `tools/legacy_3d/pet_frolvy_tidy.py --loop 60` chạy nền (đóng bản cũ cùng clip, mở .fv mới nhất, cổng từ 9900, không đóng cửa sổ có `*`). Trạng thái WorkAI: `tools/legacy_3d/workai_pet_sync.py`.
 - Lưỡi / má (pet tắc kè): má phồng bằng key scale joint Cheek; lưỡi thụt bằng tz đốt 1 (−0,20), bắn ra +0,25 kèm sz 1,22.
 - Nhiều đuôi mà muốn cụp: không xoay tay từng đuôi (chồng chéo). Làm một control quạt khép cả chùm thành một bó, rồi hạ cả bó ra sau, ~15° dưới ngang. Đuôi cuộn: đặt joint theo trọng tâm từng vòng cắt.
 

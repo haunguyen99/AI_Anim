@@ -40,7 +40,7 @@ Trong mã `tools/cloth_*.py`, "mục 10" = `references/simulation.md`, "mục 13
 5. Vải là **lớp cuối**, làm khi thân đã chốt; không đổi key thân. Thân đổi thì chạy lại vải. Key vải do người dùng đặt thì không đổi.
 6. Muốn vải bay nhẹ hơn thì chỉ tác động vải, không lắc thân / hông.
 
-**Phạm vi máy.** Các tool `cloth_*` viết cho máy tungtq (người dùng xưng "bố", Claude xưng "con"; cửa sổ Frolvy đặt ở **màn phải**, ≤ 5 cửa sổ một lần, không dùng cổng 9877 là cửa sổ của bố). Đường dẫn repo, `Hero_Rig_V2.fv` và `~/Applications/Frolvy.AppImage` **ghi cứng** trong `cloth_batch.py`, `cloth_fit_collect.py`, `cloth_ref_*.py`, `cloth_launch.sh`, `frolvy_cloth_drape.py`. Kho vải duyệt (`<kho>` = đường mặc định ghi trong `tools/cloth_ref_apply.py`) không có trong git. Máy khác (kể cả haunv): sửa đường dẫn và xin kho JSON trước; không có kho thì dùng bảng mốc trong `team_cloth.md`.
+**Phạm vi máy.** Các tool `cloth_*` viết cho máy tungtq (người dùng xưng "bố", Claude xưng "con"; cửa sổ Frolvy đặt ở **màn phải**, ≤ 5 cửa sổ một lần, không dùng cổng 9877 là cửa sổ của bố). Đường dẫn repo, `Hero_Rig_V2.fv` và `~/Applications/Frolvy.AppImage` **ghi cứng** trong `cloth_batch.py`, `cloth_fit_collect.py`, `cloth_ref_*.py`, `cloth_launch.sh`, `frolvy_cloth_drape.py`. Kho vải duyệt (`<kho>` = đường mặc định ghi trong `tools/cloth/cloth_ref_apply.py`) không có trong git. Máy khác (kể cả haunv): sửa đường dẫn và xin kho JSON trước; không có kho thì dùng bảng mốc trong `team_cloth.md`.
 
 ## 2. Cóp vải đã duyệt
 
@@ -52,13 +52,13 @@ apply_ref(api, 'Hero_Rig_V2', '<kho>/Book__anim_hero_book_hit.json', f0=0, f1=15
 ```
 1. Chọn clip cùng loại, số frame gần nhất. Lệnh co giãn thời gian tuyến tính, xoá key vải cũ ở mọi layer, key dày mọi frame lên Base.
 2. Clip loop: **khép vòng** (f_cuối = f0, rồi `loop_seam.smooth`). Stick Hit từ Book hit (15 → 16 frame) hở 10,6 cm trước khi khép.
-3. Đo xuyên thật bằng `tools/cloth_eval.py`; chỉ sửa chỗ xuyên bằng `collide_after`, không mô phỏng lại toàn bộ.
+3. Đo xuyên thật bằng `tools/cloth/cloth_eval.py`; chỉ sửa chỗ xuyên bằng `collide_after`, không mô phỏng lại toàn bộ.
 
 Kết quả thử trên Stick Hit: xuyên ≤ 1,6 cm, khăn 44° / 35°, váy 9°, ≤ 16°/frame, tốt hơn bản mô phỏng.
 
 ## 3. Mô phỏng khi chưa có mẫu
 
-**Rig bất kỳ** (`tools/cloth_generic.py`, trong Frolvy):
+**Rig bất kỳ** (`tools/cloth/cloth_generic.py`, trong Frolvy):
 ```python
 exec(open('<repo>/tools/cloth_batch.py').read(), globals()); exec(open('<repo>/tools/cloth_generic.py').read(), globals())
 ns = '<namespace>'                       # '' nếu rig nằm thẳng trong scene
@@ -74,9 +74,9 @@ e. Đo lại mesh thật, báo bảng "máy so với chuẩn team".
 - Tham số mặc định (2,4–3,0 Hz, ζ 0,34 giảm dần) là ước lượng. Chuỗi một đốt (tai, túm lông) sẽ cứng. Idle cần thêm sóng nền.
 - Đã chạy trọn trên Stick Hit; pet chín đuôi, pet chim, chibi trượng mới thử bước dò chuỗi.
 
-**Rig Hero_Rig_V2, cả file một lệnh** (`tools/cloth_job.py`, ngoài Frolvy): mở cửa sổ riêng → nối rig V2 → xoá key vải → mô phỏng → đo → lưu file ra + `.cloth.json`. File gốc không đụng.
+**Rig Hero_Rig_V2, cả file một lệnh** (`tools/cloth/cloth_job.py`, ngoài Frolvy): mở cửa sổ riêng → nối rig V2 → xoá key vải → mô phỏng → đo → lưu file ra + `.cloth.json`. File gốc không đụng.
 ```
-~/.venvs/ai_anim/bin/python -I tools/cloth_job.py <cổng> "<nguồn .fv>" "<ra .fv>" [--kind loop|oneshot|auto] [--floor 20] [--over '{"ScarfB":{"freq":[5,6.3,7.8],"zeta":[0.8,0.8,0.8]}}'] [--radius '{"char_main_t2_hood":5}'] [--redo] [--keep-open]
+~/.venvs/ai_anim/bin/python -I tools/cloth/cloth_job.py <cổng> "<nguồn .fv>" "<ra .fv>" [--kind loop|oneshot|auto] [--floor 20] [--over '{"ScarfB":{"freq":[5,6.3,7.8],"zeta":[0.8,0.8,0.8]}}'] [--radius '{"char_main_t2_hood":5}'] [--redo] [--keep-open]
 ```
 Mặc định của lệnh vẫn là `PARAMS_LOOP`: luôn truyền `--over` theo `team_cloth.md` mục 3 rồi so bảng mốc. Làm **một file**, người dùng xem đạt mới làm tiếp; không chạy loạt.
 

@@ -23,7 +23,7 @@ Lỗi "Copied Avatar Rig Configuration mis-match … Cannot find root motion tra
 
 | Cách | Dùng ở |
 |---|---|
-| Thêm một nút Null cùng cấp vào file anim: `tools/fbx_add_sibling.py in out` (sau `fbx_ascii_keep --no-meshes`) | Pet game thủ thành (đã kiểm batchmode), chibi súng trường |
+| Thêm một nút Null cùng cấp vào file anim: `tools/fbx/fbx_add_sibling.py in out` (sau `fbx_ascii_keep --no-meshes`) | Pet game thủ thành (đã kiểm batchmode), chibi súng trường |
 | `.meta` đặt `preserveHierarchy: 1`, không thêm nút | game công nhân; chibi pháp sư (user 2026-11-16: "Bỏ Dummy") |
 
 ## variants
@@ -46,7 +46,7 @@ Cách xuất chuẩn cho rig team (boss chùy Attack / Hit, nhân vật nỏ, ca
   thì vá 16 byte tại chỗ, không cần xuất lại.
 - Ma trận trong FBX (PoseNode, Cluster Transform / TransformLink) lưu **theo cột**. Lcl của xương trong file anim team = frame đầu, không phải bind.
 - Kiểm trước: ghi lại file gốc không đổi phải ra cây giống hệt.
-- **Đổi súng khi chưa có rig mới** (cao bồi súng lục đổi súng): dùng lại xương + cluster súng cũ (đổi tên, cha, bind), thay hình mesh nhưng **giữ tên mesh** (prefab không mất tham chiếu), bỏ mesh thừa bằng `tools/fbx_remove_mesh.py`. Vật thể phụ của clip khác phải ẩn ở clip
+- **Đổi súng khi chưa có rig mới** (cao bồi súng lục đổi súng): dùng lại xương + cluster súng cũ (đổi tên, cha, bind), thay hình mesh nhưng **giữ tên mesh** (prefab không mất tham chiếu), bỏ mesh thừa bằng `tools/fbx/fbx_remove_mesh.py`. Vật thể phụ của clip khác phải ẩn ở clip
   này (scale xương 0,001); render kiểm cả góc trước.
 
 ## pose-lab-fbx — FBX từ Pose Lab / Studio
@@ -54,16 +54,16 @@ Cách xuất chuẩn cho rig team (boss chùy Attack / Hit, nhân vật nỏ, ca
 - Đổi hệ: thế giới xương FBX = [xoay của glTF bỏ scale | 100 × vị trí glTF], local = nghịch đảo thế giới cha × thế giới. Trang artifact không tải được `.fbx` nên ra `.zip`.
 
 ## frolvy-unity — Frolvy → Unity
-FBX ASCII của Frolvy ghi cả scene → `tools/fbx_ascii_keep.py in out --root <gốc> [--no-meshes]` trước, rồi:
+FBX ASCII của Frolvy ghi cả scene → `tools/fbx/fbx_ascii_keep.py in out --root <gốc> [--no-meshes]` trước, rồi:
 
 | Triệu chứng trong Unity | Nguyên nhân | Sửa |
 |---|---|---|
-| Nhân vật cao 1 cm | `UnitScaleFactor 1` dù số liệu là mét | `tools/pet_fbx_finalize.py in out <TênTake>` (đặt 100, đổi tên take, kiểm nan) |
-| Mesh co quắp, đầu / chân bay khỏi thân | Unity đọc `Transform` của Cluster làm bindpose, bỏ `TransformLink`; Frolvy ghi identity | `tools/fbx_unity_bind.py`; xương có joint orient (Lcl Rotation ≠ 0) → `tools/fbx_unity_bind_rot.py` |
-| Clip tĩnh thừa / "length of 0 frames" ở Base | Base xuất kèm `take1` | `tools/fbx_strip_anim.py` + meta Base `importAnimation: 0` |
+| Nhân vật cao 1 cm | `UnitScaleFactor 1` dù số liệu là mét | `tools/legacy_3d/pet_fbx_finalize.py in out <TênTake>` (đặt 100, đổi tên take, kiểm nan) |
+| Mesh co quắp, đầu / chân bay khỏi thân | Unity đọc `Transform` của Cluster làm bindpose, bỏ `TransformLink`; Frolvy ghi identity | `tools/fbx/fbx_unity_bind.py`; xương có joint orient (Lcl Rotation ≠ 0) → `tools/fbx/fbx_unity_bind_rot.py` |
+| Clip tĩnh thừa / "length of 0 frames" ở Base | Base xuất kèm `take1` | `tools/fbx/fbx_strip_anim.py` + meta Base `importAnimation: 0` |
 | "Cannot find root motion transform" | một nút gốc duy nhất | `#root-motion-mismatch` |
-| Đường dẫn clip không khớp Base có `root` | Frolvy không thêm `root` | `tools/fbx_add_root.py`, chạy TRƯỚC `fbx_unity_bind_rot.py` |
-| Vũ khí mất hẳn | nhóm Null của súng nằm ở gốc, bị `fbx_ascii_keep` bỏ → mesh mồ côi | trước khi lọc, nối Null vào `DEF_Weapon_R` bằng `tools/fbx_reparent.py in out <nhóm> DEF_Weapon_R --child-type Null`; đếm sub-asset mesh trong Unity = số mesh. `tools/fbx_fix_mesh_frame.py` chỉ khi mesh thật sự không có cha |
+| Đường dẫn clip không khớp Base có `root` | Frolvy không thêm `root` | `tools/fbx/fbx_add_root.py`, chạy TRƯỚC `fbx_unity_bind_rot.py` |
+| Vũ khí mất hẳn | nhóm Null của súng nằm ở gốc, bị `fbx_ascii_keep` bỏ → mesh mồ côi | trước khi lọc, nối Null vào `DEF_Weapon_R` bằng `tools/fbx/fbx_reparent.py in out <nhóm> DEF_Weapon_R --child-type Null`; đếm sub-asset mesh trong Unity = số mesh. `tools/fbx/fbx_fix_mesh_frame.py` chỉ khi mesh thật sự không có cha |
 | Xương vai vẽ xuống giữa hai chân | xương không skin nhưng con có skin (`DEF_Shoulder`, phần tay do twist gánh) thiếu cluster | thêm cluster rỗng, TransformLink = bind |
 
 - **Base đúng tư thế bind:** mọi switch FK (`fkIk=0`, `autoSnap=0`) + mọi control = 0; để IK thì gối / cổ chân lệch ~0,15. Xoá hết key làm control giữ giá trị cũ → để 1 key 0 ở frame 0 rồi xuất. `go_to_bind_pose` có thể kẹt: lấy `api.rest_matrix`, xương có skin lấy TransformLink.
@@ -82,10 +82,10 @@ FBX ASCII của Frolvy ghi cả scene → `tools/fbx_ascii_keep.py in out --root
 
 ## pet-chốt — Pet game thủ thành
 - Tên file nối bằng `_`, không dùng `@` (user 2026-11-12): `Pet_<Tên>.fbx`, `Pet_<Tên>_Idle.fbx`, `Pet_<Tên>_Attack.fbx`. Nhân vật khác theo quy ước của dự án.
-- User nói **"chốt <Pet>"** (2026-11-13): `tools/pet_chot.py clean <ID>` (giữ .fv mới nhất mỗi clip, còn lại vào Thùng rác) → xuất 3 FBX → `check <ID>` → `mark <ID>` ghi CHOT.txt để WorkAI tích Done. Thư mục Pet đã chốt chỉ còn đúng 3 FBX + .fv mới nhất.
+- User nói **"chốt <Pet>"** (2026-11-13): `tools/legacy_3d/pet_chot.py clean <ID>` (giữ .fv mới nhất mỗi clip, còn lại vào Thùng rác) → xuất 3 FBX → `check <ID>` → `mark <ID>` ghi CHOT.txt để WorkAI tích Done. Thư mục Pet đã chốt chỉ còn đúng 3 FBX + .fv mới nhất.
 
 ## rebind — Thay mesh mới vào rig team có sẵn
-**Dùng `tools/fbx_rebind.py <rig> <model> <thư mục ra> [--map CŨ=MỚI] [--keep MESH]`** (~40 s): tự thử skin cứng / trộn từng mesh trên 18 anim chung, ra `report.md` + ảnh + prefab dùng rig. Xong thì gọi Director.
+**Dùng `tools/fbx/fbx_rebind.py <rig> <model> <thư mục ra> [--map CŨ=MỚI] [--keep MESH]`** (~40 s): tự thử skin cứng / trộn từng mesh trên 18 anim chung, ra `report.md` + ảnh + prefab dùng rig. Xong thì gọi Director.
 - **So đỉnh model mới với model cũ trước:** có file "mới" y hệt 0,000 cm (không cần làm), quay ngược 180°, tên file / tên mesh sai (file con này chứa mesh con kia). Tên rig và prefab hai con đặt chéo: tra guid trong prefab.
 - Chỉ thay hình + UV + weight; xương, bind, anim, material giữ nguyên từng byte. ICP chỉ để ĐO, s ≈ 1 thì dời thuần. MC có súng 2 cluster: ICP theo thân, súng có thể lệch 60 cm.
 - Thân của rig team có ranh giới CỨNG → chép đúng 1 đỉnh gần nhất (trộn sinh 73/27 → giãn vai 1,72). Vải thì trộn 1/d² khi xa > 0,3 cm. Luôn cùng bên trái / phải. Khối có bản cũ chỉ lấy từ chính mesh cũ đó.

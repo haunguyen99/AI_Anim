@@ -93,7 +93,7 @@ Có trên trang Pose Lab của Hit, Attack 50 và Walk (bảng Cân bằng và b
 - Hạ người nằm 5 cm: báo lún sàn đúng ở Root, Spine, hai vai, khuỷu, F40–45.
 - Vật lý không tạo lỗi lún sàn mới. Rung nhẹ khi nảy ở chỗ chạm sàn không bị tính là lỗi.
 - Hit, Attack, Walk đã duyệt không có báo mới, trừ một lỗi có thật: **Attack F23–50, móng tay trái lún 15 cm dưới sàn** (đã nhìn từ dưới sàn để xác nhận).
-- Python `tools/physics_sim.py` cho cùng kết quả với trang:
+- Python `tools/legacy_3d/physics_sim.py` cho cùng kết quả với trang:
   - Lò xo có sàn và nảy: lệch tối đa 0,006° (`phys_check/hit_v2_body.json`, `attack_v3_body.json`).
   - Cú ngã, vùng đỡ khi nằm, lún sàn: `--balance` trên `phys_check/attack_fall_bal.json` cho cùng cú ngã (F5–25, 20 / 16,6 frame, ease-out), cùng lỗi, và 91 frame lún sàn như trang.
 - Thời gian: quét cân bằng có cú ngã trên Attack (68 frame) mất khoảng 0,23 s.

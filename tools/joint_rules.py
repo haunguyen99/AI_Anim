@@ -310,6 +310,8 @@ def apply(rig, P, R, ref=None, keep="hand", sides="LR", iters=3):
 # ------------------------------------------------------------------ CLI
 class Anim:
     def __init__(self, rig, path, fps=30):
+        _fbx_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fbx")
+        if _fbx_dir not in sys.path: sys.path.insert(0, _fbx_dir)
         import fbxanim
         models, _ = fbxanim.load(path); self.fx = fbxanim
         self.by = {m["name"]: m for m in models.values() if m["type"] == "LimbNode"}; self.rig, self.fps = rig, fps

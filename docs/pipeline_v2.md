@@ -36,8 +36,8 @@ Quy trình A (từ video ref) đầy đủ, và sơ đồ ba quy trình. Công c
 
 ### Bước 2. Phân tích ref chi tiết từng bộ phận ▸ **DUYỆT 1**
 **Cách đọc**
-- Contact sheet mọi góc, xem trọn clip, rồi **zoom từng bộ phận** ở 4 góc thành dải theo thời gian, mỗi 2–3F một ô (`tools/part_strips.py`).
-- **Đo song song** bằng optical flow theo vùng (`tools/ref_timing.py`): extreme, hold, biên độ, độ trễ giữa các vùng. Người nằm sấp thì flow theo hộp cố định cho số vô lý, bỏ.
+- Contact sheet mọi góc, xem trọn clip, rồi **zoom từng bộ phận** ở 4 góc thành dải theo thời gian, mỗi 2–3F một ô (`tools/legacy_3d/part_strips.py`).
+- **Đo song song** bằng optical flow theo vùng (`tools/legacy_3d/ref_timing.py`): extreme, hold, biên độ, độ trễ giữa các vùng. Người nằm sấp thì flow theo hộp cố định cho số vô lý, bỏ.
 - Mắt đọc cái thuật toán không đọc được: trục xoay, twist, cách bàn tay nắm, độ căng, ý đồ.
 - **Số đo đáng tin trên playblast cùng rig:** đỉnh silhouette theo frame; dải tiếp đất ở 3 góc (chân nào bước, bao xa, frame nào nhấc / đặt); độ rộng từng hàng ở top / bên (prop chĩa đi đâu).
 - **Đọc bằng ảnh lớn**, mỗi pose then chốt một ảnh 5 góc; crop nhỏ sai 20–40°. Ghi nhãn mọi số: **[đo]** / **[mắt]** / **[chưa đo]**.

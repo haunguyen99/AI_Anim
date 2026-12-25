@@ -55,7 +55,7 @@ Ký hiệu trạng thái: **[đã kiểm chứng]** có ví dụ được duyệ
 - **Ý nghĩa:** chuyển động tự nhiên đi theo cung, không theo đường thẳng.
 - **3D game:** quỹ đạo của đầu, cổ tay, đầu vũ khí; IK dễ cho đường thẳng - kiểm tra quỹ đạo.
 - **Đã làm:** chùy xoay quanh điểm tì vai (đầu nặng vẽ cung); vạt khố xoay quanh mép thắt lưng.
-- **Công cụ:** vẽ quỹ đạo trong Frolvy bằng plugin `tools/frolvy_plugins/motion_trail`.
+- **Công cụ:** vẽ quỹ đạo trong Frolvy bằng plugin `tools/frolvy/plugins/motion_trail`.
 - **Kiểm tra:** quỹ đạo đầu/cổ tay/đầu vũ khí ở góc front và top không gãy góc.
 
 ### 8. Secondary Action (hành động phụ) - [đã kiểm chứng]

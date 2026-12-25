@@ -10,7 +10,7 @@ Bạn làm MỘT Pet (tên và cổng ở prompt). Trả lời tiếng Việt, l
 - Script + báo cáo cũ của con này: work/infinite_defense/pets/<folder>/ (report.md, rig/, anim/). ĐỌC report.md trước, tái dùng script rig/skin cũ khi được.
 
 ## Luật (đọc trước khi làm)
-- `.claude/skills/frolvy_rig/` và `.claude/skills/frolvy_auto_rig/`, `.claude/skills/animation/knowledge/CORE.md`.
+- `.claude/skills/frolvy_rig/` và `.claude/skills/frolvy_rig/`, `.claude/skills/animation/knowledge/CORE.md`.
 - Luật bắt buộc: bind khi mọi control = 0 (`set_frame(3); set_frame(0)`), đừng xóa hết key một channel, đừng dựng lại rig trong cùng scene, skin chỉ DEF tối đa 4 influence, vẽ lại control sau Build (`.claude/skills/frolvy_rig/`); KHÔNG đổi key đã có, tự dò xoắn rồi sửa (`animation/knowledge/details/review_process.md#keep-user-keys`, `user_blocking.md`); loop thì chạy `loop_seam.smooth`; Pet bay lơ lửng (`pet.md`).
 - Pet BAY LƠ LỬNG: không tiếp đất. Hướng mặt +Z, Y lên (rig cũ đúng như vậy).
 
@@ -23,7 +23,7 @@ Bạn làm MỘT Pet (tên và cổng ở prompt). Trả lời tiếng Việt, l
 6. Tự kiểm bằng render nhanh (xem tools/quick_sheet.py / pet_playblast.py nếu có). Không gửi playblast cho người dùng; chỉ cần ảnh tự kiểm lưu trong `v2_mesh_moi/shots/`.
 
 ## Điều khiển Frolvy (QUAN TRỌNG)
-- Máy này là Linux, Frolvy là AppImage `~/.local/share/frolvy/Frolvy.AppImage`. KHÔNG dùng công cụ MCP `frolvy` có sẵn (lỗi, nối cổng 9877 của người dùng). Dùng: `python3 -I tools/frolvy_port.py <cổng> <file.py>` hoặc `... <cổng> scene` (chạy đoạn Python trong Frolvy, in kết quả). Đọc đầu file tools/frolvy_port.py.
+- Máy này là Linux, Frolvy là AppImage `~/.local/share/frolvy/Frolvy.AppImage`. KHÔNG dùng công cụ MCP `frolvy` có sẵn (lỗi, nối cổng 9877 của người dùng). Dùng: `python3 -I tools/frolvy/frolvy_port.py <cổng> <file.py>` hoặc `... <cổng> scene` (chạy đoạn Python trong Frolvy, in kết quả). Đọc đầu file tools/frolvy/frolvy_port.py.
 - Cổng của bạn ở prompt. Nếu chưa có cửa sổ trên cổng đó (`ss -ltn | grep <cổng>`), mở: `DISPLAY=:0 XAUTHORITY=/home/ngocvb/.Xauthority DCC_MCP_PORT=<cổng> nohup ~/.local/share/frolvy/Frolvy.AppImage >/tmp/frolvy_<cổng>.log 2>&1 &` rồi đợi ~15 giây. TUYỆT ĐỐI không đụng 9877 và các cổng khác (4 agent song song dùng 9881–9885, mỗi người một cổng).
 - Script Python chạy trong repo: dùng `python3 -I` (không có .venv/Scripts trên Linux). Đường dẫn Windows trong script cũ (C:\Users\Admin\...) đổi sang đường dẫn Linux ở trên.
 - Lưu .fv sớm và thường xuyên (cửa sổ Frolvy có thể bị đóng giữa chừng).

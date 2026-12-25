@@ -109,7 +109,7 @@ Thêm thẻ **Vật lý** trong bảng bên phải:
 
 ## 11. Đã làm (2026-10-24)
 
-- **Code:** `work/pose_lab/index.html`, phần "physics layer": `computePhysCore`, `applyPhys`, `unphys`; giao diện ở phần "physics panel". Bản Python giống hệt: `tools/physics_sim.py <dump.json> [--compare]`.
+- **Code:** `work/pose_lab/index.html`, phần "physics layer": `computePhysCore`, `applyPhys`, `unphys`; giao diện ở phần "physics panel". Bản Python giống hệt: `tools/legacy_3d/physics_sim.py <dump.json> [--compare]`.
 - **Đúng như thiết kế:**
   - 4 loại thành phần, 3 thanh trượt, 4 mức, nút "Mức của nhân vật" (`CHAR_PHYS` trong trang; trang artifact không đọc được file trên máy, nên mức có sẵn nằm trong code thay vì file `phys_presets.json`);
   - dải "ghim pose" màu vàng trên timeline;

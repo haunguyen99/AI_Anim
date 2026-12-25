@@ -1,44 +1,64 @@
 ---
 name: animation
-description: Làm anim 3D cho nhân vật game trên các trang Lab (Mesh/Rig/Pose/Review trong Home, không Blender, không Cascadeur). Claude làm như animator senior - phân tích ref hoặc yêu cầu, dựng P0 và blocking trên Pose Lab, spline + polish, kiểm giải phẫu, xuất FBX cho Unity. Dùng khi người dùng muốn anim cho model của họ từ video ref, từ file blocking FBX của team, hoặc chỉ từ mô tả bằng lời, hoặc muốn sửa/xuất anim đã có.
+description: Quy trình tổng làm anim 3D cho nhân vật game (Frolvy là công cụ chính, xuất FBX cho Unity; Studio/Lab dùng cho xem/review hoặc dự án cũ). Điều phối từ viết brief, ảnh key pose + GIF, rig, chọn skill theo từng loại anim (anim3d_*), blocking, spline/polish, vải sau cùng (/clothphysics), chấm duyệt (/director), xuất FBX (/fbx_export), tới tự rút kinh nghiệm (/anim3d_retro).
 ---
 
-# Animation (animator-first)
+# Animation 3D (Frolvy-first, animator-first)
 
-Trả lời bằng tiếng Việt. Ref là **ref diễn xuất**, không phải mocap. Công cụ: Home / Studio (Mesh, Rig, Pose, Review Lab: `docs/app_shell.md`, `docs/data_flow.md`) và Frolvy (MCP `frolvy`, `tools/frolvy_port.py`). Không dùng Blender, Cascadeur để làm anim (người dùng bỏ 2026-10-27).
+Trả lời bằng tiếng Việt. Ref là **ref diễn xuất**, không phải mocap.
+- **Công cụ chính:** **Frolvy** (MCP `frolvy` hoặc `tools/frolvy/cli.py`) + **Unity** (đầu ra qua `/fbx_export`).
+- **Phụ trợ xem / review / dự án cũ:** Home / Studio (Mesh, Rig, Pose, Review Lab: `docs/app_shell.md`, `docs/data_flow.md`).
+- **Không dùng Blender, Cascadeur** để làm anim (Blender chỉ dùng duy nhất cho bước retopo lưới trước khi rig).
 
-## Kiến thức (đọc lõi mỗi task, chi tiết khi cần)
-**Luôn đọc** `knowledge/CORE.md` (luật một dòng cho mọi clip) và `knowledge/INDEX.md` (mục lục kèm "đọc khi…", trạng thái từng loại anim). **Chỉ mở `knowledge/details/<file>.md#<mục>` khi task chạm tới nó.**
+## Kiến thức & Bộ skill 3D
 
-**Sau mỗi task** (mỗi vòng review sửa xong, mỗi clip duyệt / xuất), không cần hỏi: ghi bài học theo mục "Cập nhật sau mỗi task" của `INDEX.md`. Một bài một nơi, sửa bài cũ tại chỗ, có ngày + câu gốc + số đo.
+**Luôn đọc** `knowledge/CORE.md` (luật mọi clip) và `knowledge/INDEX.md` (mục lục kèm "đọc khi…"). **Chỉ mở `knowledge/details/<file>.md#<mục>` khi task chạm tới nó.**
 
-## Ba quy trình: chọn theo nguồn vào
-Đăng ký clip và nối các trang bằng `/new_clip`; rig bằng `/rig` (Studio) hoặc `/frolvy_rig`, `/frolvy_auto_rig` (Frolvy); đọc note review bằng `/check_fb`.
-- **A, từ video ref:** cắt ref → phân tích → ảnh pose chính + GIF → P0 → blocking → spline → polish. `docs/pipeline_v2.md`.
-- **B, người dùng tự key blocking:** AI rig trên Frolvy → duyệt rig → người dùng key → "key xong" → FBX sang Studio → khớp file → phân tích → sửa lỗi → pose chuyển tiếp → trọng lượng → polish → FBX. Team đưa sẵn FBX blocking thì vào thẳng bước khớp file. `knowledge/details/user_blocking.md`.
-- **C, chỉ có yêu cầu bằng lời:** intake gộp → bản thiết kế + bảng timing → ảnh pose chính + GIF → pose kể chuyện 10 % → blocking 25–50 % → đi tiếp nhánh B từ bước 3. `knowledge/details/text_brief.md`.
-- **Giai đoạn 0, có GDD** (chạy trước A/B/C): danh sách anim + câu hỏi → phân tích có nhãn nguồn → ảnh key pose trên render model thật. `knowledge/details/gdd_stage0.md`. Rig team có prop / tóc mà Studio bỏ xương: dựng bằng `tools/rigpose.py`, đưa vào Pose Lab bằng `tools/poselab_model.py`.
-- **Làm trọn trong Frolvy** (game công nhân, hero song đao, chibi pháp sư, chibi súng trường, Pet): vẫn theo A / B / C và các cổng duyệt, đọc thêm các mục Frolvy trong `user_blocking.md`.
+### Skill khung quy trình
+- **Rig mới / sửa rig Frolvy:** `/frolvy_rig` (gộp kiểm lưới/retopo, tái sử dụng hero, đặt joint, Build, skin, control).
+- **Đối xứng tay (cùng nhịp & đối pha run/walk):** `/mirror_arm`.
+- **Vải & phụ kiện (luôn làm sau cùng khi thân đã chốt):** `/clothphysics`.
+- **Xuất & kiểm FBX cho Unity:** `/fbx_export`.
+- **Đạo diễn chấm trước mỗi cổng duyệt:** `/director` (subagent `animation-director`).
+- **Tự rút kinh nghiệm & nâng cấp Skill/Tool sau mỗi việc:** `/anim3d_retro` *(bắt buộc chạy khi chốt clip hoặc xong order)*.
+- **Quản lý clip / review trên Home & Studio:** `/new_clip`, `/check_fb`, `/project`, `/studio`.
 
-Mọi quy trình có **cổng duyệt**: không sang bước sau khi người dùng chưa duyệt bước trước.
+### Skill theo từng loại Anim Game (chọn đúng skill ngay khi biết loại clip)
+| Loại clip | Skill |
+|---|---|
+| Đứng chờ, thở, thế thủ, ngắm, bay / pet bay | `/anim3d_idle` |
+| Đi, chạy, sprint, strafe, nhảy, dash, quay người | `/anim3d_locomotion` |
+| Cận chiến (vũ khí nặng / nhanh), ném, đòn khi di chuyển | `/anim3d_attack` |
+| Bắn & nạp đạn (súng lục, trường, trống đạn, nỏ, cung) | `/anim3d_shoot_reload` |
+| Ra chiêu phép, gồng lực, Ultimate, triệu hồi, Showcase | `/anim3d_skill` |
+| Trúng đòn (Hit), choáng (Stun), hất văng, ngã / Chết | `/anim3d_hit_death` |
+| Thao tác máy / công nhân, nhặt đồ, tương tác, Emote | `/anim3d_interact` |
 
-**Director trước mỗi cổng duyệt:** gọi subagent `animation-director` với clip id, mốc, version, đường dẫn brief / analysis, ref, ảnh sheet, số đo QA, scratchpad. **Cần sửa / Chặn** → sửa lỗi mức A rồi gọi lại (tối đa 2 vòng, vẫn chưa qua thì gửi người dùng kèm phần chưa duyệt). **Duyệt** → gửi người dùng kèm 1–2 dòng tóm tắt.
-Người dùng duyệt cuối; ý người dùng thắng ý director. Mỗi khi người dùng duyệt / trả một bản: cập nhật `knowledge/details/director_standards.md` theo mục "Cách học", làm luôn không đợi nhắc.
+## Ba luồng vào (chọn theo nguồn đầu vào)
 
-**Áp dụng cho cả ba quy trình** (Hậu chốt 2026-12-22 và 2026-12-23; chi tiết: `docs/pipeline_v2.md` mục 2D):
-- **Ảnh pose chính + GIF trước khi dựng 3D** (A và C, không cần ở B): phân tích chốt xong → tắt phụ kiện che người, chụp model → vẽ các pose chính → ghép GIF mỗi anim → người dùng duyệt → mới dựng pose. `knowledge/details/gdd_stage0.md#body-base`.
-- **Nhiều clip:** một Agent blocking tất cả clip → người dùng chốt → hỏi có chia polish không → đủ clip mới ghép, kiểm thế nối, gọi director.
-- **Vải và phụ kiện làm sau cùng**, khi thân đã chốt, không đổi key thân (`/clothphysics`).
-- **Chốt bước nào thì đưa video bước đó lên SyncSketch**, đúng file người dùng đã xem và chốt. Mới duyệt một phần thì chưa đưa lên.
+- **A — Từ video ref:** cắt ref → viết brief → ảnh pose chính + GIF → P0 → blocking → spline → polish → vải → FBX. (`docs/pipeline_v2.md`).
+- **B — Người dùng tự key blocking (hoặc team đưa FBX blocking):** rig Frolvy → duyệt rig → người dùng key → khớp file → phân tích → sửa lỗi → breakdown → trọng lượng → polish → vải → FBX. (`knowledge/details/user_blocking.md`).
+- **C — Chỉ có yêu cầu bằng lời / GDD:** intake gộp → viết brief + bảng pha (mẫu: `references/mau_brief.md`) → ảnh pose chính + GIF (`knowledge/details/gdd_stage0.md#body-base`) → P0 → blocking → đi tiếp nhánh B. (`knowledge/details/text_brief.md`).
 
-## Chuỗi trang (trong Home)
-Mesh Lab → Rig Lab (khớp, skin; dùng luôn xương / skin khách nếu mesh đã rig) → Pose Lab (pose, key, spline, vật lý, xuất FBX) → 🎞 playblast nhiều camera sang Review Lab → note theo frame, `/check_fb`. Studio gộp các trang này. Dữ liệu ở `work/store/` (`docs/storage.md`): **một phiên chỉ một trang đang sửa**, đừng sửa tay file trong đó khi trang đang mở.
+### Viết Brief trước khi dựng (áp dụng cho A và C)
+Hỏi đủ nếu thiếu: nhân vật + prop; loop hay một lần; số frame/fps; góc camera game; có ref không.
+Brief gọn gồm 5 phần (mẫu `references/mau_brief.md`): (1) bối cảnh & ràng buộc, (2) bảng pha (`Tên | Frame | Easing | Ý định`), (3) chuyển động theo bộ phận (hông/chân → thân/đầu → prop → tay), (4) bộ phận phụ (vải/tóc/đuôi + độ trễ), (5) key plan gắn nhãn nguồn `[ref]` / `[concept]` / `[thiết kế]`. Chưa dựng pose khi brief chưa được duyệt.
+
+## Luật bắt buộc cho mọi luồng (đã chốt)
+1. **Cổng duyệt + Director:** Không sang bước sau khi người dùng chưa duyệt bước trước. Trước mỗi cổng duyệt gọi `animation-director` kèm brief, ref, ảnh sheet, **ảnh cận bàn tay/vũ khí 2 góc**, số đo QA. **Cần sửa / Chặn** → sửa lỗi mức A rồi gọi lại (tối đa 2–3 vòng). Người dùng duyệt cuối; ý người dùng thắng ý director.
+2. **Ảnh pose chính + GIF trước khi dựng 3D** (A và C): tắt phụ kiện che người, chụp model → vẽ các pose chính → ghép GIF mỗi anim → người dùng duyệt → mới dựng 3D.
+3. **Nhiều clip:** một Agent blocking tất cả clip → người dùng chốt → hỏi có chia polish không → đủ clip mới ghép, kiểm thế nối, gọi director.
+4. **Vải và phụ kiện làm sau cùng**, khi thân đã chốt, không đổi key thân (`/clothphysics`).
+5. **Chốt bước nào đưa video bước đó lên SyncSketch**, đúng file có số frame mà người dùng đã xem và chốt.
+6. **Chốt clip / xong order → chạy `/anim3d_retro`:** ghi bài học vào `knowledge/details/`, hiệu chuẩn `director_standards.md`, nâng cấp skill/tool nếu gặp lỗi lặp hoặc điểm nghẽn, và chủ động đề xuất skill/tool mới khi thực sự cần.
 
 ## Nguyên tắc làm việc
-1. **Mắt trước.** Mọi lỗi / feedback: đặt REF cạnh ANIM ở mọi view (cả top và view game), gọi tên lỗi bằng lời (bộ phận nào, hướng nào), rồi sửa thẳng vào pose. Bộ giải số chỉ cho bài toán nhỏ, rõ ràng; tối ưu silhouette toàn thân từng ra tư thế hỏng (tay giãn).
-2. **Camera trước mọi thứ.** Mỗi clip hiệu chỉnh riêng theo lưới nền của ref (`docs/pipeline_v2.md`). Biết camera game của nhân vật: boss chùy = top-down, game bắn ngang = nhìn ngang, game công nhân = trên cao nhìn lưng.
-3. **Đo cái đo được, đọc phần còn lại bằng mắt**, ghi rõ [đo] / [mắt].
-4. **Đáp án (FBX gốc), nếu người dùng đưa, chỉ để chấm điểm.** Nếu nó ảnh hưởng lựa chọn thì nói ra.
-5. **Mỗi note của người dùng → frame, bộ phận, vấn đề, cách sửa**; sửa mọi note của vòng trong **một** version, tự kiểm bằng render nhanh rồi mới đăng.
-6. **Blocking hàng loạt:** làm tay các key khó nhất trước; phần còn lại: trộn key hai bên → khoá chân theo lịch tiếp xúc → bám prop → thân → đầu → tay, rồi **kiểm mắt từng key theo lô**. Fit silhouette không bao giờ thay kiểm mắt.
-7. Trục khớp và giới hạn theo từng rig, không suy từ rig khác. Rig FBX team (Maya): trục dọc xương = local −X, khuỷu / gối gập quanh local Z, ngón cuộn quanh local Y; luôn đo lại trên rig mới.
+1. **Mắt trước.** So REF cạnh ANIM ở từng view (cam game, top, side), gọi tên lỗi bằng lời rồi sửa thẳng vào pose. Không lạm dụng bộ giải số toàn thân.
+2. **Camera game trước mọi thứ.** Biết góc nhìn thật của game (top-down, side-scroll, 3/4 sau lưng) trước khi đặt P0.
+3. **Đo cái đo được, đọc phần còn lại bằng mắt**, ghi rõ `[đo]` / `[mắt]`.
+4. **Mỗi vòng feedback sửa trọn trong một version**, tự kiểm bằng render/chụp viewport trước khi gửi.
+5. **Blocking thô → tinh:** hông/chân (khoá sàn) → thân/đầu → vũ khí/prop → tay/ngón.
+6. **Trục khớp đo lại trên từng rig**, không suy từ rig khác. Không tự ý sửa file `.fv` / FBX / layer đã chốt.
+
+## Luồng phụ: Studio / Lab (xem, review hoặc dự án cũ)
+Mesh Lab → Rig Lab → Pose Lab → Review Lab (`work/store/`, `docs/storage.md`). Một phiên chỉ một trang đang sửa. Rig FBX team có prop/tóc mà Studio bỏ xương: dùng `tools/rigpose.py` + `tools/poselab_model.py`.

@@ -14,7 +14,7 @@ User: "Ở quy trình B AI sẽ Rig trên phần mềm Frolvy để cho người
 | F3 | **Xuất sang Studio:** lưu scene, đọc **thời gian các key**, xuất FBX, đổi tên xương theo `bone_map.json`, nạp thành version blocking (interp step, chỉ frame có key thật), so thế giới từng xương. | version `b_vN` | **Khớp file** |
 | 2… | Tiếp bảng dưới từ bước 2, trong Studio. Team đưa sẵn FBX blocking thì bỏ F1–F2. | | |
 
-- FBX cuối vẫn ghi đè đường cong trong FBX của team, pose chuyển bằng góc thế giới. `Tệp → Nhập FBX` của Studio chỉ đọc mesh / xương / skin; key nạp qua bộ đọc FBX (`tools/fbxanim.py`, `tools/poselab_model.py`).
+- FBX cuối vẫn ghi đè đường cong trong FBX của team, pose chuyển bằng góc thế giới. `Tệp → Nhập FBX` của Studio chỉ đọc mesh / xương / skin; key nạp qua bộ đọc FBX (`tools/fbx/fbxanim.py`, `tools/poselab_model.py`).
 - Từ 11/2026 nhiều clip (game công nhân, hero song đao, chibi pháp sư, chibi súng trường, Pet) làm trọn trong Frolvy, không sang Studio: vẫn giữ các cổng duyệt, dùng các mục Frolvy bên dưới.
 - **Góp ý cho Frolvy:** gặp lỗi app thì ghi ngắn vào `work/frolvy_feedback.md` (Bug / cách thấy / đề nghị), hỏi người dùng rồi mới gửi qua Help → Send Feedback….
 
@@ -40,7 +40,7 @@ Sau mỗi cổng: ghi kết quả + câu của user, cập nhật `clips.json` (
 - Không ghi đè key user, mỗi vòng một version → `review_process.md#keep-user-keys`.
 
 ## sửa-anim-trên-frolvy — Sửa anim trên Frolvy: layer hay Base
-Mở đầu bằng `tools/frolvy_port.py scene` (file đang mở, `*` = chưa lưu, layer, key). Người dùng có thể mở lại / dọn file giữa hai lượt: đọc lại key hiện có, không dùng số cũ.
+Mở đầu bằng `tools/frolvy/frolvy_port.py scene` (file đang mở, `*` = chưa lưu, layer, key). Người dùng có thể mở lại / dọn file giữa hai lượt: đọc lại key hiện có, không dùng số cũ.
 
 | Dự án | Cách sửa |
 |---|---|
@@ -70,10 +70,10 @@ Khi dùng layer: bộ hàm `.claude/skills/frolvy_rig/scripts/frolvy_layers.py` 
 - Thêm nhiều key liền nhau: đọc giá trị nền từ snapshot trước khi sửa, không đọc curve đã bị key kề kéo đi.
 - `frame_range()` là playback range của user, đừng ghi đè (trừ khi kéo dài clip); `set_frame` bị kẹp trong nó. Key stepped hiện giá trị key trước ngay tại frame key. `api.ls('*')` trả rỗng; `list_attrs` không gồm tx..rz.
 - `world_matrix` = 16 số theo cột; Euler của control = Rz·Ry·Rx. Rig có thể có namespace.
-- Xoá node rồi dựng lại rig để lại bản ma (3 bộ `DEF_Root_M`): dựng một lần; lỡ thì `tools/fbx_ascii_keep.py` giữ bản cuối của mỗi `--root` trùng tên.
+- Xoá node rồi dựng lại rig để lại bản ma (3 bộ `DEF_Root_M`): dựng một lần; lỡ thì `tools/fbx/fbx_ascii_keep.py` giữ bản cuối của mỗi `--root` trùng tên.
 
 ## thêm-breakdown-frolvy — Thêm in-between, giữ nhịp, overshoot
-hero song đao Attack_02 (2026-11-11), lệnh một bước `tools/frolvy_inbetween.py` (`set_timing(...)`, `run(api)`, `run(api, dry=True)`):
+hero song đao Attack_02 (2026-11-11), lệnh một bước `tools/frolvy/frolvy_inbetween.py` (`set_timing(...)`, `run(api)`, `run(api, dry=True)`):
 - Không đổi key chính; giá trị frame giữa = đường cong hiện có + lệch nhỏ. **Key hông (Root_M) trước**, rồi chuỗi thân, khuỷu, cổ tay. Hông dẫn 0,3F; Spine1 / Chest / Neck trễ 0,25 / 0,35 / 0,45F; cổ tay trễ 0,2–0,35F, pole khuỷu dẫn 0,3F.
 - **Thân đứng / cứng trong đoạn giữ trước đòn:** hông phải có chuyển động (hạ nhanh rồi chậm dần, quá đà nhẹ, −3 cm) thì thân mới có gì để kéo theo; Spine1 → Chest → Neck → vai → tay nhận bump sin nhỏ (1–2°) trễ dần 1/2/3/4F, về 0 đúng ở key chính.
 - **Kéo dài anticipation bằng hold:** dời key đoạn sau, chép key đỉnh thành key hold; tay / chân stepped, riêng hông → vai có key "thở" 0,5–0,8° giữa đoạn.

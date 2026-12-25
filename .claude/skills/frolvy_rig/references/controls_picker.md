@@ -2,7 +2,7 @@
 
 ## 1. Cỡ và chỗ của control
 
-Mặc định: `FC.snug(api)` (plugin `tools/frolvy_plugins/fit_controls`; menu *Build Rig + Fit Controls*). Nó cắt mesh bằng mặt phẳng vòng, 16 hướng, giữ lớp ôm sát xương, cộng ~1,2% chiều cao. Control đã vẽ được đánh dấu `snug = 1`, `fitScale = 6`: Rebuild và lần `snug()` sau giữ nguyên, trừ `force=True`. Control chỉnh tay cũng đặt `fitScale = 6`.
+Mặc định: `FC.snug(api)` (plugin `tools/frolvy/plugins/fit_controls`; menu *Build Rig + Fit Controls*). Nó cắt mesh bằng mặt phẳng vòng, 16 hướng, giữ lớp ôm sát xương, cộng ~1,2% chiều cao. Control đã vẽ được đánh dấu `snug = 1`, `fitScale = 6`: Rebuild và lần `snug()` sau giữ nguyên, trừ `force=True`. Control chỉnh tay cũng đặt `fitScale = 6`.
 
 `FC.fit` (cũ, đếm chẵn / lẻ trong / ngoài mesh) chỉ dùng cho switch / pole mà `snug` bỏ lại. Nó hỏng trên tấm hở (váy, khăn, mũ trùm: vòng 1–2 m) và mesh low-poly hở (đế giày, cổ áo).
 

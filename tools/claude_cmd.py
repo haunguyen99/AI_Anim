@@ -15,7 +15,7 @@ Trạng thái: "kẹt" = có hộp thoại (duyệt quyền...) đang mở, ch�
 là câu hỏi. "ngủ" = tiến trình đã tắt, hội thoại còn. Với `send` / `flush` / nơi gọi status(), hai loại sau đều là "rảnh" (2026-12-24).
 Người dùng nói chuyện trực tiếp với một phiên: gõ `claude_cmd.py attach <tên>` trong terminal, hoặc nút Mở trong app AI Animation (Ctrl+Z để thoát ra, phiên vẫn chạy).
 Brief + sổ phiên: work/_subsessions/claude/ (riêng từng máy, không lên git). Chế độ quyền: auto (đổi bằng biến CLAUDE_MODE).
-Phiên nền không nạp MCP (hộp thoại duyệt MCP làm kẹt phiên): Frolvy gọi qua tools/frolvy_call.py / tools/frolvy_port.py.
+Phiên nền không nạp MCP (hộp thoại duyệt MCP làm kẹt phiên): Frolvy gọi qua tools/frolvy/frolvy_call.py / tools/frolvy/frolvy_port.py.
 """
 import contextlib, json, os, re, shutil, subprocess, sys, time
 

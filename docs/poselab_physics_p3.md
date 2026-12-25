@@ -62,7 +62,7 @@ Trọng tâm tính từ thể tích các lõi con nhộng của giai đoạn 2. 
 - **Dải "cân bằng"** trên timeline, màu cam, và danh sách lỗi; bấm vào là nhảy tới frame.
 - **Thanh "Độ nặng vũ khí"** và nút bật/tắt hiển thị, đặt trong thẻ Vật lý.
 - **Đưa trọng tâm vào chân** (cho frame đang xem, xem mục 7): dời hông ngang, hai bàn chân khóa trên sàn, cho tới khi trọng tâm vào vùng đỡ, rồi đặt key.
-- **Python và QA của AI:** cùng phép tính trong `tools/physics_sim.py`, thêm mục "cân bằng" vào QA.
+- **Python và QA của AI:** cùng phép tính trong `tools/legacy_3d/physics_sim.py`, thêm mục "cân bằng" vào QA.
 
 ## 5. Nghiệm thu
 
@@ -90,7 +90,7 @@ Trọng tâm tính từ thể tích các lõi con nhộng của giai đoạn 2. 
 
 - **Code:**
   - `work/pose_lab/index.html`: phần "balance" (`balFrame`, `balAnalyse`, `hull2`, `polyMargin`, chạy chung lượt quét với va chạm thân) và phần "balance panel" (hình trên sàn, dải cam, danh sách, thanh "Vũ khí nặng", nút "Đưa trọng tâm vào chân");
-  - Python: `balance()` trong `tools/physics_sim.py`, chạy bằng `--balance`.
+  - Python: `balance()` trong `tools/legacy_3d/physics_sim.py`, chạy bằng `--balance`.
 - **Khác thiết kế, do đo được khi làm:**
   - **Đoạn ngắt ở mỗi lần đặt chân xuống:** bản đầu gộp một bước thật (Hit F20–F21) với đoạn ngả người liền sau thành một đoạn, và cả đoạn bị coi là "bước kịp".
   - **Tách lỗi "nghiêng quá"** (chính trọng tâm ra ngoài chân) khỏi **"đà quá mạnh"** (chỉ điểm bắt ra ngoài, do trọng tâm chạy nhanh).

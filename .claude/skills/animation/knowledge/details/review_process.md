@@ -43,14 +43,14 @@ Sở thích của người duyệt (animator lead):
   "khớp" từ ảnh chồng.
 - **IoU silhouette không thấy thứ tự trước / sau và chi tiết** (view left bị chê khi IoU đã 0,69): so ảnh CÓ SHADING REF | ANIM để riêng, theo từng cấp (chân / hông → thân / đầu → prop
   → tay → bàn tay). Sửa đúng chi tiết có thể làm IoU giảm nhẹ mà vẫn đúng hơn.
-- Ảnh chồng 2 màu (`tools/eye_diff.py`: đỏ = ref có, xanh = anim thừa) chỉ để biết HƯỚNG sai khi tự kiểm. Muốn biết sai bao nhiêu: đo mép trước / sau theo từng độ cao ở mọi góc
+- Ảnh chồng 2 màu (`tools/legacy_3d/eye_diff.py`: đỏ = ref có, xanh = anim thừa) chỉ để biết HƯỚNG sai khi tự kiểm. Muốn biết sai bao nhiêu: đo mép trước / sau theo từng độ cao ở mọi góc
   (P0 bị chê ở 2 góc nghiêng dù đầu / chân khớp: đuôi chùy thấp 17 cm, đầu thấp 6 cm).
 - Ref có nhiều vật tròn chồng nhau (nắm đấm, gối): xác nhận bằng góc thứ 2/3 trước khi dùng số đo. View ngang giấu chiều sâu: xác nhận bằng top.
 - Lỗi tự soi: đối chiếu bên trái / phải với bản phân tích [đo] trước khi sửa (đã ghi sai BÊN ở 2 key, và nhầm "chân co" trong khi ref co gối thật).
 
 ## coarse-to-fine
 - Gốc: Attack f13 v1, "Frame này chưa được... chia các bộ phận ra làm từng phần, phần chính làm trước, sau đó đi dần đến các bộ phận con". Thứ tự: (1) hông + chân → (2) thân / cổ /
-  đầu (hướng + độ cao đầu đo bằng số) → (3) prop → (4) hai tay → (5) bàn tay nhìn cận. Đo từng cấp bằng điểm mesh của bộ phận chiếu lên ref (`tools/part_overlay.py`).
+  đầu (hướng + độ cao đầu đo bằng số) → (3) prop → (4) hai tay → (5) bàn tay nhìn cận. Đo từng cấp bằng điểm mesh của bộ phận chiếu lên ref (`tools/legacy_3d/part_overlay.py`).
 - **Cập nhật 2026-10-21:** "Làm cách này lâu quá... lên blocking nhanh toàn thân, sửa chi tiết sau". Mặc định dựng nguyên một key trong một lượt (vẫn theo thứ tự trên), render 1 lần,
   chỉnh 1–2 lượt. **Chờ duyệt mỗi cấp** chỉ khi người dùng yêu cầu.
 - Blocking phải đọc được ở thumbnail cam game: các key khác nhau rõ bằng mắt; số trong bản phân tích là sàn, không phải trần (`shoot_reload.md#crossbow`, b1).

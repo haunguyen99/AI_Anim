@@ -103,7 +103,7 @@ Cùng một mức, đánh vào đầu thì đầu quay mạnh, ít dời ngườ
 
 ## 7. Bản Python
 
-`tools/physics_sim.py` có cùng ba phần (truyền xung lực, ragdoll XPBD, cơ), chạy trên dump của trang, để kiểm chéo như các giai đoạn trước.
+`tools/legacy_3d/physics_sim.py` có cùng ba phần (truyền xung lực, ragdoll XPBD, cơ), chạy trên dump của trang, để kiểm chéo như các giai đoạn trước.
 
 ## 8. Nghiệm thu
 
@@ -195,7 +195,7 @@ Có trên trang Pose Lab của Hit, Attack 50 và Walk, trong bảng Vật lý, 
 
   Đánh Vừa từ bên phải hoặc ở F4 cũng một bước rồi đứng lại. Tắt tự bước thì báo "cần bước F20, chân phải".
 - **Không lỗi mới:** không lún sàn, không xuyên thân, không lỗi cân bằng mới (lỗi cổ tay phải–gối F13 có sẵn từ lò xo cũ). Chân đã đặt không trượt (0,00 cm).
-- **Python:** `tools/physics_sim.py --impact` cho cùng kết quả với trang.
+- **Python:** `tools/legacy_3d/physics_sim.py --impact` cho cùng kết quả với trang.
   - Lời giải: lệch dưới 2e-6 m/s.
   - Hông và chân từng frame: lệch dưới 0,001 cm.
   - Các bước, "cần bước", ngã: giống hệt.
@@ -276,7 +276,7 @@ Có trên trang Pose Lab của Hit, Attack 50 và Walk: bảng Vật lý, mục 
   - Nguyên nhân: gót chân trượt 5–7 cm và nhấc lên, trong khi đường tham chiếu giả định gót đứng yên làm trục.
   - Bán kính quán tính thật của boss chùy là 0,61 m (chùy trên lưng), không phải 0,3 m như gói ngã/chết đang dùng.
 - **Thời gian tính:** 0,2–0,45 s cho 90 frame (Hit, Attack).
-- **Python:** `tools/physics_sim.py --ragdoll` chạy cùng bộ giải trên trạng thái ban đầu và đầu vào từng frame do trang ghi lại (`window.__ragRec`).
+- **Python:** `tools/legacy_3d/physics_sim.py --ragdoll` chạy cùng bộ giải trên trạng thái ban đầu và đầu vào từng frame do trang ghi lại (`window.__ragRec`).
   - Trùng tuyệt đối mọi frame, kể cả lúc va chạm (0,00000 cm, 0,00000°).
   - Đổi số bước con 20 → 19 thì lệch 43 cm, nên phép so là thật.
   - Mẫu: `phys_check/rag_hit_death.json`, `rag_hit_release.json`.
@@ -319,7 +319,7 @@ Có trên trang Hit, Attack 50, Walk, cùng mục **Ragdoll** của bước 2.
   | 30 % | 15,1° | không |
   | 0 % | 97° | không |
 
-- **Python:** `tools/physics_sim.py --ragdoll` có thêm phần giữ thăng bằng. Trùng tuyệt đối với trang ở cả 4 ca: giữ thăng bằng, phản xạ, cú chết, buông chùy. Mẫu: `phys_check/rag_hit_balance.json`, `rag_hit_reflex.json`, `rag_hit_death.json`, `rag_hit_release.json`.
+- **Python:** `tools/legacy_3d/physics_sim.py --ragdoll` có thêm phần giữ thăng bằng. Trùng tuyệt đối với trang ở cả 4 ca: giữ thăng bằng, phản xạ, cú chết, buông chùy. Mẫu: `phys_check/rag_hit_balance.json`, `rag_hit_reflex.json`, `rag_hit_death.json`, `rag_hit_release.json`.
 
 **Chưa làm**
 - Tự bước khi ragdoll còn sức. Tự bước hiện chỉ có ở bước 1 (lớp cộng lên anim).

@@ -1,6 +1,6 @@
 # Mô phỏng vải: các bước, vật cản, số đo
 
-Mã: `tools/frolvy_cloth_sim.py` (chạy trong Frolvy, Python thuần). `cloth_batch.run_cloth(v2=True)` (mặc định) làm trọn các bước dưới cho Hero_Rig_V2; `cloth_generic.run_generic` cho rig bất kỳ.
+Mã: `tools/cloth/frolvy_cloth_sim.py` (chạy trong Frolvy, Python thuần). `cloth_batch.run_cloth(v2=True)` (mặc định) làm trọn các bước dưới cho Hero_Rig_V2; `cloth_generic.run_generic` cho rig bất kỳ.
 
 ## 1. Nguyên tắc v2 (2026-12-16)
 
@@ -43,7 +43,7 @@ Dò nhanh ngoài Frolvy: `pickle.dump(data)` ra `/tmp`, nạp bằng venv có nu
 
 ## 4. Đo xuyên
 
-- Tin nhất: `~/.venvs/ai_anim/bin/python -I tools/cloth_eval.py <cổng 9921-9929> "<file .fv>" [--step 2]` (30–60 giây, không sửa file). Đếm đỉnh vải nằm trong mesh thân bằng winding number, trừ độ sâu ở f0 (dáng nghỉ có thể đã chạm 2 cm).
+- Tin nhất: `~/.venvs/ai_anim/bin/python -I tools/cloth/cloth_eval.py <cổng 9921-9929> "<file .fv>" [--step 2]` (30–60 giây, không sửa file). Đếm đỉnh vải nằm trong mesh thân bằng winding number, trừ độ sâu ở f0 (dáng nghỉ có thể đã chạm 2 cm).
 - Không dùng dấu pháp tuyến (xuyên ảo 20–40 cm). `check` trên mesh hở và số "còn xuyên" của `collide_after` là proxy: chân nhấc cao báo 10–14 cm trong khi mesh thật 4–5 cm.
 - Khăn cổ sát lỗ cổ: số kém tin, phải nhìn bằng mắt.
 - Mức từng đạt với bản làm tay (đo kiểu cũ): khăn ≤ 0,7 cm, váy ≤ 2,5 cm, khăn cổ với mũ ≤ 1,3, với thân ≤ 1,7 cm.

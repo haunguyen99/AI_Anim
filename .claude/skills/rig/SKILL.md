@@ -1,9 +1,11 @@
 ---
 name: rig
-description: "Gọi tool rigging Rig Lab (trang web, không Blender). Dùng khi người dùng gõ /rig, muốn rig hoặc skin một nhân vật, mở lại trang Rig Lab, hoặc đã duyệt hoặc ghi note ở các cổng của Rig Lab. Có ba chế độ: mở trang, đọc phản hồi (db), dựng nhân vật mới."
+description: "[Legacy — Studio web] Gọi tool rigging Rig Lab trên web Studio (three.js). Chỉ dùng cho nhân vật cũ trong Studio hoặc khi người dùng yêu cầu rõ Rig Lab; mọi nhân vật 3D mới dùng skill /frolvy_rig trong Frolvy."
 ---
 
-# /rig: rig trong Studio (Rig Lab)
+# /rig: rig trong Studio (Rig Lab — Legacy)
+
+> **Lưu ý:** Luồng rig 3D chính hiện nay là **Frolvy** (dùng skill `/frolvy_rig`). Chỉ dùng `/rig` khi mở lại nhân vật cũ trên Studio / Rig Lab hoặc khi người dùng chỉ định rõ làm trên Rig Lab web.
 
 Rig từ mesh trên trang web (three.js): kiểm mesh, đặt khớp, sinh xương (có twist), skin tự động + tô tay, thử khớp. **Nhân vật mới làm trong Studio** (`tools/studio`, từ 2026-10-28). Trang Rig Lab trên claude.ai chỉ còn cho hai nhân vật cũ (cuối file). Không dùng Blender, kể cả headless (người dùng 2026-10-23). Rig trong Frolvy là skill `frolvy_rig`.
 

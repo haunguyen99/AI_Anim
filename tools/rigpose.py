@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))       # tools/
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(HERE, "fbx"), os.path.join(HERE, "legacy_3d")]
 import render_fbx_tex as RT
 import fbxanim
 import sdr_paths as SP   # folder map Unity: tên mới (Roma, Mayah...) hoặc cũ MapNN
