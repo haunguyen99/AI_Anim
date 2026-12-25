@@ -76,3 +76,4 @@ Bản cũ hơn vẫn phải né:
 - Viewport quá nhỏ: đóng bớt panel, hoặc xuất `mesh_data(mesh, True)` ra JSON rồi render ngoài.
 - Frolvy **lật V của texture**: PNG / TGA phải lật dọc mới đúng trong Frolvy; Unity dùng ảnh gốc.
 - `save_scene` đè lên file `/tmp` lần chạy trước đã lưu có thể trả về False và không ghi gì (0.9.101, gặp 2026-12-25, chưa rõ nguyên nhân): lưu tên mới có giờ, đọc giá trị trả về, mở lại kiểm.
+- **Cập nhật gói Frolvy khi cửa sổ khác đang mở làm cửa sổ đó sập** (2026-12-25, 0.9.101 lên 1.0.4): lệnh báo "cửa sổ không còn". Lưu file sau mỗi bước ghi key; mở lại bằng `systemd-run` ở cổng riêng (`--setenv=DCC_MCP_PORT=<cổng>`), mở rig, đo lại control ở dáng gốc rồi mới ghi tiếp.

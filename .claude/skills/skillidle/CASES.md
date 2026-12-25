@@ -81,6 +81,20 @@ Mỗi mục: một loại đã duyệt. Đọc mục gần nhất trước khi l
 ---
 Mẫu mục mới:
 ```
+## Người đứng nhiều lớp trang phục, 90–104 layer (toàn thân, chibi, cao 1000–1300 px): 4 ca
+Nhịp duyệt ngay lượt đầu cả bốn (2026-12-24); phần bị trả sau đó chỉ là hình. Công thức chung: thân rất ít, đồ treo và vải làm phần sống động.
+
+| | Giáp samurai, kiếm | Pháp sư váy tầng, gậy chống đất, sách | Quỷ có cánh, kiếm to | Cáo nhiều đuôi, quạt, lụa |
+|---|---|---|---|---|
+| Vòng | 90F | 96F | 108F | 96F |
+| Hông nhún | 0,7 px (chân duỗi gần thẳng) | 2,2 px | 1,6 px | 2,2 px |
+| Đầu | ±1,2° | ±1,3°, vành mũ ±1,3° ngược | 1,1° | ±1,2° |
+| Tay | ≤ 1,2° | gậy ±0,7° quanh chân gậy | kiếm 0,6–0,9°, tay xoè 1,2 → 3° ngược pha | 0,8 → 1,3°, quạt 1,8° |
+| Vải (Hz · giảm chấn · gió) | tà 0,62–0,75 · 0,42–0,45 | áo choàng 0,70 · 0,42 · 45–80; váy 0,9 · 0,42 · 53–72 | áo choàng 0,70 · 0,42 · 48–75; váy 0,85 · 0,42 · 38–40 | tay áo 0,70–0,75 · 0,45 · 30–40; tà chạm sàn 0,7 · 0,48 · 10 |
+| Tóc | đuôi ngựa 0,62–0,75 · 0,42–0,50 · 20–38 | 0,8 · 0,42 · 44; bím 0,95 · 0,42 · 30 | 0,80–0,95 · 0,41 · 42–46 | như vải |
+| Đồ treo | 0,85–1,1 · 0,36 | 1,15–1,25 | xích 0,85 · 0,34 · 28–30; mặt dây 1,0–1,3 · 0,24 · 50–75 | dây hạt 1 đốt cần gió 120–170 mới thấy |
+| Riêng | ba xương chung lưới váy lệch pha ≤ 0,15 | gậy là cha của bàn tay | cánh 2,2–2,4°, nan trễ dần; đuôi 1,1 + 0,55·i°, trễ 0,075 vòng / đốt | đuôi 4 đốt 1 / 1,7 / 2,6 / 3,8°, trễ 0,10 vòng / đốt, 0,09 / đuôi; lụa 7–8 đốt 0,72 · 0,45 · 8–15 (gió 20 là quăng ±45°) |
+
 ## <loại nhân vật + tình huống>   (không ghi tên nhân vật, dự án, đường dẫn)
 - Rig: ... (vai trò xương khác preset)
 - Yêu cầu: "<nguyên văn>"

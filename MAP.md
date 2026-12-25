@@ -62,6 +62,8 @@ Trạng thái từng clip: `work/clips.json` (xem trên Home). MAP không ghi t�
 | `tools/asset_split/part_table.py` | Kiểm bảng phân tích chi tiết (là gì, gắn vào đâu, trên / dưới, phần khuất) và đối chiếu với bộ layer |
 | `tools/asset_split/part_check.py` | Soi từng chi tiết sau khi ghép: so concept + xoay thử xem đủ cho rig / anim chưa |
 | `tools/asset_split/order_check.py` | Dò lớp Spine / PSD xếp sai thứ tự so với concept; `--suggest` thử đổi từng cặp |
+| `tools/asset_split/closeup.py` | Phóng to cổ, bàn tay, khuỷu, giày: concept cạnh bản ghép, bắt buộc trước khi gửi |
+| `tools/spine/swap_layers.py` | Thay hình vài layer trong rig đã có anim, giữ nguyên xương và key |
 | `tools/spine/rig_kit.py` | Dựng skeleton từ thư mục layer + bảng khai báo xương / lưới / weight / IK; mẫu `.claude/skills/spine2d/examples/stand_rig_cfg.py` |
 | `tools/setup_doc.py` | Viết `HUONG_DAN_SETUP.pdf` (cài vào Unity / Godot / Unreal từng bước) từ bản giao Spine / FBX; `check` soát gói trước khi gửi, `runtime` lấy bộ cài Spine |
 | `tools/spine/engine_pack.py` | Đổi bản xuất Spine chuẩn thành gói cho Godot / Unreal / Unity màu Linear |

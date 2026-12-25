@@ -2,7 +2,8 @@
 2026-11-18 (demo mix idle + active Char4). Trang Spine Live phải đang mở (spine_live_cmd.py status).
 
   python -I tools/spine/live_video.py <json> --anim mix --frames 0-257,0-89 --out demo.mp4 [--cell 540x780] [--fps 30]
-        [--bg 1c3a5c] [--no-burn] [--batch 24]
+        [--bg 1c3a5c] [--no-burn] [--batch 24] [--own]
+--own: tự mở trang ẩn ở cổng riêng rồi tắt, không cần trang nào đang mở (dùng khi nhiều phiên cùng chạy hoặc người dùng đang xem 8781).
 
 --frames: danh sách / khoảng frame theo thứ tự phát (vd "0-257,0-89" = mix rồi thêm một vòng idle đầu mix).
 Bước: chụp thử mọi frame theo lô để lấy khung chung (hợp mọi lô) -> chụp lại từng lô với khung đó, không nhãn -> cắt ô ->
@@ -10,6 +11,44 @@ ffmpeg H.264 -> tools/frame_burn.py ghi số frame (đếm từ 1). In đường
 """
 import base64, json, os, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def own():
+    """--own: tự mở Spine Live + Chrome ẩn ở cổng trống, quay xong tắt đúng hai thứ đó. Không đụng trang người dùng đang xem (8781)."""
+    import signal, socket, time, urllib.request
+    a = [x for x in sys.argv[1:] if x != "--own"]
+    root = os.path.abspath(os.path.join(HERE, "..", ".."))
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = str(s.getsockname()[1])
+    chrome = next((p for p in map(shutil.which, ("google-chrome", "chromium", "chrome", "msedge")) if p), None) or sys.exit("--own cần Chrome")
+    env, tmp, ps = dict(os.environ, SPINE_PORT=port), tempfile.mkdtemp(prefix="live_own_"), []
+    q = dict(env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **({} if os.name == "nt" else {"start_new_session": True}))
+    try:
+        ps.append(subprocess.Popen([sys.executable, "-I", os.path.join(root, "tools", "spine_live", "server.py")], **q))
+        time.sleep(2)
+        rel = os.path.relpath(os.path.abspath(a[0]), root).replace(os.sep, "/")
+        ps.append(subprocess.Popen([chrome, "--headless=new", "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--window-size=1500,1000",
+                                    "--user-data-dir=" + tmp, "http://127.0.0.1:%s/spine?json=%s" % (port, rel)], **q))
+        for _ in range(40):
+            time.sleep(1)
+            r = subprocess.run([sys.executable, "-I", os.path.join(root, "tools", "spine_live_cmd.py"), "status"], env=env, cwd=root, capture_output=True, text=True, encoding="utf-8")
+            if "trang " in r.stdout:
+                break
+        time.sleep(3)
+        return subprocess.run([sys.executable, "-I", os.path.abspath(__file__)] + a, env=env, cwd=root).returncode
+    finally:
+        for p in reversed(ps):
+            try:
+                os.killpg(p.pid, signal.SIGTERM) if os.name != "nt" else p.terminate()
+                p.wait(8)
+            except Exception:
+                p.kill()
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if "--own" in sys.argv:
+    sys.exit(own())
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import spine_live_cmd as C

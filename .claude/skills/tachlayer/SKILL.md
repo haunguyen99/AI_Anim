@@ -7,6 +7,7 @@ description: Tách nhân vật hoặc vật 2D từ một ảnh concept phẳng 
 
 Người dùng là animator / artist. Trả lời tiếng Việt, gửi ảnh cho họ xem sau mỗi bản.
 Đã duyệt hai ca: 2026-12-23, chibi mặc giáp cầm kiếm + khiên (46 layer, 6 bản; bản 1–5 bị trả vì sai thứ tự); 2026-12-24, chibi pháp sư tay không, áo choàng 7 dải (61 layer, qua ở bản đầu gửi; lúc diễn mới lộ lỗi, thành 65 layer). Cùng ngày chạy thử 5 loại khác (thú bốn chân, người tỷ lệ thật, pháp sư lơ lửng, quái to cầm búa hai tay, rồng có cánh): đi hết quy trình với 7–10 ảnh mỗi con, **chưa có người duyệt**. Khác khung chuẩn chỗ nào: [references/loai-nhan-vat.md](references/loai-nhan-vat.md), đọc TRƯỚC khi lập bảng tách.
+Thêm 5 ca nhiều lớp (90–112 layer: người cưỡi thú, giáp samurai, pháp sư váy tầng, quỷ có cánh, cáo nhiều đuôi), nhịp idle duyệt ngay, **hình bị trả rồi mới duyệt** (2026-12-24/25, 2–6 bản sửa mỗi con): cổ, bàn tay cầm đồ, thứ tự lớp là ba chỗ tốn vòng nhất, soi chúng trước tiên.
 
 Đọc thêm: [references/bai-hoc.md](references/bai-hoc.md) trước khi viết prompt gen hoặc khi bị trả bài. Trang web tách tay (Asset Split): `animation/knowledge/details/asset_split.md`. Có PSD của họa sĩ sẵn thì không dùng skill này, xem `spine2d/references/psd-asset.md`.
 
@@ -59,12 +60,16 @@ Gửi concept + `anat_guide.png`: cùng pose, cùng khung, bỏ hết giáp / v�
   - `layers_sheet_*` (cùng tỉ lệ): hai tay, hai chân có bằng nhau không, hình có đọc ra bộ phận thật không;
   - `bend_*`: tay 45°, chân 20–25°, đầu ±10°; bẻ 10° không lộ lỗi;
   - `compare_*` + IoU bóng (ca đã duyệt 0,986–0,99; năm ca thử 0,975–0,992; không chấm được phần khói);
+  - **phóng to 5 lần** (bắt buộc, trước mọi ảnh khác): `tools/asset_split/closeup.py <concept> <vN_flat.png> --part part.json --out <thư mục> [--before v_cũ_flat.png] [--at x,y,r]`. Ở cổ, hai bàn tay, khuỷu, giày: viết ra "cái nào đè cái nào" và dáng có khớp không. Người dùng khoanh đúng các chỗ này ở 3 trong 5 nhân vật mà máy và người soi cỡ nhỏ đều báo đạt;
   - **thứ tự lớp**: `tools/asset_split/order_check.py <concept> <_layers> --out <thư mục> --suggest` (vài phút, chạy nền), xem `order_before_after.png` từng chỗ. Nhân vật nhiều lớp luôn có 5–15 cặp sai mà nhìn toàn thân không thấy;
   - ảnh chỉ lớp dưới (ẩn giáp, vải, tóc): người liền từ vai tới tay, hông tới chân.
 - Đối chiếu bảng "Lỗi hay bị trả" dưới đây, rồi mới gửi. Gửi: sheet + ảnh ghép đặt cạnh nhau, ảnh bẻ thử, phần nào AI tự nghĩ ra, chỗ nào còn phải sửa tay.
 
 ### 6. Người dùng duyệt → rig
 Bản duyệt thì không sửa nữa. Rig bằng `tools/spine/rig_kit.py` (mẫu `spine2d/examples/stand_rig_cfg.py`), khớp lấy từ `part.json`. Rig xong chạy `tools/spine/mesh_check.py <json> --anim idle` và `--pose` góc lớn: phải 0 lật (ba trong năm agent bỏ sót lật vì chỉ nhìn ảnh). Idle: `/skillidle`.
+
+### 7. Bị trả hình sau khi đã có anim
+Không dựng lại rig. Sửa ra PSD `vN+1`, rồi `tools/spine/swap_layers.py <rig.json> --old <vN>_layers --new <vN+1>_layers [--cfg rig_cfg.py] --like <bản chốt>.bak`: chỉ thay ảnh / lưới của layer đổi, xương và key không đụng tới. Quay lại bằng `tools/spine/live_video.py <rig.json> --own ...` (tự mở trang ẩn rồi tắt), soi lại đúng chỗ bị khoanh ở 3-4 frame. Mỗi lần chỉ chạy một nhân vật nặng: 5 việc cùng lúc làm máy tải gấp 4 lần, con nào cũng chậm.
 
 ## Bộ layer (người đứng mặc giáp, sau → trước)
 `cape` · `hair_back` · `braid` · `skirt_back` · `arm_L_upper` `arm_L_fore` · `boot_*_back` · `shin_*` · `boot_*` · `waist` · `thigh_*` · `skirt_front` · `tabard` · `torso_back` · `upper_arm_R` · `torso` · `belt` `tasset` `pouch` · `cape_collar` `pauldron_R` `button` · `hand_R_palm` · vũ khí · `grip_shadow` · `hand_R_fingers` · `forearm_R` · `hair_side_L` · `head` · `eye_white_*` `iris_*` `lash_*` `eye_closed_*` (ẩn) · `mouth_*` · `brow_*` · `hair_front` · `shield`
@@ -85,6 +90,7 @@ Nhân vật không có món nào thì bỏ món đó. Phần không cử động
 | "cổ đang nằm dưới áo, vũ khí đang nằm dưới cổ tay" (2026-12-24, sau khi máy và người soi đều báo đạt) | cổ áo vẽ liền cả lòng áo thành một mảng, che hết cổ; chỉ soi ngón tay ôm cán, không soi cổ tay | cổ áo sau < cổ < cổ áo trước; cán đè lên giáp cổ tay, ngón đè lên cán. Phóng to 5 lần các chỗ ở `bai-hoc.md#thứ-tự-lớp` |
 | "Concept chưa đạt", "Hãy dựa theo tỉ lệ và style Art của <ref>" (3 hướng concept tự nghĩ, 2026-12-24) | tự đoán tỉ lệ và lối vẽ từ lời tả ref | đo ref rồi mới gen: `bai-hoc.md#concept-theo-ref` |
 | "tay ở xa đang to hơn tay ở gần cam"; "giày trái đang thiếu chi tiết"; "thừa chi tiết" giữa hai vạt áo (chỉ thấy lúc diễn, 2026-12-24) | concept vẽ tay xa xoè, tay gần chụm; phần khuất ở dáng gốc tô đen tạm; mảng hông rời đùi | `bai-hoc.md#lộ-khi-diễn`, soi trước khi rig |
+| "hai chỗ này có vẽ hơi sai" (nắm tay, cổ áo, sau hai lần gọt vá) | vá bằng đa giác trên hình đã sai dáng | gen lại đúng phần đó ở khung phóng 3-4×, một ảnh gộp 2-3 chỗ, căn ECC, thay bằng `swap_layers.py` |
 | khoanh gốc tóc | lọn tóc bắt đầu bằng đầu nhọn lơ lửng | mỗi lọn có gốc rộng giấu dưới lớp khác |
 
 ## Ghi bài mới

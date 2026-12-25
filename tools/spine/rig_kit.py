@@ -12,6 +12,7 @@ Cấu hình (module Python), toạ độ = pixel concept, y xuống:
   SWAP             {slot: [layer ẩn dùng làm ảnh đổi]} (mắt nhắm)
   BLEND            {slot: "additive"} (tuỳ chọn; mặc định đọc "blend" trong layers.json)
   EXTRA            {layer: [điểm lưới đặt sẵn]} (tuỳ chọn, vd rails() dọc nan cánh)
+  FATTEN           6 = nắn tam giác dẹt ở viền thẳng (nhiều layer dài, viền thẳng); bỏ trống thì giữ lưới như cũ
   IK               [(tên, xương 1, xương 2, xương đích)]; bendPositive tự tính để tư thế gốc không đổi
 build(cfg): giữ anim đang có trong PATH, ghi bản Hoàn tác, in số đỉnh / px ngoài lưới / tổng weight.
 Hàm weight: Rig.chain (dọc chuỗi), chains (vải nhiều dải), fan (cánh nhiều nan), field (cổ + đuôi, chuỗi cong), path (chân thú liền ảnh), geo (đuôi cong chữ S), mix, smoothstep. Dựng xong: chạy rig_demo.py rồi snap.
@@ -316,6 +317,48 @@ def mesh(rig, name, box, alpha, weight, eps, edge, step, extra=()):
             "edges": [z for i in range(len(pts)) for z in (i * 2, (i + 1) % len(pts) * 2)], "width": w, "height": h}
 
 
+def fatten(rig, m, box, weight, want=6., rounds=12):
+    """tam giác dẹt ở viền gần thẳng (cao < want px) lật khi xoay 1-2 độ: đẩy đỉnh đối diện cạnh dài nhất ra xa, tính lại uv + weight, không cho tam giác khác lật.
+    Bật bằng FATTEN = 6 trong cấu hình (hai nhân vật 90-110 layer, 2026-12-24)."""
+    x0, y0, w, h = box
+    V = np.array(m["uvs"]).reshape(-1, 2) * (w, h) + (x0, y0)
+    T = np.array(m["triangles"]).reshape(-1, 3)
+
+    def area(V):
+        a, b = V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]
+        return a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+
+    def height(V):
+        return np.abs(area(V)) / np.maximum(np.max([np.hypot(*(V[T[:, i]] - V[T[:, (i + 1) % 3]]).T) for i in range(3)], 0), 1e-6)
+    sg, n = np.sign(area(V)), 0
+    for _ in range(rounds):
+        hs = height(V)
+        bad = np.where(hs < want - .05)[0]
+        if not len(bad):
+            break
+        for t in bad[np.argsort(hs[bad])]:
+            i = max(range(3), key=lambda i: np.hypot(*(V[T[t][(i + 1) % 3]] - V[T[t][(i + 2) % 3]])))
+            p, a, b = T[t][i], T[t][(i + 1) % 3], T[t][(i + 2) % 3]
+            d = V[b] - V[a]
+            u = np.array([-d[1], d[0]]) / max(np.hypot(*d), 1e-6)
+            q = float(np.dot(V[p] - V[a], u))
+            Q = V.copy()
+            Q[p] = V[p] + (u if q >= 0 else -u) * (want - abs(q))
+            near = (T == p).any(1)
+            if (np.sign(area(Q)) == sg).all() and height(Q)[near].min() > height(V)[near].min():
+                V, n = Q, n + 1
+    vs = []
+    for p in V:
+        ws = weight(p)
+        vs.append(len(ws))
+        for b, k in ws.items():
+            lx, ly = rig.local(b, *rig.world(p))
+            vs += [rig.idx[b], round(float(lx), 3), round(float(ly), 3), round(float(k), 4)]
+    m["uvs"] = [round(float(z), 5) for p in V for z in ((p[0] - x0) / w, (p[1] - y0) / h)]
+    m["vertices"] = vs
+    return n, round(float(height(V).min()), 1)
+
+
 def build(cfg):
     rig = getattr(cfg, "RIG", None) or Rig(cfg.BONES, cfg.ORIGIN, getattr(cfg, "ANGLE", None), getattr(cfg, "LENGTH", None))
     box, alpha, meta = images(cfg.LAYERS, cfg.SIZE, os.path.join(os.path.dirname(cfg.PATH), "images"))
@@ -334,6 +377,8 @@ def build(cfg):
         if n in cfg.MESH:
             fn, eps, edge, step, bone = cfg.MESH[n]
             att[n] = {n: mesh(rig, n, box[n], alpha[n], fn, eps, edge, step, getattr(cfg, "EXTRA", {}).get(n, ()))}
+            if getattr(cfg, "FATTEN", 0):
+                print("               nắn tam giác dẹt: %d đỉnh, dẹt nhất còn cao %.1f px" % fatten(rig, att[n][n], box[n], fn, cfg.FATTEN))
         elif n in cfg.BIND:
             bone = cfg.BIND[n]
             att[n] = {n: region(n, bone)}

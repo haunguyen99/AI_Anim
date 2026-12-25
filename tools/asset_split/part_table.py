@@ -96,7 +96,7 @@ def main():
                 ask.append("%s chui dưới %s nhưng dừng ngay mép: mới vẽ bù %d%% dọc chỗ giáp" % (d, t, 100 * (ring & M[d]).sum() / ring.sum()))
         for n, p in P.items():
             g = p.get("gan_vao")
-            if g and n in M and g in M and n not in off and g not in off and not (dil(M[n], max(a.gap // 2, 1)) & M[g]).any():
+            if g and not n.endswith(("_glow", "_halo")) and n in M and g in M and n not in off and g not in off and not (dil(M[n], max(a.gap // 2, 1)) & M[g]).any():
                 bad.append("%s: lơ lửng, không chạm `%s`" % (n, g))
         vis = [n for n in names if n in P and n not in off]
         up = {n: set() for n in names}   # lớp nào nằm trên n theo bảng, tính cả bắc cầu

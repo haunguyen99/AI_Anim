@@ -121,3 +121,4 @@ Quay đầu và quay thân riêng trên hình phẳng 3/4 (chibi pháp sư, đã
 - **Soát lật / đè lưới**: với mọi mesh, mọi frame, so diện tích có dấu từng tam giác với setup. Tỉ lệ < 0 = lật, < 0.2 = sắp đè. In tam giác tệ nhất.
 - Sau khi thêm / bớt xương: mỗi đỉnh tính theo từng xương bind ở setup phải ra cùng một điểm (lệch < 1 px).
 - **Thêm xương khi người dùng đã sửa lưới**: thêm ở cuối danh sách, hoặc vá file và đánh lại chỉ số; chỉ tính lại weight mesh cần đổi từ đỉnh hiện có.
+- **Lật tam giác khi mới xoay 1-2° ở layer dài, viền gần thẳng** (tay áo, đai, tà váy; hai nhân vật 90-110 layer, 2026-12-24): viền thẳng sinh tam giác cao 0,6-3 px. Đặt `FATTEN = 6` trong cấu hình `rig_kit` để nắn; đổi `eps` chỉ được lúc đó, sửa ảnh là lật lại.
