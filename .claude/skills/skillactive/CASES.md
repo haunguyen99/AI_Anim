@@ -105,6 +105,20 @@
 - "Thêm anim physic của tóc và râu" → lò xo đuổi theo góc thế giới xương cha, nhân cửa sổ về 0 hai đầu. "Lông mày cần nhíu xuống thêm… không bị đè mesh vào nhau" → sửa weight da quanh mày, không giảm biên độ.
 - **Giao**: idle 90F + active 168F; bản giao gọn dùng biến thể `active_wide` (không nheo mắt) đổi tên thành `active`.
 
+## Bộ 6 anim chiến đấu: pháp sư tay không, áo choàng nhiều dải (toàn thân, chibi 3/4)
+- **Yêu cầu**: Idle, Walk, Attack, Ultimate, Hit, Death theo một ref; hiệu ứng do bên khác ghép. 12 bản trong một ngày, ~4 giờ 25 phút từ order tới chốt đủ 6 (chốt từng anim, bản 9 tới 12).
+- **Bản 5** (blocking, director duyệt): "tay ở xa đang to hơn tay ở gần cam", "khi diễn lộ ra nhiều lỗi layer với bộ phận. quần áo tóc cũng đang cứng quá". → Làm vải, tóc và soi cận từng vùng TRƯỚC khi gửi cả bộ, dù ở blocking.
+- **Bản 8**: nhịp và ý đồ ổn, trả vì **tay**:
+  - "Cả hai bàn tay các ngón đều quá cứng" → xương ngón.
+  - "tay phải không nhất thiết phải chuyển sang bàn tay khác" (cả Attack, Ultimate, Death) → một dáng bàn tay suốt anim, diễn bằng ngón. Bỏ đổi ảnh tay phải thì chỗ đổi ảnh tay trái lộ ra: bỏ cả hai.
+  - "Cánh tay phải cũng không cần phải duỗi thẳng ra sau quá nhiều" → lấy đà khuỷu gập, bàn tay cách vai ~80 % tầm với (bị trả ở ~96 %).
+  - Ultimate nhiều pose quá → "đơn giản là đưa hai tay lên trời tụ năng lượng rồi sau đó vung cả hai tay xuống".
+- **Bản 9–11, Ultimate**: "Tay phải đưa lên phía trước thay vì ra sau", rồi "phần vai này cũng cần nhấc lên một chút". Tay gần giơ lên thì khuỷu ở TRƯỚC thân, cổ tay ngang cổ áo, ngón ngang mắt, không che mắt; vai, giáp vai, cổ áo cùng nhấc 16–28 px, bàn tay giữ chỗ.
+- **Lực** (director bắt, bản đầu hông xoay 0° nên bụng đứng thẳng, người gãy khúc): đổ người từ **hông** 14–17° (đòn đẩy) / 16–20° (đòn dập), hông tới 170 / 124 px và thấp 60 / 126 px. Vẽ đường gót sau – hông – ngực – tay cùng quỹ đạo từng frame của hai bàn tay để soi.
+- **Số chốt**: Attack 48F, gom F3, vung F17, tung F21, giữ tới F31. Ultimate 102F, gom F8, bị đè lún F34, đẩy ngược tới F56, tung F60, nổ F80. Hit 24F giật xa nhất F3–5. Death 60F, phép tắt F26, chạm đất F45.
+- **Người dùng tự key**: không; góp ý bằng hình vẽ lên ảnh, làm theo nét vẽ là duyệt ngay lượt sau.
+- **Lần sau**: hỏi trước bằng ảnh tĩnh pose tụ lực và pose nằm cuối (hai chỗ bị vẽ lại); đặt cạnh hình người dùng vẽ rồi mới gửi.
+
 ---
 Mẫu mục mới:
 ```

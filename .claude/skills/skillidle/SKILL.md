@@ -87,6 +87,7 @@ Góp ý thường gặp → sửa gì:
 - `tools/spine/mesh_check.py <json> --anim idle`: 0 lật, 0 đè.
 - Không có trang nào đang mở: xem `spine2d/references/spine-live.md#không-có-trang-mở`.
 - `spine_live_cmd.py snap <json> --anim idle --frames 0,24,48,72 --out <anim>/_live/idle_check.png`: xem ảnh, không rách mesh. Xem xong thì xoá ảnh.
+- **Ảnh cận chỗ nối** (cổ, vai, cổ tay, eo, cổ chân, mặt) ở frame biên độ lớn nhất, đặt cạnh hình người duyệt đã vẽ nếu có; đưa cho director, thiếu thì director không Duyệt (2026-12-24).
 - `spine_live_cmd.py show <json> --anim idle --say "..."` để người dùng xem ngay.
 - Import `.spine` mới (bản cũ dời `_vN/`); cập nhật dòng của anim trong `MAP.md`.
 

@@ -71,6 +71,11 @@ FBX ASCII của Frolvy ghi cả scene → `tools/fbx_ascii_keep.py in out --root
 - User đang mở scene chưa lưu: làm trên Frolvy thứ hai (cổng riêng), lệnh chạy nhầm cổng là lên scene của user. Script trong Frolvy chỉ ghi được `~/.frolvy` và `/tmp`.
 - Kiểm batchmode (project tạm, không dùng project team): `BakeMesh().bounds` = `sharedMesh.bounds` ở bind.
 - Mesh shop khác mesh game vài phần: skin = chép đỉnh trùng, đỉnh mới trộn barycentric tam giác gần nhất.
+- **Bộ xương game ràng buộc theo DEF (2026-12-25, chibi cầm trượng, Frolvy 0.9.101, Unity 2022.3):** không cần `bake_keys`; `export_scene(path, "fbx_ascii", True, đầu, cuối, 30)` nướng sẵn các khớp bị ràng buộc. Bỏ trống đầu / cuối thì clip dài 0 frame.
+  - Rig 1 bộ xương ràng buộc này xuất Base ở **công tắc mặc định** (IK), control 0: lệch bind 0,000003. Chuyển FK rồi xuất thì lệch 2 mm. Luôn đọc số `max |computed world - TransformLink|` của `fbx_unity_bind_rot.py`, phải gần 0.
+  - FBX từ Frolvy không có material: tự thêm Material + Texture + `LayerElementMaterial` (giữ tên material gốc), không thì vào Unity trắng.
+  - Giao kèm `.meta` đã chỉnh (Generic, `preserveHierarchy`, Loop Time), rồi mở lại trong project Unity sạch chỉ có đúng gói giao.
+  - **Ảnh chụp batchmode thấy đầu / tay rời khỏi áo dù số đo khớp đúng:** Unity không cập nhật skin giữa hai lần chụp trong Editor. Chụp bằng `BakeMesh` + MeshRenderer, và so khung mesh với pose đã chốt (đạt ≤ 1,5 mm).
 - **Rig có namespace, hoặc scene còn bộ xương `root` thừa:** lọc bằng tên đủ `--root <namespace>:root`, rồi bỏ tiền tố. `--root root` giữ nhầm bộ thừa, mất vũ khí. Kiểm vị trí thế giới ở ~12 frame, ghép node theo ID (có thể có hai node trùng tên).
 - File Base xuất ra trùng tên mesh gốc trong cùng thư mục sẽ đè mất mesh gốc: chép mesh gốc sang chỗ khác trước.
 

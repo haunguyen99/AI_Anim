@@ -35,7 +35,7 @@ Death. Đã làm: boss chùy Die 72F (polish_v2, chờ góp ý), hero sách bay 
 ## skill
 Skill / Cast / Showcase. Đã duyệt: chibi pháp sư Showcase v21 (150F); đã xuất: chibi pháp sư Attack v19, Cast v6.
 - Anticipation rõ, khoảnh khắc tung chiêu đọc được từ camera game, khớp timing hiệu ứng.
-- **Tóm tắt hành động bằng 1 câu cho user xác nhận trước khi dựng** (Showcase v1 + v2 bị trả vì giữ pha của ref mà user không cần: "bỏ giai đoạn đẩy xuống: chỉ bước chân phải lên rồi dang rộng 2 tay ưỡn thẳng người và cười rồi về idle"). Ref chỉ là gợi ý diễn xuất.
+- **Tóm tắt hành động bằng 1 câu cho user xác nhận trước khi dựng** (Showcase v1 + v2 bị trả vì giữ pha của ref mà user không cần: "bỏ giai đoạn đẩy xuống: chỉ bước chân phải lên rồi dang rộng 2 tay ưỡn thẳng người và cười rồi về idle"). Ref chỉ là gợi ý diễn xuất. Lặp lại 2026-12-24 (hero cầm đại kiếm, skill nhảy cắm kiếm): bê đủ pha nén sát đất của ref, GD hỏi "ném xuống sát đất để làm gì thế", rồi "có phải làm 100% y như ref đâu, tối giản lại các hành động anim chứ đang bị thừa thãi chả để làm gì". Mỗi pha phải trả lời được "bỏ đi thì mất gì"; không trả lời được thì bỏ. Gửi danh sách 4–6 pose chính cho GD chọn trước khi dựng.
   Ref nhìn chính diện: trái màn hình = PHẢI nhân vật.
 - **Nhịp cười phản diện:** mỗi "ha" 6–7F ở 30 fps, một tràng 5–7 "ha" rồi hít sâu, nhịp hơi lệch, ngực xẹp dần; chỉ ngực + bả vai + đầu nhích nhẹ (±0,6 cm / 1,6°), hông không nhún. Giật cười CÙNG LÚC tay leo lên ("chứ không phải đưa lên xong mới giật").
 - **Bước có lực:** dồn trọng tâm sang chân trụ + nhún → nhấc gót → rời mũi → qua giữa → chạm gót → cả bàn + nhún đỡ → đẩy lên. Về idle: lún quá idle rồi nảy nhẹ rồi về F0, không nội suy thẳng.

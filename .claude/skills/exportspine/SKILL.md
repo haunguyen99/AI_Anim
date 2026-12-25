@@ -28,9 +28,9 @@ Một lệnh làm hết: `tools/spine/export_spine.py`. Không gọi `spine_expo
 - Rương Blueprint_Chest: giữ nguyên bản export hiện tại, không xuất lại.
 - Phần khác giữ như trước: `cleanUp`, `nonessential` bật, `packTarget` `perskeleton`.
 
-**Script chưa biết setting này:**
-- `export_spine.py` lấy setting từ Spine trên máy, không có thì từ `export_settings.json` mới nhất trong `work/`. Chạy `--dry`, so với bảng trên. Lệch thì hỏi người dùng đang dùng setting nào trước khi xuất (họ có thể vừa đổi trong Spine).
-- PMA bật thì script in `PMA CÓ (sai)` và `KẾT QUẢ: CÓ LỖI`. Nếu đó là lỗi **duy nhất** thì bản xuất đúng setting mới; mọi dòng khác vẫn phải `OK`.
+**Script lấy setting ở đâu:**
+- Máy có Spine: từ Spine trên máy, không có thì từ `export_settings.json` mới nhất trong `work/`. Chạy `--dry`, so với bảng trên. Lệch thì hỏi người dùng đang dùng setting nào trước khi xuất (họ có thể vừa đổi trong Spine).
+- Máy không cài Spine: tự dùng đúng bảng trên (mục 2).
 
 ## 1. Trước khi xuất (1 phút)
 
@@ -52,9 +52,14 @@ Lệnh trên, bỏ `--dry`; thêm `--out <thư mục>` nếu cần. Script làm:
 1. **Setting** → `<thư mục>/export_settings.json` (`"class": "export-json"`). Nguồn: `C:/Users/<user>/Spine/settings/editor-2.json` hoặc `~/.spine/settings/editor-*.json`, khoá `export.json`. File là JSON libgdx không ngoặc kép, `json.load` sẽ lỗi (script có `parse_gdx`).
 2. **Bản giao** `<tên>_final.json` chỉ giữ anim giao → `<Tên>_final.spine`. Không đè project làm việc.
 3. **Export** vào `export/`; bản cũ dời `export_old/`.
-4. **Kiểm**: đủ anim, không thừa; độ dài khớp nguồn (`cleanUp` làm ngắn thì tự thêm event `loop_end` rồi xuất lại); đuôi atlas; trang PNG. Dòng cuối `KẾT QUẢ: đạt` (ngoại lệ PMA ở mục 0). Đếm PNG: đúng 1.
+4. **Kiểm**: đủ anim, không thừa; độ dài khớp nguồn (`cleanUp` làm ngắn thì tự thêm event `loop_end` rồi xuất lại); đuôi atlas; trang PNG. Dòng cuối `KẾT QUẢ: đạt`. Đếm PNG: đúng 1.
 
-**Linux:** script tìm Spine ở `~/.local/opt/Spine/Spine.sh`. Cài chỗ khác (vd `~/Applications/Spine/Spine.sh`) thì đặt `SPINE_EXE=<đường dẫn>`. Không có Spine thì không xuất được trên máy đó, nói rõ.
+**Linux:** script tìm Spine ở `~/.local/opt/Spine/Spine.sh`. Cài chỗ khác (vd `~/Applications/Spine/Spine.sh`) thì đặt `SPINE_EXE=<đường dẫn>`.
+
+**Máy không cài Spine:** cùng lệnh đó tự chuyển sang tự đóng gói (`tools/spine/pack_nospine.py`), thêm `skeleton.hash`, rồi vẽ mọi frame và so với bản đã duyệt (`--approved <json>` nếu khác file nguồn; `KHÁC` thì mở ảnh `*_so_ban_duyet.png`).
+- `--max-mb 1`: làm gọn JSON trước, còn nặng mới giảm scale. `--drop slot` bỏ lớp không dùng, `--pages N` khi chấp nhận nhiều trang.
+- Không ra file `.spine`, không xoay vùng trong atlas. Bắt buộc chạy `unity_check.py` sau đó, ghi rõ với người nhận "chưa mở thử trong Spine".
+- 2026-12-24: đóng lại 4 gói đã giao, atlas + PNG giống từng byte. Không viết `giao_build.py` riêng cho từng việc nữa.
 
 ## 3. Tự kiểm bằng runtime thật (1 phút)
 
@@ -81,6 +86,11 @@ Trang Spine Live phải đang mở (`spine_live_cmd.py status`).
 | Godot 4 | Straight Alpha; đuôi `.spine-json` + `.atlas`; cài bộ Spine TRƯỚC khi kéo file vào; không có hoà màu Screen | Godot 4.7.2 với bộ cài 4.2 / 4.6.1, 2026-12-24 |
 | Unreal 4.27+ | Straight Alpha; JSON và atlas khác tên (5.3+); project C++; không có Multiply, Screen, tint hai màu | chưa, chỉ theo tài liệu |
 
+- **Godot .NET (C#)**: bản Godot .NET chính thức dùng được bộ cài kéo thả, không phải đổi Godot; không có lớp C# cho Spine nhưng gọi `spine.Call("get_animation_state").AsGodotObject()` rồi `Call("set_animation", tên, lặp, track)` chạy đúng (thử Godot 4.6.1 .NET, 2026-12-24; chưa thử Export). Mẫu của `setup_doc.py` còn ghi "C# phải lấy bản Godot riêng": sửa câu đó trong PDF trước khi gửi.
+- Tự thử gói Godot trên máy: project trống + thư mục `bin` của bộ cài, chạy `godot --headless --import` **hai lần** (lần đầu dừng sau khi nạp bộ cài, chưa nhập file Spine, chạy cảnh sẽ treo), rồi cho cảnh tự chụp vài frame và so với bản đã duyệt (Godot 4.7.2, 2026-12-24: 5 frame, 0 px lệch > 25).
+- **Người nhận đòi nhẹ (vd < 1 MB)**, làm theo thứ tự, chưa cần thu ảnh: (1) xoá pixel lớp sau luôn bị lớp cùng xương che; (2) làm gọn JSON: `--max-mb` tự làm (weight làm tròn phải có tổng đúng 1, không thì hình trôi ~1 px; 424 → 157 KB); (3) bản Straight Alpha: xoá màu ở vùng trong suốt cách mép > 4 px. So từng frame với bản đã duyệt. Hỏi engine TRƯỚC khi đóng gói: gửi mặc định Unity cho người dùng Godot là phải làm lại.
+- `unity_check.py` báo "Unity không đọc được" nhưng dòng trên ghi *another Unity instance is running*: project thử đang có phiên khác mở, KHÔNG phải gói hỏng. Đừng tắt của họ: chép `Assets`, `Packages`, `ProjectSettings` của `work/store/unity_check` sang thư mục riêng rồi chạy với `PROJ` trỏ vào đó.
+- Đồng nghiệp ghép hiệu ứng cần gói sớm: hỏi người order mục đích dùng **ngay khi gửi blocking**. Để tới lúc chốt thì `jobs.py say` chặn gói (2026-12-24, bị chặn ở bản 11). Lưới ngón tay làm JSON tăng 250 KB → 1 MB.
 - Bộ cài chính thức giữ ở `work/store/runtime/` (`setup_doc.py runtime unity|godot --out ...`), bỏ vào gói giao. HorusChat chặn file trên 10 MiB nên công cụ bỏ phần cảnh ví dụ (Unity 10,6 → 0,6 MB, đã thử trên project trống) và chia đôi bộ Godot. Game phát hành dùng Spine runtime thì studio phải có license Spine.
 - Nhiều trang ảnh trên UI: phải bật Multiple CanvasRenderers. Một trang thì slot cộng sáng chạy đúng với vật liệu mặc định.
 

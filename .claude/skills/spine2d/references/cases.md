@@ -96,3 +96,19 @@ Một rig, 3 skin; rig + anim mở chép từ một rương đã duyệt (khoả
 ## PSD mới chỉ bỏ layer
 
 2026-11-30: PSD mới chỉ bỏ `banhxe1/2`, 42 layer còn lại giống hệt → vá JSON, không dựng lại rig (`psd-asset.md#cập-nhật-psd-mới`).
+
+## Người béo xoa bụng, loop bám video ref (toàn thân, 2026-12-24)
+
+Đã duyệt sau 5 bản (bản đầu gửi người order là v3), khoảng 100 phút từ order tới duyệt. Ref là đúng dáng nhân vật đó trong bộ đồ khác; ảnh gốc chỉ có một dáng chống hông.
+- **Vẽ dáng mới một lần rồi mới tách**: gen MỘT ảnh nửa trên theo ảnh gốc + frame ref (tay, mặt cười), sau đó tách tay / tay áo từ ảnh đó; thân áo không tay và đầu gen riêng từ ảnh gốc. 5 lượt gen + 1 lượt lại do sai khung cắt.
+- **Tay ngắn áp lên bụng: không IK.** Đo ref bằng dò mẫu, nhân tỉ lệ chiều cao; dời + xoay khuỷu, bàn tay trễ thêm; vải dưới tay kéo theo ~12 %. Nhịp 24F một vòng, 72F một loop, một hơi sâu ở giữa.
+- "bị hở khớp tay nối với ống tay áo": tay hạ xuống lộ lòng ống tối (director đã cho qua). Sửa: thêm mảng da trơn cho mỗi tay, đứng yên theo ống áo, nằm sau tay; thân áo nới ra sau cẳng tay. Đo số px tối ở cửa ống trên mọi frame.
+- "cần thêm chút chuyển động của vai": anim tay phải có vai dẫn ngay từ bản đầu. Vai đi trước tay 3F, hai vai ngược nhịp, tay áo + cổ áo theo weight vai; nhịp thở có thể triệt tiêu một bên nên đo px trên ảnh (đã duyệt: 10 và 16 px, nhân vật cao ~1000 px).
+- Lớp áo sau tay áo có hoa trùng: vai chạy là ló mép, bỏ hoa ở chỗ luôn bị che.
+
+### Dùng lại rig + nhịp cho nhân vật khác cùng khung người (2026-12-24)
+Người béo mặc áo sơ vin, thắt lưng khóa to, khăn cổ, mũ vành rộng, ria. Order "tương tự bản trước", nói thêm "không cần làm giống y hệt". Người duyệt nhận ngay bản đầu gửi đi, 38 phút từ order tới demo (ca đầu 25 phút tới demo nhưng thêm 2 vòng sửa); director chấm 3 lượt.
+- **Giữ nguyên**: danh sách xương, hàm weight tay / đầu, key thân + tay + vai. **Đo lại**: toạ độ khớp, vùng weight bụng, mũ, ria. Dùng ảnh dáng đã duyệt của ca trước làm ảnh mẫu tư thế khi gen thì hai tay nằm gần trùng, hàm weight tay chỉ cần đổi khung toạ độ.
+- Đưa sẵn mọi góp ý của ca trước vào bản đầu (da trong ống áo, vai dẫn): không bị nhắc lại lỗi nào.
+- **Áo sơ vin**: quần + thắt lưng nằm TRÊN áo; vạt áo chuyển dần từ bụng sang hông trong ~150 px (canvas gấp 2) trước mép thắt lưng, thắt lưng theo bụng 16 %. 72 frame không hở. Tay xuống thấp nhất phải nâng ~5 px so với ca áo thả để không che khóa.
+- **Nét riêng của nhân vật để ở phụ kiện + mặt**, không đổi nhịp thân: ngửa đầu 1,6 độ và mày nhướng lúc hít sâu, ria nhún hai cái, khăn / vành mũ trễ 5–9F.

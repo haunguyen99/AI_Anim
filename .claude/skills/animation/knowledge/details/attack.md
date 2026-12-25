@@ -73,3 +73,5 @@ Hero người que đầu to, kiếm 2,2 m, 6 clip, AI tự dựng blocking từ 
 - **Dựng pose bằng số (góc từng khớp + bộ giải tay) cho ra pose đúng khớp mà không có lực:** lưng giữ một độ cong suốt clip, vũ khí đi vòng bên hông. Số đo sạch không nói gì về lực.
 - **Soi trước khi gửi:** nay là bước bắt buộc, `#force-check`.
 - **Bản cuối (chưa duyệt):** kiếm xoay 16–32°/F khi nhấc, khựng ~5° ở đỉnh, rồi 37 / 65 / 106° tới lúc trúng; chân trước chạm đất trước khi quật 1F; mũi chân sau ghim đất qua lúc trúng.
+- **Lượt hai, chỉ một clip skill (2026-12-24), vẫn không được duyệt:** có phân tích chi tiết, đã qua `#force-check`, director Duyệt, nhưng GD chê thừa động tác và Hậu nhận tự làm key chính. Hai chỗ sai: dựng trọn 125 frame (56 key) rồi mới hỏi, bỏ qua bước ảnh pose chính để duyệt (`gdd_stage0.md#body-base`); chấm "có lực" mà không chấm "có cần". Skill game nhìn từ xa: ít pose, mỗi pose một ý.
+- Vũ khí lưỡi hai mặt dựng bằng script: chọn góc lăn của từng pose theo pose trước, không giải riêng từng pose, nếu không bàn tay lật 115–158° trong 1 frame. Rút kiếm khỏi đất: kéo dọc thân kiếm, mũi rời đất rồi mới vung (cách làm chưa được người dùng duyệt).

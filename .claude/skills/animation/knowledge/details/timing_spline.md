@@ -39,6 +39,12 @@ Vật lý / ragdoll của Pose Lab: `physics.md`. Bẫy tangent, Euler của Fro
   (súng 0, vai 0,4F, ngực 0,8F, đầu 1,6F), cộng các phát của vòng trước/sau để F13 = F1; chuẩn hoá để đỉnh trên frame nguyên = blocking
   đã duyệt. Súng + tay LINEAR (giật gắt), thân / cổ / đầu / bả vai Bezier có key F0 = F12, F13 = F1.
 
+## blocking-to-spline
+Người order 2026-12-24 (showcase hero chibi nữ cầm trượng): bản nháp stepped "rất lực", bản spline "không được như vậy". Đo hai bản cạnh nhau mới thấy: hông tới đúng key nhưng mỗi frame đi đều 2,5–4 cm; đầu lệch 15 cm, tay trái 20 cm ở đúng frame nhấn vì độ trễ và làm mềm áp lên cả frame nhấn. Bản sửa **chưa có xác nhận của người order**.
+- Stepped giữ pose rồi nhảy nên tự có lực; nội suy đều giữa các key là mất. **Trước khi gửi spline: đo lệch từng key so với blocking (đầu, ngực, tay) + bảng cm/F của hông và ngực.**
+- Frame nhấn (đỉnh giơ, chạm đất, trúng, hất): độ trễ và làm mềm = 0, mọi khớp tới cùng lúc. Trễ để SAU cú nhấn: dư chấn tắt dần (hông 1 cm, ngực 3°, đầu 5°, tay 6–9°, chu kỳ 8–12F).
+- Đoạn vào cú nhấn: giữ rồi lao (u^1,4–2,3). Cú rơi nhiều key liền nhau phải là MỘT đường tốc độ hình chuông (1,0 / 4,5 / 4,8 / 3,5 / 3,2 / 0,3 cm/F), không để mỗi đoạn key một nhịp.
+
 ## spacing
 - Đo cm/F của tay / prop từng frame trước khi gửi. ~70 cm duỗi tay cần ≥ 5F (đỉnh ≤ 16 cm/F) (game bắn ngang polish v4, "về quá nhanh trong 2 frame").
 - Cú ném (game bắn ngang): tay đi ~1,1 m; dồn vào 1 frame (F5→F6) là "nhảy". Đặt F5 = 40 % đường ném (tay qua đỉnh vai) → 55 + 76 cm, đọc được cung.

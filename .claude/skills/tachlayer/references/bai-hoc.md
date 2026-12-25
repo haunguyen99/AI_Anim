@@ -4,7 +4,7 @@ Nguồn: ca chibi mặc giáp cầm kiếm + khiên, 6 bản, 2026-12-23 (đư�
 
 Loại nhân vật khác: [loai-nhan-vat.md](loai-nhan-vat.md).
 
-Mục: [cơ thể](#cơ-thể) · [vẽ lại mọi phần](#vẽ-lại) · [vật mặc quanh người](#mặc-quanh) · [tay cầm vũ khí](#tay-cầm) · [mặt, màu, mép](#mặt-màu-mép) · [câu prompt](#câu-prompt) · [luật cắt và tag Spine](#luật-cắt) · [công cụ ngoài](#công-cụ-ngoài)
+Mục: [cơ thể](#cơ-thể) · [vẽ lại mọi phần](#vẽ-lại) · [vật mặc quanh người](#mặc-quanh) · [tay cầm vũ khí](#tay-cầm) · [mặt, màu, mép](#mặt-màu-mép) · [câu prompt](#câu-prompt) · [concept theo ref](#concept-theo-ref) · [chỗ chỉ lộ khi diễn](#lộ-khi-diễn) · [luật cắt và tag Spine](#luật-cắt) · [công cụ ngoài](#công-cụ-ngoài)
 
 ## cơ-thể
 - **Dựng cơ thể bên dưới TRƯỚC khi vẽ phần bị che** (người dùng 2026-12-23: "cần có hình dung về phần bị che khuất của các bộ phận ở lớp dưới, khi đó mới vẽ lại đúng Anatomy"). Triệu chứng: bảo model "vẽ tiếp phần nhìn thấy" thì bắp tay ra hình viên kẹo xoắn, bàn tay không có cổ tay, đùi cụt. Cách làm (chibi mặc giáp, đạt sau 4 ảnh):
@@ -24,7 +24,11 @@ Mục: [cơ thể](#cơ-thể) · [vẽ lại mọi phần](#vẽ-lại) · [v�
   5. phần khuất hết (tay sau khiên) không có gì để căn: so cỡ với tay kia (nắm tay ra bé 75 %, phải phóng ×1,35);
   6. soi viền trên nền HỒNG, nền xanh giấu mất viền bẩn. Sheet cho người dùng xem phải **cùng một tỉ lệ**, phóng từng ô khác nhau bị đọc thành sai tỷ lệ.
 
+- **Áo / thân vừa thấy vừa bị che** (người béo đổi dáng tay, 2026-12-24): bản vẽ bù lệch ve cổ, túi, nút 10–15 px so với concept. Chỗ nhìn thấy dùng thẳng ảnh gốc, chỉ chỗ bị che dùng bản vẽ bù; kéo màu bản vẽ bù về ảnh gốc theo vùng, dời chi tiết lệch (túi, nẹp) cho trùng rồi mới trộn. Chỉ hợp khi giao đúng cỡ concept (1×). Model tự thêm nút áo: đếm lại nút.
+- Model trả tay / ống áo rời **không đúng ô, không đúng cỡ** (lệch tới 30 %): dò tỉ lệ + góc + dời theo ảnh dáng mới rồi ECC. Phần nào thấy trọn trong ảnh dáng mới (ống tay xa) thì cắt từ ảnh đó, không cần gen riêng.
+
 ## mặc-quanh
+- **Khăn, nơ, tóc đuôi nằm trên vai**: đường vai bên dưới phải vẽ liền và sắc mép. Dáng gốc che kín nên không thấy; vai hạ + đuôi khăn nhấc là lộ mép nhoè, gãy bậc (director chặn 2026-12-24).
 - **Vật mặc quanh người phải vẽ như đang ÔM người, không vẽ như vật rời** (người dùng khoanh đai, cổ giày, gốc tóc 2026-12-23):
   - đai: gen rời thì ra cái vòng rỗng lộ mặt trong phía sau. Prompt "worn tight, only the front, no inner side, no hoop", gửi kèm ảnh cơ thể; phía trên đai phải thấy thân áo (`waist`) liền lên dưới giáp ngực, bỏ mặt trong của vành giáp;
   - giày: gen giày RỖNG có miệng tròn đủ, rồi tách miệng giày (`boot_*_back`, sau ống chân) và thân giày (trước). Ống chân phải có cổ chân rộng gần đều chui vào giày, không vót nhọn;
@@ -44,8 +48,27 @@ Mục: [cơ thể](#cơ-thể) · [vẽ lại mọi phần](#vẽ-lại) · [v�
 
 ## thứ-tự-lớp
 - Đo 2026-12-23 trên 3 nhân vật 96–111 layer: 13 / 7 / 4 cặp phải đổi. Hay sai: phiến giáp xếp vảy (vai, hông) bị ngược chiều; vải lót đè lên tay áo; lông / bờm đè lên phần cổ; ống tay đè lên giáp cẳng tay; dây buộc đè lên cán.
+- **Bốn chỗ phải phóng to 5 lần và viết ra "cái nào đè cái nào"** cho concept rồi cho bản ghép (người dùng bắt lỗi 2026-12-24; hai trong hai nhân vật cổ áo cao đều sai cổ): (1) cổ - cổ áo; (2) cán vũ khí - ngón - cổ tay - giáp tay; (3) mọi vật dài cắt ngang tay, chân, thân; (4) tay áo - bàn tay, giày - ống chân, mũ - tóc - tai. `order_check` không bắt được: cán nâu trên tay áo nâu cùng tông, lòng cổ áo tối giống bóng cổ.
+- **Cổ áo mở:** lúc gen thân áo, model hay vẽ kín cả vành sau và lòng áo. Cắt miệng cổ áo ra layer `collar_back` (vành sau + lòng tối kéo xuống), cổ nằm giữa, cánh cổ trước + nơ ở layer thân. Cổ có bóng cằm.
 - KHÔNG nhận đề xuất khi nó làm lộ mép cắt thô của lớp vốn nằm dưới (vải yên, vạt váy), hoặc sai lúc cử động (`_back` ra trước, nơ chui sau thân). Lớp to hơn concept thì thu lại, đừng giấu bằng thứ tự.
 - Đổi thứ tự slot không đụng key; anim có `drawOrder` thì phải dựng lại vì offset tính theo thứ tự gốc.
+
+## concept-theo-ref
+Chibi pháp sư, ref là một bài trên mạng, 2026-12-24. Ba hướng đầu bị trả; bản vẽ lại được duyệt ngay.
+- **Đo ref trước khi gen**: % chiều cao của đầu (kể cả tóc), bề ngang vai, chiều dài tay. Ref đầu 36 / tay 27 / vai 54 %; bản được duyệt 40 / 30 / 57 %.
+- Lời tả tỉ lệ ("2,5 đầu") model không giữ. Gửi **khung khối tự vẽ bằng mã** đúng số đo làm ảnh 1; đầu vẫn nhỏ thì cắt phóng đầu dán lên rồi cho model vẽ liền lại.
+- Tả lối vẽ theo ref: "NO black outlines, NO cel shading, LARGE SIMPLE SHAPES, soft airbrushed gradients". Không gửi ảnh của tác giả ref cho model; nhân vật phải là của mình.
+- Gửi người dùng **một** bản đã đặt cạnh ref cùng chiều cao, kèm số đo; không gửi ba hướng để chọn khi họ đã nói "giống ref".
+
+## lộ-khi-diễn
+Cùng ca. Toàn thân đứng yên thì đẹp, director và người dùng đều cho qua, tới lúc diễn mới lộ:
+- **Tỉ lệ gần / xa**: đo đường kính lòng tay và chiều dài từng dáng tay ở cả hai bên. Tay xa dài 229 px, tay gần 143 → sửa còn 169 / 178 (nhân vật cao ~1190 px), lòng tay 54 / 96. Sửa bằng scale xương tay, không gen lại.
+- **Phần khuất ở dáng gốc phải vẽ đủ hình**, không tô đen hay kéo màu: nửa sau giáp ống chân khuất sau tà áo lộ ngay khi nhấc gót. Vẽ bù 1 ảnh (nháp = phần có sẵn + mảng phẳng chỗ thiếu, ảnh 2 = bên kia đủ hình), đặt thành lớp `_back` nằm SAU đùi: dáng đứng không đổi.
+- **Mảng hông (`hips`) phải liền đùi**: đùi lùi ra sau là nó trơ thành mẩu cụt giữa hai vạt áo. Ẩn slot đó riêng ở anim bị lộ.
+- **Bàn tay gập được từng ngón** ngay từ đầu (`spine2d/references/rig-mesh-weight.md#ngón-tay`); ngón chồng nhau trong ảnh thì coi là một. Đừng gen nhiều dáng bàn tay để đổi ảnh: người dùng bắt bỏ hết, chỉ giữ một dáng mỗi tay.
+- **Miệng ống giáp**: tách vành phía người xem (`cuff_*`) nằm trên bàn tay, gốc bàn tay bo tròn bán kính ~29 px quanh khớp và cắm sâu 5–20 px. Thiếu thì xoay cổ tay lộ mặt cắt bầu dục. Cắt gốc sát quá thì cụt ngón cái (đã bị).
+- Tóc sau nằm TRÊN cổ áo gần, sau tai; tai xa ẩn sau đầu, chỉ trượt ra khi quay đi.
+- Gốc dải áo choàng mờ dần 100–125 px và đi theo weight của tấm lưng, không thì lộ mép khi vải bay.
 
 ## câu-prompt
 Khung chung (tiếng Anh, chạy được 2026-12-23): "Three images share the same 2x2 grid of FOUR independent crops… Image 1: rough draft on flat pure green; Image 2: finished artwork at the same crops; Image 3: her body underneath at the same crops. TASK: paint the four parts as final production sprites for 2D cut-out rigging, same position, size and angle… crisp smooth continuous dark outline, nothing of neighbouring parts, nothing crosses into another quadrant, background flat pure green RGB(0,255,0), no shadows, no text, no grid lines." Thay màu nền bằng màu `pick_key` chọn, thêm "no <màu> tint on the parts". Model hay tự trả nền trong suốt: tốt, `raw=True` giữ nguyên.

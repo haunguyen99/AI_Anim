@@ -103,6 +103,7 @@ cừu cầm ô (90F, vật bay kéo nhân vật): ô vọt ~70 px chếch phải
   - **không có góc ±170°** (lật physics) và không có cú đổi > 40° trong 3–5 frame (quất như roi).
 - Góc thế giới thân: `spine_live_cmd.py pose ... --bones spine1,spine2,head`. Đỉnh `spine2` / đầu phải trễ sau `spine1` vài frame.
 - Snap frame mốc (`--frames 10,20,30,40,48,58`), xem ảnh: không rách mesh, tay không che mặt.
+- **Ảnh cận chỗ nối** (cổ, vai, cổ tay, eo, cổ chân, mặt) ở frame biên độ lớn nhất của từng anim, cộng bàn tay ở mọi mốc cầm đồ, đặt cạnh hình người duyệt đã vẽ nếu có; đưa cho director, thiếu thì director không Duyệt (2026-12-24).
 - Lỗi ở chỗ nối (vị trí lệch vài px ở F0): phép làm mượt lấn sang trước F0 → nhân tín hiệu với ramp 0–8F.
 
 ## 6. Mix, xuất, nạp kho

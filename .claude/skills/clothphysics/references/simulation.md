@@ -67,7 +67,20 @@ Dò nhanh ngoài Frolvy: `pickle.dump(data)` ra `/tmp`, nạp bằng venv có nu
 - Hông trái khi đùi gập mạnh (StormGod f16) xuyên ~5 cm; khăn cổ vắt khăn B 4,6 cm (Hammer Hit f6–9): đề xuất sửa thân / vị trí khăn.
 - Stick Death / Revive chưa làm lại vải.
 
-## 7. Clip làm tay đã có (để tham khảo)
+## 7. Váy nhiều tà + bím tóc: mô phỏng tấm vải ngoài Frolvy (2026-12-24)
+
+Phạm vi: chibi cầm trượng, váy 6 tà, 3 clip (kỹ năng, showcase có xoay, idle). Người dùng trả bản lò xo từng chuỗi: "tóc và váy vẫn cứng quá, chưa giống vải với tóc ngoài thực tế". Bản tấm vải: director duyệt, người order chốt 2026-12-25 ("Ổn rồi đấy"). Khối tóc lớn trên đầu vẫn cứng theo đầu, chỉ làm mềm bím.
+
+- **Nguyên nhân cứng:** trễ gốc → ngọn chỉ 0–2F, cả vạt quay như tấm bìa; mỗi tà 3 đốt. Sửa: váy 4 đốt, bím 5 đốt; mô phỏng lưới 24 × 11 hạt (bím 13 hạt) rồi ép về xương. Trễ sau đó 4–8F.
+- **Mép tà gãy chữ Z, tà idle đứng im:** bước va chạm đẩy riêng điểm ngang gối, và ghim tà vào đùi. Sửa: đẩy theo tỉ lệ chiều dài từ gốc (mở cả tà), chia 30–45% sang tà bên cạnh; idle dùng một độ đẩy cố định cả loop để giữ dao động. Biên độ ngọn 3° → 11°.
+- **Chặn góc giữa hai đốt liền nhau**, phần dư chia cho hai đốt: ~13° idle / lúc đứng, ~23° lúc mạnh. Giới hạn từng đốt so với dáng nghỉ không chặn được chỗ gãy.
+- **Người đứng rồi váy còn quật ("như có gió"):** tăng dần giảm chấn từ frame người dừng, nhưng chừa một nhịp trả lại nhỏ (hãm hết ngay thì váy lắng cùng lúc với người).
+- **Cú cắm / hạ người:** cộng lực ra ngoài khi hông rơi, đỉnh sau cú chạm 2–4F, giảm lực ở phía vũ khí để tà nằm trong gậy.
+- **Đoạn xoay:** tà phía gậy khép vào trong gậy (cách ~11 cm vì mesh dày hơn trục xương), nới ra trước khi đùi đưa lên.
+- **Bím nhảy qua tay trong 2F sau cú xoay:** cho đi vòng trên vai 6–8F thay vì cắt thẳng qua tay.
+- **Đo:** góc gập phải lấy giữa hai hướng đốt liền nhau; hiệu hai góc có dấu so với dáng nghỉ cho số ảo (báo 108° khi thật ≤ 23°).
+
+## 8. Clip làm tay đã có (để tham khảo)
 
 | Clip | Ghi chú |
 |---|---|

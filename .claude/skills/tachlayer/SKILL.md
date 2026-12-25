@@ -6,7 +6,7 @@ description: Tách nhân vật hoặc vật 2D từ một ảnh concept phẳng 
 # /tachlayer: từ concept phẳng tới PSD rig được
 
 Người dùng là animator / artist. Trả lời tiếng Việt, gửi ảnh cho họ xem sau mỗi bản.
-Đã duyệt một ca (2026-12-23, chibi mặc giáp cầm kiếm + khiên: 46 layer, 6 bản; bản 1–5 bị trả vì sai thứ tự). Cùng ngày chạy thử 5 loại khác (thú bốn chân, người tỷ lệ thật, pháp sư lơ lửng, quái to cầm búa hai tay, rồng có cánh): đi hết quy trình với 7–10 ảnh mỗi con, **chưa có người duyệt**. Khác khung chuẩn chỗ nào: [references/loai-nhan-vat.md](references/loai-nhan-vat.md), đọc TRƯỚC khi lập bảng tách.
+Đã duyệt hai ca: 2026-12-23, chibi mặc giáp cầm kiếm + khiên (46 layer, 6 bản; bản 1–5 bị trả vì sai thứ tự); 2026-12-24, chibi pháp sư tay không, áo choàng 7 dải (61 layer, qua ở bản đầu gửi; lúc diễn mới lộ lỗi, thành 65 layer). Cùng ngày chạy thử 5 loại khác (thú bốn chân, người tỷ lệ thật, pháp sư lơ lửng, quái to cầm búa hai tay, rồng có cánh): đi hết quy trình với 7–10 ảnh mỗi con, **chưa có người duyệt**. Khác khung chuẩn chỗ nào: [references/loai-nhan-vat.md](references/loai-nhan-vat.md), đọc TRƯỚC khi lập bảng tách.
 
 Đọc thêm: [references/bai-hoc.md](references/bai-hoc.md) trước khi viết prompt gen hoặc khi bị trả bài. Trang web tách tay (Asset Split): `animation/knowledge/details/asset_split.md`. Có PSD của họa sĩ sẵn thì không dùng skill này, xem `spine2d/references/psd-asset.md`.
 
@@ -82,6 +82,9 @@ Nhân vật không có món nào thì bỏ món đó. Phần không cử động
 | "ít chi tiết quá" (concept tự tạo) | concept đơn giản, một lớp áo | concept phải có ≥ 3 lớp trang phục, viền hoa văn, phụ kiện treo, tóc nhiều lọn, một mảng vải bay; xem concept trước khi tách |
 | "check lại việc sắp xếp lớp, nhiều lỗi nhỏ" (nhân vật 90–110 layer) | thứ tự đặt theo suy đoán, chỉ xem 4 vùng cận | `order_check --suggest`; phiến giáp: phiến DƯỚI đè lên phiến trên; áp cả PSD lẫn thứ tự slot |
 | "bổ sung tư duy khi phân tích: chi tiết này là gì, nằm trên / dưới bộ phận nào, phần khuất là gì" | chỉ so màu và hình với concept, vá mép mà chưa hiểu vật | bảng `parts.json` trước khi gen hoặc sửa |
+| "cổ đang nằm dưới áo, vũ khí đang nằm dưới cổ tay" (2026-12-24, sau khi máy và người soi đều báo đạt) | cổ áo vẽ liền cả lòng áo thành một mảng, che hết cổ; chỉ soi ngón tay ôm cán, không soi cổ tay | cổ áo sau < cổ < cổ áo trước; cán đè lên giáp cổ tay, ngón đè lên cán. Phóng to 5 lần các chỗ ở `bai-hoc.md#thứ-tự-lớp` |
+| "Concept chưa đạt", "Hãy dựa theo tỉ lệ và style Art của <ref>" (3 hướng concept tự nghĩ, 2026-12-24) | tự đoán tỉ lệ và lối vẽ từ lời tả ref | đo ref rồi mới gen: `bai-hoc.md#concept-theo-ref` |
+| "tay ở xa đang to hơn tay ở gần cam"; "giày trái đang thiếu chi tiết"; "thừa chi tiết" giữa hai vạt áo (chỉ thấy lúc diễn, 2026-12-24) | concept vẽ tay xa xoè, tay gần chụm; phần khuất ở dáng gốc tô đen tạm; mảng hông rời đùi | `bai-hoc.md#lộ-khi-diễn`, soi trước khi rig |
 | khoanh gốc tóc | lọn tóc bắt đầu bằng đầu nhọn lơ lửng | mỗi lọn có gốc rộng giấu dưới lớp khác |
 
 ## Ghi bài mới

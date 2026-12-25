@@ -71,6 +71,13 @@ Mỗi mục: một loại đã duyệt. Đọc mục gần nhất trước khi l
 - **Số chốt**: thú cao nhất F0, hông người F6, đầu người F8; cờ, đuôi, áo choàng dùng sóng truyền, không `Chain`.
 - **Người dùng tự key**: không.
 
+## Người đứng tay không, áo choàng nhiều dải (toàn thân, chibi, cao ~1190 px)
+- **Rig**: 62–65 layer, 149 xương (46 xương ngón), IK hai chân, rig 2.5D (`spine2d/references/rig-mesh-weight.md#rig-25d`).
+- **Lượt 1** (cả bộ 6 anim): theo dòng "Đứng thủ thế", hông hạ 9 px cùng lúc ngực lên 7 px. Góp ý: "Idle cần nhịp thở lên xuống mạnh hơn. Ở hai bàn tay các ngón khá cứng".
+- **Nguyên nhân**: hông và ngực đi ngược nhau nên triệt tiêu. **Sửa**: hông, lưng, ngực, vai cùng NÂNG khi hít, đốt trên trễ 2–5F.
+- **Số chốt** (90F, hít F0–40, thở ra F40–84, duyệt): hông +9, lưng +7, ngực +17 px + scale 3,6 / 2 %, vai +9; cộng lại ngực đi 33 px, đầu 38 px. Tay trễ 8–17F, cổ tay 12–14°, ngón lệch pha. Lớn gấp ~10 lần dòng "Đứng thở": người toàn thân nhỏ trên màn hình cần mức này.
+- **Người dùng tự key**: không.
+
 ---
 Mẫu mục mới:
 ```

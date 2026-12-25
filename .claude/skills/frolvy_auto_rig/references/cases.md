@@ -26,6 +26,14 @@ Chỉ để tham khảo và so cỡ. Luật rút ra nằm ở `frolvy_rig/refere
 - Số joint người dùng chốt: `frolvy_rig/references/joints.md`. Lần đầu Claude đặt cổ chân ở "mặt cắt nhỏ nhất" (y 0,115), người dùng bác, chốt 0,065.
 - Dựng lại khi đổi joint: scene mới → nạp mesh → `load_fit_skeleton` → `A.build` → sửa cỡ control → bind → skin.
 
+## Hero chibi nữ váy xoè, trượng dài (1,85 m, hai bản game / shop, 2026-12-24)
+
+- Thân trùng hero cũ của cùng game (so đỉnh: 254/254 lệch < 1 mm) → dùng nguyên 41 khớp chung + skin thân chép từ hero đó; một bộ xương cho cả hai bản. So thân với hero có sẵn **trước** khi đo đặt joint: `tools/hero_reuse.py`.
+- Chạy lại `hero_reuse.py` trên bản sao và so với rig đã duyệt (2026-12-24): khớp thân và đủ 69 control trùng khít ở 7 tư thế; ghim mép trong bàn chân lệch 14 mm (công cụ lấy theo mép đế đo được). Skin thân: 95 % đỉnh chép đúng thân lệch ≤ 6 mm, lớn nhất 5 cm ở đáy cổ, 4,4 cm ở đũng (nhấc đùi 60°), 2,5 cm ở khuỷu (gập 80°), đúng ba chỗ đã sửa tay sau khi chép. Phóng to model 1 % là công cụ báo KHÔNG.
+- Công cụ đo lưới báo "cần retopo" vì tam giác ở tóc; thân 95 % quad nên đạt. Vá: mặt trong tà áo một mặt (lùi 2 mm, trùng vị trí thì Frolvy hàn lại), đỉnh khuỷu thiếu một bên.
+- Váy: 6 chuỗi × 3 khớp ở góc 41 / 97 / 152°, hai lớp cùng hàm weight, tung tối đa 45–60°. Dao găm hông: khớp riêng, phải dời được chứ không chỉ xoay.
+- Trình tự chạy sạch: nhập đủ mesh → fit → Build → dựng bộ xương chung → constraint theo DEF → bind → ghi weight → mở lại file kiểm.
+
 ## Nhân vật khác
 
 boss giáp nặng (giáp nặng, 2 m): `frolvy_rig/references/fit_table_example.md` và `R.BASTION_SKIN`. chibi trượng, chibi kunai, pháp sư chibi, chibi súng trường: bài học đã nằm trong `skin_rules.md`, `joints.md`, `controls_picker.md`.

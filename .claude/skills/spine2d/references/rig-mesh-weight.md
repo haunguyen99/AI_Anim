@@ -1,6 +1,6 @@
 # Rig, lưới, weight
 
-Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương) · [Mắt, mày, miệng](#mắt-mày-miệng) · [Lưới](#lưới) · [Weight](#weight) · [Tay hai mảng](#tay-hai-mảng) · [Vải, dây, tóc](#vải-dây-tóc) · [Vật cầm, vật cứng](#vật-cầm-vật-cứng) · [Kiểm rig](#kiểm-rig)
+Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương) · [Mắt, mày, miệng](#mắt-mày-miệng) · [Lưới](#lưới) · [Weight](#weight) · [Tay hai mảng](#tay-hai-mảng) · [Vải, dây, tóc](#vải-dây-tóc) · [Vật cầm, vật cứng](#vật-cầm-vật-cứng) · [Rig 2.5D](#rig-25d) · [Ngón tay](#ngón-tay) · [Kiểm rig](#kiểm-rig)
 
 ## Dựng nhanh từ thư mục layer
 
@@ -14,6 +14,7 @@ Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương
 ## Xương
 
 - **Gốc skeleton** đặt ở điểm game dùng để căn (đầu ngón tay chạm nút, giữa đáy thân…).
+- **Xương cho hiệu ứng** đặt từ lúc rig, tên không đổi về sau: `fx_hand_R/L` giữa lòng tay, `fx_body`, `fx_foot`, và `fx_charge` = vị trí quả cầu, có đường bay riêng trong anim (bay cao dần, khựng 3F, lao xuống). Bên hiệu ứng bám tên xương + event (`charge_start`, `release`…) để anim sửa nhiều bản mà họ khỏi dựng lại (đã làm qua 12 bản; khâu ghép trong Unity chưa kiểm). Đo toạ độ bằng `pose` gửi kèm mỗi bản; soát quả cầu có bị đầu che không.
 - **Xương `dir`** giữa `root` và phần chính: xoay cả cụm quanh gốc. Mọi hướng dùng chung key, chỉ khác góc `dir`. Bản lật lấy đối xứng theo **trục nhìn** (gốc → tâm khối ảnh), không theo trục xương.
 - **Thứ tự**: cha đứng trước con. Thứ tự slot = thứ tự vẽ. Hiệu ứng để slot + xương riêng dưới `root`, không nằm dưới `dir`.
 - **Tên**: tiếng Anh, chữ thường, rõ vai trò (`hand`, `finger1..3`, `ring`, `dir`). Không đổi tên / xoá xương đang được anim, slot, mesh tham chiếu; thật cần thì sửa đủ mọi chỗ (`skeleton_set`).
@@ -39,6 +40,8 @@ Mục: [Dựng nhanh](#dựng-nhanh-từ-thư-mục-layer) · [Xương](#xương
 - Không có ảnh mắt nhắm: mắt là region ở xương con của head, trục X dọc mắt (PCA), chớp = scaleX 100 % → 8 % (2F), giữ 1F, mở 3F. Mắt bị vật khác che thì neo xương ở mép che.
 - **Miệng nằm trong mesh đầu**: 3 xương (môi dưới + 2 mép), lưới dày quanh môi. Vùng weight mép là **elip lệch lên**, ăn cả chân ria (lõi 30 % bán kính = 100 %, giảm mượt ra viền). Chỉ 5 đỉnh > 50 % thì cười 6 px vẫn không thấy.
 - **Mày**: lõi = đường bao mày (100 %), da quanh mày giảm dần ra 30–75 px (tắt trong 12 px thì lưới đè lên nhau khi nhíu 13 px), thêm vòng điểm thứ hai. Nhân (1 − mặt nạ tóc) để không kéo tóc. Gốc xương ở tâm mày thật.
+
+- **Ria nhún**: lưới quanh ria dày ~8 px, xương đặt ở gốc ria giữa mũi, cả nửa ria tới đầu nhọn đi một khối (weight 100 %), về 0 trước viền má. Lưới 22 px + dải weight hẹp + xoay 17 độ làm đầu ria vuông, có mấu; sửa còn 9,5–10 độ, đầu ria tròn, vẫn thấy rõ (người cao ~1000 px, 2026-12-24).
 
 ## Lưới
 
@@ -91,6 +94,25 @@ Bắp tay / cẳng tay là layer riêng (người đứng nửa thân 2026-11-18
 - **Vật cầm phải dính tay**: hai bàn tay trễ riêng thì cán "bay lên". Thêm xương `pole` = trung bình phần trễ hai bàn tay; mép cuộn cờ 100 % `pole`, chỉ vải mới overlap.
 - Đích IK nên là xương riêng (`wrist_*`, con của grip) để bàn tay trễ thêm mà cánh tay không đuổi theo.
 - Phụ kiện gắn (lưỡi lê): đầu xương ở chốt gắn thật trên ảnh.
+
+## Rig 2.5D
+
+Quay đầu và quay thân riêng trên hình phẳng 3/4 (chibi pháp sư, đã duyệt 2026-12-24).
+- Hai xương `ctrl_head_turn` (con của head), `ctrl_torso_turn` (con của chest). Mỗi lớp treo vào một xương trượt riêng ăn control bằng **transform constraint** `local` + `relative`, offset = −vị trí setup của control, `mixX` = mức trượt, `mixY` = 0,8 mức đó.
+- Mức trượt đầu: mũi 1 · mắt mày miệng 0,82 · tóc trước 0,55 · sọ 0,45 · lọn tóc 0,42 · tai gần 0,3 · tóc sau −0,45 · tai xa −1,3 (ẩn sẵn sau đầu). Thân: khoá đai 0,7 · nẹp ngực 0,62 · **vai gần 0,55, vai xa −0,55** (cùng dấu thì đọc thành trượt ngang) · tà giữa 0,55 · thân trước 0,5 · đai 0,45 · khăn, cổ áo gần 0,42 · cổ 0,25 · cổ áo xa −0,12 · lưng áo −0,5.
+- Tầm dùng: đầu ±45 px, thân +45 / −30 px trên nhân vật cao ~1190 px. 75 px thì mất mắt xa. Mắt xa hẹp lại bằng scale key kèm (−0,55 % mỗi px).
+- Lưới đầu: viền sọ theo sọ, vùng mặt theo mắt mày, chóp mũi theo mũi. Đáy thân áo + hai mép đai theo **hông**, chỉ phần trên theo ngực: để theo ngực thì đổ người 15° là tuột đai.
+- Giáp vai ăn 0,3–0,4 góc bắp tay cùng bên. Tay giơ quá đầu thì phần tự xoay bị ngược: key khử.
+- Chân: thêm xương `toe_*` ở mũi giày làm cha của đích IK (kiễng, đạp gót xoay quanh mũi), và hạ hông sẵn 12 px cho gối có độ chùng.
+- `mesh_check` không tính transform constraint: phải cộng phần trượt vào trước khi soát.
+
+## Ngón tay
+
+"Ở hai bàn tay các ngón khá cứng" (người dùng 2026-12-24, nhắc lại ở 5 / 6 anim).
+- Mỗi ngón 2 đốt; cả bàn tay một lưới (viền ≤ 20 px, điểm trong 13 px), weight trộn theo khoảng cách tới từng ngón mũ −5, lòng bàn tay 100 % xương tay.
+- Ngón trễ sau cổ tay bằng lò xo 2,3–3,4 Hz / 0,5; mỗi ngón lệch pha 0,13 vòng; đốt ngoài đi nhiều hơn đốt trong (~1,7 lần). Siết khi gom, xoè khi tung (±10–20°).
+- Idle: đốt trong / ngoài ~8 / 14° là chưa thấy ở cỡ game; ~1,5 lần thì được duyệt. Giảm riêng ngón cái để móng không chạm ngón trỏ thành dấu "OK".
+- Cổ tay gập xuống quá ~7° ở tay có vành giáp thì vành cắt rời ngón cái: chặn góc, dồn phần rũ sang cẳng tay.
 
 ## Kiểm rig
 

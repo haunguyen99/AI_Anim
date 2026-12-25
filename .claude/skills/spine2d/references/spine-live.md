@@ -69,6 +69,11 @@ Mục: [Lệnh](#lệnh) · [Ghi chú và Gen](#ghi-chú-và-gen-của-người-
 
 ## Bẫy khi dùng
 
+- **Ảnh cũ tưởng là ảnh mới** (4 lần trong một việc, 2026-12-24): script dựng lỗi nhưng lệnh sau vẫn chạy, `snap` không ghi được và ảnh đọc ra là của lần trước. Nối bước bằng `set -e` hoặc `&&`, xoá ảnh ra trước khi chụp.
+- Đổi tên hay bỏ xương mà còn anim cũ (`rig_demo`…) trỏ tới nó: `pose` / `snap` của MỌI anim báo "Bone not found". Dựng lại hoặc xoá anim đó.
+- Trang chỉ nhận `work/<game>/spine/`: file trong `work/_inbox/<việc>/spine/` ra 404. Tạm thời chạy server riêng (`SPINE_PORT` khác, đặt `spine_live.WORK = work/_inbox`). Phiên nền không có trình duyệt: `google-chrome --headless=new --use-angle=swiftshader` với hồ sơ riêng, `snap` vẫn chạy.
+- **Soi cận theo xương**: lấy `pose` của xương từng frame rồi `snap --box` quanh nó (mặt 270 px, bàn tay 130–190, eo 330), xếp 7–8 frame một hàng. Ảnh toàn thân và `mesh_check` 0 lật đều không thấy hở cổ tay, tuột đai, ngón đứt.
+
 - Đang có chỉnh sửa chưa key thì trang giữ nguyên khi file đổi, không nhảy theo Claude.
 - Khung trình duyệt bị ẩn: trang không hỏi file mới (`document.hidden`) và player không vẽ. Hiện khung lên rồi kiểm lại.
 - Hai server cùng máy (2026-11-30, máy Linux ngocvb): cổng 8781 thuộc bản sao khác, trả 404 file của repo này. Kiểm `curl .../spine-live/f/<json>` ra 200, rồi đặt `SPINE_PORT` cho `spine_live_cmd.py` và gửi đúng cổng.

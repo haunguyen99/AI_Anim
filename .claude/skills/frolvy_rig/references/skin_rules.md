@@ -60,6 +60,7 @@ Số đo là của từng nhân vật; đổi model thì đo lại, giữ **lu�
 
 ### Khuỷu, cổ tay, bàn tay
 - **Khuỷu hở khi gập** (Hero 57°): bắp tay lồng trong ống giáp cẳng tay, đầu bắp tay chỉ có Elbow 35–50% nên trượt ra 4,1 cm. Phần trong ống = 100% Elbow, trước miệng ống Elbow ≤ 50% trong một vòng đỉnh. Kéo dải dài (0,38–0,515) thì cả bắp tay móp: "chỉ gắn cứng phần mesh ở đầu thôi, giờ xoay lại bị móp tay".
+- **Khuỷu ít vòng lưới: cả vòng cùng một weight** (hero chibi nữ 2026-12-24): chép skin từ hero cùng thân làm hai đỉnh cạnh nhau trong một vòng lệch 0,94 / 0,41, gập 90° rách khe tối. Hai vòng quanh khớp: Shoulder / Elbow 0,70 / 0,30 và 0,30 / 0,70; vòng cổ tay áo bỏ hết Shoulder. Viền nổi quanh khuỷu là một vòng riêng (0,60 / 0,40), nếu không chồi gai.
 - Cổ tay có giáp (chibi rìu: "phần giáp gần cổ tay chưa được skin theo"): giáp và phần tay bên trong dùng **cùng một luật** Elbow → Wrist, |x| 0,70 → 0,82. Dải ngắn 0,80 → 0,88 thì bóp ×0,08.
 - Bàn tay: đỉnh ăn joint xa hơn joint gần nhất > 1,5 cm (không phải cha / con) là sai → hammer, phần còn lại gỡ về joint gần nhất.
 - Ngón cái liền găng: chỉ đỉnh ngón cái thật (đo vùng, tính từ cổ tay ra) theo xương ngón cái, không theo "xương gần nhất" (×4,8 → ×3,4).
@@ -84,6 +85,8 @@ Số đo là của từng nhân vật; đổi model thì đo lại, giữ **lu�
 - Váy một ống: trên theo Root, dưới chia hai đùi mượt qua giữa, chút gối ở gấu.
 - Váy trước đùi lõm khi bước: quần (100% Hip) chọc qua váy (Hip 42%). Váy nằm trước đùi theo đùi tới 95%, mép trên quần trước đùi thêm 25% Root, **lớp lót lấy weight của điểm gần nhất trên mặt váy** (nội suy tam giác; lấy 3 đỉnh gần nhất vẫn hở 0,2 cm).
 - Tay áo rộng qua cổ tay: chủ yếu theo joint cẳng tay (30% Wrist), nếu không bóp ×0,18.
+- **Mảnh phụ nhỏ (khóa đai, đai chéo) lấy weight của điểm gần nhất**: chỉ lấy từ mảnh thân, loại giáp vai và cổ áo khỏi nguồn; khóa gán cứng cả khối theo ngực. Sai thì khóa kéo thành mũi nhọn ngay khi hạ tay (2026-12-24).
+- Giáp vai cứng phủ quá vai: 75% Shoulder + 25% Scapula, 100% Shoulder thì hạ tay hở mép trong như cái cốc (2026-12-24).
 - Khăn choàng vai: Shoulder (đoạn gần) + Scapula; không gì trên đỉnh vai theo tay.
 - **Giáp hông theo pelvis** (100% HipPad, con của Root; hàng mép trên mảnh trên theo Root như bản lề), không ăn Hip. Bản "50% HipPad + 50% Hip" đã thử rồi bỏ. Giáp gối cứng theo Knee.
 

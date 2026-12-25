@@ -32,6 +32,8 @@ Bản cũ hơn vẫn phải né:
 - `joint_info()['world']` là vị trí bind; vị trí thật: `world_matrix(joint)[12:15]`.
 - Cửa sổ sập thì lệnh tới cổng đó chạy sang cửa sổ khác: kiểm tên file cạnh `[MCP cổng]` trước **mỗi** lệnh.
 
+- **Đổi ma trận sang Euler đúng lúc trục giữa = ±90°** (2026-12-24, bàn chân trụ khi nhân vật xoay một vòng): rx / rz sai, mũi chân lệch 19 cm ở đúng một key dù mọi key khác lệch < 1 mm. `cos(ry) < 1e-3` thì đặt rz = 0, `rx = atan2(−r12, r11)`. Ghi key xong luôn `set_frame` từng key và so vị trí mọi khớp với pose gốc.
+
 ## IK/FK và switch
 
 - `autoSnap` chép pose bên kia khi đổi `fkIk`. **Thứ tự trả lại luôn là: autoSnap tắt → fkIk → control → autoSnap.** Sai thứ tự làm mất pose IK, pole lệch 7,6–24 cm (Hero, chibi kunai). `keep_pose`, `deform_test`, `check_rig_moves` đã sửa. Sau mọi lần tự kiểm vẫn in control khác 0, và đừng coi pole lệch do autoSnap là "pose của người dùng".
@@ -51,6 +53,7 @@ Bản cũ hơn vẫn phải né:
 
 ## Undo, scene, file
 
+- **Nhập FBX sau khi rig đã build làm mọi skin về 0** (0.9.101, 2026-12-24, hero nữ váy xoè có 2 model + gậy): `bind_skin` báo True nhưng `mesh_data(o, True)` ra toàn 0, kể cả bind một mảnh vào một khớp. Nhập đủ mọi mesh (các bản model, vũ khí) **trước** Build. Gậy dài làm phình control: lấy hình control từ bản build chỉ có thân rồi ghi lại bằng `set_curve_points`.
 - **Undo lẫn thao tác của người dùng.** Ưu tiên sửa tiến; sau undo luôn kiểm lại trạng thái. Người dùng Ctrl+Z có thể khôi phục thứ vừa xoá.
 - `open_scene` / `new_scene` trả **False** khi scene có thay đổi chưa lưu; `import_file` ngay sau đó sẽ nhập **chồng** vào rig. Luôn `assert`. Chỉ khi thay đổi là của mình: lưu ra file tạm rồi mở file sạch.
 - `save_scene(path)` trả False khi đường dẫn đã có file, hoặc khi người dùng đã "Save As" sang file khác giữa chừng. Lưu tên mới, đọc giá trị trả về.
@@ -72,3 +75,4 @@ Bản cũ hơn vẫn phải né:
 - Không có lệnh frame vùng chọn: `create_camera` + `set_transform` + `look_through`, xong `look_through("persp")` và xoá camera **do mình tạo**. Camera xoay Y −90 có lúc ra khung trống; dùng +90 từ phía +X.
 - Viewport quá nhỏ: đóng bớt panel, hoặc xuất `mesh_data(mesh, True)` ra JSON rồi render ngoài.
 - Frolvy **lật V của texture**: PNG / TGA phải lật dọc mới đúng trong Frolvy; Unity dùng ảnh gốc.
+- `save_scene` đè lên file `/tmp` lần chạy trước đã lưu có thể trả về False và không ghi gì (0.9.101, gặp 2026-12-25, chưa rõ nguyên nhân): lưu tên mới có giờ, đọc giá trị trả về, mở lại kiểm.

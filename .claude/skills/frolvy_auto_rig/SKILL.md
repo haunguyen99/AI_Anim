@@ -24,6 +24,15 @@ Tin gửi người dùng / người order (người dùng 2026-11-18): câu đ�
 - `list_instances`: Frolvy nào đang mở file nào. Scene có thay đổi chưa lưu thì hỏi trước khi mở file khác.
 - Nhân vật đã có khung xương (rig team, Studio Rig `ref_skeleton.json`): lấy vị trí đó làm khởi điểm, đo lại trên mesh. Frolvy **chỉ Build từ fit**, không Build thẳng từ bộ xương đầy đủ: viết bảng fit, bỏ joint `Part` (inbetween), sao lưu file, xoá mesh + xương cũ rồi dựng.
 
+## 0b. So với hero đã rig cùng game (trước khi đo, đặt joint)
+
+Model mới hay dùng chung thân với hero cũ: khi đó joint và skin thân chép được, không làm lại. Hỏi / tìm FBX rig của các hero cùng game rồi chạy (cần Frolvy **trống** ở cổng riêng cho bước 3):
+1. `.venv/Scripts/python.exe -I tools/hero_reuse.py so <model.fbx> --hero <thư mục rig hero>`: vài giây, báo KHỚP / KHỚP MỘT PHẦN / KHÔNG theo từng vùng. KHÔNG thì sang bước 1.
+2. `... chep <model.fbx> [vũ khí.fbx] --hero <rig.fbx> --out <thư mục> [--vu-khi R]`: ghi fit, bộ xương, weight và `BAO_CAO.md` (mảnh nào **phải làm riêng**, chỗ nào cần nhìn lại). Có váy / tóc / đạo cụ thì thêm chuỗi bằng `--them`, mảnh cứng bằng `--cung`, rồi chạy lại.
+3. `... dung <thư mục> --port <cổng riêng> --save <file.fv>`: nhập, Build, gắn bộ xương hero theo DEF, bind, ghi weight, mở lại, thử control (khoảng 15 giây).
+
+Vẫn qua đủ cổng duyệt: kiểm lưới (1b), joint, skin. Weight ghi "tạm" là chưa làm. Số đo lần thử: `references/cases.md`.
+
 ## 1. Đo model
 
 - `A.survey(api)`: từng mesh (kích thước, đơn vị, đối xứng) và **từng shell** kèm bounds + số cạnh hở. Đặt vai trò cho từng shell.

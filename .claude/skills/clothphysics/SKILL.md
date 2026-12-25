@@ -95,6 +95,7 @@ Rút từ hai clip idle:
 | Người dùng nói | Nguyên nhân thường gặp | Sửa |
 |---|---|---|
 | "Cứng như gỗ / đứng im" | Biên độ dưới mốc, thân không lắc nên lò xo không có lực, kẹp góc | Tăng `amp` tới mốc; idle dùng trễ nhịp + sóng nền |
+| "Vẫn cứng, chưa giống vải / tóc thật" (đã có dao động), mép tà gãy như bìa | Cả vạt quay cùng lúc (trễ 0–2F), ít đốt, va chạm chỉ đẩy đoạn giữa | `references/simulation.md` mục 7: thêm đốt, mô phỏng tấm vải, mở tà từ gốc, chặn góc giữa hai đốt |
 | "Thành gió, quẫy" | Va chạm cứng đẩy qua lại | Phản ứng tự do trước, va chạm sau; đếm số lần đổi chiều |
 | "Mềm nhưng quá mạnh" | Biên độ vượt mốc, hoặc key ghi hỏng (khăn bay 83 cm) | Giảm `amp`, đọc lại key mọi frame |
 | "Vẫn đè mesh" | Thiếu vật cản, đo bằng xương, đo ít frame | Thêm vật cản đúng loại, đo mesh thật mọi frame |

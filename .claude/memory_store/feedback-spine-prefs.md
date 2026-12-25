@@ -11,7 +11,7 @@ Chi tiết ở skill `spine2d` (+ `references/`), `spinelive`, `exportspine`. Ng
 - Ghi file xong không bảo họ tải lại trang (2026-11-20). Ô "Tự cập nhật" làm ở máy huongbtx **không có trong code hiện tại**: khung ẩn thì trang vẫn không tự nạp.
 - Sau mỗi lệnh rig tự làm anim `rig_demo` cho họ xem (2026-11-19).
 - File thử làm trên bản sao bằng `tools/spine/trial.py`, có kết quả là ghi sổ và xoá (2026-11-05).
-- Setting xuất chốt 2026-12-07 (PMA bật, scale 0.5, một trang PNG): bảng ở `exportspine`. `tools/spine/export_spine.py` chưa theo hết setting này.
+- Setting xuất chốt 2026-12-07 (PMA bật, scale 0.5, một trang PNG): bảng ở `exportspine`. Máy không cài Spine: `tools/spine/export_spine.py` tự đóng gói theo đúng bảng này (2026-12-24).
 - Không đổi key họ đã tự đặt (2026-12-01).
 
 **Why:** người dùng cũng là animator Spine, nhận order từ GD, sửa tay song song với AI.

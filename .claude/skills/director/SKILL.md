@@ -19,6 +19,7 @@ Agent: `.claude/agents/animation-director.md` (chỉ xem, không sửa). Các m�
 2. **Gom đầu vào** (đường dẫn, không chép nội dung vào prompt):
    - Brief / thiết kế (`brief.md`, `analysis.md`, `*_analysis.md`), ref (video, ảnh key, concept), camera game của nhân vật.
    - Ảnh của bản cần chấm. Có sẵn sheet / playblast mới hơn version thì dùng. Không có, Studio đang mở bản đó: tự chụp vào scratchpad bằng cầu nối, **camera game trước**, rồi top và phía tay cầm prop, ≥ 512 px, các frame key (`anim frame N ";" view … ";" snap <scratchpad>/<view>_<N>.png 768x768`), ghép bằng `tools/quick_sheet.py`. Ghi lại frame + view lúc đầu và trả về như cũ khi chụp xong.
+   - **Ảnh cận bắt buộc** (thiếu là director không Duyệt; danh sách đủ ở `animation-director.md`): 3D có vũ khí hoặc bàn tay rõ thì từng bàn tay 2 góc ở mọi mốc cầm; 2D thì cổ, vai, cổ tay, eo, cổ chân, mặt ở frame biên độ lớn nhất. Hình người duyệt đã vẽ thì gửi kèm để so.
    - Rig: kết quả `.venv/Scripts/python.exe -I work/rig_lab/lbs_test.py <id>` + ảnh `--wire` cận các khớp có dòng BAD (ra scratchpad). Rig FBX của team: `rigcheck/report.md` + ảnh test nếu có. Rig Frolvy: ảnh `mcp__frolvy__get_viewport_screenshot` lưu ra scratchpad (agent không gọi được MCP).
    - Số đo QA đã có, `director_log.md` cũ của clip (hoặc `work/rig_lab/director/<id>.md`).
    Chụp + đo mất khoảng 1–2 phút, director chấm khoảng 3–4 phút: báo người dùng trước.

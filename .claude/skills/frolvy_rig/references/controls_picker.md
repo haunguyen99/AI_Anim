@@ -50,7 +50,7 @@ Lưu hình bằng `curve_points` ra JSON để dựng lại. Ẩn control khi so
 
 ## 5. Constraint và wire
 
-- `api.constrain()` làm ngược mô tả: node chọn **đầu** bị ràng buộc theo node chọn sau. Kiểm bằng `get_rig_info` sau mỗi lần.
+- `api.constrain()`: từ 0.9.101 (2026-12-24) đúng như mô tả, node chọn **sau cùng** bị ràng buộc theo node chọn trước. Bản cũ hơn thì ngược lại (node chọn đầu bị ràng buộc). Thử một khớp rồi `R.check_rig_moves`: sai chiều thì rig đứng im.
 - Ràng buộc đọc một node đã bị ràng buộc / joint DEF làm node đó đứng cứng, mà `check_rig()` vẫn rỗng: luôn thử chuyển động cả 4 chi. Đạo cụ: đặt group control làm **con trực tiếp của joint DEF**.
 - **Dời control mà joint đi hướng khác** (chibi: "control đi 1 đằng vũ khí đi 1 đằng"): nhóm offset và cha của DEF khác trục. `after_rebuild` đã gọi `fix_translate_wires`. Kiểm: dời control 5 cm từng trục ở FK, `inv(ctl)·DEF` không đổi.
 - Driven key và node toán **không lái được trọng số constraint** (`parentConstraintN.w0/w1`): không làm công tắc không gian kiểu đó. Prop theo một control trong tay + control đích world, nướng theo đích khi cần bay tự do.

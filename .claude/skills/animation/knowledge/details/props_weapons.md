@@ -80,6 +80,9 @@ Trượng dài cầm giữa cán (chibi trượng, game thủ thành, phân tíc
 - **Quay người cầm trượng ngang**: đặt trượng tiếp tuyến (vuông góc tay), không hướng tâm (đuôi xuyên người).
 - **Prop rời tay (joint con của root)**: key theo người khi bay; trước frame nắm lại phải "hút về" trong tầm tay (vai → điểm cầm ≤ tầm với − 5 cm).
 - Luôn tính tầm với vai → điểm cầm cho mọi key trong bản phân tích, trước khi gửi.
+- **Đưa trượng một vòng trước thân** (hero chibi nữ, trượng 2,23 m, đầu trăng cách tay 1,18 m; blocking chốt 2026-12-24): quay đều = "chong chóng", không có trọng lượng. Đầu nặng rơi nhanh dần, qua đáy nhanh nhất, lên chậm lại (39 / 63 / 74 / 55 / 43 cm/F); hông lún 2F sau khi bắt và lúc qua đáy; thân ngả ngược phía đầu nặng. Trượng bay thì xoay nhanh nhất ngay sau khi thả rồi chỉ chậm dần.
+- **Tay nắm cứng đi trọn vòng thì cẳng tay xoắn ~160°**: chỗ khó nhất nới ngón, cho cán trượt xoay trong lòng tay ~8F (khớp trượng tách khỏi cổ tay, mặt đầu trượng quay theo đường riêng). Spline chưa qua người duyệt.
+- **Lấy đà quét ngang làm cẳng tay xoắn > 100°**: quét xuống phía TRƯỚC bên tay cầm, đuôi vòng ra sau hông, rồi vung lên qua đầu.
 
 ## axe-grip — Rìu / vũ khí cầm tay khi đặt pose bằng script (chibi rìu Walk_Atk, 2026-11-10, user trả v2: "2 tay rìu bị ngược, ném xuống cũng ngược, xoắn lỗi mesh", "cẳng và cổ tay đều bị xoáy quá đà")
 - Đo trục vũ khí từ HÌNH (đầu rìu = phía rộng dọc cán, lưỡi lớn = phía có bề rộng dọc cán lớn nhất), ở **tư thế bind trong toạ độ thế giới**, cho TỪNG tay. Rig AdvancedSkeleton lật trục khớp bên trái: trục trong khung khớp của tay trái khác tay phải; trục bind-thế-giới thì đối xứng (Axe: đầu +Z cả hai, lưỡi R −X / L +X, đều quay ra ngoài). Dùng với phép xoay F·bind⁻¹, không trộn khung khớp.
@@ -88,3 +91,9 @@ Trượng dài cầm giữa cán (chibi trượng, game thủ thành, phân tíc
 - Kiểm trước khi gửi: độ xoắn từng khớp so với pose gốc (khuỷu 0°, cổ tay ≤ ~20°), khoảng hở vũ khí với đầu/thân/chân bỏ tay đang cầm (đuôi cán dài cũng phải tính), ảnh cận cánh tay. Hai tay phải ra lời giải đối xứng; lệch là dấu hiệu sai trục.
 - Bản lề "bắp tay × cẳng tay" không ổn định khi tay gần thẳng (lúc bổ): dùng bản lề cố định trong khung cẳng tay.
 - Góp ý user cùng clip (spline, 2026-11-10): đỉnh giơ vũ khí qua đầu = tay giơ cạnh đầu, nắm tay ở trên-sau đầu (KHÔNG vòng sâu ra sau gáy, KHÔNG dang rộng ra hai bên), cổ tay giữ thẳng như walk (không bẻ về phía đầu), hai tay đối xứng; cổ tay xoay đều cùng lúc tay đưa lên (không có pose cổ tay riêng ở key giữa). Hai tay bổ cùng lúc (không trễ tay trái ở đoạn bổ); trễ cổ tay tăng/giảm nhanh gây giật tốc độ. Cổ tay thẳng ⇒ hướng cán do cách xoay cánh tay quyết định: chọn độ xoay vai nhỏ nhất so với pose gốc rồi nhận hướng cán, đừng ép.
+
+## grip-mitten
+Tay chibi găng liền (một khối ngón 2 khớp + ngón cái 1 khớp) cầm cán mảnh. Người order 2026-12-24: "gắn tay vào với vũ khí sao cho cầm giống hơn"; sửa một lượt là được chốt.
+- **Hỏng vì:** gậy đặt theo khớp vũ khí của hero cũ (điểm giữa bàn tay), chỉ gập ngón 42 / 48°: cán đâm xuyên qua khối ngón. Số đo cổ tay, khuỷu đều sạch nên không ai bắt, kể cả director. Phải **nhìn cận bàn tay ở 2 góc** (phía lòng, phía mu) ngay lúc chốt P0.
+- **Đúng:** dời cán vào sâu trong lòng bàn tay (6 cm về phía cổ tay, 1,7 cm lên phía lòng), nghiêng cán 13° so với bàn tay, ngón gập 50 / 84°, ngón cái áp dọc cán. Tìm bằng cách chấm **độ che phủ quanh cán** (mặt ngoài bàn tay phải nằm ngoài cán ở mọi hướng), không chấm khoảng cách gần nhất: chấm khoảng cách ra tay chụm hờ bên cạnh cán.
+- Đổi cách cầm là đổi tầm với: điểm chống xuống đất phải dời gần người 9–11 cm, giải lại mọi key. Làm đúng ngay ở P0 thì khỏi làm lại cả bộ blocking.

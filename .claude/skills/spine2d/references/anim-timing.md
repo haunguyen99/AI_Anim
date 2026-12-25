@@ -24,6 +24,11 @@ Mục: [Nhịp](#nhịp) · [Overlap và physics](#overlap-và-physics) · [Curv
 - Tay ở xa: góc thế giới trễ dần theo thân (ngực F14 → bắp ~F16 → cẳng ~F19).
 - Vải treo dọc: dời dọc không làm vung. Đẩy đích lò xo theo **tốc độ dọc** của tay; cú ngắn 7F cần lò xo cứng hơn, chỉ tăng gain gần như không đổi.
 - **Khăn** : đốt gốc mô phỏng Verlet, đốt sau trễ `lag * k`, biên độ `1 + grow * k`; dao động **quanh dáng nghỉ người dùng đặt ở F0** (lấy chênh so với F0 làm đuôi gập một phía); độ gập thêm mỗi khớp chặn mềm ±20° (tanh).
+- **Vải + tóc cho clip chiến đấu** (áo choàng 1 tấm + 7 dải, hai vạt, tà, tóc, râu; "quần áo tóc cũng đang cứng quá" → duyệt, 2026-12-24): mỗi chuỗi lò xo quanh dáng nghỉ, đốt sau yếu hơn 14 %. Hz / giảm chấn: tấm lưng 1,25–1,35 / 0,5 · dải 1,4–1,6 / 0,4 · vạt, tà 1,9–2,1 / 0,47 · tóc 1,8–2,3 / 0,35 · râu 2,7 / 0,4 · lông vai 2,6 / 0,4.
+  - Gió tính bằng **độ lệch góc**, không bằng lực: Idle 4,5°, đòn 2–3,5°, Walk 3,5° + đều −5° ra sau. Đặt bằng lực thì chuỗi cứng (tóc, râu) đứng im: Idle đo ra 0°.
+  - Giới hạn góc **riêng hai chiều** (dải bên xa chỉ 8–10° về phía chân, không thì chui giữa hai chân) và chặn 24° mỗi frame (không thì góc áo cuộn lật).
+  - Người hạ thấp: co dọc vải theo độ cao gốc. Ép đỉnh vải lên mặt sàn thì vải cuộn, mũi vạt lật 100° trong một frame.
+  - Clip một lần: vào và ra đúng góc vải của idle F0.
 - Cờ "mượt mềm" : sóng 80F, trễ 10F mỗi đốt, 3 / 5 / 7°; gia tốc đầu cờ 1.24 → 0.38.
 - Tóc / râu trong active: lò xo đuổi theo góc thế giới xương cha, nhân cửa sổ về 0 ở hai đầu để khớp idle.
 - Phần trễ phải tắt hẳn ở cuối anim một lần, kẻo F cuối lệch idle F0.
@@ -77,6 +82,9 @@ Mục: [Nhịp](#nhịp) · [Overlap và physics](#overlap-và-physics) · [Curv
 - Đưa chân phía trong lên trước: dời cả gốc đùi (~28 px); giày co dọc 0,86 lúc hếch mũi để ra phối cảnh.
 - Dừng bước: bật dao động quán tính dần trong 6F, bật ngay thì thân trên giật (4,5 → 2,7 px/f²).
 - Đổi hai ảnh chân (walk → idle): biến dạng theo **đường viền** (120 cặp điểm, 3 đoạn), không theo 23 điểm mốc; đổi trong 10F, chân cũ mờ ở 20 % cuối.
+
+- **Vị trí chân** (chibi 3/4, bị trả 2 lượt, lượt thứ ba duyệt, 2026-12-24: "không cần bước quá dài", "chân phải bước lên trước nhiều quá, chân trái cần đẩy về sau nhiều hơn"): chân trước chạm đất **ngay dưới hông / dưới tà giữa**, chân sau đẩy hẳn ra sau, gót nhấc. Bước ~15 % chiều cao, 32F một vòng. Lùi cả đường chân thì dời gốc đùi theo, không thì chân bị IK kéo dài 14 %. Đo mũi chân lúc bám đất phải đều (11–12 px/F) và ghi tốc độ di chuyển cho game.
+- **Ngã ngửa**: gối quỵ, ngồi phịch ngay sau gót, lưng ngả, đầu chạm sau cùng (~9F). Hông văng ngang ra sau thì đọc thành trượt chân. Nằm xong tay **xuôi về phía chân, đè lên vạt áo** ("Hãy để tay duỗi về phía chân"), không vắt lên đầu.
 
 ## Đo
 

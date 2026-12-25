@@ -70,13 +70,15 @@ Lệnh viết theo `.venv/Scripts/python.exe -I`. Trên Linux, `bash tools/setup
 | Xem lại quá trình dựng từng bước | `tools/spine_live_replay.py <json> --anim <a> [--delay 3] [--ui <tên>] [--only rig\|anim]` |
 | Dựng rig từ thư mục layer + bảng khai báo | `tools/spine/rig_kit.py` (mẫu `examples/stand_rig_cfg.py`) |
 | Soát lật / đè lưới mọi frame | `tools/spine/mesh_check.py <json> --anim A` hoặc `--pose xương=góc,…` |
+| **Soi khe hở giữa các lớp** (mesh_check không thấy) | `tools/spine/gap_check.py <json> --anim A --out <ảnh>`: chạy trước khi đưa director. Phụ kiện treo, lọn tóc rời có thể báo thừa: mở ảnh soi rồi mới kết luận, `--ignore slotA,slotB` để bỏ |
 | Demo rig | `tools/spine/rig_demo.py <json>` |
 | Bản thử | `tools/spine/trial.py` (`new`, `add`, `done`, `list`, `sweep`) |
 | Hàm dựng anim (sóng, physics, spline, chớp mắt, mix, `user_edits`) | `tools/spine/anim_kit.py`; bộ máy `idle_engine.py`, `active_engine.py` |
 | Giảm key | `tools/spine/key_reduce.py`; trên trang: Graph > **Giảm key** |
 | Cắt bỏ đoạn frame | `tools/spine/anim_cut_range.py <json> <anim> f0 f1 [--keep-start]` |
 | Thanh trượt tham số trên trang | `tools/spine/anim_params.py` |
-| Video MP4 bằng runtime thật, có số frame | `tools/spine/live_video.py <json> --anim A --frames 0-89 --out x.mp4` |
+| Ảnh / video bằng runtime thật, **không cần trang mở** | `tools/spine/render_runtime.py <json> --anim A --out x.mp4 [--burn]`; `--frames 0,30 --view x0,y0,x1,y1 --sheet s.png` soi cận; `--seq` nối đoạn; `--scene` nhiều skeleton, nhiều track. Không chép `render.py` theo từng việc nữa |
+| Video qua trang Spine Live đang mở | `tools/spine/live_video.py <json> --anim A --frames 0-89 --out x.mp4` |
 | Xem trước không cần trang (gần đúng) | `tools/spine/render_spine.py` |
 | Xuất bản giao | `tools/spine/export_spine.py` (skill `exportspine`) |
 | Sửa nhỏ JSON, CLI Spine | MCP `spine` (`tools/spine_mcp/`): `skeleton_*`, `bone_*`, `slot_*`, `animation_*`, `keyframe_*`, `spine_import`, `spine_export`, `spine_project_info`, `spine_pack_atlas`, `spine_unpack_atlas`, `spine_clean_animations`. Mỗi lần sửa có backup `.spine_mcp_backups/` |

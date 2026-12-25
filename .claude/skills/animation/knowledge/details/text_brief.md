@@ -31,3 +31,6 @@ Làm trong Studio, hoặc trọn trong Frolvy nếu nhân vật đã rig ở đ�
 - Ma trận có scale tự báo "lệch 12,5°" với chính nó: trực chuẩn hoá trước khi đo góc (Idle boss chùy có Wrist_R scale 1,026/0,935/1,012).
 - Đọc key user chỉnh trên Pose Lab về Python: local three.js = local FBX (cm), riêng `root` thêm Rx(−90); kiểm bằng phép đi một vòng.
 - FBX nguồn để xuất: cần một FBX của rig có đường cong cho mọi xương (vd clip đã xuất của chính nhân vật) → `export.md#team-fbx-curve-swap`.
+- **Trình tự đã được chốt lượt đầu** (3 clip theo video ref, 2026-12-24): bản phân tích có cột "mẫu làm gì / nhân vật này khác gì" + 5 câu hỏi có đề xuất → P0 một ảnh cạnh mẫu → làm trọn MỘT clip khó nhất tới khi director duyệt lực → rồi mới tới clip khác. Khác hẳn lần làm cả bộ rồi mới hỏi (`attack.md#one-hand-greatsword`).
+- **Đọc video ref phải phóng to từng vùng:** xem khung thu nhỏ đã đọc ngược chân trụ và hướng ngực. Cắt riêng phần chân, phần gậy, từng frame ở đoạn nhanh.
+- **Quay người 360°:** góc cầm, góc khuỷu phải nội suy theo hướng ngực, không theo thế giới, nếu không tay bị kéo ngược lại mỗi frame. Vận tốc quay: vào chậm, giữa nhanh, ra chậm (18 / 26 / 31 / 31 / 28 / 23 / 14 °/F); vật cầm trễ nửa đầu, vượt ở cuối.

@@ -7,7 +7,7 @@ description: Nghiên cứu và viết game design cho game của team - mổ x�
 
 Claude soạn nháp và đưa phương án. **Người dùng (hoặc GD của game) quyết** lối chơi, con số cân bằng và cách kiếm tiền.
 
-Skill bản đầu (2026-12-24), **chưa kiểm qua việc thật**. Các ngưỡng trong này là mặc định để bắt đầu, không phải luật đã chốt.
+Skill bản đầu (2026-12-24). Mới chạy một việc thật, tới bước chọn hướng; bài học ở [references/bai-hoc.md](references/bai-hoc.md), đọc trước khi bắt đầu. Các ngưỡng trong này là mặc định để bắt đầu, không phải luật đã chốt.
 
 ## Chọn đường đi
 

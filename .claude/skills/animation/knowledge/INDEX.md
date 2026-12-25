@@ -88,6 +88,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | `#foot-lock` | khoá chân, "chân bị rung" |
 | **props_weapons.md** `#heavy-prop-lever` `#long-prop-flick` | prop nặng cầm một đầu; đầu prop dài bị giật |
 | `#oversized-prop` `#grip-big-shaft` `#grip-drum` | prop quá khổ; cán to, tay chìm trong cán; trống / băng đạn |
+| `#grip-mitten` | tay găng liền cầm cán mảnh; "cầm giống hơn"; trước khi chốt P0 có prop trong tay |
 | `#prop-measure` `#prop-penetration` | đo prop từ ref; prop xuyên thân |
 | `#flat-prop-orient` `#gun-aim` | prop dẹt; súng ngắm |
 | `#thrown-prop` `#studio-props` | prop bay / ném; vật thể phụ trong Studio |
@@ -101,6 +102,7 @@ Luôn đọc `CORE.md` + file này. Chỉ mở mục `details/<file>#<mục>` kh
 | Mục | Đọc khi … |
 |---|---|
 | **timing_spline.md** `#shared-curve` `#easing` | chuyển động chu kỳ; "khựng", "đập đáy" |
+| `#blocking-to-spline` | trước khi gửi bản spline đầu tiên; "bản nháp có lực, bản mượt mất lực" |
 | `#polish-basics` `#polish-bake` | bắt đầu polish; nướng từng frame, QA pops / fold_backs |
 | `#overlap` `#lag-measure` | overlap, đo độ trễ |
 | `#breakdowns` | thêm pose chuyển tiếp vào blocking |
